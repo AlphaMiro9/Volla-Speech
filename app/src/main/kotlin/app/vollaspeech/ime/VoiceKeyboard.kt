@@ -80,7 +80,7 @@ fun VoiceKeyboard(
                     VoicePanel(
                         state = state,
                         onOrbClick = onOrb,
-                        transcriptHeight = 96.dp,
+                        showTranscript = false,
                         languageChoice = languageChoice,
                         leading = { Key(R.drawable.ic_keyboard, R.string.switch_keyboard, onKeyboard, prominent = true) },
                         trailing = {

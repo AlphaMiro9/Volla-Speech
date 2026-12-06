@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -90,6 +91,8 @@ fun VoicePanel(
     /** Explains the orb under it: tap to start or stop, hold to talk. */
     showHint: Boolean = true,
     /** If set, the language chip is always shown and opens a menu to pick the language or automatic detection. */
+    /** Off when the text already goes somewhere visible (the keyboard writes into the text field). */
+    showTranscript: Boolean = true,
     languageChoice: LanguageChoice? = null,
 ) {
     val phase = state.orbPhase()
@@ -121,11 +124,15 @@ fun VoicePanel(
                 }
             }
         }
-        LiveTranscript(
-            transcript = state.transcript,
-            placeholder = prompt ?: stringResource(R.string.speak_now),
-            modifier = Modifier.fillMaxWidth().height(transcriptHeight).padding(horizontal = 24.dp, vertical = 8.dp),
-        )
+        if (showTranscript) {
+            LiveTranscript(
+                transcript = state.transcript,
+                placeholder = prompt ?: stringResource(R.string.speak_now),
+                modifier = Modifier.fillMaxWidth().height(transcriptHeight).padding(horizontal = 24.dp, vertical = 8.dp),
+            )
+        } else {
+            Spacer(Modifier.height(8.dp))
+        }
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
