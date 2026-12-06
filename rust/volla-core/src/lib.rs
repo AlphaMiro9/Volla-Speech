@@ -1,0 +1,31 @@
+//! Volla Speech core: everything below the Android UI.
+//!
+//! - [`engine`]: live recognition sessions on a worker thread (tinyasr streaming + full-context re-decodes), a warm
+//!   model cache so a session starts recording before its model is even loaded, and automatic language switching.
+//! - [`lid`]: spoken language identification (tinylid, run from its WebAssembly build through wasmi).
+//! - [`install`]: integrity check (git blob SHA-1, pinned to a tinyasr commit) and decompression of downloaded models.
+//! - [`text`]: turning recognized words into display text.
+//! - `jni_api`: the JNI surface used by `app.vollaspeech.engine.NativeEngine`.
+
+pub mod audio;
+pub mod engine;
+pub mod install;
+pub mod lid;
+pub mod text;
+
+mod jni_api;
+
+/// Sets up logging once (logcat on Android); later calls do nothing.
+pub fn init_logging() {
+    #[cfg(target_os = "android")]
+    {
+        static ONCE: std::sync::Once = std::sync::Once::new();
+        ONCE.call_once(|| {
+            android_logger::init_once(
+                android_logger::Config::default()
+                    .with_max_level(log::LevelFilter::Info)
+                    .with_tag("VollaCore"),
+            );
+        });
+    }
+}

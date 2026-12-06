@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A soft 9-sided "cookie" (Material 3 Expressive shape language) carrying a microphone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="54" android:translateY="54">
+        <path android:fillColor="#FFD0BCFF"
+            android:pathData="M0,-30 C5,-30 7,-26 11.5,-26 C16,-26 19,-28.5 22.5,-26 C26,-23.5 24.5,-19.5 26.5,-15.5 C28.5,-11.5 32.5,-10 32,-5.5 C31.5,-1 27,0.5 27,5 C27,9.5 30.5,12 28.5,16 C26.5,20 22,19.5 18.5,22.5 C15,25.5 14.5,30 10,30.5 C5.5,31 3.5,27 0,27 C-3.5,27 -5.5,31 -10,30.5 C-14.5,30 -15,25.5 -18.5,22.5 C-22,19.5 -26.5,20 -28.5,16 C-30.5,12 -27,9.5 -27,5 C-27,0.5 -31.5,-1 -32,-5.5 C-32.5,-10 -28.5,-11.5 -26.5,-15.5 C-24.5,-19.5 -26,-23.5 -22.5,-26 C-19,-28.5 -16,-26 -11.5,-26 C-7,-26 -5,-30 0,-30 Z" />
+    </group>
+    <group android:translateX="36" android:translateY="35" android:scaleX="1.5" android:scaleY="1.5">
+        <path android:fillColor="#FF2B1E5C"
+            android:pathData="M12,14c1.66,0 2.99,-1.34 2.99,-3L15,5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6c0,1.66 1.34,3 3,3zM17.3,11c0,3 -2.54,5.1 -5.3,5.1S6.7,14 6.7,11H5c0,3.41 2.72,6.23 6,6.72V21h2v-3.28c3.28,-0.48 6,-3.3 6,-6.72h-1.7z" />
+    </group>
+</vector>

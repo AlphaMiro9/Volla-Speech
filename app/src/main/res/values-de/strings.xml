@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech Spracheingabe</string>
+    <string name="ime_subtype">Sprache</string>
+    <string name="tagline">Offline-Spracherkennung. Sofort. Privat.</string>
+
+    <string name="speak_now">Sprich jetzt…</string>
+    <string name="try_it">Tippe auf die Form und sag etwas</string>
+    <string name="start_listening">Zuhören starten</string>
+    <string name="stop_listening">Zuhören beenden</string>
+    <string name="status_loading">Wird vorbereitet</string>
+    <string name="status_listening">Hört zu</string>
+    <string name="status_processing">Wird verfeinert</string>
+    <string name="status_done">Fertig</string>
+    <string name="status_tap_to_speak">Zum Sprechen tippen</string>
+    <string name="status_no_permission">Mikrofon nicht erlaubt</string>
+    <string name="status_error">Etwas ist schiefgelaufen</string>
+
+    <string name="switch_keyboard">Zurück zur Tastatur</string>
+    <string name="back_to_keyboard">Zurück zur Tastatur</string>
+    <string name="backspace">Löschen</string>
+    <string name="space">Leerzeichen</string>
+    <string name="enter">Eingabe</string>
+    <string name="done">Fertig</string>
+    <string name="ime_setup_needed">Richte Volla Speech fertig ein: Mikrofon erlauben und eine Sprache herunterladen.</string>
+    <string name="open_app">Volla Speech öffnen</string>
+
+    <string name="welcome_title">Deine Stimme, auf deinem Gerät</string>
+    <string name="welcome_body">Erlaube das Mikrofon und lade ein Sprachpaket herunter. Danach läuft die Erkennung komplett offline.</string>
+
+    <string name="section_setup">Einrichtung</string>
+    <string name="setup_mic">Mikrofon</string>
+    <string name="setup_mic_body">Wird nur beim Diktieren verwendet.</string>
+    <string name="setup_packs">Sprachpaket</string>
+    <string name="setup_packs_body">Lade unten mindestens eines herunter, je etwa 30 MB.</string>
+    <string name="setup_keyboard">Sprach-Tastatur</string>
+    <string name="setup_keyboard_body">Aktiviere Volla Speech, damit die Mikrofon-Taste deiner Tastatur es öffnet.</string>
+    <string name="setup_recognizer">System-Spracheingabe</string>
+    <string name="setup_recognizer_body">Volla Speech für Apps nutzen, die Spracherkennung anfordern.</string>
+    <string name="optional">(optional)</string>
+    <string name="allow">Erlauben</string>
+    <string name="enable">Aktivieren</string>
+    <string name="choose">Auswählen</string>
+
+    <string name="section_language">Sprache</string>
+    <string name="auto_detect">Automatisch erkennen</string>
+    <string name="auto_detect_body">Erkennt, welche deiner Sprachen du sprichst, und wechselt selbstständig.</string>
+    <string name="auto_languages">Auswählen aus</string>
+    <string name="fixed_language">Immer erkennen</string>
+
+    <string name="section_packs">Sprachpakete</string>
+    <string name="recommended">Empfohlen</string>
+    <string name="downloading">Wird geladen… %1$d %%</string>
+    <string name="installing">Wird geprüft und installiert…</string>
+    <string name="failed">Fehlgeschlagen: %1$s</string>
+    <string name="installed_offline">Installiert · funktioniert offline</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="download">Herunterladen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="delete">Löschen</string>
+
+    <string name="section_performance">Leistung</string>
+    <string name="high_accuracy">Höchste Genauigkeit</string>
+    <string name="high_accuracy_body">Strahlsuche, sobald ein Satz fertig ist. Ausschalten für geringste CPU-Last.</string>
+    <string name="battery_saver">Energiesparmodus</string>
+    <string name="battery_saver_body">Weniger Neuberechnungen beim Sprechen. Für ältere Geräte.</string>
+
+    <string name="about">Komplett offline · Open Source (GPL-3.0) · Modelle: tinyasr</string>
+</resources>

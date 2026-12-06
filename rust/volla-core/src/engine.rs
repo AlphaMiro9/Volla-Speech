@@ -1,0 +1,678 @@
+//! Live recognition sessions.
+//!
+//! Speed comes from never making the user wait:
+//! - A session accepts audio the instant it is created. Its worker thread loads the model (or takes it warm from the
+//!   [cache](ModelCache)) while the microphone is already recording; buffered audio is decoded as soon as it can be.
+//! - Recognition runs on the worker, never on the audio thread or the UI thread; pending audio is batched so the
+//!   worker catches up in one step after a slow re-decode.
+//! - Models stay loaded between sessions (the two most recent packs), and [`preload`] warms them when a text field
+//!   gains focus, before the user even taps the microphone.
+//! - tinyasr's streaming pass gives text while speaking; the open sentence is re-decoded with full context at pauses.
+//!
+//! Automatic language: tinylid listens on its own thread after 1, 2 and 4 s of speech; when it is sure of another
+//! installed language the session restarts in it and re-decodes everything heard so far (a fraction of real time).
+
+use std::collections::HashMap;
+use std::path::Path;
+use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
+use std::sync::{Arc, Mutex, OnceLock};
+use std::thread::{self, JoinHandle};
+use std::time::{Duration, Instant};
+
+use serde::{Deserialize, Serialize};
+use tinyasr::{Event, Files, Models, Options, Session, Word};
+
+use crate::audio;
+use crate::lid::{self, Lid};
+use crate::text::{append_words, base_lang, join_words};
+
+/// One installed language pack (a `.tzf` recognizer) and the codes it recognizes.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Pack {
+    pub path: String,
+    pub langs: Vec<String>,
+}
+
+/// Language identification files (uncompressed).
+#[derive(Clone, Debug, Deserialize)]
+pub struct LidFiles {
+    pub wasm: String,
+    pub model: String,
+}
+
+/// What a session (or [`preload`]) needs, sent from Kotlin as JSON.
+#[derive(Clone, Debug, Deserialize)]
+pub struct Config {
+    pub packs: Vec<Pack>,
+    pub vad: String,
+    #[serde(default)]
+    pub para: Option<String>,
+    #[serde(default)]
+    pub lid: Option<LidFiles>,
+    /// Allowed language codes (as the packs name them). One: fixed language. Several: chosen automatically.
+    pub candidates: Vec<String>,
+    /// Where to start (the last language used); falls back to the first candidate.
+    #[serde(default)]
+    pub start_lang: String,
+    #[serde(default = "default_threads")]
+    pub threads: usize,
+    #[serde(default = "default_beam")]
+    pub beam: usize,
+    #[serde(default)]
+    pub low_cpu: bool,
+}
+
+fn default_threads() -> usize {
+    4
+}
+
+fn default_beam() -> usize {
+    tinyasr::DEFAULT_BEAM
+}
+
+/// What the UI shows, sent to Kotlin as JSON whenever it changes.
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+pub struct Snapshot {
+    /// Final text; never changes except for one formatting pass at the end.
+    pub committed: String,
+    /// Re-decoded part of the open sentence (likely right).
+    pub open: String,
+    /// Newest streaming words (least sure).
+    pub tail: String,
+    /// Language currently recognized (pack code).
+    pub lang: String,
+    /// The model is loaded and audio is being decoded.
+    pub ready: bool,
+    /// The session ended; `committed` is the result.
+    pub done: bool,
+    pub error: Option<String>,
+}
+
+impl Snapshot {
+    /// Everything recognized so far as one string (the parts carry their own separating spaces).
+    pub fn full_text(&self) -> String {
+        [self.committed.as_str(), &self.open, &self.tail].concat()
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Model cache
+
+/// Loaded models, most recently used first. Each pack is ~50 MB in memory, so only two stay loaded.
+struct ModelCache {
+    entries: Vec<(String, Arc<Models>)>,
+    vad: HashMap<String, Arc<Vec<u8>>>,
+}
+
+const CACHE_SIZE: usize = 2;
+
+fn cache() -> &'static Mutex<ModelCache> {
+    static CACHE: OnceLock<Mutex<ModelCache>> = OnceLock::new();
+    CACHE.get_or_init(|| Mutex::new(ModelCache { entries: Vec::new(), vad: HashMap::new() }))
+}
+
+fn read(path: &str) -> Result<Vec<u8>, String> {
+    std::fs::read(path).map_err(|e| format!("{path}: {e}"))
+}
+
+/// The models of `asr`, loaded or from the cache. Loading happens outside the lock so a session waiting on another
+/// pack is not blocked by it.
+pub fn models(asr: &str, vad: &str, para: Option<&str>, threads: usize) -> Result<Arc<Models>, String> {
+    {
+        let mut c = cache().lock().unwrap();
+        if let Some(i) = c.entries.iter().position(|(p, _)| p == asr) {
+            let e = c.entries.remove(i);
+            let m = e.1.clone();
+            c.entries.insert(0, e);
+            return Ok(m);
+        }
+    }
+    let t = Instant::now();
+    let vad_bytes = {
+        let cached = cache().lock().unwrap().vad.get(vad).cloned();
+        match cached {
+            Some(v) => v,
+            None => {
+                let v = Arc::new(read(vad)?);
+                cache().lock().unwrap().vad.insert(vad.to_owned(), v.clone());
+                v
+            }
+        }
+    };
+    let asr_bytes = read(asr)?;
+    let mut m = Models::load(Files { asr: &asr_bytes, vad: &vad_bytes }).map_err(|e| format!("{asr}: {e}"))?;
+    drop(asr_bytes);
+    if let Some(p) = para.filter(|p| Path::new(p).exists()) {
+        m.set_para(Some(&read(p)?)).map_err(|e| format!("{p}: {e}"))?;
+    }
+    m.set_threads(threads.max(1));
+    let m = Arc::new(m);
+    log::info!("loaded {asr} in {:?}", t.elapsed());
+    let mut c = cache().lock().unwrap();
+    if let Some(i) = c.entries.iter().position(|(p, _)| p == asr) {
+        // another thread loaded it meanwhile: keep theirs
+        return Ok(c.entries[i].1.clone());
+    }
+    c.entries.insert(0, (asr.to_owned(), m.clone()));
+    c.entries.truncate(CACHE_SIZE);
+    Ok(m)
+}
+
+/// Frees every loaded model (system memory pressure).
+pub fn trim() {
+    let mut c = cache().lock().unwrap();
+    c.entries.clear();
+    c.vad.clear();
+    *lid_slot().lock().unwrap() = None;
+}
+
+/// The recognizer's own language codes (loads and caches it).
+pub fn model_langs(asr: &str, vad: &str) -> Result<Vec<String>, String> {
+    Ok(models(asr, vad, None, 1)?.langs().into_iter().map(str::to_owned).collect())
+}
+
+fn lid_slot() -> &'static Mutex<Option<Lid>> {
+    static LID: OnceLock<Mutex<Option<Lid>>> = OnceLock::new();
+    LID.get_or_init(|| Mutex::new(None))
+}
+
+fn ensure_lid(files: &LidFiles) -> Result<(), String> {
+    let mut slot = lid_slot().lock().unwrap();
+    if slot.is_none() {
+        let t = Instant::now();
+        *slot = Some(Lid::load(&read(&files.wasm)?, &read(&files.model)?).map_err(|e| e.to_string())?);
+        log::info!("tinylid ready in {:?}", t.elapsed());
+    }
+    Ok(())
+}
+
+/// Loads what a session with `cfg` will need first, so it starts warm.
+pub fn preload(cfg: &Config) -> Result<(), String> {
+    let plan = Plan::new(cfg)?;
+    let lang = plan.start_lang(cfg);
+    let pack = plan.pack_of(&lang).ok_or("no pack")?;
+    models(&cfg.packs[pack].path, &cfg.vad, cfg.para.as_deref(), cfg.threads)?;
+    if let (Some(files), true) = (&cfg.lid, plan.auto) {
+        ensure_lid(files)?;
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Language plan
+
+/// Which pack recognizes which candidate language.
+struct Plan {
+    /// (candidate code, pack index)
+    langs: Vec<(String, usize)>,
+    /// More than one base language: identify it automatically.
+    auto: bool,
+}
+
+impl Plan {
+    fn new(cfg: &Config) -> Result<Plan, String> {
+        let mut langs = Vec::new();
+        for c in &cfg.candidates {
+            if let Some(p) = cfg.packs.iter().position(|p| p.langs.iter().any(|l| l.eq_ignore_ascii_case(c))) {
+                langs.push((c.clone(), p));
+            }
+        }
+        if langs.is_empty() {
+            // nothing selected (or stale selection): every language of every installed pack
+            for (i, p) in cfg.packs.iter().enumerate() {
+                langs.extend(p.langs.iter().map(|l| (l.clone(), i)));
+            }
+        }
+        if langs.is_empty() {
+            return Err("no language pack installed".into());
+        }
+        let mut bases: Vec<String> = langs.iter().map(|(l, _)| base_lang(l)).collect();
+        bases.sort();
+        bases.dedup();
+        Ok(Plan { langs, auto: bases.len() > 1 })
+    }
+
+    fn start_lang(&self, cfg: &Config) -> String {
+        self.langs
+            .iter()
+            .find(|(l, _)| l.eq_ignore_ascii_case(&cfg.start_lang))
+            .or_else(|| self.langs.iter().find(|(l, _)| base_lang(l) == base_lang(&cfg.start_lang)))
+            .unwrap_or(&self.langs[0])
+            .0
+            .clone()
+    }
+
+    fn pack_of(&self, lang: &str) -> Option<usize> {
+        self.langs.iter().find(|(l, _)| l == lang).map(|&(_, p)| p)
+    }
+
+    /// The codes a session in `lang` recognizes: that language, plus English when the same pack has it and English
+    /// is allowed too (an English sentence then comes out in English before language ID notices).
+    fn session_langs(&self, lang: &str) -> Vec<String> {
+        let mut v = vec![lang.to_owned()];
+        let pack = self.pack_of(lang);
+        if let Some((en, _)) = self.langs.iter().find(|(l, p)| base_lang(l) == "en" && Some(*p) == pack) {
+            if base_lang(lang) != "en" {
+                v.push(en.clone());
+            }
+        }
+        v
+    }
+
+    /// The candidate for a language tinylid names (a base code), keeping the current variant when it matches.
+    fn candidate_for(&self, base: &str, current: &str) -> Option<String> {
+        if base_lang(current) == base {
+            return Some(current.to_owned());
+        }
+        self.langs.iter().find(|(l, _)| base_lang(l) == base).map(|(l, _)| l.clone())
+    }
+
+    /// tinylid's guesses limited to the candidates' languages, renormalized: (base code, probability).
+    fn best_guess(&self, guesses: &[lid::Guess]) -> Option<(String, f32)> {
+        let allowed = |g: &&lid::Guess| self.langs.iter().any(|(l, _)| base_lang(l) == g.lang);
+        let total: f32 = guesses.iter().filter(allowed).map(|g| g.p).sum();
+        let top = guesses.iter().filter(allowed).max_by(|a, b| a.p.total_cmp(&b.p))?;
+        (total > 0.0).then(|| (top.lang.clone(), top.p / total))
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Session
+
+enum Input {
+    Audio(Vec<f32>),
+    Finish,
+    Cancel,
+}
+
+struct Shared {
+    snapshot: Snapshot,
+    version: u64,
+}
+
+/// A running recognition. Push audio from any thread; read changes with [`poll`](LiveSession::poll).
+pub struct LiveSession {
+    tx: Sender<Input>,
+    shared: Arc<Mutex<Shared>>,
+    seen: u64,
+    worker: Option<JoinHandle<()>>,
+}
+
+impl LiveSession {
+    /// Starts at once; the model loads on the worker while audio is already buffered.
+    pub fn start(cfg: Config) -> LiveSession {
+        let (tx, rx) = mpsc::channel();
+        let shared = Arc::new(Mutex::new(Shared { snapshot: Snapshot::default(), version: 0 }));
+        let s = shared.clone();
+        let worker = thread::Builder::new()
+            .name("volla-asr".into())
+            .spawn(move || {
+                if let Err(e) = Worker::run(cfg, rx, &s) {
+                    log::error!("session failed: {e}");
+                    let mut sh = s.lock().unwrap();
+                    sh.snapshot.error = Some(e);
+                    sh.snapshot.done = true;
+                    sh.version += 1;
+                }
+            })
+            .expect("spawn recognition worker");
+        LiveSession { tx, shared, seen: 0, worker: Some(worker) }
+    }
+
+    /// Queues 16 kHz mono audio; returns its level (0..1) for the UI.
+    pub fn push(&self, x: Vec<f32>) -> f32 {
+        let lvl = audio::level(&x);
+        let _ = self.tx.send(Input::Audio(x));
+        lvl
+    }
+
+    /// The snapshot, if it changed since the last poll.
+    pub fn poll(&mut self) -> Option<Snapshot> {
+        let sh = self.shared.lock().unwrap();
+        (sh.version != self.seen).then(|| {
+            self.seen = sh.version;
+            sh.snapshot.clone()
+        })
+    }
+
+    /// Decodes what is left, ends the session and returns the final result.
+    pub fn finish(mut self) -> Snapshot {
+        let _ = self.tx.send(Input::Finish);
+        if let Some(w) = self.worker.take() {
+            let _ = w.join();
+        }
+        let mut s = self.shared.lock().unwrap().snapshot.clone();
+        s.done = true;
+        s
+    }
+
+    /// Stops without waiting for the rest.
+    pub fn cancel(mut self) {
+        let _ = self.tx.send(Input::Cancel);
+        self.worker.take(); // detached: it exits on its next message
+    }
+}
+
+impl Drop for LiveSession {
+    fn drop(&mut self) {
+        let _ = self.tx.send(Input::Cancel);
+    }
+}
+
+/// Transcript state built from tinyasr events.
+#[derive(Default)]
+struct Transcript {
+    committed: Vec<Word>,
+    open: Vec<Word>,
+    tail: Vec<Word>,
+    lang: String,
+}
+
+impl Transcript {
+    fn apply(&mut self, events: Vec<Event>) -> bool {
+        let mut changed = false;
+        for e in events {
+            changed = true;
+            match e {
+                Event::Commit(w) => {
+                    self.committed.extend(w);
+                    self.open.clear();
+                    self.tail.clear();
+                }
+                Event::Replace(w) => self.committed = w,
+                Event::Partial { open, tail } => {
+                    self.open = open;
+                    self.tail = tail;
+                }
+                Event::Language(l) => self.lang = l,
+                Event::Eou { .. } => changed = false,
+            }
+        }
+        changed
+    }
+
+    fn snapshot(&self, ready: bool, done: bool) -> Snapshot {
+        // one running string, so each part carries its own leading space (none before joined words): the UI shows
+        // committed + open + tail side by side
+        let mut all = join_words(&self.committed);
+        let c = all.len();
+        append_words(&mut all, &self.open);
+        let o = all.len();
+        append_words(&mut all, &self.tail);
+        Snapshot {
+            committed: all[..c].to_owned(),
+            open: all[c..o].to_owned(),
+            tail: all[o..].to_owned(),
+            lang: self.lang.clone(),
+            ready,
+            done,
+            error: None,
+        }
+    }
+}
+
+enum Step {
+    /// Restart in another language (re-decoding all audio).
+    Switch(String),
+    Finished,
+    Cancelled,
+}
+
+struct Worker<'a> {
+    cfg: Config,
+    plan: Plan,
+    rx: Receiver<Input>,
+    shared: &'a Mutex<Shared>,
+    /// All audio of the session (for restarts and language ID).
+    audio: Vec<f32>,
+    lid: Option<LidThread>,
+    /// Next checkpoint index in [`lid::CHECKPOINTS`].
+    next_check: usize,
+    /// Language confirmed by tinylid; no more checks after it agrees twice.
+    confirmations: u32,
+}
+
+impl Worker<'_> {
+    fn run(cfg: Config, rx: Receiver<Input>, shared: &Mutex<Shared>) -> Result<(), String> {
+        let plan = Plan::new(&cfg)?;
+        let lid = match (&cfg.lid, plan.auto) {
+            (Some(files), true) => Some(LidThread::spawn(files.clone())),
+            _ => None,
+        };
+        let mut lang = plan.start_lang(&cfg);
+        let mut w = Worker { cfg, plan, rx, shared, audio: Vec::new(), lid, next_check: 0, confirmations: 0 };
+        let mut switches = 0;
+        loop {
+            match w.session(&lang)? {
+                Step::Switch(l) if switches < 3 => {
+                    log::info!("language switch {lang} -> {l}");
+                    switches += 1;
+                    lang = l;
+                }
+                Step::Switch(_) => {
+                    w.lid = None;
+                }
+                Step::Finished | Step::Cancelled => return Ok(()),
+            }
+        }
+    }
+
+    fn publish(&self, t: &Transcript, ready: bool, done: bool) {
+        let mut sh = self.shared.lock().unwrap();
+        let snap = t.snapshot(ready, done);
+        if sh.snapshot != snap {
+            sh.snapshot = snap;
+            sh.version += 1;
+        }
+    }
+
+    /// One tinyasr session in `lang`, fed everything heard so far, then live audio until it ends or switches.
+    fn session(&mut self, lang: &str) -> Result<Step, String> {
+        let pack = self.plan.pack_of(lang).ok_or("language without pack")?;
+        let mut t = Transcript { lang: lang.to_owned(), ..Default::default() };
+        self.publish(&t, false, false);
+        let models = models(&self.cfg.packs[pack].path, &self.cfg.vad, self.cfg.para.as_deref(), self.cfg.threads)?;
+        let langs = self.plan.session_langs(lang);
+        let lang_refs: Vec<&str> = langs.iter().map(String::as_str).collect();
+        let t0 = Instant::now();
+        let opts = Options {
+            start_lang: lang.to_owned(),
+            clock: Some(Box::new(move || t0.elapsed().as_secs_f64())),
+            beam: self.cfg.beam.max(1),
+            low_cpu: self.cfg.low_cpu,
+            ..Default::default()
+        };
+        let mut s = Session::new(&models, &lang_refs, opts);
+        if !self.audio.is_empty() {
+            t.apply(s.push(&self.audio));
+        }
+        self.publish(&t, true, false);
+
+        loop {
+            // wait for audio, then take everything queued so one push catches up after a slow re-decode
+            let first = match self.rx.recv_timeout(Duration::from_millis(60)) {
+                Ok(m) => Some(m),
+                Err(RecvTimeoutError::Timeout) => None,
+                Err(RecvTimeoutError::Disconnected) => return Ok(Step::Cancelled),
+            };
+            let mut chunk: Vec<f32> = Vec::new();
+            let mut end = None;
+            for m in first.into_iter().chain(std::iter::from_fn(|| self.rx.try_recv().ok())) {
+                match m {
+                    Input::Audio(x) => chunk.extend_from_slice(&x),
+                    Input::Finish => {
+                        end = Some(Step::Finished);
+                        break;
+                    }
+                    Input::Cancel => return Ok(Step::Cancelled),
+                }
+            }
+            if !chunk.is_empty() {
+                self.audio.extend_from_slice(&chunk);
+                if t.apply(s.push(&chunk)) {
+                    self.publish(&t, true, false);
+                }
+            }
+            if let Some(Step::Finished) = end {
+                t.apply(s.finish());
+                t.open.clear();
+                t.tail.clear();
+                if t.lang.is_empty() {
+                    t.lang = s.lang().to_owned();
+                }
+                self.publish(&t, true, true);
+                return Ok(Step::Finished);
+            }
+            if let Some(l) = self.check_language(lang) {
+                return Ok(Step::Switch(l));
+            }
+        }
+    }
+
+    /// Feeds tinylid at its checkpoints; a language to switch to when it is sure of another candidate.
+    fn check_language(&mut self, current: &str) -> Option<String> {
+        let lid = self.lid.as_ref()?;
+        if let Some(guesses) = lid.result() {
+            let (_, min_p) = lid::CHECKPOINTS[self.next_check.saturating_sub(1)];
+            if let Some((base, p)) = self.plan.best_guess(&guesses) {
+                log::info!("tinylid: {base} p={p:.2}");
+                if p >= min_p {
+                    if let Some(l) = self.plan.candidate_for(&base, current) {
+                        if l != current {
+                            self.confirmations = 0;
+                            return Some(l);
+                        }
+                        self.confirmations += 1;
+                        if self.confirmations >= 2 {
+                            self.lid = None; // settled
+                            return None;
+                        }
+                    }
+                }
+            }
+        }
+        let lid = self.lid.as_ref()?;
+        if self.next_check < lid::CHECKPOINTS.len() && !lid.busy() {
+            let (sec, _) = lid::CHECKPOINTS[self.next_check];
+            let speech = audio::speech_only(&self.audio);
+            let need = (sec * 16_000.0) as usize;
+            if speech.len() >= need {
+                lid.request(speech[..need].to_vec());
+                self.next_check += 1;
+            }
+        }
+        None
+    }
+}
+
+/// tinylid on its own thread: one request at a time.
+struct LidThread {
+    tx: Sender<Vec<f32>>,
+    rx: Receiver<Vec<lid::Guess>>,
+    busy: std::cell::Cell<bool>,
+}
+
+impl LidThread {
+    fn spawn(files: LidFiles) -> LidThread {
+        let (tx, req) = mpsc::channel::<Vec<f32>>();
+        let (res, rx) = mpsc::channel();
+        let _ = thread::Builder::new().name("volla-lid".into()).spawn(move || {
+            if let Err(e) = ensure_lid(&files) {
+                log::warn!("language ID unavailable: {e}");
+                return;
+            }
+            for x in req {
+                let t = Instant::now();
+                let g = lid_slot().lock().unwrap().as_mut().map(|l| l.predict(&x));
+                match g {
+                    Some(Ok(g)) => {
+                        log::info!("tinylid on {:.1} s in {:?}", x.len() as f32 / 16000.0, t.elapsed());
+                        if res.send(g).is_err() {
+                            return;
+                        }
+                    }
+                    Some(Err(e)) => log::warn!("{e}"),
+                    None => return,
+                }
+            }
+        });
+        LidThread { tx, rx, busy: std::cell::Cell::new(false) }
+    }
+
+    fn request(&self, x: Vec<f32>) {
+        if self.tx.send(x).is_ok() {
+            self.busy.set(true);
+        }
+    }
+
+    fn busy(&self) -> bool {
+        self.busy.get()
+    }
+
+    fn result(&self) -> Option<Vec<lid::Guess>> {
+        let r = self.rx.try_recv().ok();
+        if r.is_some() {
+            self.busy.set(false);
+        }
+        r
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn cfg(packs: Vec<(&str, Vec<&str>)>, candidates: Vec<&str>, start: &str) -> Config {
+        Config {
+            packs: packs
+                .into_iter()
+                .map(|(p, l)| Pack { path: p.into(), langs: l.into_iter().map(Into::into).collect() })
+                .collect(),
+            vad: String::new(),
+            para: None,
+            lid: None,
+            candidates: candidates.into_iter().map(Into::into).collect(),
+            start_lang: start.into(),
+            threads: 1,
+            beam: 1,
+            low_cpu: false,
+        }
+    }
+
+    #[test]
+    fn plan_fixed_language() {
+        let c = cfg(vec![("fr-de", vec!["fr", "de"]), ("en", vec!["en", "ru", "uk"])], vec!["de"], "en");
+        let p = Plan::new(&c).unwrap();
+        assert!(!p.auto);
+        assert_eq!(p.start_lang(&c), "de");
+        assert_eq!(p.session_langs("de"), vec!["de"]);
+    }
+
+    #[test]
+    fn plan_auto_adds_english_of_same_pack() {
+        let c = cfg(vec![("en-es", vec!["en", "es", "it", "pt"]), ("fr-de", vec!["fr", "de"])], vec![], "es");
+        let p = Plan::new(&c).unwrap();
+        assert!(p.auto);
+        assert_eq!(p.start_lang(&c), "es");
+        assert_eq!(p.session_langs("es"), vec!["es", "en"]);
+        assert_eq!(p.session_langs("de"), vec!["de"]);
+        assert_eq!(p.candidate_for("de", "es").as_deref(), Some("de"));
+        assert_eq!(p.candidate_for("ko", "es"), None);
+    }
+
+    #[test]
+    fn guesses_are_limited_to_candidates() {
+        let c = cfg(vec![("fr-de", vec!["fr", "de"])], vec![], "");
+        let p = Plan::new(&c).unwrap();
+        let g = |l: &str, p: f32| lid::Guess { lang: l.into(), p };
+        let (l, prob) = p.best_guess(&[g("nl", 0.5), g("de", 0.4), g("fr", 0.1)]).unwrap();
+        assert_eq!(l, "de");
+        assert!((prob - 0.8).abs() < 1e-6);
+    }
+
+    #[test]
+    fn variant_start_lang_matches_base() {
+        let c = cfg(vec![("uz", vec!["uz_latin", "uz_cyrillic"])], vec![], "uz_cyrillic");
+        assert_eq!(Plan::new(&c).unwrap().start_lang(&c), "uz_cyrillic");
+    }
+}

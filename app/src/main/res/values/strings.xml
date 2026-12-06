@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Volla Speech</string>
+    <string name="ime_name">Volla Speech voice input</string>
+    <string name="ime_subtype">Voice</string>
+    <string name="tagline">Offline speech to text. Instant. Private.</string>
+
+    <string name="speak_now">Speak now…</string>
+    <string name="try_it">Tap the shape and say something</string>
+    <string name="start_listening">Start listening</string>
+    <string name="stop_listening">Stop listening</string>
+    <string name="status_loading">Warming up</string>
+    <string name="status_listening">Listening</string>
+    <string name="status_processing">Polishing</string>
+    <string name="status_done">Done</string>
+    <string name="status_tap_to_speak">Tap to speak</string>
+    <string name="status_no_permission">Microphone not allowed</string>
+    <string name="status_error">Something went wrong</string>
+
+    <string name="switch_keyboard">Back to keyboard</string>
+    <string name="back_to_keyboard">Back to keyboard</string>
+    <string name="backspace">Delete</string>
+    <string name="space">Space</string>
+    <string name="enter">Enter</string>
+    <string name="done">Done</string>
+    <string name="ime_setup_needed">Finish setting up Volla Speech: allow the microphone and download a language.</string>
+    <string name="open_app">Open Volla Speech</string>
+
+    <string name="welcome_title">Your voice, on your device</string>
+    <string name="welcome_body">Allow the microphone and download a language pack. After that, speech recognition runs entirely offline.</string>
+
+    <string name="section_setup">Setup</string>
+    <string name="setup_mic">Microphone</string>
+    <string name="setup_mic_body">Only used while you dictate.</string>
+    <string name="setup_packs">Language pack</string>
+    <string name="setup_packs_body">Download at least one below, about 30 MB each.</string>
+    <string name="setup_keyboard">Voice keyboard</string>
+    <string name="setup_keyboard_body">Turn on Volla Speech so your keyboard\'s microphone key opens it.</string>
+    <string name="setup_recognizer">System voice input</string>
+    <string name="setup_recognizer_body">Use Volla Speech for apps that ask for speech recognition.</string>
+    <string name="optional">(optional)</string>
+    <string name="allow">Allow</string>
+    <string name="enable">Turn on</string>
+    <string name="choose">Choose</string>
+
+    <string name="section_language">Language</string>
+    <string name="auto_detect">Detect automatically</string>
+    <string name="auto_detect_body">Recognizes which of your languages you speak and switches by itself.</string>
+    <string name="auto_languages">Choose from</string>
+    <string name="fixed_language">Always recognize</string>
+
+    <string name="section_packs">Language packs</string>
+    <string name="recommended">Recommended</string>
+    <string name="downloading">Downloading… %1$d%%</string>
+    <string name="installing">Verifying and installing…</string>
+    <string name="failed">Failed: %1$s</string>
+    <string name="installed_offline">Installed · works offline</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="download">Download</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+
+    <string name="section_performance">Performance</string>
+    <string name="high_accuracy">Highest accuracy</string>
+    <string name="high_accuracy_body">Beam search when a sentence is finished. Turn off for the lowest CPU use.</string>
+    <string name="battery_saver">Battery saver</string>
+    <string name="battery_saver_body">Fewer re-decodes while you speak. For older devices.</string>
+
+    <string name="about">Fully offline · Open source (GPL-3.0) · Models: tinyasr</string>
+</resources>
