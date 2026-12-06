@@ -20,6 +20,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
@@ -50,7 +55,22 @@ fun LiveTranscript(
     val scroll = rememberScrollState()
     LaunchedEffect(words.size) { scroll.animateScrollTo(scroll.maxValue) }
 
-    Box(modifier.verticalScroll(scroll)) {
+    // older lines fade out under the top edge instead of being cut off mid-glyph
+    val fade = 28.dp
+    Box(
+        modifier
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithContent {
+                drawContent()
+                if (scroll.value > 0) {
+                    drawRect(
+                        Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black, endY = fade.toPx()),
+                        blendMode = BlendMode.DstIn,
+                    )
+                }
+            }
+            .verticalScroll(scroll),
+    ) {
         if (words.isEmpty()) {
             Text(placeholder, style = style, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
         } else if (words.any { it.first.length > 24 }) {

@@ -240,11 +240,19 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
             file(Catalog.para).takeIf { it.exists() }?.let { put("para", it.absolutePath) }
             lid?.let { put("lid", JSONObject().put("wasm", file(Catalog.lidWasm).absolutePath).put("model", it.absolutePath)) }
             put("candidates", JSONArray(candidates))
-            put("start_lang", requested ?: settings.lastLanguage.ifEmpty { installedLangs.first() })
+            put("start_lang", requested ?: startLanguage(settings, candidates.ifEmpty { installedLangs }))
             put("threads", Runtime.getRuntime().availableProcessors().coerceIn(1, 4))
             put("beam", if (settings.highAccuracy) 4 else 1)
             put("low_cpu", settings.batterySaver)
         }.toString()
+    }
+
+    /** Where a session starts before language ID speaks: the last language heard, else the phone's own language. */
+    private fun startLanguage(settings: Settings, pool: List<String>): String {
+        settings.lastLanguage.takeIf { it in pool }?.let { return it }
+        val locales = android.content.res.Resources.getSystem().configuration.locales
+        for (i in 0 until locales.size()) matchLanguage(locales[i].toLanguageTag(), pool)?.let { return it }
+        return pool.first()
     }
 
     companion object {

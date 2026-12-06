@@ -290,11 +290,12 @@ private fun SetupRow(done: Boolean, title: String, body: String, action: String?
             }
         },
         supportingContent = {
-            Text(if (optional && !done) "$body ${stringResource(R.string.optional)}" else body)
-        },
-        trailingContent = {
-            AnimatedVisibility(visible = !done && action != null, enter = fadeIn() + scaleIn(), exit = fadeOut() + scaleOut()) {
-                FilledTonalButton(onClick = onAction) { Text(action.orEmpty()) }
+            // the action sits under the text: a trailing button would squeeze long German titles letter by letter
+            Column {
+                Text(if (optional && !done) "$body ${stringResource(R.string.optional)}" else body)
+                AnimatedVisibility(visible = !done && action != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+                    FilledTonalButton(onClick = onAction, modifier = Modifier.padding(top = 8.dp)) { Text(action.orEmpty()) }
+                }
             }
         },
     ) {
