@@ -3,9 +3,11 @@ package app.vollaspeech.ui.main
 import android.Manifest
 import android.app.Application
 import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.Settings as AndroidSettings
 import android.view.inputmethod.InputMethodManager
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.vollaspeech.engine.Recognizer
@@ -29,7 +31,15 @@ data class SetupStatus(
     val keyboardEnabled: Boolean = false,
     val defaultRecognizer: Boolean = false,
     val tileAdded: Boolean = false,
+    /** Setup hints the user skipped or hid. */
+    val dismissed: Set<String> = emptySet(),
 )
+
+/** The guided first-run steps, in order. */
+enum class SetupStep { Mic, Language, Keyboard }
+
+/** Optional extras offered once the guided steps are done. */
+enum class Extra { Keyboard, Recognizer, Tile }
 
 /** One row of the language list: a language and the pack that brings it. */
 data class LanguageRow(
@@ -45,11 +55,36 @@ data class HomeState(
     val languages: List<LanguageRow> = emptyList(),
     val installed: List<InstalledPack> = emptyList(),
     val setup: SetupStatus = SetupStatus(),
+    /** The pack suggested for the phone's language, and its download state. */
+    val suggested: Catalog.Pack = Catalog.packs.first(),
+    val suggestedState: PackState = PackState.Available,
+    val tileSupported: Boolean = false,
+    /** False until the first real state arrives: nothing setup-related is drawn before. */
+    val loaded: Boolean = false,
 ) {
     val installedLanguages: List<String> get() = installed.flatMap { it.languages }.distinct()
     val ready: Boolean get() = setup.micGranted && installed.isNotEmpty()
     /** The language every session uses when detection is off. */
     val fixedLanguage: String? get() = if (settings.autoDetect) null else ModelRepository.matchLanguage(settings.fixedLanguage, installedLanguages)
+
+    /** The guided step to show, or null once the essentials are done or skipped. */
+    val guidedStep: SetupStep? get() = when {
+        !setup.micGranted -> SetupStep.Mic
+        installed.isEmpty() -> SetupStep.Language
+        !setup.keyboardEnabled && SKIPPED_KEYBOARD !in setup.dismissed && Extra.Keyboard.name !in setup.dismissed -> SetupStep.Keyboard
+        else -> null
+    }
+
+    /** Extras still open: done or hidden ones drop out. */
+    val extras: List<Extra> get() = buildList {
+        if (!setup.keyboardEnabled) add(Extra.Keyboard)
+        if (!setup.defaultRecognizer) add(Extra.Recognizer)
+        if (tileSupported && !setup.tileAdded) add(Extra.Tile)
+    }.filter { it.name !in setup.dismissed }
+
+    companion object {
+        const val SKIPPED_KEYBOARD = "skipped_keyboard"
+    }
 }
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -58,6 +93,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val recognizer = Recognizer(application)
 
     private val deviceLanguage = Locale.getDefault().language
+    private val suggested = Catalog.suggestedFor(deviceLanguage) ?: Catalog.packs.first()
+    private val prefs = application.getSharedPreferences("setup", Application.MODE_PRIVATE)
+
+    init {
+        setup.value = readSetup()
+    }
 
     val state: StateFlow<HomeState> = combine(
         app.settings.settings,
@@ -80,23 +121,44 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     selected = code == fixed,
                 )
             }
-        HomeState(settings = settings, languages = rows, installed = installed, setup = setup)
+        HomeState(
+            settings = settings,
+            languages = rows,
+            installed = installed,
+            setup = setup,
+            suggested = suggested,
+            suggestedState = states[suggested.id] ?: PackState.Available,
+            tileSupported = Build.VERSION.SDK_INT >= 33,
+            loaded = true,
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
     /** Re-reads what the system knows (permission, enabled keyboard, default recognizer, tile); call on resume. */
     fun refreshSetup() {
+        setup.value = readSetup()
+        app.prewarm()
+    }
+
+    private fun readSetup(): SetupStatus {
         val ctx = getApplication<Application>()
         val imm = ctx.getSystemService(InputMethodManager::class.java)
         val recognizerSetting = runCatching {
             AndroidSettings.Secure.getString(ctx.contentResolver, "voice_recognition_service")
         }.getOrNull().orEmpty()
-        setup.value = SetupStatus(
+        return SetupStatus(
             micGranted = ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED,
             keyboardEnabled = imm?.enabledInputMethodList?.any { it.packageName == ctx.packageName } == true,
             defaultRecognizer = recognizerSetting.startsWith(ctx.packageName + "/"),
             tileAdded = DictationTileService.isAdded(ctx),
+            dismissed = prefs.getStringSet("dismissed", null).orEmpty().toSet(),
         )
-        app.prewarm()
+    }
+
+    /** Hides a setup hint for good (an extra, or the keyboard step when skipped). */
+    fun dismiss(key: String) {
+        val next = setup.value.dismissed + key
+        prefs.edit { putStringSet("dismissed", next) }
+        setup.value = setup.value.copy(dismissed = next)
     }
 
     /** The device language first, then by name. */

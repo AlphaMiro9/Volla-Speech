@@ -2,6 +2,7 @@ package app.vollaspeech.ui.main
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -59,6 +60,11 @@ class MainActivity : ComponentActivity() {
                                 { DictationTileService.requestAdd(this@MainActivity) { vm.refreshSetup() } }
                             } else {
                                 null
+                            },
+                            onOpenAppSettings = {
+                                startActivity(
+                                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)),
+                                )
                             },
                         )
                     }

@@ -17,12 +17,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
@@ -32,6 +30,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -45,16 +45,27 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.toPath
 import app.vollaspeech.R
+import kotlinx.coroutines.withTimeoutOrNull
 
 enum class OrbPhase { Idle, Loading, Listening, Processing, Done }
+
+/** Held longer than this, the orb is push to talk. */
+const val HOLD_MS = 450L
 
 /**
  * The heart of the voice UI: a Material 3 Expressive shape that keeps morphing (cookie, burst, clover, flower...)
@@ -69,6 +80,8 @@ fun VoiceOrb(
     contentDescription: String,
     modifier: Modifier = Modifier,
     size: Dp = 112.dp,
+    /** Push to talk: true while the orb is held down past [HOLD_MS], false on release. */
+    onHoldChange: (Boolean) -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val shapes = remember {
@@ -103,8 +116,11 @@ fun VoiceOrb(
         animationSpec = spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow),
         label = "level",
     )
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
+    var pressed by remember { mutableStateOf(false) }
+    val haptics = LocalHapticFeedback.current
+    val isActive by rememberUpdatedState(active)
+    val toggle by rememberUpdatedState(onClick)
+    val holdChanged by rememberUpdatedState(onHoldChange)
     val pressScale by animateFloatAsState(
         targetValue = when {
             pressed -> 0.86f
@@ -128,13 +144,38 @@ fun VoiceOrb(
     Box(
         modifier = modifier
             .size(size * 1.9f)
-            .selectable(
-                selected = active,
-                interactionSource = interaction,
-                indication = null,
-                role = Role.Button,
-                onClick = onClick,
-            ),
+            // tap: start, tap again: stop. Hold: talk while held, release: stop.
+            // Listening starts on touch-down, not on release, so no word is lost either way.
+            .pointerInput(Unit) {
+                detectTapGestures(
+                    onPress = {
+                        pressed = true
+                        val startedHere = !isActive
+                        if (startedHere) {
+                            haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                            toggle()
+                        }
+                        val quick = withTimeoutOrNull(HOLD_MS) { tryAwaitRelease() }
+                        if (quick == null) {
+                            // held: push to talk
+                            holdChanged(true)
+                            tryAwaitRelease()
+                            holdChanged(false)
+                            haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                            toggle()
+                        } else if (!startedHere) {
+                            haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                            toggle()
+                        }
+                        pressed = false
+                    },
+                )
+            }
+            .semantics {
+                role = Role.Button
+                this.contentDescription = contentDescription
+                onClick { toggle(); true }
+            },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.fillMaxSize()) {

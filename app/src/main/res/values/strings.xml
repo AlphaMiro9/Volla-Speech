@@ -6,14 +6,17 @@
     <string name="tagline">Offline speech to text. Instant. Private.</string>
 
     <string name="speak_now">Speak now…</string>
-    <string name="try_it">Tap the shape and say something</string>
+    <string name="try_it">Try it: tap the shape and speak.</string>
     <string name="start_listening">Start listening</string>
     <string name="stop_listening">Stop listening</string>
     <string name="status_loading">Warming up</string>
     <string name="status_listening">Listening</string>
     <string name="status_processing">Polishing</string>
     <string name="status_done">Done</string>
-    <string name="status_tap_to_speak">Tap to speak</string>
+    <string name="status_tap_to_speak">Ready</string>
+    <string name="hint_start">Tap to start · hold to talk</string>
+    <string name="hint_stop">Tap again to stop</string>
+    <string name="hint_release">Release to stop</string>
     <string name="status_no_permission">Microphone not allowed</string>
     <string name="status_error">Something went wrong</string>
 
@@ -26,17 +29,10 @@
     <string name="ime_setup_needed">Finish setting up Volla Speech: allow the microphone and download a language.</string>
     <string name="open_app">Open Volla Speech</string>
 
-    <string name="welcome_title">Your voice, on your device</string>
-    <string name="welcome_body">Allow the microphone and download a language pack. After that, speech recognition runs entirely offline.</string>
 
-    <string name="section_setup">Setup</string>
-    <string name="setup_mic">Microphone</string>
-    <string name="setup_mic_body">Only used while you dictate.</string>
-    <string name="setup_packs">Language pack</string>
     <string name="setup_keyboard">Voice keyboard</string>
     <string name="setup_keyboard_body">Turn on Volla Speech so your keyboard\'s microphone key opens it.</string>
     <string name="setup_recognizer">System voice input</string>
-    <string name="optional">(optional)</string>
     <string name="allow">Allow</string>
     <string name="enable">Turn on</string>
     <string name="choose">Choose</string>
@@ -56,7 +52,6 @@
     <string name="battery_saver">Battery saver</string>
     <string name="battery_saver_body">Fewer re-decodes while you speak. For older devices.</string>
 
-    <string name="setup_packs_body">Download at least one language, about 30 MB each.</string>
     <string name="setup_recognizer_body">Choose Volla Speech as the assistant app: then apps that ask for speech recognition use it, and the assist gesture starts dictation.</string>
     <string name="setup_tile">Quick Settings tile</string>
     <string name="setup_tile_body">Dictate from anywhere, the text goes to the clipboard.</string>
@@ -75,6 +70,23 @@
     <string name="long_press_hint">Long-press a downloaded language to delete it.</string>
     <string name="delete_language_title">Delete %1$s?</string>
     <string name="delete_language_body">Removes the language pack with %1$s (%2$s MB). You can download it again anytime.</string>
+
+    <string name="onb_step">Step %1$d of %2$d</string>
+    <string name="onb_mic_title">Allow the microphone</string>
+    <string name="onb_mic_body">Volla Speech only listens while you dictate. Everything stays on your device.</string>
+    <string name="onb_mic_settings">Allow in settings</string>
+    <string name="onb_lang_title">Download a language</string>
+    <string name="onb_lang_body">Once, %1$s MB. After that everything works offline.</string>
+    <string name="onb_lang_with">Also includes: %1$s</string>
+    <string name="onb_lang_button">Download %1$s</string>
+    <string name="onb_lang_other">Other language</string>
+    <string name="onb_kb_title">Turn on the voice keyboard</string>
+    <string name="onb_kb_body">Then your keyboard\'s microphone key opens Volla Speech. Turn on “Volla Speech voice input” in the list and come back.</string>
+    <string name="onb_kb_button">Open keyboard settings</string>
+    <string name="skip">Skip</string>
+    <string name="retry">Try again</string>
+    <string name="more_title">Get more out of Volla Speech</string>
+    <string name="dismiss">Hide</string>
 
     <string name="about">Fully offline · Open source (GPL-3.0) · Models: tinyasr</string>
 </resources>

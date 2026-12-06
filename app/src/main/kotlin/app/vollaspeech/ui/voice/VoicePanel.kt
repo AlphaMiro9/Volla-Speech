@@ -25,6 +25,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLocale
@@ -70,8 +74,11 @@ fun VoicePanel(
     leading: @Composable () -> Unit = {},
     trailing: @Composable () -> Unit = {},
     footer: @Composable () -> Unit = {},
+    /** Explains the orb under it: tap to start or stop, hold to talk. */
+    showHint: Boolean = true,
 ) {
     val phase = state.orbPhase()
+    var holding by remember { mutableStateOf(false) }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(36.dp),
@@ -108,10 +115,34 @@ fun VoicePanel(
                     if (phase == OrbPhase.Listening || phase == OrbPhase.Loading) R.string.stop_listening else R.string.start_listening,
                 ),
                 size = 88.dp,
+                onHoldChange = { holding = it },
             )
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { trailing() }
         }
+        if (showHint) OrbHint(phase, holding)
         footer()
+    }
+}
+
+@Composable
+private fun OrbHint(phase: OrbPhase, holding: Boolean) {
+    val text = when (phase) {
+        OrbPhase.Idle, OrbPhase.Done -> stringResource(R.string.hint_start)
+        OrbPhase.Loading, OrbPhase.Listening -> stringResource(if (holding) R.string.hint_release else R.string.hint_stop)
+        OrbPhase.Processing -> ""
+    }
+    AnimatedContent(
+        targetState = text,
+        transitionSpec = { (fadeIn() + slideInVertically { it / 3 }).togetherWith(fadeOut() + slideOutVertically { -it / 3 }) },
+        label = "hint",
+    ) { t ->
+        Text(
+            t,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).height(24.dp),
+        )
     }
 }
 

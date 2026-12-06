@@ -1,6 +1,7 @@
 package app.vollaspeech.ui.main
 
 import android.Manifest
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
@@ -46,6 +47,10 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.core.app.ActivityCompat
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -67,11 +72,28 @@ fun HomeScreen(
     onOpenKeyboardSettings: () -> Unit,
     onOpenVoiceSettings: () -> Unit,
     onAddTile: (() -> Unit)?,
+    onOpenAppSettings: () -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val voice by vm.recognizer.state.collectAsStateWithLifecycle()
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { vm.refreshSetup() }
+    val activity = LocalActivity.current
+    var micAsked by rememberSaveable { mutableStateOf(false) }
+    val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        micAsked = true
+        vm.refreshSetup()
+    }
+    // denied for good: only the app settings can grant it now
+    val micBlocked = micAsked && !state.setup.micGranted &&
+        activity?.let { !ActivityCompat.shouldShowRequestPermissionRationale(it, Manifest.permission.RECORD_AUDIO) } == true
+    val setupActions = SetupActions(
+        requestMic = { if (micBlocked) onOpenAppSettings() else micPermission.launch(Manifest.permission.RECORD_AUDIO) },
+        download = vm::download,
+        cancelDownload = vm::cancelDownload,
+        openLanguages = onOpenLanguages,
+        openKeyboardSettings = onOpenKeyboardSettings,
+        skipKeyboard = { vm.dismiss(HomeState.SKIPPED_KEYBOARD) },
+    )
 
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
@@ -92,82 +114,53 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
-            // try it out
-            item(key = "try") {
-                Section {
-                    AnimatedContent(
-                        targetState = state.ready,
-                        transitionSpec = { (fadeIn() + scaleIn(initialScale = 0.95f)).togetherWith(fadeOut()) },
-                        label = "try",
-                    ) { ready ->
-                        if (ready) {
-                            VoicePanel(
-                                state = voice,
-                                onOrbClick = vm::toggleTest,
-                                prompt = stringResource(R.string.try_it),
-                                modifier = Modifier.padding(vertical = 16.dp),
-                            )
-                        } else {
-                            Welcome()
-                        }
-                    }
-                }
-            }
+            if (!state.loaded) return@LazyColumn
+            val step = state.guidedStep
 
-            // setup checklist
-            item(key = "setup") {
-                Section(title = stringResource(R.string.section_setup)) {
-                    SetupRow(
-                        done = state.setup.micGranted,
-                        title = stringResource(R.string.setup_mic),
-                        body = stringResource(R.string.setup_mic_body),
-                        action = stringResource(R.string.allow),
-                        onAction = { micPermission.launch(Manifest.permission.RECORD_AUDIO) },
-                    )
-                    SetupRow(
-                        done = state.installed.isNotEmpty(),
-                        title = stringResource(R.string.setup_packs),
-                        body = stringResource(R.string.setup_packs_body),
-                        action = stringResource(R.string.languages),
-                        onAction = onOpenLanguages,
-                    )
-                    SetupRow(
-                        done = state.setup.keyboardEnabled,
-                        title = stringResource(R.string.setup_keyboard),
-                        body = stringResource(R.string.setup_keyboard_body),
-                        action = stringResource(R.string.enable),
-                        onAction = onOpenKeyboardSettings,
-                    )
-                    SetupRow(
-                        done = state.setup.defaultRecognizer,
-                        title = stringResource(R.string.setup_recognizer),
-                        body = stringResource(R.string.setup_recognizer_body),
-                        action = stringResource(R.string.choose),
-                        onAction = onOpenVoiceSettings,
-                        optional = true,
-                    )
-                    if (onAddTile != null) {
-                        SetupRow(
-                            done = state.setup.tileAdded,
-                            title = stringResource(R.string.setup_tile),
-                            body = stringResource(R.string.setup_tile_body),
-                            action = stringResource(R.string.add),
-                            onAction = onAddTile,
-                            optional = true,
+            if (step != null) {
+                // first run: one step at a time
+                item(key = "guide") {
+                    GuidedSetup(state, step, micBlocked, setupActions)
+                }
+            } else {
+                // try it out
+                item(key = "try") {
+                    Section {
+                        VoicePanel(
+                            state = voice,
+                            onOrbClick = vm::toggleTest,
+                            prompt = stringResource(R.string.try_it),
+                            modifier = Modifier.padding(vertical = 16.dp),
                         )
                     }
+                }
+                // optional extras: only what is still open
+                item(key = "extras") {
+                    ExtrasCard(
+                        extras = state.extras,
+                        onAction = { extra ->
+                            when (extra) {
+                                Extra.Keyboard -> onOpenKeyboardSettings()
+                                Extra.Recognizer -> onOpenVoiceSettings()
+                                Extra.Tile -> onAddTile?.invoke()
+                            }
+                        },
+                        onDismiss = { vm.dismiss(it.name) },
+                    )
                 }
             }
 
             // languages: one entry, the list is its own page
-            item(key = "languages") {
-                Section {
-                    LanguagesEntry(state, onOpenLanguages)
+            if (state.installed.isNotEmpty()) {
+                item(key = "languages") {
+                    Section {
+                        LanguagesEntry(state, onOpenLanguages)
+                    }
                 }
             }
 
             // performance
-            item(key = "perf") {
+            if (step == null) item(key = "perf") {
                 Section(title = stringResource(R.string.section_performance)) {
                     SwitchRow(
                         stringResource(R.string.high_accuracy), stringResource(R.string.high_accuracy_body),
@@ -216,76 +209,6 @@ private fun Section(title: String? = null, content: @Composable () -> Unit) {
             }
             content()
         }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun Welcome() {
-    Column(
-        Modifier.fillMaxWidth().padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Surface(
-            shape = MaterialShapes.Cookie9Sided.toShape(),
-            color = MaterialTheme.colorScheme.primaryContainer,
-            modifier = Modifier.size(96.dp),
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    painterResource(R.drawable.ic_mic), null, Modifier.size(40.dp),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-            }
-        }
-        Spacer(Modifier.height(16.dp))
-        Text(stringResource(R.string.welcome_title), style = MaterialTheme.typography.headlineSmall)
-        Spacer(Modifier.height(8.dp))
-        Text(
-            stringResource(R.string.welcome_body),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun SetupRow(done: Boolean, title: String, body: String, action: String?, onAction: () -> Unit, optional: Boolean = false) {
-    ListItem(
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        leadingContent = {
-            AnimatedContent(
-                targetState = done,
-                transitionSpec = {
-                    scaleIn(spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMedium)).togetherWith(scaleOut())
-                },
-                label = "done",
-            ) { d ->
-                Surface(
-                    shape = (if (d) MaterialShapes.SoftBurst else MaterialShapes.Circle).toShape(),
-                    color = if (d) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
-                    modifier = Modifier.size(36.dp),
-                ) {
-                    if (d) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(painterResource(R.drawable.ic_check), null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onPrimary)
-                        }
-                    }
-                }
-            }
-        },
-        supportingContent = {
-            // the action sits under the text: a trailing button would squeeze long German titles letter by letter
-            Column {
-                Text(if (optional && !done) "$body ${stringResource(R.string.optional)}" else body)
-                AnimatedVisibility(visible = !done && action != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-                    FilledTonalButton(onClick = onAction, modifier = Modifier.padding(top = 8.dp)) { Text(action.orEmpty()) }
-                }
-            }
-        },
-    ) {
-        Text(title)
     }
 }
 

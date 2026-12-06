@@ -5,14 +5,17 @@
     <string name="tagline">Offline-Spracherkennung. Sofort. Privat.</string>
 
     <string name="speak_now">Sprich jetzt…</string>
-    <string name="try_it">Tippe auf die Form und sag etwas</string>
+    <string name="try_it">Probier es aus: Tippe auf die Form und sprich.</string>
     <string name="start_listening">Zuhören starten</string>
     <string name="stop_listening">Zuhören beenden</string>
     <string name="status_loading">Wird vorbereitet</string>
     <string name="status_listening">Hört zu</string>
     <string name="status_processing">Wird verfeinert</string>
     <string name="status_done">Fertig</string>
-    <string name="status_tap_to_speak">Zum Sprechen tippen</string>
+    <string name="status_tap_to_speak">Bereit</string>
+    <string name="hint_start">Tippen zum Starten · Halten zum Sprechen</string>
+    <string name="hint_stop">Nochmal tippen zum Beenden</string>
+    <string name="hint_release">Loslassen zum Beenden</string>
     <string name="status_no_permission">Mikrofon nicht erlaubt</string>
     <string name="status_error">Etwas ist schiefgelaufen</string>
 
@@ -25,17 +28,10 @@
     <string name="ime_setup_needed">Richte Volla Speech fertig ein: Mikrofon erlauben und eine Sprache herunterladen.</string>
     <string name="open_app">Volla Speech öffnen</string>
 
-    <string name="welcome_title">Deine Stimme, auf deinem Gerät</string>
-    <string name="welcome_body">Erlaube das Mikrofon und lade ein Sprachpaket herunter. Danach läuft die Erkennung komplett offline.</string>
 
-    <string name="section_setup">Einrichtung</string>
-    <string name="setup_mic">Mikrofon</string>
-    <string name="setup_mic_body">Wird nur beim Diktieren verwendet.</string>
-    <string name="setup_packs">Sprachpaket</string>
     <string name="setup_keyboard">Sprach-Tastatur</string>
     <string name="setup_keyboard_body">Aktiviere Volla Speech, damit die Mikrofon-Taste deiner Tastatur es öffnet.</string>
     <string name="setup_recognizer">System-Spracheingabe</string>
-    <string name="optional">(optional)</string>
     <string name="allow">Erlauben</string>
     <string name="enable">Aktivieren</string>
     <string name="choose">Auswählen</string>
@@ -55,7 +51,6 @@
     <string name="battery_saver">Energiesparmodus</string>
     <string name="battery_saver_body">Weniger Neuberechnungen beim Sprechen. Für ältere Geräte.</string>
 
-    <string name="setup_packs_body">Lade mindestens eine Sprache herunter, je etwa 30 MB.</string>
     <string name="setup_recognizer_body">Wähle Volla Speech als Assistent-App: Dann nutzen Apps, die Spracherkennung anfordern, Volla Speech, und die Assistent-Geste startet das Diktieren.</string>
     <string name="setup_tile">Schnelleinstellungen-Kachel</string>
     <string name="setup_tile_body">Überall diktieren, der Text landet in der Zwischenablage.</string>
@@ -74,6 +69,23 @@
     <string name="long_press_hint">Halte eine heruntergeladene Sprache gedrückt, um sie zu löschen.</string>
     <string name="delete_language_title">%1$s löschen?</string>
     <string name="delete_language_body">Entfernt das Sprachpaket mit %1$s (%2$s MB). Du kannst es jederzeit wieder herunterladen.</string>
+
+    <string name="onb_step">Schritt %1$d von %2$d</string>
+    <string name="onb_mic_title">Mikrofon erlauben</string>
+    <string name="onb_mic_body">Volla Speech hört nur zu, während du diktierst. Alles bleibt auf deinem Gerät.</string>
+    <string name="onb_mic_settings">In den Einstellungen erlauben</string>
+    <string name="onb_lang_title">Sprache herunterladen</string>
+    <string name="onb_lang_body">Einmalig %1$s MB, danach funktioniert alles offline.</string>
+    <string name="onb_lang_with">Enthält auch: %1$s</string>
+    <string name="onb_lang_button">%1$s herunterladen</string>
+    <string name="onb_lang_other">Andere Sprache</string>
+    <string name="onb_kb_title">Sprach-Tastatur einschalten</string>
+    <string name="onb_kb_body">Dann öffnet die Mikrofon-Taste deiner Tastatur Volla Speech. Schalte in der Liste „Volla Speech Spracheingabe“ ein und komm zurück.</string>
+    <string name="onb_kb_button">Zu den Tastatur-Einstellungen</string>
+    <string name="skip">Überspringen</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="more_title">Mehr aus Volla Speech</string>
+    <string name="dismiss">Ausblenden</string>
 
     <string name="about">Komplett offline · Open Source (GPL-3.0) · Modelle: tinyasr</string>
 </resources>
