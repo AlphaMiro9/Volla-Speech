@@ -32,29 +32,19 @@
     <string name="setup_mic">Mikrofon</string>
     <string name="setup_mic_body">Wird nur beim Diktieren verwendet.</string>
     <string name="setup_packs">Sprachpaket</string>
-    <string name="setup_packs_body">Lade unten mindestens eines herunter, je etwa 30 MB.</string>
     <string name="setup_keyboard">Sprach-Tastatur</string>
     <string name="setup_keyboard_body">Aktiviere Volla Speech, damit die Mikrofon-Taste deiner Tastatur es öffnet.</string>
     <string name="setup_recognizer">System-Spracheingabe</string>
-    <string name="setup_recognizer_body">Volla Speech für Apps nutzen, die Spracherkennung anfordern.</string>
     <string name="optional">(optional)</string>
     <string name="allow">Erlauben</string>
     <string name="enable">Aktivieren</string>
     <string name="choose">Auswählen</string>
 
-    <string name="section_language">Sprache</string>
     <string name="auto_detect">Automatisch erkennen</string>
-    <string name="auto_detect_body">Erkennt, welche deiner Sprachen du sprichst, und wechselt selbstständig.</string>
-    <string name="auto_languages">Auswählen aus</string>
-    <string name="fixed_language">Immer erkennen</string>
 
-    <string name="section_packs">Sprachpakete</string>
-    <string name="recommended">Empfohlen</string>
     <string name="downloading">Wird geladen… %1$d %%</string>
     <string name="installing">Wird geprüft und installiert…</string>
     <string name="failed">Fehlgeschlagen: %1$s</string>
-    <string name="installed_offline">Installiert · funktioniert offline</string>
-    <string name="size_mb">%1$d MB</string>
     <string name="download">Herunterladen</string>
     <string name="cancel">Abbrechen</string>
     <string name="delete">Löschen</string>
@@ -64,6 +54,26 @@
     <string name="high_accuracy_body">Strahlsuche, sobald ein Satz fertig ist. Ausschalten für geringste CPU-Last.</string>
     <string name="battery_saver">Energiesparmodus</string>
     <string name="battery_saver_body">Weniger Neuberechnungen beim Sprechen. Für ältere Geräte.</string>
+
+    <string name="setup_packs_body">Lade mindestens eine Sprache herunter, je etwa 30 MB.</string>
+    <string name="setup_recognizer_body">Wähle Volla Speech als Assistent-App: Dann nutzen Apps, die Spracherkennung anfordern, Volla Speech, und die Assistent-Geste startet das Diktieren.</string>
+    <string name="setup_tile">Schnelleinstellungen-Kachel</string>
+    <string name="setup_tile_body">Überall diktieren, der Text landet in der Zwischenablage.</string>
+    <string name="add">Hinzufügen</string>
+    <string name="tile_label">Diktieren</string>
+    <string name="copied">Kopiert</string>
+
+    <string name="languages">Sprachen</string>
+    <string name="back">Zurück</string>
+    <string name="auto_detect_all_body">Unter deinen heruntergeladenen Sprachen</string>
+    <string name="downloaded">Heruntergeladen</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · zusammen mit %2$s</string>
+    <string name="languages_summary_auto">Automatisch · %1$s</string>
+    <string name="languages_none">Noch keine Sprache heruntergeladen</string>
+    <string name="long_press_hint">Halte eine heruntergeladene Sprache gedrückt, um sie zu löschen.</string>
+    <string name="delete_language_title">%1$s löschen?</string>
+    <string name="delete_language_body">Entfernt das Sprachpaket mit %1$s (%2$s MB). Du kannst es jederzeit wieder herunterladen.</string>
 
     <string name="about">Komplett offline · Open Source (GPL-3.0) · Modelle: tinyasr</string>
 </resources>

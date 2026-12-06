@@ -231,7 +231,7 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
         val candidates = when {
             requested != null -> listOf(requested)
             settings.autoDetect -> settings.autoLanguages.filter { it in installedLangs }
-            else -> listOfNotNull(settings.fixedLanguage.takeIf { it in installedLangs })
+            else -> listOfNotNull(matchLanguage(settings.fixedLanguage, installedLangs))
         }
         val lid = file(Catalog.lidModel).takeIf { it.exists() && file(Catalog.lidWasm).exists() }
         return JSONObject().apply {

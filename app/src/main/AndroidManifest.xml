@@ -60,6 +60,40 @@
             </intent-filter>
         </activity>
 
+        <!-- Assistant app entry: on systems without a separate voice input picker, choosing the assistant is how the
+             system speech recognizer is chosen. Bound only by the system, does no background work. -->
+        <service
+            android:name=".assist.VollaAssistService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.voice_interaction"
+                android:resource="@xml/voice_interaction_service" />
+        </service>
+        <service
+            android:name=".assist.VollaAssistSessionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+
+        <!-- Quick Settings tile: dictate into the clipboard from anywhere. -->
+        <service
+            android:name=".tile.DictationTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_mic"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="false" />
+        </service>
+
         <!-- The system speech recognizer (SpeechRecognizer API); selectable under "Default voice input". -->
         <service
             android:name=".recognizer.VollaRecognitionService"

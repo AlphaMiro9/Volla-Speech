@@ -9,7 +9,13 @@ Erkennung kein Netz mehr.
 - **„Spracheingabe anfordern“** (`RecognizerIntent.ACTION_RECOGNIZE_SPEECH`): Ein Sheet gleitet über die App,
   hört zu, beendet sich selbst, wenn du fertig bist, und gibt den Text zurück.
 - **System-Spracherkennung** (`SpeechRecognizer` / `RecognitionService`) für Apps, die die Plattform-API nutzen.
-- **Automatische Spracherkennung** unter deinen heruntergeladenen Sprachen oder eine feste Sprache, frei wählbar.
+  Auf Systemen ohne eigene „Spracheingabe“-Auswahl (z. B. Android 16 auf dem Volla Phone) ist Volla Speech als
+  **Assistent-App** wählbar; die Assistent-Geste startet dann das Diktieren in die Zwischenablage.
+  Übernimmt das System den Erkenner dabei nicht, lässt er sich per ADB setzen:
+  `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
+- **Schnelleinstellungen-Kachel** „Diktieren“: überall sprechen, der Text landet in der Zwischenablage.
+- **Sprachen** wie in einer Sprachauswahl: jede Sprache einzeln, „Herunterladen“ / „Auswählen“, oder
+  „Automatisch erkennen“ unter allen heruntergeladenen Sprachen.
 
 ## Warum es schnell ist
 

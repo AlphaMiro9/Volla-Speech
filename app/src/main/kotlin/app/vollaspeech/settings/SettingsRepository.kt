@@ -57,18 +57,21 @@ class SettingsRepository(context: Context) {
 
     suspend fun current(): Settings = settings.first()
 
-    suspend fun setAutoDetect(v: Boolean) = store.edit { it[Keys.autoDetect] = v }
-    suspend fun setFixedLanguage(code: String) = store.edit { it[Keys.fixedLanguage] = code }
+    /** Always recognize [code]: no language detection. */
+    suspend fun selectLanguage(code: String) = store.edit {
+        it[Keys.fixedLanguage] = code
+        it[Keys.autoDetect] = false
+    }
+
+    /** Detect among all downloaded languages. */
+    suspend fun useAutoDetect() = store.edit {
+        it[Keys.autoDetect] = true
+        it.remove(Keys.autoLanguages)
+    }
+
     suspend fun setHighAccuracy(v: Boolean) = store.edit { it[Keys.highAccuracy] = v }
     suspend fun setBatterySaver(v: Boolean) = store.edit { it[Keys.batterySaver] = v }
     suspend fun setHaptics(v: Boolean) = store.edit { it[Keys.haptics] = v }
-
-    suspend fun toggleAutoLanguage(code: String, allInstalled: Collection<String>) = store.edit { p ->
-        // an empty set means "all": materialize it before removing one
-        val current = (p[Keys.autoLanguages] ?: emptySet()).ifEmpty { allInstalled.toSet() }
-        val next = if (code in current) current - code else current + code
-        p[Keys.autoLanguages] = if (next.containsAll(allInstalled)) emptySet() else next
-    }
 
     suspend fun rememberLanguage(code: String) {
         if (code.isNotEmpty()) store.edit { if (it[Keys.lastLanguage] != code) it[Keys.lastLanguage] = code }

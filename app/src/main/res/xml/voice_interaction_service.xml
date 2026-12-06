@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Choosing Volla Speech as the assistant app makes its recognizer the system speech recognizer. -->
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:recognitionService="app.vollaspeech.recognizer.VollaRecognitionService"
+    android:sessionService="app.vollaspeech.assist.VollaAssistSessionService"
+    android:settingsActivity="app.vollaspeech.ui.main.MainActivity"
+    android:supportsAssist="true" />

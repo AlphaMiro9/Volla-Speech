@@ -33,29 +33,19 @@
     <string name="setup_mic">Microphone</string>
     <string name="setup_mic_body">Only used while you dictate.</string>
     <string name="setup_packs">Language pack</string>
-    <string name="setup_packs_body">Download at least one below, about 30 MB each.</string>
     <string name="setup_keyboard">Voice keyboard</string>
     <string name="setup_keyboard_body">Turn on Volla Speech so your keyboard\'s microphone key opens it.</string>
     <string name="setup_recognizer">System voice input</string>
-    <string name="setup_recognizer_body">Use Volla Speech for apps that ask for speech recognition.</string>
     <string name="optional">(optional)</string>
     <string name="allow">Allow</string>
     <string name="enable">Turn on</string>
     <string name="choose">Choose</string>
 
-    <string name="section_language">Language</string>
     <string name="auto_detect">Detect automatically</string>
-    <string name="auto_detect_body">Recognizes which of your languages you speak and switches by itself.</string>
-    <string name="auto_languages">Choose from</string>
-    <string name="fixed_language">Always recognize</string>
 
-    <string name="section_packs">Language packs</string>
-    <string name="recommended">Recommended</string>
     <string name="downloading">Downloading… %1$d%%</string>
     <string name="installing">Verifying and installing…</string>
     <string name="failed">Failed: %1$s</string>
-    <string name="installed_offline">Installed · works offline</string>
-    <string name="size_mb">%1$d MB</string>
     <string name="download">Download</string>
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
@@ -65,6 +55,26 @@
     <string name="high_accuracy_body">Beam search when a sentence is finished. Turn off for the lowest CPU use.</string>
     <string name="battery_saver">Battery saver</string>
     <string name="battery_saver_body">Fewer re-decodes while you speak. For older devices.</string>
+
+    <string name="setup_packs_body">Download at least one language, about 30 MB each.</string>
+    <string name="setup_recognizer_body">Choose Volla Speech as the assistant app: then apps that ask for speech recognition use it, and the assist gesture starts dictation.</string>
+    <string name="setup_tile">Quick Settings tile</string>
+    <string name="setup_tile_body">Dictate from anywhere, the text goes to the clipboard.</string>
+    <string name="add">Add</string>
+    <string name="tile_label">Dictate</string>
+    <string name="copied">Copied</string>
+
+    <string name="languages">Languages</string>
+    <string name="back">Back</string>
+    <string name="auto_detect_all_body">Among your downloaded languages</string>
+    <string name="downloaded">Downloaded</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · together with %2$s</string>
+    <string name="languages_summary_auto">Automatic · %1$s</string>
+    <string name="languages_none">No language downloaded yet</string>
+    <string name="long_press_hint">Long-press a downloaded language to delete it.</string>
+    <string name="delete_language_title">Delete %1$s?</string>
+    <string name="delete_language_body">Removes the language pack with %1$s (%2$s MB). You can download it again anytime.</string>
 
     <string name="about">Fully offline · Open source (GPL-3.0) · Models: tinyasr</string>
 </resources>

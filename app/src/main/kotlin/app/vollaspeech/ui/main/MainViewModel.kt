@@ -11,8 +11,10 @@ import androidx.lifecycle.viewModelScope
 import app.vollaspeech.engine.Recognizer
 import app.vollaspeech.models.Catalog
 import app.vollaspeech.models.InstalledPack
+import app.vollaspeech.models.ModelRepository
 import app.vollaspeech.models.PackState
 import app.vollaspeech.settings.Settings
+import app.vollaspeech.tile.DictationTileService
 import app.vollaspeech.vollaApp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -26,17 +28,28 @@ data class SetupStatus(
     val micGranted: Boolean = false,
     val keyboardEnabled: Boolean = false,
     val defaultRecognizer: Boolean = false,
+    val tileAdded: Boolean = false,
+)
+
+/** One row of the language list: a language and the pack that brings it. */
+data class LanguageRow(
+    val code: String,
+    val pack: Catalog.Pack,
+    val state: PackState,
+    val installed: Boolean,
+    val selected: Boolean,
 )
 
 data class HomeState(
     val settings: Settings = Settings(),
-    val packs: List<Pair<Catalog.Pack, PackState>> = emptyList(),
+    val languages: List<LanguageRow> = emptyList(),
     val installed: List<InstalledPack> = emptyList(),
     val setup: SetupStatus = SetupStatus(),
-    val suggestedPack: String? = null,
 ) {
     val installedLanguages: List<String> get() = installed.flatMap { it.languages }.distinct()
     val ready: Boolean get() = setup.micGranted && installed.isNotEmpty()
+    /** The language every session uses when detection is off. */
+    val fixedLanguage: String? get() = if (settings.autoDetect) null else ModelRepository.matchLanguage(settings.fixedLanguage, installedLanguages)
 }
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -45,7 +58,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val recognizer = Recognizer(application)
 
     private val deviceLanguage = Locale.getDefault().language
-    private val suggested = Catalog.suggestedFor(deviceLanguage)?.id
 
     val state: StateFlow<HomeState> = combine(
         app.settings.settings,
@@ -53,17 +65,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         app.models.installed,
         setup,
     ) { settings, states, installed, setup ->
-        val ordered = Catalog.packs.sortedByDescending { it.id == suggested }
-        HomeState(
-            settings = settings,
-            packs = ordered.map { it to (states[it.id] ?: PackState.Available) },
-            installed = installed,
-            setup = setup,
-            suggestedPack = suggested,
-        )
+        val installedBases = installed.flatMap { it.languages }.map { it.substringBefore('-').substringBefore('_') }.toSet()
+        val fixed = settings.fixedLanguage.takeIf { !settings.autoDetect && it in installedBases }
+        val rows = Catalog.packs.flatMap { p -> p.languages.map { it to p } }
+            .groupBy({ it.first }, { it.second })
+            .map { (code, packs) ->
+                // English is in several packs: show the one that is installed or loading, else the first
+                val pack = packs.firstOrNull { states[it.id] !is PackState.Available && states[it.id] != null } ?: packs.first()
+                LanguageRow(
+                    code = code,
+                    pack = pack,
+                    state = states[pack.id] ?: PackState.Available,
+                    installed = code in installedBases,
+                    selected = code == fixed,
+                )
+            }
+        HomeState(settings = settings, languages = rows, installed = installed, setup = setup)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
 
-    /** Re-reads what the system knows (permission, enabled keyboard, default recognizer); call on resume. */
+    /** Re-reads what the system knows (permission, enabled keyboard, default recognizer, tile); call on resume. */
     fun refreshSetup() {
         val ctx = getApplication<Application>()
         val imm = ctx.getSystemService(InputMethodManager::class.java)
@@ -74,19 +94,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             micGranted = ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED,
             keyboardEnabled = imm?.enabledInputMethodList?.any { it.packageName == ctx.packageName } == true,
             defaultRecognizer = recognizerSetting.startsWith(ctx.packageName + "/"),
+            tileAdded = DictationTileService.isAdded(ctx),
         )
         app.prewarm()
     }
+
+    /** The device language first, then by name. */
+    fun sortKey(row: LanguageRow, name: String): String = (if (row.code == deviceLanguage) "0" else "1") + name
 
     fun download(id: String) = app.models.download(id)
     fun cancelDownload(id: String) = app.models.cancel(id)
     fun delete(id: String) = viewModelScope.launch { app.models.delete(id) }
 
-    fun setAutoDetect(v: Boolean) = viewModelScope.launch { app.settings.setAutoDetect(v) }
-    fun toggleAutoLanguage(code: String) = viewModelScope.launch {
-        app.settings.toggleAutoLanguage(code, state.value.installedLanguages)
-    }
-    fun setFixedLanguage(code: String) = viewModelScope.launch { app.settings.setFixedLanguage(code) }
+    fun selectLanguage(code: String) = viewModelScope.launch { app.settings.selectLanguage(code) }
+    fun useAutoDetect() = viewModelScope.launch { app.settings.useAutoDetect() }
     fun setHighAccuracy(v: Boolean) = viewModelScope.launch { app.settings.setHighAccuracy(v) }
     fun setBatterySaver(v: Boolean) = viewModelScope.launch { app.settings.setBatterySaver(v) }
 

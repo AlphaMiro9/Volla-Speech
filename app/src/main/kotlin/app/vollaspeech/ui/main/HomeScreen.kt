@@ -15,11 +15,10 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -30,20 +29,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Badge
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialShapes
@@ -66,14 +56,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
-import app.vollaspeech.models.Catalog
-import app.vollaspeech.models.PackState
 import app.vollaspeech.ui.voice.VoicePanel
 import app.vollaspeech.ui.voice.languageName
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun HomeScreen(vm: MainViewModel, onOpenKeyboardSettings: () -> Unit, onOpenVoiceSettings: () -> Unit) {
+fun HomeScreen(
+    vm: MainViewModel,
+    onOpenLanguages: () -> Unit,
+    onOpenKeyboardSettings: () -> Unit,
+    onOpenVoiceSettings: () -> Unit,
+    onAddTile: (() -> Unit)?,
+) {
     val state by vm.state.collectAsStateWithLifecycle()
     val voice by vm.recognizer.state.collectAsStateWithLifecycle()
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -134,8 +128,8 @@ fun HomeScreen(vm: MainViewModel, onOpenKeyboardSettings: () -> Unit, onOpenVoic
                         done = state.installed.isNotEmpty(),
                         title = stringResource(R.string.setup_packs),
                         body = stringResource(R.string.setup_packs_body),
-                        action = null,
-                        onAction = {},
+                        action = stringResource(R.string.languages),
+                        onAction = onOpenLanguages,
                     )
                     SetupRow(
                         done = state.setup.keyboardEnabled,
@@ -152,32 +146,24 @@ fun HomeScreen(vm: MainViewModel, onOpenKeyboardSettings: () -> Unit, onOpenVoic
                         onAction = onOpenVoiceSettings,
                         optional = true,
                     )
+                    if (onAddTile != null) {
+                        SetupRow(
+                            done = state.setup.tileAdded,
+                            title = stringResource(R.string.setup_tile),
+                            body = stringResource(R.string.setup_tile_body),
+                            action = stringResource(R.string.add),
+                            onAction = onAddTile,
+                            optional = true,
+                        )
+                    }
                 }
             }
 
-            // language
-            if (state.installedLanguages.isNotEmpty()) {
-                item(key = "language") { LanguageSection(state, vm) }
-            }
-
-            // packs
-            item(key = "packsHeader") {
-                Text(
-                    stringResource(R.string.section_packs),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(start = 8.dp, top = 12.dp),
-                )
-            }
-            items(state.packs, key = { it.first.id }) { (pack, packState) ->
-                PackRow(
-                    pack = pack,
-                    state = packState,
-                    suggested = pack.id == state.suggestedPack,
-                    onDownload = { vm.download(pack.id) },
-                    onCancel = { vm.cancelDownload(pack.id) },
-                    onDelete = { vm.delete(pack.id) },
-                    modifier = Modifier.animateItem(),
-                )
+            // languages: one entry, the list is its own page
+            item(key = "languages") {
+                Section {
+                    LanguagesEntry(state, onOpenLanguages)
+                }
             }
 
             // performance
@@ -303,124 +289,26 @@ private fun SetupRow(done: Boolean, title: String, body: String, action: String?
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LanguageSection(state: HomeState, vm: MainViewModel) {
-    val settings = state.settings
-    val langs = state.installedLanguages
-    Section(title = stringResource(R.string.section_language)) {
-        SwitchRow(
-            stringResource(R.string.auto_detect), stringResource(R.string.auto_detect_body),
-            settings.autoDetect, vm::setAutoDetect, icon = R.drawable.ic_auto,
-        )
-        Text(
-            stringResource(if (settings.autoDetect) R.string.auto_languages else R.string.fixed_language),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
-        )
-        FlowRow(
-            Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            val fixed = settings.fixedLanguage.takeIf { it in langs } ?: settings.lastLanguage.takeIf { it in langs } ?: langs.first()
-            langs.forEach { code ->
-                val selected = if (settings.autoDetect) settings.autoLanguages.isEmpty() || code in settings.autoLanguages else code == fixed
-                FilterChip(
-                    selected = selected,
-                    onClick = { if (settings.autoDetect) vm.toggleAutoLanguage(code) else vm.setFixedLanguage(code) },
-                    label = { Text(languageName(code, LocalLocale.current.platformLocale)) },
-                    leadingIcon = if (selected) {
-                        { Icon(painterResource(R.drawable.ic_check), null, Modifier.size(FilterChipDefaults.IconSize)) }
-                    } else {
-                        null
-                    },
-                )
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun PackRow(
-    pack: Catalog.Pack,
-    state: PackState,
-    suggested: Boolean,
-    onDownload: () -> Unit,
-    onCancel: () -> Unit,
-    onDelete: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun LanguagesEntry(state: HomeState, onClick: () -> Unit) {
     val locale = LocalLocale.current.platformLocale
-    val installed = state is PackState.Installed
-    Surface(
-        shape = RoundedCornerShape(if (installed) 28.dp else 20.dp),
-        color = if (installed) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = modifier.fillMaxWidth(),
+    val bases = state.installedLanguages.map { it.substringBefore('-').substringBefore('_') }.distinct()
+    val names = bases.take(3).joinToString(", ") { languageName(it, locale) } +
+        if (bases.size > 3) " +${bases.size - 3}" else ""
+    val fixed = state.fixedLanguage
+    val summary = when {
+        state.installedLanguages.isEmpty() -> stringResource(R.string.languages_none)
+        fixed != null -> languageName(fixed, locale)
+        else -> stringResource(R.string.languages_summary_auto, names)
+    }
+    ListItem(
+        modifier = Modifier.clickable(onClick = onClick),
+        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        leadingContent = { Icon(painterResource(R.drawable.ic_translate), null) },
+        supportingContent = { Text(summary) },
+        trailingContent = { Icon(painterResource(R.drawable.ic_chevron_right), null) },
     ) {
-        Column {
-            ListItem(
-                colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
-                supportingContent = {
-                    Text(
-                        when (state) {
-                            is PackState.Downloading -> stringResource(R.string.downloading, (state.progress * 100).toInt())
-                            PackState.Installing -> stringResource(R.string.installing)
-                            is PackState.Failed -> stringResource(R.string.failed, state.reason)
-                            is PackState.Installed -> stringResource(R.string.installed_offline)
-                            PackState.Available -> stringResource(R.string.size_mb, pack.file.size / 1_000_000)
-                        },
-                    )
-                },
-                trailingContent = {
-                    AnimatedContent(
-                        targetState = when (state) {
-                            is PackState.Downloading, PackState.Installing -> 1
-                            is PackState.Installed -> 2
-                            else -> 0
-                        },
-                        transitionSpec = {
-                            scaleIn(spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium)).togetherWith(scaleOut())
-                        },
-                        label = "packAction",
-                    ) { s ->
-                        when (s) {
-                            1 -> IconButton(onClick = onCancel, shapes = IconButtonDefaults.shapes()) {
-                                Icon(painterResource(R.drawable.ic_close), stringResource(R.string.cancel))
-                            }
-                            2 -> IconButton(onClick = onDelete, shapes = IconButtonDefaults.shapes()) {
-                                Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.delete))
-                            }
-                            else -> FilledTonalIconButton(onClick = onDownload, shapes = IconButtonDefaults.shapes()) {
-                                Icon(painterResource(R.drawable.ic_download), stringResource(R.string.download))
-                            }
-                        }
-                    }
-                },
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(pack.languages.joinToString(" · ") { languageName(it, locale) })
-                    if (suggested && !installed) {
-                        Spacer(Modifier.width(8.dp))
-                        Badge(containerColor = MaterialTheme.colorScheme.tertiary) {
-                            Text(stringResource(R.string.recommended), Modifier.padding(horizontal = 4.dp))
-                        }
-                    }
-                }
-            }
-            AnimatedVisibility(
-                visible = state is PackState.Downloading || state == PackState.Installing,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
-            ) {
-                val progress = (state as? PackState.Downloading)?.progress ?: 1f
-                LinearWavyProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                )
-            }
-        }
+        Text(stringResource(R.string.languages), style = MaterialTheme.typography.titleMedium)
     }
 }
 

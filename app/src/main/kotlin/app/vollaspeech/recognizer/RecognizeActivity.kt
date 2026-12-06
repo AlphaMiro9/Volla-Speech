@@ -2,12 +2,15 @@ package app.vollaspeech.recognizer
 
 import android.Manifest
 import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.speech.RecognizerIntent
 import android.view.HapticFeedbackConstants
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -67,6 +70,9 @@ class RecognizeActivity : ComponentActivity() {
     private lateinit var recognizer: Recognizer
     private var sheetVisible by mutableStateOf(false)
 
+    /** Opened from the assist gesture or the Quick Settings tile: nobody waits for a result, so copy it. */
+    private val toClipboard: Boolean get() = intent.getBooleanExtra(EXTRA_TO_CLIPBOARD, false)
+
     private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) listen() else finishWith(null)
     }
@@ -111,7 +117,11 @@ class RecognizeActivity : ComponentActivity() {
                                 onOrbClick = { window.decorView.performHapticFeedback(if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.KEYBOARD_TAP); done() },
                                 modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(vertical = 20.dp),
                                 leading = {
-                                    SheetButton(R.drawable.ic_keyboard, R.string.back_to_keyboard, ::cancel)
+                                    if (toClipboard) {
+                                        SheetButton(R.drawable.ic_close, R.string.cancel, ::cancel)
+                                    } else {
+                                        SheetButton(R.drawable.ic_keyboard, R.string.back_to_keyboard, ::cancel)
+                                    }
                                 },
                                 trailing = {
                                     SheetButton(R.drawable.ic_check, R.string.done, ::done, filled = true)
@@ -157,6 +167,11 @@ class RecognizeActivity : ComponentActivity() {
     }
 
     private fun finishWith(text: String?) {
+        if (text != null && toClipboard) {
+            getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), text))
+            // Android 13+ confirms clipboard writes itself
+            if (Build.VERSION.SDK_INT < 33) Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show()
+        }
         if (text != null) {
             val results = arrayListOf(text)
             setResult(
@@ -175,6 +190,10 @@ class RecognizeActivity : ComponentActivity() {
             @Suppress("DEPRECATION")
             overridePendingTransition(0, 0)
         }
+    }
+
+    companion object {
+        const val EXTRA_TO_CLIPBOARD = "app.vollaspeech.extra.TO_CLIPBOARD"
     }
 
     override fun onStop() {
