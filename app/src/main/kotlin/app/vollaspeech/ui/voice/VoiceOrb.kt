@@ -39,6 +39,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -111,6 +113,19 @@ fun VoiceOrb(
         }
     }
 
+    // 0 = resting, 1 = recording: drives the switch to the vivid recording palette and the glow
+    val rec by animateFloatAsState(
+        targetValue = if (phase == OrbPhase.Listening) 1f else 0f,
+        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessLow),
+        label = "rec",
+    )
+    val bodyColors = listOf(
+        lerp(colors.primary, RecRed, rec), lerp(colors.tertiary, RecOrange, rec),
+        lerp(colors.secondary, RecPink, rec), lerp(colors.primary, RecRed, rec),
+    )
+    val glowColor = lerp(colors.primary, RecRed, rec)
+    val iconTint = lerp(colors.onPrimary, Color.White, rec)
+
     val loud by animateFloatAsState(
         targetValue = if (phase == OrbPhase.Listening) level else 0f,
         animationSpec = spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow),
@@ -182,12 +197,25 @@ fun VoiceOrb(
             val r = size.toPx() / 2f
             val c = center
 
+            // glow: a soft aura behind the orb that swells with the voice while recording
+            if (rec > 0.01f) {
+                drawCircle(
+                    Brush.radialGradient(
+                        listOf(glowColor.copy(alpha = rec * (0.35f + 0.35f * loud + 0.1f * breathe)), Color.Transparent),
+                        center = c,
+                        radius = r * (1.5f + 0.4f * loud),
+                    ),
+                    radius = r * (1.5f + 0.4f * loud),
+                    center = c,
+                )
+            }
+
             // rings
             if (phase == OrbPhase.Listening) {
                 for (k in 0 until 3) {
                     val f = (ripple + k / 3f) % 1f
                     drawCircle(
-                        color = colors.primary.copy(alpha = (1f - f) * (0.10f + 0.45f * loud)),
+                        color = glowColor.copy(alpha = (1f - f) * (0.10f + 0.45f * loud)),
                         radius = r * (1.02f + f * (0.55f + 0.35f * loud)),
                         center = c,
                         style = Stroke(width = (2.dp.toPx() + 4.dp.toPx() * loud) * (1f - f)),
@@ -207,7 +235,10 @@ fun VoiceOrb(
                 drawPath(
                     haloPath.asComposePath(),
                     Brush.radialGradient(
-                        listOf(colors.primaryContainer.copy(alpha = 0.85f), colors.tertiaryContainer.copy(alpha = 0.25f)),
+                        listOf(
+                            lerp(colors.primaryContainer, RecRed, rec * 0.55f).copy(alpha = 0.85f),
+                            lerp(colors.tertiaryContainer, RecOrange, rec * 0.55f).copy(alpha = 0.25f),
+                        ),
                         center = Offset(0.5f, 0.5f), radius = 0.7f,
                     ),
                 )
@@ -221,7 +252,7 @@ fun VoiceOrb(
                 drawPath(
                     path.asComposePath(),
                     Brush.sweepGradient(
-                        listOf(colors.primary, colors.tertiary, colors.secondary, colors.primary),
+                        bodyColors,
                         center = Offset(0.5f, 0.5f),
                     ),
                 )
@@ -254,13 +285,18 @@ fun VoiceOrb(
                 )
                 else -> Icon(
                     painterResource(R.drawable.ic_mic), contentDescription,
-                    tint = colors.onPrimary,
+                    tint = iconTint,
                     modifier = Modifier.size(size * 0.36f).scale(1f + 0.12f * loud),
                 )
             }
         }
     }
 }
+
+// Recording palette: the same in light and dark, so "it is recording" reads at a glance.
+private val RecRed = Color(0xFFFF3B5C)
+private val RecOrange = Color(0xFFFF7A3D)
+private val RecPink = Color(0xFFFF2E93)
 
 /** Draws a unit-square path centered at [c], scaled to radius [r] and rotated by [degrees]. */
 private inline fun DrawScope.drawShape(

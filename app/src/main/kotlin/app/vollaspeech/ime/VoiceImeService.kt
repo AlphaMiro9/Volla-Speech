@@ -20,6 +20,7 @@ import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.SavedStateRegistry
@@ -28,8 +29,10 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import app.vollaspeech.engine.Recognizer
 import app.vollaspeech.engine.Transcript
+import app.vollaspeech.models.ModelRepository
 import app.vollaspeech.ui.main.MainActivity
 import app.vollaspeech.ui.theme.VollaTheme
+import app.vollaspeech.ui.voice.LanguageChoice
 import app.vollaspeech.vollaApp
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -74,12 +77,25 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             setViewTreeSavedStateRegistryOwner(this@VoiceImeService)
             setContent {
                 VollaTheme {
+                    val app = vollaApp
+                    val settings by app.settings.settings.collectAsStateWithLifecycle(initialValue = null)
+                    val installed by app.models.installed.collectAsStateWithLifecycle()
+                    val langs = installed.flatMap { it.languages }.distinct()
+                    val choice = settings?.let { s ->
+                        LanguageChoice(
+                            options = langs,
+                            selected = if (s.autoDetect) null else ModelRepository.matchLanguage(s.fixedLanguage, langs),
+                            onSelect = ::chooseLanguage,
+                        )
+                    }
                     VoiceKeyboard(
                         recognizer = recognizer,
                         needsSetup = needsSetup,
                         onOrb = { haptic(this); toggle() },
                         onKeyboard = { haptic(this); switchBack() },
                         onBackspace = { haptic(this); backspace() },
+                        onEnter = { haptic(this); enter() },
+                        languageChoice = choice,
                         onSetup = ::openSetup,
                     )
                 }
@@ -177,6 +193,28 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         else {
             ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DEL))
             ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DEL))
+        }
+    }
+
+    private fun enter() = commitAndThen {
+        val info = currentInputEditorInfo
+        val action = info?.imeOptions?.and(EditorInfo.IME_MASK_ACTION) ?: EditorInfo.IME_ACTION_NONE
+        val noEnterAction = info != null && info.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION != 0
+        if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED && !noEnterAction) {
+            currentInputConnection?.performEditorAction(action)
+        } else {
+            sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER)
+        }
+    }
+
+    /** Applies the picked language (null: detect automatically); a running session restarts with it. */
+    private fun chooseLanguage(code: String?) {
+        lifecycleScope.launch {
+            if (code == null) vollaApp.settings.useAutoDetect() else vollaApp.settings.selectLanguage(code)
+            if (recognizer.isActive) {
+                finishAndCommit()
+                startListening()
+            }
         }
     }
 

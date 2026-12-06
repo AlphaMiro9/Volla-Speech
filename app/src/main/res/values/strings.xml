@@ -9,11 +9,6 @@
     <string name="try_it">Try it: tap the shape and speak.</string>
     <string name="start_listening">Start listening</string>
     <string name="stop_listening">Stop listening</string>
-    <string name="status_loading">Warming up</string>
-    <string name="status_listening">Listening</string>
-    <string name="status_processing">Polishing</string>
-    <string name="status_done">Done</string>
-    <string name="status_tap_to_speak">Ready</string>
     <string name="hint_start">Tap to start · hold to talk</string>
     <string name="hint_stop">Tap again to stop</string>
     <string name="hint_release">Release to stop</string>
@@ -23,6 +18,8 @@
     <string name="switch_keyboard">Back to keyboard</string>
     <string name="back_to_keyboard">Back to keyboard</string>
     <string name="backspace">Delete</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Copy</string>
     <string name="done">Done</string>
     <string name="ime_setup_needed">Finish setting up Volla Speech: allow the microphone and download a language.</string>
     <string name="open_app">Open Volla Speech</string>
@@ -36,6 +33,7 @@
     <string name="choose">Choose</string>
 
     <string name="auto_detect">Detect automatically</string>
+    <string name="auto_short">Automatic</string>
 
     <string name="downloading">Downloading… %1$d%%</string>
     <string name="installing">Verifying and installing…</string>

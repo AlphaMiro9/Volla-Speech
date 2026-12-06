@@ -1,5 +1,18 @@
 package app.vollaspeech.ui.voice
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.os.Build
+import android.widget.Toast
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.draw.rotate
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.delay
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -76,6 +89,8 @@ fun VoicePanel(
     footer: @Composable () -> Unit = {},
     /** Explains the orb under it: tap to start or stop, hold to talk. */
     showHint: Boolean = true,
+    /** If set, the language chip is always shown and opens a menu to pick the language or automatic detection. */
+    languageChoice: LanguageChoice? = null,
 ) {
     val phase = state.orbPhase()
     var holding by remember { mutableStateOf(false) }
@@ -84,16 +99,26 @@ fun VoicePanel(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(36.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            LanguageChip(state.transcript.lang, visible = phase == OrbPhase.Listening || phase == OrbPhase.Done)
+            if (languageChoice != null) {
+                LanguagePicker(state, phase, languageChoice)
+            } else {
+                LanguageChip(state.transcript.lang, visible = phase == OrbPhase.Listening || phase == OrbPhase.Done)
+            }
             Box(Modifier.weight(1f))
+            // the orb itself shows the state; only problems are spelled out
+            val error = errorText(state)
             AnimatedContent(
-                targetState = statusText(state),
+                targetState = error,
                 transitionSpec = {
                     (slideInVertically { it / 2 } + fadeIn()).togetherWith(slideOutVertically { -it / 2 } + fadeOut())
                 },
                 label = "status",
-            ) { s ->
-                Text(s, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            ) { e ->
+                if (e != null) {
+                    Text(e, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.error)
+                } else {
+                    CopyButton(state.transcript.text)
+                }
             }
         }
         LiveTranscript(
@@ -147,16 +172,135 @@ private fun OrbHint(phase: OrbPhase, holding: Boolean) {
 }
 
 @Composable
-private fun statusText(state: Recognizer.State): String = when (state.orbPhase()) {
-    OrbPhase.Loading -> stringResource(R.string.status_loading)
-    OrbPhase.Listening -> stringResource(R.string.status_listening)
-    OrbPhase.Processing -> stringResource(R.string.status_processing)
-    OrbPhase.Done -> stringResource(R.string.status_done)
-    OrbPhase.Idle -> when (state.error) {
-        null -> stringResource(R.string.status_tap_to_speak)
-        Recognizer.PERMISSION -> stringResource(R.string.status_no_permission)
-        else -> stringResource(R.string.status_error)
+private fun errorText(state: Recognizer.State): String? = when {
+    state.orbPhase() != OrbPhase.Idle -> null
+    state.error == null -> null
+    state.error == Recognizer.PERMISSION -> stringResource(R.string.status_no_permission)
+    else -> stringResource(R.string.status_error)
+}
+
+/** Copies what was said; shows a check for a moment after. Hidden while there is nothing to copy. */
+@Composable
+private fun CopyButton(text: String) {
+    val context = LocalContext.current
+    val clipLabel = stringResource(R.string.app_name)
+    var copied by remember { mutableStateOf(false) }
+    LaunchedEffect(copied) {
+        if (copied) {
+            delay(1_500)
+            copied = false
+        }
     }
+    LaunchedEffect(text) { copied = false }
+    AnimatedVisibility(
+        visible = text.isNotBlank(),
+        enter = scaleIn(spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium)) + fadeIn(),
+        exit = scaleOut() + fadeOut(),
+    ) {
+        TextButton(
+            onClick = {
+                context.getSystemService(ClipboardManager::class.java)
+                    ?.setPrimaryClip(ClipData.newPlainText(clipLabel, text))
+                if (Build.VERSION.SDK_INT < 33) Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
+                copied = true
+            },
+            contentPadding = PaddingValues(horizontal = 12.dp),
+            modifier = Modifier.height(36.dp),
+        ) {
+            AnimatedContent(targetState = copied, label = "copied") { done ->
+                Icon(
+                    painterResource(if (done) R.drawable.ic_check else R.drawable.ic_copy),
+                    null,
+                    Modifier.size(18.dp),
+                )
+            }
+            Text(
+                stringResource(if (copied) R.string.copied else R.string.copy),
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.padding(start = 8.dp),
+            )
+        }
+    }
+}
+
+/** The downloaded languages and the current choice; [selected] null means detect automatically. */
+class LanguageChoice(
+    val options: List<String>,
+    val selected: String?,
+    val onSelect: (String?) -> Unit,
+)
+
+/** Language chip that opens a menu: "Detect automatically" plus every downloaded language. */
+@Composable
+private fun LanguagePicker(state: Recognizer.State, phase: OrbPhase, choice: LanguageChoice) {
+    val locale = LocalLocale.current.platformLocale
+    var open by remember { mutableStateOf(false) }
+    val heard = state.transcript.lang.takeIf { phase == OrbPhase.Listening || phase == OrbPhase.Done }.orEmpty()
+    val label = when {
+        choice.selected != null -> languageName(choice.selected, locale)
+        heard.isNotEmpty() -> languageName(heard, locale)
+        else -> stringResource(R.string.auto_short)
+    }
+    Box {
+        Surface(
+            onClick = { open = true },
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        ) {
+            Row(Modifier.padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(R.drawable.ic_translate), null, Modifier.size(16.dp))
+                AnimatedContent(
+                    targetState = label,
+                    transitionSpec = {
+                        (slideInVertically(spring(dampingRatio = 0.6f)) { it } + fadeIn())
+                            .togetherWith(slideOutVertically { -it } + fadeOut())
+                    },
+                    label = "lang",
+                ) { l ->
+                    Text(l, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 6.dp))
+                }
+                Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.padding(start = 2.dp).size(18.dp).rotate(90f))
+            }
+        }
+        DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            shape = MaterialTheme.shapes.large,
+        ) {
+            LanguageItem(stringResource(R.string.auto_detect), choice.selected == null) {
+                open = false
+                choice.onSelect(null)
+            }
+            choice.options
+                .sortedBy { languageName(it, locale) }
+                .forEach { code ->
+                    LanguageItem(languageName(code, locale), choice.selected == code) {
+                        open = false
+                        choice.onSelect(code)
+                    }
+                }
+        }
+    }
+}
+
+@Composable
+private fun LanguageItem(text: String, selected: Boolean, onClick: () -> Unit) {
+    DropdownMenuItem(
+        text = {
+            Text(
+                text,
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            )
+        },
+        trailingIcon = if (selected) {
+            { Icon(painterResource(R.drawable.ic_check), null, tint = MaterialTheme.colorScheme.primary) }
+        } else {
+            null
+        },
+        onClick = onClick,
+    )
 }
 
 @Composable

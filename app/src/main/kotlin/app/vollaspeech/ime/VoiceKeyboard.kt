@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -38,9 +39,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
 import app.vollaspeech.engine.Recognizer
+import app.vollaspeech.ui.voice.LanguageChoice
 import app.vollaspeech.ui.voice.VoicePanel
 
-/** The voice keyboard's surface: the shared voice panel plus keyboard and backspace keys. */
+/** The voice keyboard's surface: the shared voice panel plus keyboard, backspace and enter keys. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun VoiceKeyboard(
@@ -49,6 +51,8 @@ fun VoiceKeyboard(
     onOrb: () -> Unit,
     onKeyboard: () -> Unit,
     onBackspace: () -> Unit,
+    onEnter: () -> Unit,
+    languageChoice: LanguageChoice?,
     onSetup: () -> Unit,
 ) {
     val state by recognizer.state.collectAsStateWithLifecycle()
@@ -77,8 +81,14 @@ fun VoiceKeyboard(
                         state = state,
                         onOrbClick = onOrb,
                         transcriptHeight = 96.dp,
+                        languageChoice = languageChoice,
                         leading = { Key(R.drawable.ic_keyboard, R.string.switch_keyboard, onKeyboard, prominent = true) },
-                        trailing = { Key(R.drawable.ic_backspace, R.string.backspace, onBackspace) },
+                        trailing = {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Key(R.drawable.ic_backspace, R.string.backspace, onBackspace)
+                                Key(R.drawable.ic_keyboard_return, R.string.enter, onEnter)
+                            }
+                        },
                     )
                 }
             }

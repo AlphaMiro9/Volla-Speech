@@ -8,11 +8,6 @@
     <string name="try_it">Probier es aus: Tippe auf die Form und sprich.</string>
     <string name="start_listening">Zuhören starten</string>
     <string name="stop_listening">Zuhören beenden</string>
-    <string name="status_loading">Wird vorbereitet</string>
-    <string name="status_listening">Hört zu</string>
-    <string name="status_processing">Wird verfeinert</string>
-    <string name="status_done">Fertig</string>
-    <string name="status_tap_to_speak">Bereit</string>
     <string name="hint_start">Tippen zum Starten · Halten zum Sprechen</string>
     <string name="hint_stop">Nochmal tippen zum Beenden</string>
     <string name="hint_release">Loslassen zum Beenden</string>
@@ -22,6 +17,8 @@
     <string name="switch_keyboard">Zurück zur Tastatur</string>
     <string name="back_to_keyboard">Zurück zur Tastatur</string>
     <string name="backspace">Löschen</string>
+    <string name="enter">Eingabe</string>
+    <string name="copy">Kopieren</string>
     <string name="done">Fertig</string>
     <string name="ime_setup_needed">Richte Volla Speech fertig ein: Mikrofon erlauben und eine Sprache herunterladen.</string>
     <string name="open_app">Volla Speech öffnen</string>
@@ -35,6 +32,7 @@
     <string name="choose">Auswählen</string>
 
     <string name="auto_detect">Automatisch erkennen</string>
+    <string name="auto_short">Automatisch</string>
 
     <string name="downloading">Wird geladen… %1$d %%</string>
     <string name="installing">Wird geprüft und installiert…</string>
