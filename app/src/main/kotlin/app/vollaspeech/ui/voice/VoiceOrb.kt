@@ -41,6 +41,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -86,6 +87,10 @@ fun VoiceOrb(
     onHoldChange: (Boolean) -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
+    // recording palette: the Material You colors, pushed to full strength (same hue, more chroma)
+    val recPrimary = remember(colors.primary) { colors.primary.vivid() }
+    val recTertiary = remember(colors.tertiary) { colors.tertiary.vivid() }
+    val recSecondary = remember(colors.secondary) { colors.secondary.vivid() }
     val shapes = remember {
         listOf(
             MaterialShapes.Cookie9Sided, MaterialShapes.SoftBurst, MaterialShapes.Clover8Leaf,
@@ -120,10 +125,10 @@ fun VoiceOrb(
         label = "rec",
     )
     val bodyColors = listOf(
-        lerp(colors.primary, RecRed, rec), lerp(colors.tertiary, RecOrange, rec),
-        lerp(colors.secondary, RecPink, rec), lerp(colors.primary, RecRed, rec),
+        lerp(colors.primary, recPrimary, rec), lerp(colors.tertiary, recTertiary, rec),
+        lerp(colors.secondary, recSecondary, rec), lerp(colors.primary, recPrimary, rec),
     )
-    val glowColor = lerp(colors.primary, RecRed, rec)
+    val glowColor = lerp(colors.primary, recPrimary, rec)
     val iconTint = lerp(colors.onPrimary, Color.White, rec)
 
     val loud by animateFloatAsState(
@@ -236,8 +241,8 @@ fun VoiceOrb(
                     haloPath.asComposePath(),
                     Brush.radialGradient(
                         listOf(
-                            lerp(colors.primaryContainer, RecRed, rec * 0.55f).copy(alpha = 0.85f),
-                            lerp(colors.tertiaryContainer, RecOrange, rec * 0.55f).copy(alpha = 0.25f),
+                            lerp(colors.primaryContainer, recPrimary, rec * 0.55f).copy(alpha = 0.85f),
+                            lerp(colors.tertiaryContainer, recTertiary, rec * 0.55f).copy(alpha = 0.25f),
                         ),
                         center = Offset(0.5f, 0.5f), radius = 0.7f,
                     ),
@@ -293,10 +298,14 @@ fun VoiceOrb(
     }
 }
 
-// Recording palette: the same in light and dark, so "it is recording" reads at a glance.
-private val RecRed = Color(0xFFFF3B5C)
-private val RecOrange = Color(0xFFFF7A3D)
-private val RecPink = Color(0xFFFF2E93)
+/** The same hue with strong chroma and mid-high brightness: reads clearly as "recording" in light and dark. */
+private fun Color.vivid(): Color {
+    val hsv = FloatArray(3)
+    android.graphics.Color.colorToHSV(toArgb(), hsv)
+    hsv[1] = hsv[1].coerceAtLeast(0.62f)
+    hsv[2] = 0.9f
+    return Color(android.graphics.Color.HSVToColor(hsv))
+}
 
 /** Draws a unit-square path centered at [c], scaled to radius [r] and rotated by [degrees]. */
 private inline fun DrawScope.drawShape(
