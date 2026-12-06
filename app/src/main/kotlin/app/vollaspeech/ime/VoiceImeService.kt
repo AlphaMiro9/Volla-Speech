@@ -80,8 +80,6 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
                         onOrb = { haptic(this); toggle() },
                         onKeyboard = { haptic(this); switchBack() },
                         onBackspace = { haptic(this); backspace() },
-                        onSpace = { haptic(this); commitAndThen { currentInputConnection?.commitText(" ", 1) } },
-                        onEnter = { haptic(this); enter() },
                         onSetup = ::openSetup,
                     )
                 }
@@ -179,17 +177,6 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         else {
             ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DEL))
             ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DEL))
-        }
-    }
-
-    private fun enter() = commitAndThen {
-        val info = currentInputEditorInfo
-        val action = info?.imeOptions?.and(EditorInfo.IME_MASK_ACTION) ?: EditorInfo.IME_ACTION_NONE
-        val noEnterAction = info != null && info.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION != 0
-        if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED && !noEnterAction) {
-            currentInputConnection?.performEditorAction(action)
-        } else {
-            sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER)
         }
     }
 

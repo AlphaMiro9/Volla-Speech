@@ -23,8 +23,6 @@
     <string name="switch_keyboard">Back to keyboard</string>
     <string name="back_to_keyboard">Back to keyboard</string>
     <string name="backspace">Delete</string>
-    <string name="space">Space</string>
-    <string name="enter">Enter</string>
     <string name="done">Done</string>
     <string name="ime_setup_needed">Finish setting up Volla Speech: allow the microphone and download a language.</string>
     <string name="open_app">Open Volla Speech</string>

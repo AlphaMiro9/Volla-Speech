@@ -22,8 +22,6 @@
     <string name="switch_keyboard">Zurück zur Tastatur</string>
     <string name="back_to_keyboard">Zurück zur Tastatur</string>
     <string name="backspace">Löschen</string>
-    <string name="space">Leerzeichen</string>
-    <string name="enter">Eingabe</string>
     <string name="done">Fertig</string>
     <string name="ime_setup_needed">Richte Volla Speech fertig ein: Mikrofon erlauben und eine Sprache herunterladen.</string>
     <string name="open_app">Volla Speech öffnen</string>
