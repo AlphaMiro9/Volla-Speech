@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">کی بورڈ پر واپس جائیں</string>
     <string name="backspace">حذف کریں</string>
     <string name="enter">انٹر</string>
-    <string name="cursor_left">کرسر بائیں</string>
-    <string name="cursor_right">کرسر دائیں</string>
     <string name="copy">کاپی کریں</string>
     <string name="copied">کاپی ہو گیا</string>
     <string name="done">ہو گیا</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A voice-only input method: an auxiliary "voice" subtype, so keyboards' microphone keys find it and
-     switching back returns to the previous keyboard instead of cycling to it. -->
+<!-- A voice input method that can be the main keyboard: the subtype is not auxiliary, so the system keyboard
+     picker lists it; its "voice" mode still lets other keyboards' microphone keys find it. -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
     android:settingsActivity="app.vollaspeech.ui.main.MainActivity"
     android:supportsSwitchingToNextInputMethod="true">
@@ -8,7 +8,6 @@
         android:icon="@drawable/ic_mic"
         android:imeSubtypeLocale=""
         android:imeSubtypeMode="voice"
-        android:isAuxiliary="true"
-        android:label="@string/ime_subtype"
-        android:overridesImplicitlyEnabledSubtype="true" />
+        android:isAuxiliary="false"
+        android:label="@string/ime_subtype" />
 </input-method>

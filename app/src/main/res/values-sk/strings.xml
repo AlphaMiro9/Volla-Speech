@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">Späť na klávesnicu</string>
     <string name="backspace">Odstrániť</string>
     <string name="enter">Enter</string>
-    <string name="cursor_left">Kurzor doľava</string>
-    <string name="cursor_right">Kurzor doprava</string>
     <string name="copy">Kopírovať</string>
     <string name="copied">Skopírované</string>
     <string name="done">Hotovo</string>

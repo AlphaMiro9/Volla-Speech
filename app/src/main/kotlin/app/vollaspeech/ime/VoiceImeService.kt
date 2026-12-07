@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
  * The voice keyboard. A keyboard's microphone key switches to it; it starts listening at once, writes the words into
  * the text field live (as composing text) and commits them when you stop. The keyboard key switches straight back.
  *
- * Editing keys (delete, cursor, enter) commit what was said so far, act, and keep listening.
+ * Editing keys (delete, enter) commit what was said so far, act, and keep listening.
  */
 class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
 
@@ -100,7 +100,6 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
                             deleteOne = { edit(::deleteOne) },
                             select = { steps -> edit { select(steps) } },
                             selectEnd = { delete -> edit { selectEnd(delete) } },
-                            moveCursor = { right -> edit { sendDownUpKeyEvents(if (right) KeyEvent.KEYCODE_DPAD_RIGHT else KeyEvent.KEYCODE_DPAD_LEFT) } },
                             enter = { haptic(this); editStart(); edit(::enter); editEnd() },
                             setup = ::openSetup,
                         ),

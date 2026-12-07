@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
@@ -43,10 +42,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -64,13 +61,12 @@ import app.vollaspeech.R
 import app.vollaspeech.engine.Recognizer
 import app.vollaspeech.ui.voice.LanguageChoice
 import app.vollaspeech.ui.voice.VoicePanel
-import kotlin.math.abs
 
 /** What the keys do; the service runs each on the text field, in order. */
 class KeyboardActions(
     val orb: () -> Unit,
     val keyboard: () -> Unit,
-    /** A delete or cursor gesture begins / ends: dictation pauses and goes on afterwards. */
+    /** A delete gesture begins / ends: dictation pauses and goes on afterwards. */
     val editStart: () -> Unit,
     val editEnd: () -> Unit,
     val deleteOne: () -> Unit,
@@ -78,12 +74,11 @@ class KeyboardActions(
     val select: (Int) -> Unit,
     /** The swipe ended: delete the selection, or (swiped back) keep the text. */
     val selectEnd: (Boolean) -> Unit,
-    val moveCursor: (right: Boolean) -> Unit,
     val enter: () -> Unit,
     val setup: () -> Unit,
 )
 
-/** The voice keyboard's surface: the shared voice panel with the keyboard switch, cursor, delete and enter keys. */
+/** The voice keyboard's surface: the shared voice panel with the keyboard switch, delete and enter keys. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun VoiceKeyboard(
@@ -120,10 +115,7 @@ fun VoiceKeyboard(
                         showTranscript = false,
                         languageChoice = languageChoice,
                         leading = {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Key(R.drawable.ic_keyboard, R.string.switch_keyboard, actions.keyboard, prominent = true)
-                                CursorPad(actions)
-                            }
+                            Key(R.drawable.ic_keyboard, R.string.switch_keyboard, actions.keyboard, prominent = true)
                         },
                         trailing = {
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -219,14 +211,15 @@ private fun DeleteKey(actions: KeyboardActions) {
                     while (true) {
                         val wait = if (selecting) Long.MAX_VALUE else (nextRepeat - SystemClock.uptimeMillis()).coerceAtLeast(1)
                         val event = withTimeoutOrNull(wait) { awaitPointerEvent() }
-                        if (event == null) {
+                        // by the clock, not the timeout: a resting finger still sends small moves
+                        if (!selecting && SystemClock.uptimeMillis() >= nextRepeat) {
                             repeating = true
                             a.deleteOne()
                             haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
                             repeats++
                             nextRepeat = SystemClock.uptimeMillis() + (REPEAT_START_MS - repeats * 6).coerceAtLeast(REPEAT_MIN_MS)
-                            continue
                         }
+                        if (event == null) continue
                         val change = event.changes.firstOrNull { it.id == down.id } ?: break
                         if (!change.pressed) break
                         val dx = change.position.x - down.position.x
@@ -254,72 +247,6 @@ private fun DeleteKey(actions: KeyboardActions) {
     }
 }
 
-/**
- * Moves the cursor: tap a side for one character, hold to repeat, or drag along the pad to slide the cursor.
- */
-@Composable
-private fun CursorPad(actions: KeyboardActions) {
-    val haptics = LocalHapticFeedback.current
-    val a by rememberUpdatedState(actions)
-    var pressed by remember { mutableStateOf(false) }
-    val left = stringResource(R.string.cursor_left)
-    val right = stringResource(R.string.cursor_right)
-    GestureSurface(
-        pressed = pressed,
-        width = 104.dp,
-        height = 48.dp,
-        modifier = Modifier
-            .semantics { contentDescription = "$left / $right" }
-            .pointerInput(Unit) { cursorGestures(a, haptics::performHapticFeedback) { pressed = it } },
-    ) {
-        Row(Modifier.fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(R.drawable.ic_chevron_right), left, Modifier.size(22.dp).rotate(180f))
-            Spacer(Modifier.width(28.dp))
-            Icon(painterResource(R.drawable.ic_chevron_right), right, Modifier.size(22.dp))
-        }
-    }
-}
-
-private suspend fun PointerInputScope.cursorGestures(
-    a: KeyboardActions,
-    haptic: (HapticFeedbackType) -> Unit,
-    onPressed: (Boolean) -> Unit,
-) = awaitEachGesture {
-    val down = awaitFirstDown()
-    onPressed(true)
-    haptic(HapticFeedbackType.KeyboardTap)
-    a.editStart()
-    val towardsRight = down.position.x > size.width / 2f
-    val stepPx = 14.dp.toPx()
-    val slop = viewConfiguration.touchSlop
-    var dragging = false
-    var repeating = false
-    var moved = 0
-    var nextRepeat = SystemClock.uptimeMillis() + REPEAT_DELAY_MS
-    while (true) {
-        val wait = if (dragging) Long.MAX_VALUE else (nextRepeat - SystemClock.uptimeMillis()).coerceAtLeast(1)
-        val event = withTimeoutOrNull(wait) { awaitPointerEvent() }
-        if (event == null) {
-            repeating = true
-            a.moveCursor(towardsRight)
-            nextRepeat = SystemClock.uptimeMillis() + REPEAT_START_MS
-            continue
-        }
-        val change = event.changes.firstOrNull { it.id == down.id } ?: break
-        if (!change.pressed) break
-        val dx = change.position.x - down.position.x
-        if (!repeating && !dragging && abs(dx) > slop) dragging = true
-        if (dragging) {
-            change.consume()
-            val target = (dx / stepPx).toInt()
-            while (moved < target) { a.moveCursor(true); moved++; haptic(HapticFeedbackType.SegmentTick) }
-            while (moved > target) { a.moveCursor(false); moved--; haptic(HapticFeedbackType.SegmentTick) }
-        }
-    }
-    if (!dragging && !repeating) a.moveCursor(towardsRight)
-    a.editEnd()
-    onPressed(false)
-}
 
 private const val REPEAT_DELAY_MS = 400L
 private const val REPEAT_START_MS = 90L

@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">Klavyeye dön</string>
     <string name="backspace">Sil</string>
     <string name="enter">Enter</string>
-    <string name="cursor_left">İmleç sola</string>
-    <string name="cursor_right">İmleç sağa</string>
     <string name="copy">Kopyala</string>
     <string name="copied">Kopyalandı</string>
     <string name="done">Bitti</string>

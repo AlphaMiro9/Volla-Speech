@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">ត្រឡប់ទៅក្ដារចុចវិញ</string>
     <string name="backspace">លុប</string>
     <string name="enter">បញ្ចូល</string>
-    <string name="cursor_left">ទស្សន៍ទ្រនិចទៅឆ្វេង</string>
-    <string name="cursor_right">ទស្សន៍ទ្រនិចទៅស្ដាំ</string>
     <string name="copy">ចម្លង</string>
     <string name="copied">បានចម្លង</string>
     <string name="done">រួចរាល់</string>

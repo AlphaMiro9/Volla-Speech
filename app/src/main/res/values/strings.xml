@@ -16,8 +16,6 @@
     <string name="back_to_keyboard">Back to keyboard</string>
     <string name="backspace">Delete</string>
     <string name="enter">Enter</string>
-    <string name="cursor_left">Cursor left</string>
-    <string name="cursor_right">Cursor right</string>
     <string name="copy">Copy</string>
     <string name="copied">Copied</string>
     <string name="done">Done</string>

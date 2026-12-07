@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">Torna alla tastiera</string>
     <string name="backspace">Elimina</string>
     <string name="enter">Invio</string>
-    <string name="cursor_left">Cursore a sinistra</string>
-    <string name="cursor_right">Cursore a destra</string>
     <string name="copy">Copia</string>
     <string name="copied">Copiato</string>
     <string name="done">Fatto</string>

@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">Quay lại bàn phím</string>
     <string name="backspace">Xóa</string>
     <string name="enter">Enter</string>
-    <string name="cursor_left">Con trỏ sang trái</string>
-    <string name="cursor_right">Con trỏ sang phải</string>
     <string name="copy">Sao chép</string>
     <string name="copied">Đã sao chép</string>
     <string name="done">Xong</string>

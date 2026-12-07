@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">العودة إلى لوحة المفاتيح</string>
     <string name="backspace">حذف</string>
     <string name="enter">إدخال</string>
-    <string name="cursor_left">المؤشر لليسار</string>
-    <string name="cursor_right">المؤشر لليمين</string>
     <string name="copy">نسخ</string>
     <string name="copied">تم النسخ</string>
     <string name="done">تم</string>

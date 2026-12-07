@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">Назад на тастатурата</string>
     <string name="backspace">Избриши</string>
     <string name="enter">Enter</string>
-    <string name="cursor_left">Курсор лево</string>
-    <string name="cursor_right">Курсор десно</string>
     <string name="copy">Копирај</string>
     <string name="copied">Копирано</string>
     <string name="done">Готово</string>

@@ -5,7 +5,7 @@ Keine Cloud, kein Konto, kein Tracking. Nach dem einmaligen Download eines Sprac
 Erkennung kein Netz mehr.
 
 - **Sprach-Tastatur (IME):** Volla Speech hört sofort zu und schreibt live ins Textfeld. Löschen (halten wiederholt,
-  nach links wischen markiert wortweise), Cursor verschieben und Enter, ohne dass das Zuhören endet. Die Sprache
+  nach links wischen markiert wortweise) und Enter, ohne dass das Zuhören endet. Die Sprache
   lässt sich direkt in der Tastatur wählen; die Tastatur-Taste bringt dich zurück zur vorherigen Tastatur.
 - **„Spracheingabe anfordern“** (`RecognizerIntent.ACTION_RECOGNIZE_SPEECH`): Ein Sheet gleitet über die App,
   hört zu, beendet sich selbst, wenn du fertig bist, und gibt den Text zurück.

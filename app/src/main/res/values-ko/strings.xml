@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">키보드로 돌아가기</string>
     <string name="backspace">삭제</string>
     <string name="enter">Enter</string>
-    <string name="cursor_left">커서 왼쪽</string>
-    <string name="cursor_right">커서 오른쪽</string>
     <string name="copy">복사</string>
     <string name="copied">복사됨</string>
     <string name="done">완료</string>

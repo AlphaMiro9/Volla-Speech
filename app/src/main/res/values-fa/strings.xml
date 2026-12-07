@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">بازگشت به صفحه‌کلید</string>
     <string name="backspace">حذف</string>
     <string name="enter">ورود</string>
-    <string name="cursor_left">مکان‌نما به چپ</string>
-    <string name="cursor_right">مکان‌نما به راست</string>
     <string name="copy">کپی</string>
     <string name="copied">کپی شد</string>
     <string name="done">تمام</string>

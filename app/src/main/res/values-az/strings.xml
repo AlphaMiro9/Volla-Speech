@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">Klaviaturaya qayıt</string>
     <string name="backspace">Sil</string>
     <string name="enter">Enter</string>
-    <string name="cursor_left">Kursor sola</string>
-    <string name="cursor_right">Kursor sağa</string>
     <string name="copy">Kopyala</string>
     <string name="copied">Kopyalandı</string>
     <string name="done">Hazırdır</string>

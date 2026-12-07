@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">返回键盘</string>
     <string name="backspace">删除</string>
     <string name="enter">回车</string>
-    <string name="cursor_left">光标左移</string>
-    <string name="cursor_right">光标右移</string>
     <string name="copy">复制</string>
     <string name="copied">已复制</string>
     <string name="done">完成</string>

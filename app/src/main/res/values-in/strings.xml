@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">Kembali ke keyboard</string>
     <string name="backspace">Hapus</string>
     <string name="enter">Enter</string>
-    <string name="cursor_left">Kursor ke kiri</string>
-    <string name="cursor_right">Kursor ke kanan</string>
     <string name="copy">Salin</string>
     <string name="copied">Disalin</string>
     <string name="done">Selesai</string>

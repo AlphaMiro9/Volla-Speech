@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">Klaviaturaga qaytish</string>
     <string name="backspace">O‘chirish</string>
     <string name="enter">Enter</string>
-    <string name="cursor_left">Kursor chapga</string>
-    <string name="cursor_right">Kursor o‘ngga</string>
     <string name="copy">Nusxalash</string>
     <string name="copied">Nusxalandi</string>
     <string name="done">Tayyor</string>

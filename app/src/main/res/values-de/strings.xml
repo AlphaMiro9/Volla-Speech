@@ -15,8 +15,6 @@
     <string name="back_to_keyboard">Zurück zur Tastatur</string>
     <string name="backspace">Löschen</string>
     <string name="enter">Eingabe</string>
-    <string name="cursor_left">Cursor nach links</string>
-    <string name="cursor_right">Cursor nach rechts</string>
     <string name="copy">Kopieren</string>
     <string name="copied">Kopiert</string>
     <string name="done">Fertig</string>

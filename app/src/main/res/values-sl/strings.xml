@@ -13,8 +13,6 @@
     <string name="back_to_keyboard">Nazaj na tipkovnico</string>
     <string name="backspace">Izbriši</string>
     <string name="enter">Enter</string>
-    <string name="cursor_left">Kazalec levo</string>
-    <string name="cursor_right">Kazalec desno</string>
     <string name="copy">Kopiraj</string>
     <string name="copied">Kopirano</string>
     <string name="done">Končano</string>
