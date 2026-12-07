@@ -96,7 +96,7 @@ fun VoiceKeyboard(
         ),
     ) {
         Column(
-            Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(top = 12.dp, bottom = 12.dp),
+            Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(top = 12.dp, bottom = 28.dp),
         ) {
             AnimatedContent(
                 targetState = needsSetup,
