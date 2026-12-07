@@ -2,10 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- The only two permissions: the microphone, and the network for downloading language packs once.
-         Recognition itself never touches the network. -->
+    <!-- The microphone, and the network for downloading and updating language packs.
+         Recognition itself never touches the network. Network state: updates wait for Wi-Fi unless allowed. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <uses-feature android:name="android.hardware.microphone" android:required="true" />
 
@@ -108,6 +109,12 @@
                 android:name="android.speech"
                 android:resource="@xml/recognition_service" />
         </service>
+
+        <!-- The periodic language pack update check (default: monthly). -->
+        <service
+            android:name=".models.UpdateJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- The voice keyboard: keyboards switch to it from their microphone key. -->
         <service

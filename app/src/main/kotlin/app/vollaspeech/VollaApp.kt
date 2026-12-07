@@ -5,6 +5,7 @@ import android.content.ComponentCallbacks2
 import android.content.Context
 import app.vollaspeech.engine.NativeEngine
 import app.vollaspeech.models.ModelRepository
+import app.vollaspeech.models.Updater
 import app.vollaspeech.settings.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -16,6 +17,13 @@ class VollaApp : Application() {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val settings by lazy { SettingsRepository(this) }
     val models by lazy { ModelRepository(this, appScope) }
+    val updater by lazy { Updater(this, models, settings) }
+
+    override fun onCreate() {
+        super.onCreate()
+        // keep the periodic update check in step with its settings
+        appScope.launch { settings.settings.collect { Updater.schedule(this@VollaApp, it) } }
+    }
 
     /**
      * Loads the model the next session will start with, off the main thread, so pressing the microphone is instant.

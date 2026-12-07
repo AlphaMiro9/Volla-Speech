@@ -4,15 +4,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.os.Build
 import android.widget.Toast
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.TextButton
-import androidx.compose.ui.draw.rotate
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.platform.LocalContext
-import kotlinx.coroutines.delay
-
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -27,24 +18,31 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -53,6 +51,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.vollaspeech.R
 import app.vollaspeech.engine.Recognizer
+import kotlinx.coroutines.delay
 import java.util.Locale
 
 fun Recognizer.State.orbPhase(): OrbPhase = when (phase) {
@@ -74,8 +73,8 @@ fun languageName(code: String, locale: Locale = Locale.getDefault()): String {
 }
 
 /**
- * The voice surface used by the keyboard and by the recognizer overlay: language chip, live transcript, the orb,
- * and two action slots beside it (e.g. the keyboard switch on the left, backspace or done on the right).
+ * The voice surface used by the keyboard, the recognizer overlay and the try-it panel: language picker, copy,
+ * live transcript, the orb, and two action slots beside it.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -87,19 +86,15 @@ fun VoicePanel(
     transcriptHeight: Dp = 112.dp,
     leading: @Composable () -> Unit = {},
     trailing: @Composable () -> Unit = {},
-    footer: @Composable () -> Unit = {},
-    /** Explains the orb under it: tap to start or stop, hold to talk. */
-    showHint: Boolean = true,
-    /** If set, the language chip is always shown and opens a menu to pick the language or automatic detection. */
     /** Off when the text already goes somewhere visible (the keyboard writes into the text field). */
     showTranscript: Boolean = true,
+    /** The language picker on the chip; without it the chip only shows the language heard. */
     languageChoice: LanguageChoice? = null,
 ) {
     val phase = state.orbPhase()
-    var holding by remember { mutableStateOf(false) }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(36.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(40.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (languageChoice != null) {
@@ -109,9 +104,8 @@ fun VoicePanel(
             }
             Box(Modifier.weight(1f))
             // the orb itself shows the state; only problems are spelled out
-            val error = errorText(state)
             AnimatedContent(
-                targetState = error,
+                targetState = errorText(state),
                 transitionSpec = {
                     (slideInVertically { it / 2 } + fadeIn()).togetherWith(slideOutVertically { -it / 2 } + fadeOut())
                 },
@@ -131,7 +125,7 @@ fun VoicePanel(
                 modifier = Modifier.fillMaxWidth().height(transcriptHeight).padding(horizontal = 24.dp, vertical = 8.dp),
             )
         } else {
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
         }
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp),
@@ -147,34 +141,9 @@ fun VoicePanel(
                     if (phase == OrbPhase.Listening || phase == OrbPhase.Loading) R.string.stop_listening else R.string.start_listening,
                 ),
                 size = 88.dp,
-                onHoldChange = { holding = it },
             )
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { trailing() }
         }
-        if (showHint) OrbHint(phase, holding)
-        footer()
-    }
-}
-
-@Composable
-private fun OrbHint(phase: OrbPhase, holding: Boolean) {
-    val text = when (phase) {
-        OrbPhase.Idle, OrbPhase.Done -> stringResource(R.string.hint_start)
-        OrbPhase.Loading, OrbPhase.Listening -> stringResource(if (holding) R.string.hint_release else R.string.hint_stop)
-        OrbPhase.Processing -> ""
-    }
-    AnimatedContent(
-        targetState = text,
-        transitionSpec = { (fadeIn() + slideInVertically { it / 3 }).togetherWith(fadeOut() + slideOutVertically { -it / 3 }) },
-        label = "hint",
-    ) { t ->
-        Text(
-            t,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).height(24.dp),
-        )
     }
 }
 
@@ -230,18 +199,12 @@ private fun CopyButton(text: String) {
     }
 }
 
-/** The downloaded languages and the current choice; [selected] null means detect automatically. */
-class LanguageChoice(
-    val options: List<String>,
-    val selected: String?,
-    val onSelect: (String?) -> Unit,
-)
-
 /** Language chip that opens a menu: "Detect automatically" plus every downloaded language. */
 @Composable
 private fun LanguagePicker(state: Recognizer.State, phase: OrbPhase, choice: LanguageChoice) {
     val locale = LocalLocale.current.platformLocale
     var open by remember { mutableStateOf(false) }
+    // automatic: name what is being heard right now
     val heard = state.transcript.lang.takeIf { phase == OrbPhase.Listening || phase == OrbPhase.Done }.orEmpty()
     val label = when {
         choice.selected != null -> languageName(choice.selected, locale)
@@ -255,8 +218,11 @@ private fun LanguagePicker(state: Recognizer.State, phase: OrbPhase, choice: Lan
             color = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         ) {
-            Row(Modifier.padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(painterResource(R.drawable.ic_translate), null, Modifier.size(16.dp))
+            Row(
+                Modifier.padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(painterResource(if (choice.selected == null) R.drawable.ic_auto else R.drawable.ic_translate), null, Modifier.size(16.dp))
                 AnimatedContent(
                     targetState = label,
                     transitionSpec = {

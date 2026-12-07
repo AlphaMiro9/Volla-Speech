@@ -44,6 +44,12 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
     private val modelDir = File(context.filesDir, "models").apply { mkdirs() }
     private val downloadDir = File(context.noBackupFilesDir, "downloads").apply { mkdirs() }
     private val manifest = File(modelDir, "installed.json")
+    /** Installed file name -> git blob id of the version on disk (files from before updates existed: the catalog one). */
+    private val versionsFile = File(modelDir, "versions.json")
+    /** Repository path -> newest version an update check found; new downloads use it too. */
+    private val latestFile = File(modelDir, "latest.json")
+    private val versions = readJsonMap(versionsFile).toMutableMap()
+    private val latest = readLatest().toMutableMap()
     private val coreLock = Mutex()
     private val manifestLock = Any()
     private val jobs = mutableMapOf<String, Job>()
@@ -69,13 +75,13 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
     // ---- downloads ---------------------------------------------------------------------------------------------
 
     fun download(packId: String) {
-        val pack = Catalog.pack(packId) ?: return
+        val pack = Catalog.pack(packId)?.let { it.copy(file = resolve(it.file)) } ?: return
         synchronized(jobs) {
             if (jobs[packId]?.isActive == true) return
             jobs[packId] = scope.launch(Dispatchers.IO) {
                 setState(packId, PackState.Downloading(0f))
                 try {
-                    val core = Catalog.core.filterNot { file(it).exists() }
+                    val core = Catalog.core.filterNot { file(it).exists() }.map(::resolve)
                     val total = (core.sumOf { it.size } + pack.file.size).toFloat()
                     var done = 0L
                     coreLock.withLock {
@@ -117,6 +123,7 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
         val pack = Catalog.pack(packId) ?: return@withContext
         NativeEngine.nativeTrim()
         file(pack.file).delete()
+        synchronized(versions) { versions.remove(pack.file.installedName) }
         File(downloadDir, pack.file.downloadName + ".part").delete()
         synchronized(manifestLock) {
             _installed.update { list -> list.filterNot { it.id == packId } }
@@ -196,6 +203,89 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
         val err = NativeEngine.nativeInstall(dl.absolutePath, file(f).absolutePath, f.sha1, f.size)
         dl.delete()
         if (err.isNotEmpty()) throw IOException(err)
+        recordVersion(f)
+    }
+
+    // ---- updates -----------------------------------------------------------------------------------------------
+
+    /** The newest known version of [f]. */
+    private fun resolve(f: Catalog.RemoteFile): Catalog.RemoteFile = latest[f.path] ?: f
+
+    /** Every catalog file that is on the device: shared files and installed recognizers. */
+    fun installedFiles(): List<Catalog.RemoteFile> =
+        Catalog.core.filter { file(it).exists() } +
+            _installed.value.mapNotNull { p -> Catalog.pack(p.id)?.file }
+
+    /** The git blob id of the version of [f] on the device. */
+    fun installedVersion(f: Catalog.RemoteFile): String = synchronized(versions) { versions[f.installedName] } ?: f.sha1
+
+    /** Remembers what an update check found, so that later downloads fetch the newest files. */
+    fun rememberLatest(files: List<Catalog.RemoteFile>) {
+        synchronized(latest) {
+            files.forEach { latest[it.path] = it }
+            val o = JSONObject()
+            latest.values.forEach { o.put(it.path, JSONObject().put("sha", it.sha1).put("size", it.size).put("commit", it.commit)) }
+            writeAtomically(latestFile, o.toString())
+        }
+    }
+
+    /**
+     * Replaces an installed file with [f] (a newer version): downloads and verifies it next to the old one, makes
+     * sure this app can load it, and only then swaps it in. On any failure the old file stays.
+     */
+    suspend fun update(f: Catalog.RemoteFile) = withContext(Dispatchers.IO) {
+        fetch(f) {}
+        val dl = File(downloadDir, f.downloadName)
+        val fresh = File(modelDir, f.installedName + ".new")
+        val err = NativeEngine.nativeInstall(dl.absolutePath, fresh.absolutePath, f.sha1, f.size)
+        dl.delete()
+        if (err.isNotEmpty()) throw IOException(err)
+        val pack = Catalog.packAt(f.path)
+        val langs = try {
+            pack?.let { JSONArray(NativeEngine.nativeModelLangs(fresh.absolutePath, file(Catalog.vad).absolutePath)) }
+        } catch (e: RuntimeException) {
+            fresh.delete()
+            throw IOException("incompatible model: ${e.message}")
+        } finally {
+            NativeEngine.nativeTrim()
+        }
+        if (!fresh.renameTo(file(f))) throw IOException("rename failed")
+        recordVersion(f)
+        if (pack != null && langs != null) {
+            val updated = InstalledPack(pack.id, file(f).absolutePath, List(langs.length()) { langs.getString(it) })
+            synchronized(manifestLock) {
+                _installed.update { list -> list.map { if (it.id == pack.id) updated else it } }
+                writeManifest(_installed.value)
+            }
+            setState(pack.id, PackState.Installed(updated))
+        }
+    }
+
+    private fun recordVersion(f: Catalog.RemoteFile) {
+        synchronized(versions) {
+            versions[f.installedName] = f.sha1
+            writeAtomically(versionsFile, JSONObject(versions as Map<*, *>).toString())
+        }
+    }
+
+    private fun readJsonMap(f: File): Map<String, String> = runCatching {
+        val o = JSONObject(f.readText())
+        o.keys().asSequence().associateWith { o.getString(it) }
+    }.getOrDefault(emptyMap())
+
+    private fun readLatest(): Map<String, Catalog.RemoteFile> = runCatching {
+        val o = JSONObject(latestFile.readText())
+        o.keys().asSequence().mapNotNull { path ->
+            val known = (Catalog.packs.map { it.file } + Catalog.core).firstOrNull { it.path == path } ?: return@mapNotNull null
+            val v = o.getJSONObject(path)
+            path to known.copy(sha1 = v.getString("sha"), size = v.getLong("size"), commit = v.getString("commit"))
+        }.toMap()
+    }.getOrDefault(emptyMap())
+
+    private fun writeAtomically(target: File, text: String) {
+        val tmp = File(target.parentFile, target.name + ".tmp")
+        tmp.writeText(text)
+        tmp.renameTo(target)
     }
 
     // ---- manifest ----------------------------------------------------------------------------------------------
@@ -219,6 +309,10 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
 
     // ---- engine configuration ----------------------------------------------------------------------------------
 
+    /** [requested] (a BCP 47 tag from EXTRA_LANGUAGE) when no installed pack recognizes it; null if it is fine. */
+    fun missingLanguage(requested: String?): String? =
+        requested?.takeIf { it.isNotBlank() && matchLanguage(it, installedLanguages()) == null }
+
     /** Every installed language code, in pack order, without duplicates (English is in several packs). */
     fun installedLanguages(): List<String> = _installed.value.flatMap { it.languages }.distinct()
 
@@ -228,6 +322,8 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
         if (packs.isEmpty() || !file(Catalog.vad).exists()) return null
         val installedLangs = installedLanguages()
         val requested = requestedLanguage?.let { matchLanguage(it, installedLangs) }
+        // an app asked for a language that is not here: never fall back to another one silently
+        if (requestedLanguage != null && requested == null) return null
         val candidates = when {
             requested != null -> listOf(requested)
             settings.autoDetect -> settings.autoLanguages.filter { it in installedLangs }
@@ -242,8 +338,9 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
             put("candidates", JSONArray(candidates))
             put("start_lang", requested ?: startLanguage(settings, candidates.ifEmpty { installedLangs }))
             put("threads", Runtime.getRuntime().availableProcessors().coerceIn(1, 4))
-            put("beam", if (settings.highAccuracy) 4 else 1)
-            put("low_cpu", settings.batterySaver)
+            // always the best result: full beam search, no shortcuts
+            put("beam", 4)
+            put("low_cpu", false)
         }.toString()
     }
 

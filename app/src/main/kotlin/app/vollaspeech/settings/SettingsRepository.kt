@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -21,10 +22,10 @@ data class Settings(
     val fixedLanguage: String = "",
     /** The language last recognized: where the next session starts. */
     val lastLanguage: String = "",
-    /** Full-context beam search (best accuracy) instead of greedy decoding (least CPU). */
-    val highAccuracy: Boolean = true,
-    /** Fewer re-decodes for low-end devices. */
-    val batterySaver: Boolean = false,
+    /** Days between automatic update checks; 0: never. */
+    val updateIntervalDays: Int = 30,
+    /** Automatic updates may download over mobile data, not only Wi-Fi. */
+    val updateOnMobile: Boolean = false,
     val haptics: Boolean = true,
 )
 
@@ -38,8 +39,8 @@ class SettingsRepository(context: Context) {
         val autoLanguages = stringSetPreferencesKey("auto_languages")
         val fixedLanguage = stringPreferencesKey("fixed_language")
         val lastLanguage = stringPreferencesKey("last_language")
-        val highAccuracy = booleanPreferencesKey("high_accuracy")
-        val batterySaver = booleanPreferencesKey("battery_saver")
+        val updateIntervalDays = intPreferencesKey("update_interval_days")
+        val updateOnMobile = booleanPreferencesKey("update_on_mobile")
         val haptics = booleanPreferencesKey("haptics")
     }
 
@@ -49,8 +50,8 @@ class SettingsRepository(context: Context) {
             autoLanguages = p[Keys.autoLanguages] ?: emptySet(),
             fixedLanguage = p[Keys.fixedLanguage] ?: "",
             lastLanguage = p[Keys.lastLanguage] ?: "",
-            highAccuracy = p[Keys.highAccuracy] ?: true,
-            batterySaver = p[Keys.batterySaver] ?: false,
+            updateIntervalDays = p[Keys.updateIntervalDays] ?: 30,
+            updateOnMobile = p[Keys.updateOnMobile] ?: false,
             haptics = p[Keys.haptics] ?: true,
         )
     }.distinctUntilChanged()
@@ -69,8 +70,8 @@ class SettingsRepository(context: Context) {
         it.remove(Keys.autoLanguages)
     }
 
-    suspend fun setHighAccuracy(v: Boolean) = store.edit { it[Keys.highAccuracy] = v }
-    suspend fun setBatterySaver(v: Boolean) = store.edit { it[Keys.batterySaver] = v }
+    suspend fun setUpdateInterval(days: Int) = store.edit { it[Keys.updateIntervalDays] = days }
+    suspend fun setUpdateOnMobile(v: Boolean) = store.edit { it[Keys.updateOnMobile] = v }
     suspend fun setHaptics(v: Boolean) = store.edit { it[Keys.haptics] = v }
 
     suspend fun rememberLanguage(code: String) {

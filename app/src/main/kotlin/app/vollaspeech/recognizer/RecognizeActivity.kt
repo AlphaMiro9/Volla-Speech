@@ -57,6 +57,11 @@ import app.vollaspeech.engine.Recognizer
 import app.vollaspeech.ui.main.MainActivity
 import app.vollaspeech.ui.theme.VollaTheme
 import app.vollaspeech.ui.voice.VoicePanel
+import app.vollaspeech.ui.voice.LanguageChoice
+import app.vollaspeech.ui.voice.rememberLanguageChoice
+import app.vollaspeech.models.ModelRepository
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.togetherWith
 import app.vollaspeech.vollaApp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -69,6 +74,12 @@ class RecognizeActivity : ComponentActivity() {
 
     private lateinit var recognizer: Recognizer
     private var sheetVisible by mutableStateOf(false)
+    /** The language the calling app asked for (EXTRA_LANGUAGE), until the user picks another. */
+    private var request by mutableStateOf<String?>(null)
+    /** The user picked "detect automatically" here, over the app's request. */
+    private var forceAuto = false
+    /** The requested language has no pack on the device: shown instead of listening. */
+    private var missing by mutableStateOf<String?>(null)
 
     /** Opened from the assist gesture or the Quick Settings tile: nobody waits for a result, so copy it. */
     private val toClipboard: Boolean get() = intent.getBooleanExtra(EXTRA_TO_CLIPBOARD, false)
@@ -81,6 +92,7 @@ class RecognizeActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         recognizer = Recognizer(this)
+        request = intent.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE)?.takeIf { it.isNotBlank() }
         val prompt = intent.getStringExtra(RecognizerIntent.EXTRA_PROMPT)
 
         setContent {
@@ -111,9 +123,27 @@ class RecognizeActivity : ComponentActivity() {
                             color = MaterialTheme.colorScheme.surfaceContainerLow,
                             tonalElevation = 6.dp,
                         ) {
+                            AnimatedContent(
+                                targetState = missing,
+                                transitionSpec = { fadeIn().togetherWith(fadeOut()) },
+                                label = "missing",
+                            ) { m ->
+                            if (m != null) {
+                                MissingLanguage(
+                                    tag = m,
+                                    onReady = ::listen,
+                                    onPick = ::pick,
+                                    onCancel = ::cancel,
+                                    modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(24.dp),
+                                )
+                            } else {
+                            val saved = rememberLanguageChoice(onChanged = { pick(null, persisted = true) })
                             VoicePanel(
                                 state = state,
                                 prompt = prompt,
+                                languageChoice = saved?.let { c ->
+                                    request?.let { r -> LanguageChoice(c.options, ModelRepository.matchLanguage(r, c.options), c.onSelect) } ?: c
+                                },
                                 onOrbClick = { window.decorView.performHapticFeedback(if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.KEYBOARD_TAP); done() },
                                 modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(vertical = 20.dp),
                                 leading = {
@@ -127,6 +157,8 @@ class RecognizeActivity : ComponentActivity() {
                                     SheetButton(R.drawable.ic_check, R.string.done, ::done, filled = true)
                                 },
                             )
+                            }
+                            }
                         }
                     }
                 }
@@ -134,7 +166,7 @@ class RecognizeActivity : ComponentActivity() {
         }
 
         when {
-            vollaApp.models.installed.value.isEmpty() -> {
+            vollaApp.models.installed.value.isEmpty() && request == null -> {
                 startActivity(Intent(this, MainActivity::class.java))
                 finishWith(null)
             }
@@ -146,10 +178,24 @@ class RecognizeActivity : ComponentActivity() {
     private fun listen() {
         val app = vollaApp
         lifecycleScope.launch {
-            val config = app.models.engineConfig(app.settings.current(), intent.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE))
-                ?: return@launch finishWith(null)
+            val m = app.models.missingLanguage(request)
+            missing = m
+            if (m != null) return@launch
+            val s = app.settings.current().let { if (forceAuto) it.copy(autoDetect = true, autoLanguages = emptySet()) else it }
+            val config = app.models.engineConfig(s, request) ?: return@launch finishWith(null)
             recognizer.start(config, Recognizer.Endpointing.Utterance) { lifecycleScope.launch { done() } }
         }
+    }
+
+    /**
+     * Another language for this dictation: [code], or null for automatic detection. [persisted]: picked in the
+     * language menu, which already saved it for everywhere.
+     */
+    private fun pick(code: String?, persisted: Boolean = false) {
+        request = code
+        forceAuto = code == null && !persisted
+        recognizer.cancel()
+        listen()
     }
 
     private fun done() {

@@ -1,0 +1,229 @@
+package app.vollaspeech.models
+
+import android.app.job.JobInfo
+import android.app.job.JobParameters
+import android.app.job.JobScheduler
+import android.app.job.JobService
+import android.content.ComponentName
+import android.content.Context
+import android.net.ConnectivityManager
+import app.vollaspeech.settings.Settings
+import app.vollaspeech.settings.SettingsRepository
+import app.vollaspeech.vollaApp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.concurrent.TimeUnit
+
+/**
+ * Keeps the language packs current: asks GitHub for the newest tinyasr files, and installs every newer version of
+ * a file that is on the device by itself (each one verified, and swapped in only if this app can load it).
+ * Runs on a schedule (by default monthly) and on request.
+ */
+class Updater(
+    private val context: Context,
+    private val models: ModelRepository,
+    private val settings: SettingsRepository,
+) {
+    sealed interface Status {
+        data object Idle : Status
+        data object Checking : Status
+        data class Updating(val done: Int, val total: Int) : Status
+        data class UpToDate(val updated: Int) : Status
+        /** Updates were found but wait for Wi-Fi. */
+        data class Waiting(val count: Int) : Status
+        data class Failed(val reason: String) : Status
+    }
+
+    /** A newer app release. */
+    data class AppRelease(val version: String, val url: String)
+
+    private val prefs = context.getSharedPreferences("updates", Context.MODE_PRIVATE)
+    private val lock = Mutex()
+
+    private val _status = MutableStateFlow<Status>(Status.Idle)
+    val status: StateFlow<Status> = _status.asStateFlow()
+
+    private val _lastCheck = MutableStateFlow(prefs.getLong(LAST_CHECK, 0L))
+    val lastCheck: StateFlow<Long> = _lastCheck.asStateFlow()
+
+    private val _appRelease = MutableStateFlow(readRelease())
+    val appRelease: StateFlow<AppRelease?> = _appRelease.asStateFlow()
+
+    /** Checks now; [manual]: the user asked, so updates download on any network. */
+    suspend fun check(manual: Boolean) {
+        if (!lock.tryLock()) return
+        try {
+            _status.value = Status.Checking
+            withContext(Dispatchers.IO) {
+                runCatching { checkApp() }
+                _status.value = checkModels(manual, settings.current())
+            }
+            val now = System.currentTimeMillis()
+            prefs.edit().putLong(LAST_CHECK, now).apply()
+            _lastCheck.value = now
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            _status.value = Status.Idle
+            throw e
+        } catch (e: Exception) {
+            // offline, GitHub rate limit, an unexpected answer: try again next time
+            _status.value = Status.Failed(e.message ?: e.javaClass.simpleName)
+        } finally {
+            lock.unlock()
+        }
+    }
+
+    /** Checks if the interval has passed since the last check (e.g. when the app opens and the job was late). */
+    suspend fun checkIfDue() {
+        val days = settings.current().updateIntervalDays
+        if (days <= 0) return
+        if (System.currentTimeMillis() - _lastCheck.value < TimeUnit.DAYS.toMillis(days.toLong())) return
+        check(manual = false)
+    }
+
+    private suspend fun checkModels(manual: Boolean, s: Settings): Status {
+        val commit = get("https://api.github.com/repos/${Catalog.REPO}/commits/HEAD", "application/vnd.github.sha").trim()
+        if (commit.length != 40) throw IOException("unexpected answer from GitHub")
+        val tree = JSONObject(get("https://api.github.com/repos/${Catalog.REPO}/git/trees/$commit?recursive=1"))
+            .getJSONArray("tree")
+        val remote = HashMap<String, Pair<String, Long>>()
+        for (i in 0 until tree.length()) {
+            val e = tree.getJSONObject(i)
+            if (e.optString("type") == "blob") remote[e.getString("path")] = e.getString("sha") to e.optLong("size")
+        }
+        val known = Catalog.packs.map { it.file } + Catalog.core
+        val newest = known.mapNotNull { f ->
+            val (sha, size) = remote[f.path] ?: return@mapNotNull null
+            if (sha == f.sha1) null else f.copy(sha1 = sha, size = size, commit = commit)
+        }
+        models.rememberLatest(newest)
+
+        val rejected = prefs.getStringSet(REJECTED, emptySet()).orEmpty()
+        val pending = models.installedFiles().mapNotNull { f ->
+            val (sha, size) = remote[f.path] ?: return@mapNotNull null
+            if (sha == models.installedVersion(f) || sha in rejected) null else f.copy(sha1 = sha, size = size, commit = commit)
+        }
+        if (pending.isEmpty()) return Status.UpToDate(0)
+        if (!manual && !s.updateOnMobile && metered()) return Status.Waiting(pending.size)
+
+        var done = 0
+        for (f in pending) {
+            _status.value = Status.Updating(done, pending.size)
+            try {
+                models.update(f)
+                done++
+            } catch (e: IOException) {
+                // a file this app cannot load is not tried again; anything else is, next time
+                if (e.message?.startsWith("incompatible") == true) {
+                    prefs.edit().putStringSet(REJECTED, rejected + f.sha1).apply()
+                } else {
+                    throw e
+                }
+            }
+        }
+        return Status.UpToDate(done)
+    }
+
+    private fun checkApp() {
+        val o = JSONObject(get("https://api.github.com/repos/$APP_REPO/releases/latest"))
+        val version = o.getString("tag_name").removePrefix("v")
+        val assets: JSONArray = o.optJSONArray("assets") ?: JSONArray()
+        val apk = (0 until assets.length()).map { assets.getJSONObject(it) }
+            .firstOrNull { it.getString("name").endsWith(".apk") }
+        val url = apk?.getString("browser_download_url") ?: o.getString("html_url")
+        val current = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
+        val release = AppRelease(version, url).takeIf { newer(version, current) }
+        prefs.edit().putString(APP_VERSION, release?.version).putString(APP_URL, release?.url).apply()
+        _appRelease.value = release
+    }
+
+    private fun readRelease(): AppRelease? {
+        val v = prefs.getString(APP_VERSION, null) ?: return null
+        val url = prefs.getString(APP_URL, null) ?: return null
+        val current = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
+        return AppRelease(v, url).takeIf { newer(v, current) }
+    }
+
+    private fun metered(): Boolean =
+        context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered ?: true
+
+    private fun get(url: String, accept: String = "application/vnd.github+json"): String {
+        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 15_000
+            readTimeout = 30_000
+            setRequestProperty("Accept", accept)
+            setRequestProperty("User-Agent", "VollaSpeech")
+        }
+        try {
+            if (conn.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${conn.responseCode}")
+            return conn.inputStream.bufferedReader().use { it.readText() }
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    companion object {
+        private const val JOB_ID = 1001
+        private const val APP_REPO = "AlphaMiro9/Volla-Speech"
+        private const val LAST_CHECK = "last_check"
+        private const val REJECTED = "rejected"
+        private const val APP_VERSION = "app_version"
+        private const val APP_URL = "app_url"
+
+        /** "0.10.0" is newer than "0.9.2". */
+        internal fun newer(candidate: String, current: String): Boolean {
+            val a = candidate.split('.', '-').map { it.toIntOrNull() ?: 0 }
+            val b = current.split('.', '-').map { it.toIntOrNull() ?: 0 }
+            for (i in 0 until maxOf(a.size, b.size)) {
+                val d = a.getOrElse(i) { 0 } - b.getOrElse(i) { 0 }
+                if (d != 0) return d > 0
+            }
+            return false
+        }
+
+        /** (Re)plans the periodic check from the settings; interval 0 cancels it. */
+        fun schedule(context: Context, s: Settings) {
+            val jobs = context.getSystemService(JobScheduler::class.java) ?: return
+            if (s.updateIntervalDays <= 0) {
+                jobs.cancel(JOB_ID)
+                return
+            }
+            val period = TimeUnit.DAYS.toMillis(s.updateIntervalDays.toLong())
+            val network = if (s.updateOnMobile) JobInfo.NETWORK_TYPE_ANY else JobInfo.NETWORK_TYPE_UNMETERED
+            // rescheduling restarts the period: only when something changed
+            val existing = jobs.getPendingJob(JOB_ID)
+            @Suppress("DEPRECATION")
+            if (existing != null && existing.intervalMillis == period && existing.networkType == network) return
+            jobs.schedule(
+                JobInfo.Builder(JOB_ID, ComponentName(context, UpdateJobService::class.java))
+                    .setPeriodic(period)
+                    .setRequiredNetworkType(network)
+                    .setRequiresBatteryNotLow(true)
+                    .build(),
+            )
+        }
+    }
+}
+
+/** The scheduled update check. */
+class UpdateJobService : JobService() {
+    override fun onStartJob(params: JobParameters): Boolean {
+        val app = vollaApp
+        app.appScope.launch {
+            app.updater.check(manual = false)
+            jobFinished(params, false)
+        }
+        return true
+    }
+
+    override fun onStopJob(params: JobParameters): Boolean = true
+}

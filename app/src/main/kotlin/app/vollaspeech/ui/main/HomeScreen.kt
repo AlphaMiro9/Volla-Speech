@@ -41,7 +41,6 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.toShape
@@ -63,6 +62,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
 import app.vollaspeech.ui.voice.VoicePanel
 import app.vollaspeech.ui.voice.languageName
+import app.vollaspeech.ui.voice.rememberLanguageChoice
+import androidx.compose.material3.IconButton
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -73,8 +74,12 @@ fun HomeScreen(
     onOpenVoiceSettings: () -> Unit,
     onAddTile: (() -> Unit)?,
     onOpenAppSettings: () -> Unit,
+    onChooseKeyboard: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenUrl: (String) -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val release by vm.appRelease.collectAsStateWithLifecycle()
     val voice by vm.recognizer.state.collectAsStateWithLifecycle()
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val activity = LocalActivity.current
@@ -92,6 +97,7 @@ fun HomeScreen(
         cancelDownload = vm::cancelDownload,
         openLanguages = onOpenLanguages,
         openKeyboardSettings = onOpenKeyboardSettings,
+        chooseKeyboard = onChooseKeyboard,
         skipKeyboard = { vm.dismiss(HomeState.SKIPPED_KEYBOARD) },
     )
 
@@ -101,6 +107,11 @@ fun HomeScreen(
             LargeFlexibleTopAppBar(
                 title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold) },
                 subtitle = { Text(stringResource(R.string.tagline)) },
+                actions = {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings))
+                    }
+                },
                 scrollBehavior = scroll,
             )
         },
@@ -117,6 +128,22 @@ fun HomeScreen(
             if (!state.loaded) return@LazyColumn
             val step = state.guidedStep
 
+            release?.let { r ->
+                item(key = "appUpdate") {
+                    Section {
+                        ListItem(
+                            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                            leadingContent = { Icon(painterResource(R.drawable.ic_download), null) },
+                            supportingContent = {
+                                Row(Modifier.padding(top = 8.dp)) {
+                                    FilledTonalButton(onClick = { onOpenUrl(r.url) }) { Text(stringResource(R.string.download)) }
+                                }
+                            },
+                        ) { Text(stringResource(R.string.app_update_available, r.version)) }
+                    }
+                }
+            }
+
             if (step != null) {
                 // first run: one step at a time
                 item(key = "guide") {
@@ -130,6 +157,7 @@ fun HomeScreen(
                             state = voice,
                             onOrbClick = vm::toggleTest,
                             prompt = stringResource(R.string.try_it),
+                            languageChoice = rememberLanguageChoice(onChanged = { vm.restartTest() }),
                             modifier = Modifier.padding(vertical = 16.dp),
                         )
                     }
@@ -140,7 +168,7 @@ fun HomeScreen(
                         extras = state.extras,
                         onAction = { extra ->
                             when (extra) {
-                                Extra.Keyboard -> onOpenKeyboardSettings()
+                                Extra.Keyboard -> if (state.setup.keyboardEnabled) onChooseKeyboard() else onOpenKeyboardSettings()
                                 Extra.Recognizer -> onOpenVoiceSettings()
                                 Extra.Tile -> onAddTile?.invoke()
                             }
@@ -156,20 +184,6 @@ fun HomeScreen(
                     Section {
                         LanguagesEntry(state, onOpenLanguages)
                     }
-                }
-            }
-
-            // performance
-            if (step == null) item(key = "perf") {
-                Section(title = stringResource(R.string.section_performance)) {
-                    SwitchRow(
-                        stringResource(R.string.high_accuracy), stringResource(R.string.high_accuracy_body),
-                        state.settings.highAccuracy, vm::setHighAccuracy,
-                    )
-                    SwitchRow(
-                        stringResource(R.string.battery_saver), stringResource(R.string.battery_saver_body),
-                        state.settings.batterySaver, vm::setBatterySaver,
-                    )
                 }
             }
 
@@ -232,17 +246,5 @@ private fun LanguagesEntry(state: HomeState, onClick: () -> Unit) {
         trailingContent = { Icon(painterResource(R.drawable.ic_chevron_right), null) },
     ) {
         Text(stringResource(R.string.languages), style = MaterialTheme.typography.titleMedium)
-    }
-}
-
-@Composable
-private fun SwitchRow(title: String, body: String, checked: Boolean, onChange: (Boolean) -> Unit, icon: Int? = null) {
-    ListItem(
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        leadingContent = icon?.let { { Icon(painterResource(it), null) } },
-        supportingContent = { Text(body) },
-        trailingContent = { Switch(checked = checked, onCheckedChange = onChange) },
-    ) {
-        Text(title)
     }
 }

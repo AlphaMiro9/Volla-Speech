@@ -64,6 +64,8 @@ class SetupActions(
     val cancelDownload: (packId: String) -> Unit,
     val openLanguages: () -> Unit,
     val openKeyboardSettings: () -> Unit,
+    /** Shows the system keyboard picker, to make Volla Speech the keyboard in use. */
+    val chooseKeyboard: () -> Unit,
     val skipKeyboard: () -> Unit,
 )
 
@@ -117,10 +119,15 @@ fun GuidedSetup(state: HomeState, step: SetupStep, micBlocked: Boolean, actions:
                         icon = R.drawable.ic_keyboard,
                         shapeIndex = 2,
                         title = stringResource(R.string.onb_kb_title),
-                        body = stringResource(R.string.onb_kb_body),
+                        // two parts: switch it on in the system list, then pick it as the keyboard in use
+                        body = stringResource(if (state.setup.keyboardEnabled) R.string.onb_kb_choose_body else R.string.onb_kb_body),
                     ) {
-                        PrimaryButton(stringResource(R.string.onb_kb_button), actions.openKeyboardSettings)
-                        TextButton(onClick = actions.skipKeyboard) { Text(stringResource(R.string.skip)) }
+                        if (state.setup.keyboardEnabled) {
+                            PrimaryButton(stringResource(R.string.onb_kb_choose), actions.chooseKeyboard)
+                        } else {
+                            PrimaryButton(stringResource(R.string.onb_kb_button), actions.openKeyboardSettings)
+                        }
+                        TextButton(onClick = actions.skipKeyboard) { Text(stringResource(R.string.later)) }
                     }
                 }
             }
@@ -255,7 +262,7 @@ fun ExtrasCard(
                         enter = fadeIn() + expandVertically() + scaleIn(initialScale = 0.95f),
                         exit = fadeOut() + shrinkVertically(),
                     ) {
-                        ExtraRow(extra, onAction = { onAction(extra) }, onDismiss = { onDismiss(extra) })
+                        ExtraRow(extra, done = false, onAction = { onAction(extra) }, onDismiss = { onDismiss(extra) })
                     }
                 }
             }
@@ -263,24 +270,29 @@ fun ExtrasCard(
     }
 }
 
+/** One optional feature: what it does and the button that sets it up; [done] shows a check instead. */
 @Composable
-private fun ExtraRow(extra: Extra, onAction: () -> Unit, onDismiss: () -> Unit) {
+fun ExtraRow(extra: Extra, done: Boolean, onAction: () -> Unit, onDismiss: (() -> Unit)?, container: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.surfaceContainerLow) {
     val (icon, title, body, action) = when (extra) {
-        Extra.Keyboard -> listOf(R.drawable.ic_keyboard, R.string.setup_keyboard, R.string.setup_keyboard_body, R.string.enable)
+        Extra.Keyboard -> listOf(R.drawable.ic_keyboard, R.string.setup_keyboard, R.string.setup_keyboard_body, R.string.set_up)
         Extra.Recognizer -> listOf(R.drawable.ic_auto, R.string.setup_recognizer, R.string.setup_recognizer_body, R.string.choose)
         Extra.Tile -> listOf(R.drawable.ic_mic, R.string.setup_tile, R.string.setup_tile_body, R.string.add)
     }
     ListItem(
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = ListItemDefaults.colors(containerColor = container),
         leadingContent = { Icon(painterResource(icon), null) },
-        trailingContent = {
-            IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dismiss)) }
+        trailingContent = when {
+            done -> { { Icon(painterResource(R.drawable.ic_check), stringResource(R.string.done), tint = MaterialTheme.colorScheme.primary) } }
+            onDismiss != null -> { { IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dismiss)) } } }
+            else -> null
         },
         supportingContent = {
             Column {
                 Text(stringResource(body))
-                Row(horizontalArrangement = Arrangement.Start, modifier = Modifier.padding(top = 8.dp)) {
-                    FilledTonalButton(onClick = onAction) { Text(stringResource(action)) }
+                if (!done) {
+                    Row(horizontalArrangement = Arrangement.Start, modifier = Modifier.padding(top = 8.dp)) {
+                        FilledTonalButton(onClick = onAction) { Text(stringResource(action)) }
+                    }
                 }
             }
         },

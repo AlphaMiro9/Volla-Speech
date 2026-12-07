@@ -7,6 +7,7 @@ import android.speech.RecognitionService
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import app.vollaspeech.engine.Recognizer
+import app.vollaspeech.models.Catalog
 import app.vollaspeech.vollaApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -43,7 +44,9 @@ class VollaRecognitionService : RecognitionService() {
         val partial = intent.getBooleanExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
         scope.launch {
             val app = vollaApp
-            val config = app.models.engineConfig(app.settings.current(), intent.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE))
+            val requested = intent.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE)
+            // a language that is not downloaded is reported as such, never swapped for another one
+            val config = if (app.models.missingLanguage(requested) != null) null else app.models.engineConfig(app.settings.current(), requested)
             if (config == null) {
                 listener.error(if (Build.VERSION.SDK_INT >= 31) SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE else SpeechRecognizer.ERROR_CLIENT)
                 return@launch
@@ -72,6 +75,13 @@ class VollaRecognitionService : RecognitionService() {
                 }
             }
         }
+    }
+
+    /** Android 13+: an app asks to download the model for its language (e.g. after ERROR_LANGUAGE_UNAVAILABLE). */
+    override fun onTriggerModelDownload(recognizerIntent: Intent) {
+        val tag = recognizerIntent.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE) ?: return
+        val base = tag.replace('_', '-').substringBefore('-').lowercase()
+        Catalog.suggestedFor(base)?.let { vollaApp.models.download(it.id) }
     }
 
     override fun onStopListening(listener: Callback) {

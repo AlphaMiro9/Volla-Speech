@@ -8,6 +8,7 @@ import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputMethodManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,7 +21,6 @@ import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.SavedStateRegistry
@@ -29,17 +29,19 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import app.vollaspeech.engine.Recognizer
 import app.vollaspeech.engine.Transcript
-import app.vollaspeech.models.ModelRepository
 import app.vollaspeech.ui.main.MainActivity
 import app.vollaspeech.ui.theme.VollaTheme
-import app.vollaspeech.ui.voice.LanguageChoice
+import app.vollaspeech.ui.voice.rememberLanguageChoice
 import app.vollaspeech.vollaApp
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 
 /**
  * The voice keyboard. A keyboard's microphone key switches to it; it starts listening at once, writes the words into
  * the text field live (as composing text) and commits them when you stop. The keyboard key switches straight back.
+ *
+ * Editing keys (delete, cursor, enter) commit what was said so far, act, and keep listening.
  */
 class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
 
@@ -56,12 +58,21 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var prefix = ""
     private var needsSetup by mutableStateOf(false)
 
+    /** Every action on the text field, in order: finishing a session takes a moment and must not be overtaken. */
+    private val edits = Channel<suspend () -> Unit>(Channel.UNLIMITED)
+    /** An edit gesture interrupted dictation: listen again when it ends. */
+    private var resumeAfterEdit = false
+    /** Swipe-to-select on the delete key: the cursor and the text before it when the swipe began. */
+    private var selectAnchor = -1
+    private var selectBefore = ""
+
     override fun onCreate() {
         super.onCreate()
         savedState.performAttach()
         savedState.performRestore(null)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
         recognizer = Recognizer(this)
+        lifecycleScope.launch { for (e in edits) e() }
         vollaApp.prewarm()
     }
 
@@ -77,26 +88,22 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             setViewTreeSavedStateRegistryOwner(this@VoiceImeService)
             setContent {
                 VollaTheme {
-                    val app = vollaApp
-                    val settings by app.settings.settings.collectAsStateWithLifecycle(initialValue = null)
-                    val installed by app.models.installed.collectAsStateWithLifecycle()
-                    val langs = installed.flatMap { it.languages }.distinct()
-                    val choice = settings?.let { s ->
-                        LanguageChoice(
-                            options = langs,
-                            selected = if (s.autoDetect) null else ModelRepository.matchLanguage(s.fixedLanguage, langs),
-                            onSelect = ::chooseLanguage,
-                        )
-                    }
                     VoiceKeyboard(
                         recognizer = recognizer,
                         needsSetup = needsSetup,
-                        onOrb = { haptic(this); toggle() },
-                        onKeyboard = { haptic(this); switchBack() },
-                        onBackspace = { haptic(this); backspace() },
-                        onEnter = { haptic(this); enter() },
-                        languageChoice = choice,
-                        onSetup = ::openSetup,
+                        languageChoice = rememberLanguageChoice(onChanged = ::restartIfListening),
+                        actions = KeyboardActions(
+                            orb = { haptic(this); edit { if (recognizer.isActive) finishAndCommit() else startListening() } },
+                            keyboard = { haptic(this); edit { finishAndCommit(); switchBack() } },
+                            editStart = ::editStart,
+                            editEnd = ::editEnd,
+                            deleteOne = { edit(::deleteOne) },
+                            select = { steps -> edit { select(steps) } },
+                            selectEnd = { delete -> edit { selectEnd(delete) } },
+                            moveCursor = { right -> edit { sendDownUpKeyEvents(if (right) KeyEvent.KEYCODE_DPAD_RIGHT else KeyEvent.KEYCODE_DPAD_LEFT) } },
+                            enter = { haptic(this); editStart(); edit(::enter); editEnd() },
+                            setup = ::openSetup,
+                        ),
                     )
                 }
             }
@@ -108,7 +115,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
-        if (!restarting) startListening()
+        if (!restarting) edit { startListening() }
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
@@ -119,37 +126,45 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             currentInputConnection?.finishComposingText()
         }
         recognizer.reset()
-        lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
+        resumeAfterEdit = false
+        // also called from super.onDestroy(): the lifecycle may already be past this point
+        if (lifecycleRegistry.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
+        }
         super.onFinishInputView(finishingInput)
     }
 
     override fun onDestroy() {
         recognizer.cancel()
+        edits.close()
+        // super finishes the input view first (see onFinishInputView), only then is the lifecycle over
+        super.onDestroy()
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
         store.clear()
-        super.onDestroy()
     }
 
     // ---- dictation ---------------------------------------------------------------------------------------------
 
-    private fun startListening() {
+    private fun edit(action: suspend () -> Unit) {
+        edits.trySend(action)
+    }
+
+    private suspend fun startListening() {
         if (recognizer.isActive) return
         val app = vollaApp
-        lifecycleScope.launch {
-            val config = app.models.engineConfig(app.settings.current())
-            val granted = ContextCompat.checkSelfPermission(this@VoiceImeService, Manifest.permission.RECORD_AUDIO) ==
-                PackageManager.PERMISSION_GRANTED
-            needsSetup = config == null || !granted
-            if (needsSetup || config == null) return@launch
-            prefix = separatorBeforeCursor()
-            if (!recognizer.start(config, Recognizer.Endpointing.Dictation) { lifecycleScope.launch { finishAndCommit() } }) {
-                needsSetup = true
-                return@launch
-            }
-            session = launch {
-                recognizer.state.collect { s ->
-                    if (s.phase == Recognizer.Phase.Listening) showComposing(s.transcript)
-                }
+        val config = app.models.engineConfig(app.settings.current())
+        val granted = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        needsSetup = config == null || !granted
+        if (needsSetup || config == null) return
+        prefix = separatorBeforeCursor()
+        if (!recognizer.start(config, Recognizer.Endpointing.Dictation) { edit { finishAndCommit() } }) {
+            needsSetup = true
+            return
+        }
+        session?.cancel()
+        session = lifecycleScope.launch {
+            recognizer.state.collect { s ->
+                if (s.phase == Recognizer.Phase.Listening) showComposing(s.transcript)
             }
         }
     }
@@ -173,30 +188,63 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         }
     }
 
-    private fun toggle() {
-        lifecycleScope.launch {
-            if (recognizer.isActive) finishAndCommit() else startListening()
-        }
-    }
-
-    private fun commitAndThen(action: () -> Unit) {
-        lifecycleScope.launch {
+    /** A new language was picked: a running session continues in it. */
+    private fun restartIfListening() = edit {
+        if (recognizer.isActive) {
             finishAndCommit()
-            action()
+            startListening()
         }
     }
 
-    private fun backspace() = commitAndThen {
-        val ic = currentInputConnection ?: return@commitAndThen
+    // ---- editing keys ------------------------------------------------------------------------------------------
+
+    private fun editStart() = edit {
+        if (recognizer.isActive) {
+            resumeAfterEdit = true
+            finishAndCommit()
+        }
+    }
+
+    private fun editEnd() = edit {
+        if (resumeAfterEdit) {
+            resumeAfterEdit = false
+            startListening()
+        }
+    }
+
+    private fun deleteOne() {
+        val ic = currentInputConnection ?: return
         val selected = ic.getSelectedText(0)
-        if (!selected.isNullOrEmpty()) ic.commitText("", 1)
-        else {
+        if (!selected.isNullOrEmpty()) {
+            ic.commitText("", 1)
+        } else {
             ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DEL))
             ic.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DEL))
         }
     }
 
-    private fun enter() = commitAndThen {
+    /** Swipe left on delete: selects [steps] words before the cursor. */
+    private fun select(steps: Int) {
+        val ic = currentInputConnection ?: return
+        if (selectAnchor < 0) {
+            val extracted = ic.getExtractedText(ExtractedTextRequest(), 0) ?: return
+            selectAnchor = extracted.startOffset + maxOf(extracted.selectionStart, extracted.selectionEnd)
+            selectBefore = ic.getTextBeforeCursor(SELECT_LOOKBACK, 0)?.toString().orEmpty()
+        }
+        val start = selectAnchor - wordsBack(selectBefore, steps)
+        ic.setSelection(start, selectAnchor)
+    }
+
+    private fun selectEnd(delete: Boolean) {
+        val ic = currentInputConnection
+        if (ic != null && selectAnchor >= 0) {
+            if (delete) ic.commitText("", 1) else ic.setSelection(selectAnchor, selectAnchor)
+        }
+        selectAnchor = -1
+        selectBefore = ""
+    }
+
+    private fun enter() {
         val info = currentInputEditorInfo
         val action = info?.imeOptions?.and(EditorInfo.IME_MASK_ACTION) ?: EditorInfo.IME_ACTION_NONE
         val noEnterAction = info != null && info.imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION != 0
@@ -207,19 +255,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         }
     }
 
-    /** Applies the picked language (null: detect automatically); a running session restarts with it. */
-    private fun chooseLanguage(code: String?) {
-        lifecycleScope.launch {
-            if (code == null) vollaApp.settings.useAutoDetect() else vollaApp.settings.selectLanguage(code)
-            if (recognizer.isActive) {
-                finishAndCommit()
-                startListening()
-            }
-        }
-    }
-
     /** Back to the keyboard the user came from. */
-    private fun switchBack() = commitAndThen {
+    private fun switchBack() {
         if (!switchToPreviousInputMethod()) {
             getSystemService(InputMethodManager::class.java)?.showInputMethodPicker()
         }
@@ -236,5 +273,19 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
 
     private fun haptic(v: View) {
         v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+    }
+
+    companion object {
+        private const val SELECT_LOOKBACK = 2_000
+
+        /** Characters from the end of [text] back to the start of the [n]th word before it (with its spaces). */
+        internal fun wordsBack(text: String, n: Int): Int {
+            var i = text.length
+            repeat(n) {
+                while (i > 0 && text[i - 1].isWhitespace()) i--
+                while (i > 0 && !text[i - 1].isWhitespace()) i--
+            }
+            return text.length - i
+        }
     }
 }

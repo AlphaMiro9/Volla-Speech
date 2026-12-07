@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -63,6 +62,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
 import app.vollaspeech.models.PackState
+import app.vollaspeech.models.Updater
+import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.OutlinedTextField
 import app.vollaspeech.ui.voice.languageName
 import java.util.Locale
 
@@ -70,7 +72,7 @@ import java.util.Locale
  * Every language in one list, the way language pickers on phones work: downloaded ones on top with "Select",
  * the rest with their download size and "Download". A check marks what recognition uses.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun LanguagesScreen(vm: MainViewModel, onBack: () -> Unit) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -78,12 +80,23 @@ fun LanguagesScreen(vm: MainViewModel, onBack: () -> Unit) {
     val scroll = TopAppBarDefaults.pinnedScrollBehavior()
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
 
-    val rows = remember(state.languages, locale) {
+    var query by rememberSaveable { mutableStateOf("") }
+    val updateStatus by vm.updateStatus.collectAsStateWithLifecycle()
+    val updating = updateStatus is Updater.Status.Checking || updateStatus is Updater.Status.Updating
+    val rows = remember(state.languages, locale, query) {
+        val q = query.trim()
         val named = state.languages.map { it to languageName(it.code, locale) }
+            // found by its name in the UI language, its own name ("Deutsch") or its code
+            .filter { (row, name) ->
+                q.isEmpty() || name.contains(q, ignoreCase = true) || row.code.startsWith(q, ignoreCase = true) ||
+                    languageName(row.code, Locale.forLanguageTag(row.code.substringBefore('_'))).contains(q, ignoreCase = true)
+            }
         val (installed, available) = named.partition { (row, _) -> row.installed }
         (installed.sortedBy { (r, n) -> vm.sortKey(r, n) } + available.sortedBy { (r, n) -> vm.sortKey(r, n) })
     }
-    val count = rows.size + 1 // + "detect automatically"
+    val showAuto = query.isBlank()
+    val count = rows.size + if (showAuto) 1 else 0
+    val offset = if (showAuto) 1 else 0
 
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
@@ -92,6 +105,16 @@ fun LanguagesScreen(vm: MainViewModel, onBack: () -> Unit) {
                 title = { Text(stringResource(R.string.languages)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back)) }
+                },
+                actions = {
+                    // updates for the downloaded language packs
+                    IconButton(onClick = { vm.checkUpdates() }, enabled = !updating) {
+                        if (updating) {
+                            CircularWavyProgressIndicator(modifier = Modifier.size(24.dp))
+                        } else {
+                            Icon(painterResource(R.drawable.ic_refresh), stringResource(R.string.update_models))
+                        }
+                    }
                 },
                 scrollBehavior = scroll,
             )
@@ -106,7 +129,23 @@ fun LanguagesScreen(vm: MainViewModel, onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(2.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
-            item(key = "auto") {
+            item(key = "search") {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    singleLine = true,
+                    placeholder = { Text(stringResource(R.string.search_languages)) },
+                    leadingIcon = { Icon(painterResource(R.drawable.ic_search), null) },
+                    trailingIcon = if (query.isNotEmpty()) {
+                        { IconButton(onClick = { query = "" }) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.clear)) } }
+                    } else {
+                        null
+                    },
+                    shape = MaterialTheme.shapes.extraLarge,
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+                )
+            }
+            if (showAuto) item(key = "auto") {
                 GroupRow(
                     title = stringResource(R.string.auto_detect),
                     subtitle = stringResource(R.string.auto_detect_all_body),
@@ -120,7 +159,7 @@ fun LanguagesScreen(vm: MainViewModel, onBack: () -> Unit) {
                     row = row,
                     name = name,
                     locale = locale,
-                    shape = groupShape(i + 1, count),
+                    shape = groupShape(i + offset, count),
                     onSelect = { vm.selectLanguage(row.code) },
                     onDownload = { vm.download(row.pack.id) },
                     onCancel = { vm.cancelDownload(row.pack.id) },

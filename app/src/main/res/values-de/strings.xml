@@ -8,9 +8,6 @@
     <string name="try_it">Probier es aus: Tippe auf die Form und sprich.</string>
     <string name="start_listening">Zuhören starten</string>
     <string name="stop_listening">Zuhören beenden</string>
-    <string name="hint_start">Tippen zum Starten · Halten zum Sprechen</string>
-    <string name="hint_stop">Nochmal tippen zum Beenden</string>
-    <string name="hint_release">Loslassen zum Beenden</string>
     <string name="status_no_permission">Mikrofon nicht erlaubt</string>
     <string name="status_error">Etwas ist schiefgelaufen</string>
 
@@ -18,45 +15,44 @@
     <string name="back_to_keyboard">Zurück zur Tastatur</string>
     <string name="backspace">Löschen</string>
     <string name="enter">Eingabe</string>
+    <string name="cursor_left">Cursor nach links</string>
+    <string name="cursor_right">Cursor nach rechts</string>
     <string name="copy">Kopieren</string>
+    <string name="copied">Kopiert</string>
     <string name="done">Fertig</string>
     <string name="ime_setup_needed">Richte Volla Speech fertig ein: Mikrofon erlauben und eine Sprache herunterladen.</string>
     <string name="open_app">Volla Speech öffnen</string>
 
-
     <string name="setup_keyboard">Sprach-Tastatur</string>
-    <string name="setup_keyboard_body">Aktiviere Volla Speech, damit die Mikrofon-Taste deiner Tastatur es öffnet.</string>
+    <string name="setup_keyboard_body">Nutze Volla Speech als Tastatur und diktiere in jedes Textfeld.</string>
     <string name="setup_recognizer">System-Spracheingabe</string>
+    <string name="setup_recognizer_body">Wähle Volla Speech als Assistent-App: Die Assistent-Geste startet dann das Diktieren.</string>
+    <string name="setup_tile">Schnelleinstellungen-Kachel</string>
+    <string name="setup_tile_body">Überall diktieren, der Text landet in der Zwischenablage.</string>
+    <string name="tile_label">Diktieren</string>
     <string name="allow">Erlauben</string>
-    <string name="enable">Aktivieren</string>
     <string name="choose">Auswählen</string>
+    <string name="add">Hinzufügen</string>
+    <string name="set_up">Einrichten</string>
 
     <string name="auto_detect">Automatisch erkennen</string>
     <string name="auto_short">Automatisch</string>
+    <string name="auto_detect_all_body">Unter deinen heruntergeladenen Sprachen</string>
 
     <string name="downloading">Wird geladen… %1$d %%</string>
     <string name="installing">Wird geprüft und installiert…</string>
     <string name="failed">Fehlgeschlagen: %1$s</string>
     <string name="download">Herunterladen</string>
+    <string name="download_size">%1$s herunterladen (%2$s MB)</string>
     <string name="cancel">Abbrechen</string>
     <string name="delete">Löschen</string>
-
-    <string name="section_performance">Leistung</string>
-    <string name="high_accuracy">Höchste Genauigkeit</string>
-    <string name="high_accuracy_body">Strahlsuche, sobald ein Satz fertig ist. Ausschalten für geringste CPU-Last.</string>
-    <string name="battery_saver">Energiesparmodus</string>
-    <string name="battery_saver_body">Weniger Neuberechnungen beim Sprechen. Für ältere Geräte.</string>
-
-    <string name="setup_recognizer_body">Wähle Volla Speech als Assistent-App: Dann nutzen Apps, die Spracherkennung anfordern, Volla Speech, und die Assistent-Geste startet das Diktieren.</string>
-    <string name="setup_tile">Schnelleinstellungen-Kachel</string>
-    <string name="setup_tile_body">Überall diktieren, der Text landet in der Zwischenablage.</string>
-    <string name="add">Hinzufügen</string>
-    <string name="tile_label">Diktieren</string>
-    <string name="copied">Kopiert</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="later">Später</string>
+    <string name="back">Zurück</string>
+    <string name="clear">Leeren</string>
 
     <string name="languages">Sprachen</string>
-    <string name="back">Zurück</string>
-    <string name="auto_detect_all_body">Unter deinen heruntergeladenen Sprachen</string>
+    <string name="search_languages">Sprachen suchen</string>
     <string name="downloaded">Heruntergeladen</string>
     <string name="size_mb_decimal">%1$s MB</string>
     <string name="with_others">%1$s · zusammen mit %2$s</string>
@@ -65,6 +61,9 @@
     <string name="long_press_hint">Halte eine heruntergeladene Sprache gedrückt, um sie zu löschen.</string>
     <string name="delete_language_title">%1$s löschen?</string>
     <string name="delete_language_body">Entfernt das Sprachpaket mit %1$s (%2$s MB). Du kannst es jederzeit wieder herunterladen.</string>
+    <string name="lang_missing_title">%1$s ist nicht heruntergeladen</string>
+    <string name="lang_missing_body">Die App möchte %1$s. Lade das Sprachpaket herunter, um darin zu diktieren, oder wähle eine andere Sprache.</string>
+    <string name="lang_unsupported_body">Die App möchte %1$s, das Volla Speech noch nicht erkennen kann. Wähle eine andere Sprache.</string>
 
     <string name="onb_step">Schritt %1$d von %2$d</string>
     <string name="onb_mic_title">Mikrofon erlauben</string>
@@ -75,13 +74,36 @@
     <string name="onb_lang_with">Enthält auch: %1$s</string>
     <string name="onb_lang_button">%1$s herunterladen</string>
     <string name="onb_lang_other">Andere Sprache</string>
-    <string name="onb_kb_title">Sprach-Tastatur einschalten</string>
-    <string name="onb_kb_body">Dann öffnet die Mikrofon-Taste deiner Tastatur Volla Speech. Schalte in der Liste „Volla Speech Spracheingabe“ ein und komm zurück.</string>
+    <string name="onb_kb_title">Volla Speech als Tastatur festlegen</string>
+    <string name="onb_kb_body">Schalte zuerst „Volla Speech Spracheingabe“ in der Liste ein und komm dann zurück.</string>
     <string name="onb_kb_button">Zu den Tastatur-Einstellungen</string>
-    <string name="skip">Überspringen</string>
-    <string name="retry">Erneut versuchen</string>
+    <string name="onb_kb_choose_body">Wähle jetzt „Volla Speech Spracheingabe“ als Tastatur aus.</string>
+    <string name="onb_kb_choose">Tastatur auswählen</string>
     <string name="more_title">Mehr aus Volla Speech</string>
     <string name="dismiss">Ausblenden</string>
+
+    <string name="settings">Einstellungen</string>
+    <string name="settings_setup">Einrichtung</string>
+    <string name="settings_updates">Updates</string>
+    <string name="update_models">Sprachpakete aktualisieren</string>
+    <string name="update_auto">Automatisch nach Updates suchen</string>
+    <string name="update_off">Aus</string>
+    <string name="update_daily">Jeden Tag</string>
+    <string name="update_weekly">Jede Woche</string>
+    <string name="update_biweekly">Alle zwei Wochen</string>
+    <string name="update_monthly">Jeden Monat</string>
+    <string name="update_mobile">Über mobile Daten herunterladen</string>
+    <string name="update_mobile_body">Sonst warten automatische Updates auf WLAN.</string>
+    <string name="update_now">Jetzt suchen</string>
+    <string name="update_checking">Suche nach Updates…</string>
+    <string name="update_running">Aktualisiere Sprachpaket %1$d von %2$d…</string>
+    <string name="update_none">Alles ist aktuell.</string>
+    <string name="update_done">Sprachpakete aktualisiert: %1$d</string>
+    <string name="update_waiting">Updates gefunden (%1$d), warten auf WLAN.</string>
+    <string name="update_failed">Suche fehlgeschlagen: %1$s</string>
+    <string name="update_never">Noch nicht gesucht</string>
+    <string name="update_last">Zuletzt gesucht %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s ist verfügbar</string>
 
     <string name="about">Komplett offline · Open Source (GPL-3.0) · Modelle: tinyasr</string>
 </resources>

@@ -6,7 +6,7 @@ package app.vollaspeech.models
  */
 object Catalog {
     const val COMMIT = "e4faba513ab85def7327b09df39feb0edb06e3d6"
-    private const val BASE = "https://raw.githubusercontent.com/dkaraush/tinyasr/$COMMIT"
+    const val REPO = "dkaraush/tinyasr"
 
     data class RemoteFile(
         /** Path in the repository. */
@@ -15,8 +15,10 @@ object Catalog {
         val sha1: String,
         /** Installed file name (decompressed). */
         val installedName: String,
+        /** The tinyasr commit to fetch it from: the pinned one, or a newer one an update check found. */
+        val commit: String = COMMIT,
     ) {
-        val url: String get() = "$BASE/$path"
+        val url: String get() = "https://raw.githubusercontent.com/$REPO/$commit/$path"
         val downloadName: String get() = path.substringAfterLast('/')
     }
 
@@ -53,6 +55,9 @@ object Catalog {
     val core: List<RemoteFile> = listOf(vad, para, lidModel, lidWasm)
 
     fun pack(id: String): Pack? = packs.firstOrNull { it.id == id }
+
+    /** The pack whose recognizer is at [path] in the repository. */
+    fun packAt(path: String): Pack? = packs.firstOrNull { it.file.path == path }
 
     /** The pack to suggest first for a device language (base code). */
     fun suggestedFor(lang: String): Pack? = packs.firstOrNull { lang in it.languages }

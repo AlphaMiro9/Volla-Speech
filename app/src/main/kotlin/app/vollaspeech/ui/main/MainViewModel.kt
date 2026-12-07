@@ -29,6 +29,8 @@ import java.util.Locale
 data class SetupStatus(
     val micGranted: Boolean = false,
     val keyboardEnabled: Boolean = false,
+    /** Volla Speech is the keyboard in use. */
+    val keyboardDefault: Boolean = false,
     val defaultRecognizer: Boolean = false,
     val tileAdded: Boolean = false,
     /** Setup hints the user skipped or hid. */
@@ -67,17 +69,27 @@ data class HomeState(
     /** The language every session uses when detection is off. */
     val fixedLanguage: String? get() = if (settings.autoDetect) null else ModelRepository.matchLanguage(settings.fixedLanguage, installedLanguages)
 
+    /** Switched on and chosen as the keyboard in use. */
+    val keyboardReady: Boolean get() = setup.keyboardEnabled && setup.keyboardDefault
+
+    /** Whether an extra is already set up (the settings page lists all of them). */
+    fun isDone(extra: Extra): Boolean = when (extra) {
+        Extra.Keyboard -> keyboardReady
+        Extra.Recognizer -> setup.defaultRecognizer
+        Extra.Tile -> setup.tileAdded
+    }
+
     /** The guided step to show, or null once the essentials are done or skipped. */
     val guidedStep: SetupStep? get() = when {
         !setup.micGranted -> SetupStep.Mic
         installed.isEmpty() -> SetupStep.Language
-        !setup.keyboardEnabled && SKIPPED_KEYBOARD !in setup.dismissed && Extra.Keyboard.name !in setup.dismissed -> SetupStep.Keyboard
+        !keyboardReady && SKIPPED_KEYBOARD !in setup.dismissed && Extra.Keyboard.name !in setup.dismissed -> SetupStep.Keyboard
         else -> null
     }
 
     /** Extras still open: done or hidden ones drop out. */
     val extras: List<Extra> get() = buildList {
-        if (!setup.keyboardEnabled) add(Extra.Keyboard)
+        if (!keyboardReady) add(Extra.Keyboard)
         if (!setup.defaultRecognizer) add(Extra.Recognizer)
         if (tileSupported && !setup.tileAdded) add(Extra.Tile)
     }.filter { it.name !in setup.dismissed }
@@ -148,6 +160,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return SetupStatus(
             micGranted = ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED,
             keyboardEnabled = imm?.enabledInputMethodList?.any { it.packageName == ctx.packageName } == true,
+            keyboardDefault = runCatching {
+                AndroidSettings.Secure.getString(ctx.contentResolver, AndroidSettings.Secure.DEFAULT_INPUT_METHOD)
+            }.getOrNull().orEmpty().startsWith(ctx.packageName + "/"),
             defaultRecognizer = recognizerSetting.startsWith(ctx.packageName + "/"),
             tileAdded = DictationTileService.isAdded(ctx),
             dismissed = prefs.getStringSet("dismissed", null).orEmpty().toSet(),
@@ -170,8 +185,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun selectLanguage(code: String) = viewModelScope.launch { app.settings.selectLanguage(code) }
     fun useAutoDetect() = viewModelScope.launch { app.settings.useAutoDetect() }
-    fun setHighAccuracy(v: Boolean) = viewModelScope.launch { app.settings.setHighAccuracy(v) }
-    fun setBatterySaver(v: Boolean) = viewModelScope.launch { app.settings.setBatterySaver(v) }
+
+    val updateStatus = app.updater.status
+    val lastUpdateCheck = app.updater.lastCheck
+    val appRelease = app.updater.appRelease
+
+    fun checkUpdates() = viewModelScope.launch { app.updater.check(manual = true) }
+    fun checkUpdatesIfDue() = viewModelScope.launch { app.updater.checkIfDue() }
+    fun setUpdateInterval(days: Int) = viewModelScope.launch { app.settings.setUpdateInterval(days) }
+    fun setUpdateOnMobile(v: Boolean) = viewModelScope.launch { app.settings.setUpdateOnMobile(v) }
+
+    /** A new language was picked while trying it out: go on in that language. */
+    fun restartTest() = viewModelScope.launch {
+        if (recognizer.isActive) {
+            recognizer.cancel()
+            val cfg = app.models.engineConfig(app.settings.current()) ?: return@launch
+            recognizer.start(cfg, Recognizer.Endpointing.Dictation) { viewModelScope.launch { recognizer.stop() } }
+        }
+    }
 
     /** The try-it-out orb: start, or stop and keep the result on screen. */
     fun toggleTest() = viewModelScope.launch {

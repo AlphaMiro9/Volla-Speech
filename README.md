@@ -4,8 +4,9 @@ Offline-Spracherkennung für Android: nativ in Kotlin mit **Material 3 Expressiv
 Keine Cloud, kein Konto, kein Tracking. Nach dem einmaligen Download eines Sprachpakets braucht die
 Erkennung kein Netz mehr.
 
-- **Sprach-Tastatur (IME):** Die Mikrofontaste deiner Tastatur wechselt zu Volla Speech. Die App hört sofort zu,
-  schreibt live ins Textfeld, und die Tastatur-Taste bringt dich zurück zur vorherigen Tastatur.
+- **Sprach-Tastatur (IME):** Volla Speech hört sofort zu und schreibt live ins Textfeld. Löschen (halten wiederholt,
+  nach links wischen markiert wortweise), Cursor verschieben und Enter, ohne dass das Zuhören endet. Die Sprache
+  lässt sich direkt in der Tastatur wählen; die Tastatur-Taste bringt dich zurück zur vorherigen Tastatur.
 - **„Spracheingabe anfordern“** (`RecognizerIntent.ACTION_RECOGNIZE_SPEECH`): Ein Sheet gleitet über die App,
   hört zu, beendet sich selbst, wenn du fertig bist, und gibt den Text zurück.
 - **System-Spracherkennung** (`SpeechRecognizer` / `RecognitionService`) für Apps, die die Plattform-API nutzen.
@@ -15,25 +16,12 @@ Erkennung kein Netz mehr.
   `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
 - **Schnelleinstellungen-Kachel** „Diktieren“: überall sprechen, der Text landet in der Zwischenablage.
 - **Sprachen** wie in einer Sprachauswahl: jede Sprache einzeln, „Herunterladen“ / „Auswählen“, oder
-  „Automatisch erkennen“ unter allen heruntergeladenen Sprachen.
-
-## Warum es schnell ist
-
-| | übliche Spracherkennung | Volla Speech |
-|---|---|---|
-| Start | Mikrofon erst, wenn das Modell geladen ist | Aufnahme startet im selben Frame, das Modell lädt parallel (oder ist schon warm) |
-| Netz | Upload und Server-Antwort | 0 ms, alles lokal |
-| Zwischentext | alle paar hundert ms | Streaming-Pass mit Wörtern beim Sprechen, Neu-Dekodierung mit vollem Kontext an Pausen |
-| Endergebnis | Warten auf Server | **≈ 70–140 ms** nach dem Stopp (gemessen, siehe unten) |
-| Rechenkerne | – | int4-Gewichte, ARM i8mm/dotprod per Laufzeit-Erkennung, bis zu 4 Threads |
-
-Gemessen am Desktop (Windows ARM64) mit `examples/stream_wav.rs` in Echtzeit, 40-ms-Chunks wie in der App:
-
-```
-Deutsch  (Start auf Englisch, automatischer Wechsel nach ~3 s): erstes Wort nach 330 ms, Endergebnis 72 ms nach Stopp
-Englisch: erstes Wort nach 325 ms, Endergebnis 120 ms nach Stopp
-Italienisch: Endergebnis 140 ms nach Stopp, Transkripte jeweils fehlerfrei
-```
+  „Automatisch erkennen“ unter allen heruntergeladenen Sprachen. Mit Suche.
+- **Updates:** Die Sprachpakete werden automatisch aktuell gehalten (Standard: monatlich, nur im WLAN; einstellbar).
+  Jedes neue Modell wird geprüft und nur übernommen, wenn die App es laden kann.
+- Fordert eine App eine Sprache an, die nicht heruntergeladen ist, erscheint ein Hinweis mit Download statt
+  eines stillen Wechsels zu einer anderen Sprache.
+- Oberfläche in allen 31 Sprachen der Modelle.
 
 ## Architektur
 
@@ -53,13 +41,14 @@ rust/volla-core (Rust)
 ```
 
 Erkennung: [tinyasr](https://github.com/dkaraush/tinyasr) (Zipformer2-Transducer, Silero VAD, Satzende-Kopf,
-Zeichensetzung, Absätze). Alle Modelldateien sind auf einen tinyasr-Commit festgelegt und werden per
-git-Blob-Hash geprüft. Eine Datei wird nur akzeptiert, wenn sie Byte für Byte der Datei in diesem Commit entspricht.
+Zeichensetzung, Absätze). Jede Modelldatei wird per git-Blob-Hash geprüft: Sie wird nur akzeptiert, wenn sie Byte für Byte der Datei im
+tinyasr-Repository entspricht (zunächst ein festgelegter Commit, danach der neueste, den die Update-Prüfung findet).
 
 ## Berechtigungen
 
-Nur zwei: `RECORD_AUDIO` (nur während des Diktierens) und `INTERNET` (nur für den Download der Sprachpakete von
-`raw.githubusercontent.com`, nur HTTPS). Kein Backup, keine Analytics, keine Hintergrunddienste.
+`RECORD_AUDIO` (nur während des Diktierens), `INTERNET` (nur für Download und Update der Sprachpakete von GitHub,
+nur HTTPS) und `ACCESS_NETWORK_STATE` (damit automatische Updates auf WLAN warten). Kein Backup, keine Analytics.
+Einziger Hintergrundjob ist die Update-Prüfung, abschaltbar in den Einstellungen.
 
 ## Bauen
 

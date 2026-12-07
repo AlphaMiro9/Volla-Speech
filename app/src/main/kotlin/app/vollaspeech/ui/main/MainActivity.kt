@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -26,6 +27,8 @@ import androidx.compose.ui.unit.IntOffset
 import app.vollaspeech.tile.DictationTileService
 import app.vollaspeech.ui.theme.VollaTheme
 
+private enum class Page { Home, Languages, Settings }
+
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
 
@@ -34,30 +37,28 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             VollaTheme {
-                var languages by rememberSaveable { mutableStateOf(false) }
-                BackHandler(enabled = languages) { languages = false }
+                var page by rememberSaveable { mutableStateOf(Page.Home) }
+                BackHandler(enabled = page != Page.Home) { page = Page.Home }
                 AnimatedContent(
-                    targetState = languages,
+                    targetState = page,
                     transitionSpec = {
-                        val dir = if (targetState) 1 else -1
+                        val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1
                         val motion = spring<IntOffset>(dampingRatio = 0.9f, stiffness = 500f)
                         (slideInHorizontally(motion) { it * dir / 3 } + fadeIn())
                             .togetherWith(slideOutHorizontally(motion) { -it * dir / 3 } + fadeOut())
                     },
                     label = "page",
-                ) { onLanguages ->
-                    if (onLanguages) {
-                        LanguagesScreen(vm, onBack = { languages = false })
-                    } else {
-                        HomeScreen(
+                ) { p ->
+                    when (p) {
+                        Page.Languages -> LanguagesScreen(vm, onBack = { page = Page.Home })
+                        Page.Settings -> SettingsScreen(vm, onBack = { page = Page.Home }, onAction = ::setUp)
+                        Page.Home -> HomeScreen(
                             vm = vm,
-                            onOpenLanguages = { languages = true },
+                            onOpenLanguages = { page = Page.Languages },
                             onOpenKeyboardSettings = { open(Settings.ACTION_INPUT_METHOD_SETTINGS) },
-                            onOpenVoiceSettings = {
-                                if (!open(Settings.ACTION_VOICE_INPUT_SETTINGS)) open(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                            },
+                            onOpenVoiceSettings = ::openVoiceSettings,
                             onAddTile = if (Build.VERSION.SDK_INT >= 33) {
-                                { DictationTileService.requestAdd(this@MainActivity) { vm.refreshSetup() } }
+                                { addTile() }
                             } else {
                                 null
                             },
@@ -66,6 +67,9 @@ class MainActivity : ComponentActivity() {
                                     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)),
                                 )
                             },
+                            onChooseKeyboard = ::chooseKeyboard,
+                            onOpenSettings = { page = Page.Settings },
+                            onOpenUrl = { url -> runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } },
                         )
                     }
                 }
@@ -76,6 +80,35 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         vm.refreshSetup()
+        vm.checkUpdatesIfDue()
+    }
+
+    // the keyboard picker is a dialog: no onResume when it closes, but focus comes back
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) vm.refreshSetup()
+    }
+
+    /** Sets up one optional feature from the settings page. */
+    private fun setUp(extra: Extra) {
+        when (extra) {
+            Extra.Keyboard -> if (vm.state.value.setup.keyboardEnabled) chooseKeyboard() else open(Settings.ACTION_INPUT_METHOD_SETTINGS)
+            Extra.Recognizer -> openVoiceSettings()
+            Extra.Tile -> if (Build.VERSION.SDK_INT >= 33) addTile()
+        }
+    }
+
+    private fun chooseKeyboard() {
+        getSystemService(InputMethodManager::class.java)?.showInputMethodPicker()
+    }
+
+    private fun openVoiceSettings() {
+        if (!open(Settings.ACTION_VOICE_INPUT_SETTINGS)) open(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
+    }
+
+    @androidx.annotation.RequiresApi(33)
+    private fun addTile() {
+        DictationTileService.requestAdd(this) { vm.refreshSetup() }
     }
 
     private fun open(action: String): Boolean = try {
