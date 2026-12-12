@@ -31,6 +31,7 @@ main() {
     if [ "$new" != "$path" ]; then
       mkdir -p "$(dirname "$new")"
       git mv "$path" "$new"
+      rmdir -p --ignore-fail-on-non-empty "$(dirname "$path")" # git mv leaves empty folders behind
     fi
   done
 }
