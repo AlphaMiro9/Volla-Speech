@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit
 /**
  * Keeps the language packs current: asks GitHub for the newest tinyasr files, and installs every newer version of
  * a file that is on the device by itself (each one verified, and swapped in only if this app can load it).
- * Runs on a schedule (by default monthly) and on request.
+ * New language packs join the list of languages. Runs on a schedule (by default monthly) and on request.
  */
 class Updater(
     private val context: Context,
@@ -100,12 +100,13 @@ class Updater(
             val e = tree.getJSONObject(i)
             if (e.optString("type") == "blob") remote[e.getString("path")] = e.getString("sha") to e.optLong("size")
         }
-        val known = Catalog.packs.map { it.file } + Catalog.core
+        val known = Catalog.builtInFiles
         val newest = known.mapNotNull { f ->
             val (sha, size) = remote[f.path] ?: return@mapNotNull null
             if (sha == f.sha1) null else f.copy(sha1 = sha, size = size, commit = commit)
         }
-        models.rememberLatest(newest)
+        val added = remote.mapNotNull { (path, f) -> Catalog.newPack(path, size = f.second, sha1 = f.first, commit = commit) }
+        models.rememberLatest(newest, added)
 
         val rejected = prefs.getStringSet(REJECTED, emptySet()).orEmpty()
         val pending = models.installedFiles().mapNotNull { f ->

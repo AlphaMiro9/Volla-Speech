@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Futja me zë Volla Speech</string>
+    <string name="ime_subtype">Zë</string>
+    <string name="tagline">Të folurit në tekst, pa internet. Menjëherë. Privat.</string>
+
+    <string name="speak_now">Fol tani…</string>
+    <string name="try_it">Provoje: prek formën dhe fol.</string>
+    <string name="start_listening">Fillo dëgjimin</string>
+    <string name="stop_listening">Ndalo dëgjimin</string>
+    <string name="status_no_permission">Mikrofoni nuk lejohet</string>
+    <string name="status_error">Diçka shkoi keq</string>
+
+    <string name="switch_keyboard">Kthehu te tastiera</string>
+    <string name="back_to_keyboard">Kthehu te tastiera</string>
+    <string name="backspace">Fshi</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Kopjo</string>
+    <string name="copied">U kopjua</string>
+    <string name="done">U krye</string>
+    <string name="ime_setup_needed">Përfundo konfigurimin e Volla Speech: lejo mikrofonin dhe shkarko një gjuhë.</string>
+    <string name="open_app">Hap Volla Speech</string>
+
+    <string name="setup_keyboard">Tastierë me zë</string>
+    <string name="setup_keyboard_body">Përdor Volla Speech si tastierë dhe dikto në çdo fushë teksti.</string>
+    <string name="setup_recognizer">Futja me zë e sistemit</string>
+    <string name="setup_recognizer_body">Zgjidh Volla Speech si aplikacion asistent: gjesti i asistentit nis atëherë diktimin.</string>
+    <string name="setup_tile">Pllakëz e cilësimeve të shpejta</string>
+    <string name="setup_tile_body">Dikto nga kudo, teksti shkon në kujtesën e fragmenteve.</string>
+    <string name="tile_label">Dikto</string>
+    <string name="allow">Lejo</string>
+    <string name="choose">Zgjidh</string>
+    <string name="add">Shto</string>
+    <string name="set_up">Konfiguro</string>
+
+    <string name="auto_detect">Dallo automatikisht</string>
+    <string name="auto_short">Automatike</string>
+    <string name="auto_detect_all_body">Mes gjuhëve të tua të shkarkuara</string>
+
+    <string name="downloading">Po shkarkohet… %1$d%%</string>
+    <string name="installing">Po verifikohet dhe instalohet…</string>
+    <string name="failed">Dështoi: %1$s</string>
+    <string name="download">Shkarko</string>
+    <string name="download_size">Shkarko %1$s (%2$s MB)</string>
+    <string name="cancel">Anulo</string>
+    <string name="delete">Fshi</string>
+    <string name="retry">Provo përsëri</string>
+    <string name="later">Më vonë</string>
+    <string name="back">Prapa</string>
+    <string name="clear">Pastro</string>
+
+    <string name="languages">Gjuhët</string>
+    <string name="search_languages">Kërko gjuhë</string>
+    <string name="downloaded">E shkarkuar</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · bashkë me %2$s</string>
+    <string name="languages_summary_auto">Automatike · %1$s</string>
+    <string name="languages_none">Ende asnjë gjuhë e shkarkuar</string>
+    <string name="long_press_hint">Mbaj shtypur një gjuhë të shkarkuar për ta fshirë.</string>
+    <string name="delete_language_title">Të fshihet %1$s?</string>
+    <string name="delete_language_body">Heq paketën gjuhësore me %1$s (%2$s MB). Mund ta shkarkosh sërish në çdo kohë.</string>
+    <string name="lang_missing_title">%1$s nuk është shkarkuar</string>
+    <string name="lang_missing_body">Aplikacioni kërkoi gjuhën: %1$s. Shkarko paketën gjuhësore për të diktuar në të ose zgjidh një gjuhë tjetër.</string>
+    <string name="lang_unsupported_body">Aplikacioni kërkoi gjuhën: %1$s, të cilën Volla Speech ende nuk mund ta njohë. Zgjidh një gjuhë tjetër.</string>
+
+    <string name="onb_step">Hapi %1$d nga %2$d</string>
+    <string name="onb_mic_title">Lejo mikrofonin</string>
+    <string name="onb_mic_body">Volla Speech dëgjon vetëm ndërsa dikton. Gjithçka mbetet në pajisjen tënde.</string>
+    <string name="onb_mic_settings">Lejo te cilësimet</string>
+    <string name="onb_lang_title">Shkarko një gjuhë</string>
+    <string name="onb_lang_body">Vetëm një herë, %1$s MB. Pastaj gjithçka punon pa internet.</string>
+    <string name="onb_lang_with">Përfshin edhe: %1$s</string>
+    <string name="onb_lang_button">Shkarko %1$s</string>
+    <string name="onb_lang_other">Gjuhë tjetër</string>
+    <string name="onb_kb_title">Bëje Volla Speech tastierën tënde</string>
+    <string name="onb_kb_body">Së pari aktivizo “Futja me zë Volla Speech” në listë, pastaj kthehu.</string>
+    <string name="onb_kb_button">Hap cilësimet e tastierës</string>
+    <string name="onb_kb_choose_body">Tani zgjidh “Futja me zë Volla Speech” si tastierë.</string>
+    <string name="onb_kb_choose">Zgjidh tastierën</string>
+    <string name="more_title">Përfito më shumë nga Volla Speech</string>
+    <string name="dismiss">Fshih</string>
+
+    <string name="settings">Cilësimet</string>
+    <string name="settings_setup">Konfigurimi</string>
+    <string name="settings_keyboard">Tastiera</string>
+    <string name="emoji_key">Tasti i emoji-ve</string>
+    <string name="emoji_key_body">Si parazgjedhje, mbajtja shtypur e Enter hap zgjedhësin e emoji-ve. Aktivizoje këtë për të shfaqur edhe një tast të veçantë mbi tastin e tastierës.</string>
+    <string name="settings_updates">Përditësimet</string>
+    <string name="update_models">Përditëso paketat gjuhësore</string>
+    <string name="update_auto">Kërko automatikisht për përditësime</string>
+    <string name="update_off">Joaktiv</string>
+    <string name="update_daily">Çdo ditë</string>
+    <string name="update_weekly">Çdo javë</string>
+    <string name="update_biweekly">Çdo dy javë</string>
+    <string name="update_monthly">Çdo muaj</string>
+    <string name="update_mobile">Shkarko me të dhëna celulare</string>
+    <string name="update_mobile_body">Përndryshe përditësimet automatike presin Wi-Fi.</string>
+    <string name="update_now">Kërko tani</string>
+    <string name="update_checking">Po kërkohen përditësime…</string>
+    <string name="update_running">Po përditësohet paketa gjuhësore %1$d nga %2$d…</string>
+    <string name="update_none">Gjithçka është e përditësuar.</string>
+    <string name="update_done">Paketa gjuhësore të përditësuara: %1$d</string>
+    <string name="update_waiting">U gjetën përditësime (%1$d), në pritje të Wi-Fi.</string>
+    <string name="update_failed">Kërkimi dështoi: %1$s</string>
+    <string name="update_never">Ende pa kërkuar</string>
+    <string name="update_last">Kërkuar së fundi %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s është i disponueshëm</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Të përdorura së fundi</string>
+    <string name="emoji_smileys">Buzëqeshje</string>
+    <string name="emoji_people">Njerëz</string>
+    <string name="emoji_nature">Kafshë &amp; natyrë</string>
+    <string name="emoji_food">Ushqim &amp; pije</string>
+    <string name="emoji_activities">Aktivitete</string>
+    <string name="emoji_travel">Udhëtime &amp; vende</string>
+    <string name="emoji_objects">Objekte</string>
+    <string name="emoji_symbols">Simbole</string>
+    <string name="emoji_flags">Flamuj</string>
+
+    <string name="about">Plotësisht pa internet · Me burim të hapur (GPL-3.0) · Modelet: tinyasr</string>
+</resources>

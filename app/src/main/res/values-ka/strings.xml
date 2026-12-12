@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech ხმოვანი შეყვანა</string>
+    <string name="ime_subtype">ხმა</string>
+    <string name="tagline">მეტყველება ტექსტად ინტერნეტის გარეშე. მყისიერად. პირადულად.</string>
+
+    <string name="speak_now">ისაუბრეთ…</string>
+    <string name="try_it">სცადეთ: შეეხეთ ფიგურას და ისაუბრეთ.</string>
+    <string name="start_listening">მოსმენის დაწყება</string>
+    <string name="stop_listening">მოსმენის შეწყვეტა</string>
+    <string name="status_no_permission">მიკროფონი არ არის დაშვებული</string>
+    <string name="status_error">რაღაც შეფერხდა</string>
+
+    <string name="switch_keyboard">კლავიატურაზე დაბრუნება</string>
+    <string name="back_to_keyboard">კლავიატურაზე დაბრუნება</string>
+    <string name="backspace">წაშლა</string>
+    <string name="enter">Enter</string>
+    <string name="copy">კოპირება</string>
+    <string name="copied">დაკოპირდა</string>
+    <string name="done">მზადაა</string>
+    <string name="ime_setup_needed">დაასრულეთ Volla Speech-ის დაყენება: დაუშვით მიკროფონი და ჩამოტვირთეთ ენა.</string>
+    <string name="open_app">Volla Speech-ის გახსნა</string>
+
+    <string name="setup_keyboard">ხმოვანი კლავიატურა</string>
+    <string name="setup_keyboard_body">გამოიყენეთ Volla Speech კლავიატურად და უკარნახეთ ნებისმიერ ტექსტურ ველში.</string>
+    <string name="setup_recognizer">სისტემის ხმოვანი შეყვანა</string>
+    <string name="setup_recognizer_body">აირჩიეთ Volla Speech ასისტენტის აპად: ასისტენტის ჟესტი კარნახს დაიწყებს.</string>
+    <string name="setup_tile">სწრაფი პარამეტრების ღილაკი</string>
+    <string name="setup_tile_body">უკარნახეთ ნებისმიერი ადგილიდან, ტექსტი გაცვლის ბუფერში მოხვდება.</string>
+    <string name="tile_label">კარნახი</string>
+    <string name="allow">დაშვება</string>
+    <string name="choose">არჩევა</string>
+    <string name="add">დამატება</string>
+    <string name="set_up">დაყენება</string>
+
+    <string name="auto_detect">ავტომატური ამოცნობა</string>
+    <string name="auto_short">ავტომატური</string>
+    <string name="auto_detect_all_body">თქვენს ჩამოტვირთულ ენებს შორის</string>
+
+    <string name="downloading">იტვირთება… %1$d%%</string>
+    <string name="installing">მოწმდება და ინსტალირდება…</string>
+    <string name="failed">ვერ შესრულდა: %1$s</string>
+    <string name="download">ჩამოტვირთვა</string>
+    <string name="download_size">ჩამოტვირთვა: %1$s (%2$s MB)</string>
+    <string name="cancel">გაუქმება</string>
+    <string name="delete">წაშლა</string>
+    <string name="retry">ხელახლა ცდა</string>
+    <string name="later">მოგვიანებით</string>
+    <string name="back">უკან</string>
+    <string name="clear">გასუფთავება</string>
+
+    <string name="languages">ენები</string>
+    <string name="search_languages">ენების ძიება</string>
+    <string name="downloaded">ჩამოტვირთულია</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · ერთად: %2$s</string>
+    <string name="languages_summary_auto">ავტომატური · %1$s</string>
+    <string name="languages_none">ენა ჯერ არ არის ჩამოტვირთული</string>
+    <string name="long_press_hint">ჩამოტვირთული ენის წასაშლელად ხანგრძლივად დააჭირეთ მას.</string>
+    <string name="delete_language_title">წაიშალოს %1$s?</string>
+    <string name="delete_language_body">წაიშლება ენის პაკეტი: %1$s (%2$s MB). მისი ხელახლა ჩამოტვირთვა ნებისმიერ დროს შეგიძლიათ.</string>
+    <string name="lang_missing_title">%1$s არ არის ჩამოტვირთული</string>
+    <string name="lang_missing_body">აპმა მოითხოვა ენა: %1$s. ჩამოტვირთეთ ენის პაკეტი ამ ენაზე საკარნახოდ ან აირჩიეთ სხვა ენა.</string>
+    <string name="lang_unsupported_body">აპმა მოითხოვა ენა: %1$s, რომელსაც Volla Speech ჯერ ვერ ამოიცნობს. აირჩიეთ სხვა ენა.</string>
+
+    <string name="onb_step">ნაბიჯი %1$d / %2$d</string>
+    <string name="onb_mic_title">დაუშვით მიკროფონი</string>
+    <string name="onb_mic_body">Volla Speech უსმენს მხოლოდ კარნახის დროს. ყველაფერი თქვენს მოწყობილობაზე რჩება.</string>
+    <string name="onb_mic_settings">პარამეტრებში დაშვება</string>
+    <string name="onb_lang_title">ჩამოტვირთეთ ენა</string>
+    <string name="onb_lang_body">ერთხელ, %1$s MB. შემდეგ ყველაფერი ინტერნეტის გარეშე მუშაობს.</string>
+    <string name="onb_lang_with">ასევე შეიცავს: %1$s</string>
+    <string name="onb_lang_button">ჩამოტვირთვა: %1$s</string>
+    <string name="onb_lang_other">სხვა ენა</string>
+    <string name="onb_kb_title">გახადეთ Volla Speech თქვენი კლავიატურა</string>
+    <string name="onb_kb_body">ჯერ სიაში ჩართეთ „Volla Speech ხმოვანი შეყვანა“, შემდეგ დაბრუნდით.</string>
+    <string name="onb_kb_button">კლავიატურის პარამეტრების გახსნა</string>
+    <string name="onb_kb_choose_body">ახლა აირჩიეთ „Volla Speech ხმოვანი შეყვანა“ კლავიატურად.</string>
+    <string name="onb_kb_choose">კლავიატურის არჩევა</string>
+    <string name="more_title">მიიღეთ მეტი Volla Speech-ისგან</string>
+    <string name="dismiss">დამალვა</string>
+
+    <string name="settings">პარამეტრები</string>
+    <string name="settings_setup">დაყენება</string>
+    <string name="settings_keyboard">კლავიატურა</string>
+    <string name="emoji_key">ემოჯის ღილაკი</string>
+    <string name="emoji_key_body">ნაგულისხმევად Enter-ზე ხანგრძლივი დაჭერა ხსნის ემოჯის არჩევანს. ჩართეთ, რომ კლავიატურის ღილაკის ზემოთ ცალკე ღილაკიც გამოჩნდეს.</string>
+    <string name="settings_updates">განახლებები</string>
+    <string name="update_models">ენის პაკეტების განახლება</string>
+    <string name="update_auto">განახლებების ავტომატური ძიება</string>
+    <string name="update_off">გამორთული</string>
+    <string name="update_daily">ყოველდღე</string>
+    <string name="update_weekly">ყოველ კვირას</string>
+    <string name="update_biweekly">ორ კვირაში ერთხელ</string>
+    <string name="update_monthly">ყოველთვე</string>
+    <string name="update_mobile">ჩამოტვირთვა მობილური ინტერნეტით</string>
+    <string name="update_mobile_body">სხვა შემთხვევაში ავტომატური განახლებები Wi-Fi-ს ელოდება.</string>
+    <string name="update_now">ახლა ძიება</string>
+    <string name="update_checking">განახლებების ძიება…</string>
+    <string name="update_running">ახლდება ენის პაკეტი %1$d / %2$d…</string>
+    <string name="update_none">ყველაფერი განახლებულია.</string>
+    <string name="update_done">განახლებული ენის პაკეტები: %1$d</string>
+    <string name="update_waiting">ნაპოვნია განახლებები (%1$d), ველოდებით Wi-Fi-ს.</string>
+    <string name="update_failed">ძიება ვერ შესრულდა: %1$s</string>
+    <string name="update_never">ჯერ არ მოძებნილა</string>
+    <string name="update_last">ბოლო ძიება: %1$s</string>
+    <string name="app_update_available">ხელმისაწვდომია Volla Speech %1$s</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">ბოლოს გამოყენებული</string>
+    <string name="emoji_smileys">სმაილიკები</string>
+    <string name="emoji_people">ადამიანები</string>
+    <string name="emoji_nature">ცხოველები &amp; ბუნება</string>
+    <string name="emoji_food">საჭმელი &amp; სასმელი</string>
+    <string name="emoji_activities">აქტივობები</string>
+    <string name="emoji_travel">მოგზაურობა &amp; ადგილები</string>
+    <string name="emoji_objects">საგნები</string>
+    <string name="emoji_symbols">სიმბოლოები</string>
+    <string name="emoji_flags">დროშები</string>
+
+    <string name="about">სრულად ინტერნეტის გარეშე · ღია კოდი (GPL-3.0) · მოდელები: tinyasr</string>
+</resources>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech 語音輸入</string>
+    <string name="ime_subtype">語音</string>
+    <string name="tagline">離線語音轉文字。即時。私隱有保障。</string>
+
+    <string name="speak_now">而家講嘢…</string>
+    <string name="try_it">試吓：撳個圖形，然後講嘢。</string>
+    <string name="start_listening">開始聆聽</string>
+    <string name="stop_listening">停止聆聽</string>
+    <string name="status_no_permission">未允許使用咪高峰</string>
+    <string name="status_error">出咗啲問題</string>
+
+    <string name="switch_keyboard">返去鍵盤</string>
+    <string name="back_to_keyboard">返去鍵盤</string>
+    <string name="backspace">刪除</string>
+    <string name="enter">Enter</string>
+    <string name="copy">複製</string>
+    <string name="copied">已複製</string>
+    <string name="done">完成</string>
+    <string name="ime_setup_needed">請完成 Volla Speech 嘅設定：允許咪高峰，再下載一種語言。</string>
+    <string name="open_app">開啟 Volla Speech</string>
+
+    <string name="setup_keyboard">語音鍵盤</string>
+    <string name="setup_keyboard_body">將 Volla Speech 當做鍵盤，喺任何文字欄都可以口述輸入。</string>
+    <string name="setup_recognizer">系統語音輸入</string>
+    <string name="setup_recognizer_body">揀 Volla Speech 做助理應用程式：之後用助理手勢就可以開始口述。</string>
+    <string name="setup_tile">快速設定圖塊</string>
+    <string name="setup_tile_body">喺邊度都可以口述，文字會放入剪貼簿。</string>
+    <string name="tile_label">口述</string>
+    <string name="allow">允許</string>
+    <string name="choose">揀選</string>
+    <string name="add">加入</string>
+    <string name="set_up">設定</string>
+
+    <string name="auto_detect">自動偵測</string>
+    <string name="auto_short">自動</string>
+    <string name="auto_detect_all_body">喺你下載咗嘅語言入面偵測</string>
+
+    <string name="downloading">下載緊… %1$d%%</string>
+    <string name="installing">驗證同安裝緊…</string>
+    <string name="failed">失敗：%1$s</string>
+    <string name="download">下載</string>
+    <string name="download_size">下載%1$s (%2$s MB)</string>
+    <string name="cancel">取消</string>
+    <string name="delete">刪除</string>
+    <string name="retry">再試一次</string>
+    <string name="later">遲啲先</string>
+    <string name="back">返回</string>
+    <string name="clear">清除</string>
+
+    <string name="languages">語言</string>
+    <string name="search_languages">搜尋語言</string>
+    <string name="downloaded">已下載</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · 連同 %2$s</string>
+    <string name="languages_summary_auto">自動 · %1$s</string>
+    <string name="languages_none">仲未下載任何語言</string>
+    <string name="long_press_hint">長撳已下載嘅語言就可以刪除。</string>
+    <string name="delete_language_title">刪除%1$s？</string>
+    <string name="delete_language_body">會移除語言套件：%1$s（%2$s MB）。你隨時可以再下載。</string>
+    <string name="lang_missing_title">%1$s未下載</string>
+    <string name="lang_missing_body">應用程式要求使用%1$s。請下載語言套件嚟口述，或者揀另一種語言。</string>
+    <string name="lang_unsupported_body">應用程式要求使用%1$s，但 Volla Speech 仲未識辨認。請揀另一種語言。</string>
+
+    <string name="onb_step">第 %1$d 步，共 %2$d 步</string>
+    <string name="onb_mic_title">允許使用咪高峰</string>
+    <string name="onb_mic_body">Volla Speech 只會喺你口述嗰陣聆聽。所有內容都留喺你部機入面。</string>
+    <string name="onb_mic_settings">喺設定入面允許</string>
+    <string name="onb_lang_title">下載語言</string>
+    <string name="onb_lang_body">只需一次，%1$s MB。之後全部都可以離線使用。</string>
+    <string name="onb_lang_with">仲包括：%1$s</string>
+    <string name="onb_lang_button">下載%1$s</string>
+    <string name="onb_lang_other">其他語言</string>
+    <string name="onb_kb_title">將 Volla Speech 設為你嘅鍵盤</string>
+    <string name="onb_kb_body">首先喺清單開啟「Volla Speech 語音輸入」，然後返嚟呢度。</string>
+    <string name="onb_kb_button">開啟鍵盤設定</string>
+    <string name="onb_kb_choose_body">而家揀「Volla Speech 語音輸入」做使用中嘅鍵盤。</string>
+    <string name="onb_kb_choose">揀鍵盤</string>
+    <string name="more_title">發掘 Volla Speech 更多功能</string>
+    <string name="dismiss">隱藏</string>
+
+    <string name="settings">設定</string>
+    <string name="settings_setup">初始設定</string>
+    <string name="settings_keyboard">鍵盤</string>
+    <string name="emoji_key">表情符號鍵</string>
+    <string name="emoji_key_body">預設長撳 Enter 會開啟表情符號選擇器。開啟呢個選項，就會喺鍵盤鍵上面多顯示一個專用鍵。</string>
+    <string name="settings_updates">更新</string>
+    <string name="update_models">更新語言套件</string>
+    <string name="update_auto">自動檢查更新</string>
+    <string name="update_off">關閉</string>
+    <string name="update_daily">每日</string>
+    <string name="update_weekly">每星期</string>
+    <string name="update_biweekly">每兩星期</string>
+    <string name="update_monthly">每個月</string>
+    <string name="update_mobile">用流動數據下載</string>
+    <string name="update_mobile_body">如果唔開，自動更新會等有 Wi-Fi 先進行。</string>
+    <string name="update_now">即刻檢查</string>
+    <string name="update_checking">檢查緊更新…</string>
+    <string name="update_running">更新緊語言套件 %1$d/%2$d…</string>
+    <string name="update_none">全部都係最新版本。</string>
+    <string name="update_done">已更新語言套件：%1$d</string>
+    <string name="update_waiting">搵到更新（%1$d），等緊 Wi-Fi。</string>
+    <string name="update_failed">檢查失敗：%1$s</string>
+    <string name="update_never">仲未檢查過</string>
+    <string name="update_last">上次檢查：%1$s</string>
+    <string name="app_update_available">Volla Speech %1$s 可供下載</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">最近用過</string>
+    <string name="emoji_smileys">表情</string>
+    <string name="emoji_people">人物</string>
+    <string name="emoji_nature">動物 &amp; 大自然</string>
+    <string name="emoji_food">食物 &amp; 飲品</string>
+    <string name="emoji_activities">活動</string>
+    <string name="emoji_travel">旅遊 &amp; 地方</string>
+    <string name="emoji_objects">物件</string>
+    <string name="emoji_symbols">符號</string>
+    <string name="emoji_flags">旗幟</string>
+
+    <string name="about">完全離線 · 開放原始碼 (GPL-3.0) · 模型：tinyasr</string>
+</resources>

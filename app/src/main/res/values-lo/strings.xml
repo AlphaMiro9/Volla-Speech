@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">ການປ້ອນດ້ວຍສຽງ Volla Speech</string>
+    <string name="ime_subtype">ສຽງ</string>
+    <string name="tagline">ປ່ຽນສຽງເປັນຂໍ້ຄວາມແບບອອບລາຍ. ທັນທີ. ເປັນສ່ວນຕົວ.</string>
+
+    <string name="speak_now">ເວົ້າໄດ້ເລີຍ…</string>
+    <string name="try_it">ລອງເບິ່ງ: ແຕະຮູບຊົງແລ້ວເວົ້າ.</string>
+    <string name="start_listening">ເລີ່ມຟັງ</string>
+    <string name="stop_listening">ຢຸດຟັງ</string>
+    <string name="status_no_permission">ບໍ່ໄດ້ອະນຸຍາດໄມໂຄຣໂຟນ</string>
+    <string name="status_error">ມີບາງຢ່າງຜິດພາດ</string>
+
+    <string name="switch_keyboard">ກັບໄປແປ້ນພິມ</string>
+    <string name="back_to_keyboard">ກັບໄປແປ້ນພິມ</string>
+    <string name="backspace">ລຶບ</string>
+    <string name="enter">Enter</string>
+    <string name="copy">ສຳເນົາ</string>
+    <string name="copied">ສຳເນົາແລ້ວ</string>
+    <string name="done">ແລ້ວໆ</string>
+    <string name="ime_setup_needed">ຕັ້ງຄ່າ Volla Speech ໃຫ້ສຳເລັດ: ອະນຸຍາດໄມໂຄຣໂຟນ ແລະ ດາວໂຫຼດພາສາ.</string>
+    <string name="open_app">ເປີດ Volla Speech</string>
+
+    <string name="setup_keyboard">ແປ້ນພິມສຽງ</string>
+    <string name="setup_keyboard_body">ໃຊ້ Volla Speech ເປັນແປ້ນພິມ ແລະ ບອກໃຫ້ພິມໃນຊ່ອງຂໍ້ຄວາມໃດກໍໄດ້.</string>
+    <string name="setup_recognizer">ການປ້ອນດ້ວຍສຽງຂອງລະບົບ</string>
+    <string name="setup_recognizer_body">ເລືອກ Volla Speech ເປັນແອັບຜູ້ຊ່ວຍ: ທ່າທາງຜູ້ຊ່ວຍຈະເລີ່ມການບອກໃຫ້ພິມ.</string>
+    <string name="setup_tile">ແຜ່ນການຕັ້ງຄ່າດ່ວນ</string>
+    <string name="setup_tile_body">ບອກໃຫ້ພິມໄດ້ທຸກບ່ອນ, ຂໍ້ຄວາມຈະໄປຢູ່ຄລິບບອດ.</string>
+    <string name="tile_label">ບອກໃຫ້ພິມ</string>
+    <string name="allow">ອະນຸຍາດ</string>
+    <string name="choose">ເລືອກ</string>
+    <string name="add">ເພີ່ມ</string>
+    <string name="set_up">ຕັ້ງຄ່າ</string>
+
+    <string name="auto_detect">ກວດຫາອັດຕະໂນມັດ</string>
+    <string name="auto_short">ອັດຕະໂນມັດ</string>
+    <string name="auto_detect_all_body">ຈາກພາສາທີ່ທ່ານດາວໂຫຼດໄວ້</string>
+
+    <string name="downloading">ກຳລັງດາວໂຫຼດ… %1$d%%</string>
+    <string name="installing">ກຳລັງກວດສອບ ແລະ ຕິດຕັ້ງ…</string>
+    <string name="failed">ບໍ່ສຳເລັດ: %1$s</string>
+    <string name="download">ດາວໂຫຼດ</string>
+    <string name="download_size">ດາວໂຫຼດ %1$s (%2$s MB)</string>
+    <string name="cancel">ຍົກເລີກ</string>
+    <string name="delete">ລຶບ</string>
+    <string name="retry">ລອງໃໝ່</string>
+    <string name="later">ພາຍຫຼັງ</string>
+    <string name="back">ກັບຄືນ</string>
+    <string name="clear">ລຶບລ້າງ</string>
+
+    <string name="languages">ພາສາ</string>
+    <string name="search_languages">ຊອກຫາພາສາ</string>
+    <string name="downloaded">ດາວໂຫຼດແລ້ວ</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · ພ້ອມກັບ %2$s</string>
+    <string name="languages_summary_auto">ອັດຕະໂນມັດ · %1$s</string>
+    <string name="languages_none">ຍັງບໍ່ໄດ້ດາວໂຫຼດພາສາ</string>
+    <string name="long_press_hint">ກົດພາສາທີ່ດາວໂຫຼດແລ້ວຄ້າງໄວ້ເພື່ອລຶບ.</string>
+    <string name="delete_language_title">ລຶບ %1$s ບໍ?</string>
+    <string name="delete_language_body">ລຶບຊຸດພາສາທີ່ມີ %1$s (%2$s MB). ທ່ານດາວໂຫຼດຄືນໃໝ່ໄດ້ທຸກເວລາ.</string>
+    <string name="lang_missing_title">ຍັງບໍ່ໄດ້ດາວໂຫຼດ %1$s</string>
+    <string name="lang_missing_body">ແອັບຂໍໃຊ້ %1$s. ດາວໂຫຼດຊຸດພາສາເພື່ອບອກໃຫ້ພິມໃນພາສານີ້ ຫຼື ເລືອກພາສາອື່ນ.</string>
+    <string name="lang_unsupported_body">ແອັບຂໍໃຊ້ %1$s ເຊິ່ງ Volla Speech ຍັງບໍ່ຮູ້ຈັກ. ເລືອກພາສາອື່ນ.</string>
+
+    <string name="onb_step">ຂັ້ນຕອນ %1$d ຈາກ %2$d</string>
+    <string name="onb_mic_title">ອະນຸຍາດໄມໂຄຣໂຟນ</string>
+    <string name="onb_mic_body">Volla Speech ຟັງສະເພາະຕອນທີ່ທ່ານບອກໃຫ້ພິມ. ທຸກຢ່າງຢູ່ໃນອຸປະກອນຂອງທ່ານ.</string>
+    <string name="onb_mic_settings">ອະນຸຍາດໃນການຕັ້ງຄ່າ</string>
+    <string name="onb_lang_title">ດາວໂຫຼດພາສາ</string>
+    <string name="onb_lang_body">ຄັ້ງດຽວ, %1$s MB. ຫຼັງຈາກນັ້ນທຸກຢ່າງເຮັດວຽກແບບອອບລາຍ.</string>
+    <string name="onb_lang_with">ລວມມີ: %1$s</string>
+    <string name="onb_lang_button">ດາວໂຫຼດ %1$s</string>
+    <string name="onb_lang_other">ພາສາອື່ນ</string>
+    <string name="onb_kb_title">ຕັ້ງ Volla Speech ເປັນແປ້ນພິມຂອງທ່ານ</string>
+    <string name="onb_kb_body">ກ່ອນອື່ນໃຫ້ເປີດ “ການປ້ອນດ້ວຍສຽງ Volla Speech” ໃນລາຍການ ແລ້ວກັບມາ.</string>
+    <string name="onb_kb_button">ເປີດການຕັ້ງຄ່າແປ້ນພິມ</string>
+    <string name="onb_kb_choose_body">ຕອນນີ້ເລືອກ “ການປ້ອນດ້ວຍສຽງ Volla Speech” ເປັນແປ້ນພິມທີ່ໃຊ້.</string>
+    <string name="onb_kb_choose">ເລືອກແປ້ນພິມ</string>
+    <string name="more_title">ໃຊ້ Volla Speech ໃຫ້ຄຸ້ມກວ່າເກົ່າ</string>
+    <string name="dismiss">ເຊື່ອງ</string>
+
+    <string name="settings">ການຕັ້ງຄ່າ</string>
+    <string name="settings_setup">ການຕັ້ງຄ່າເບື້ອງຕົ້ນ</string>
+    <string name="settings_keyboard">ແປ້ນພິມ</string>
+    <string name="emoji_key">ປຸ່ມອີໂມຈິ</string>
+    <string name="emoji_key_body">ຕາມຄ່າເລີ່ມຕົ້ນ, ການກົດ Enter ຄ້າງໄວ້ຈະເປີດຕົວເລືອກອີໂມຈິ. ເປີດໃຊ້ອັນນີ້ເພື່ອສະແດງປຸ່ມແຍກຢູ່ເໜືອປຸ່ມແປ້ນພິມນຳ.</string>
+    <string name="settings_updates">ອັບເດດ</string>
+    <string name="update_models">ອັບເດດຊຸດພາສາ</string>
+    <string name="update_auto">ກວດຫາອັບເດດອັດຕະໂນມັດ</string>
+    <string name="update_off">ປິດ</string>
+    <string name="update_daily">ທຸກມື້</string>
+    <string name="update_weekly">ທຸກອາທິດ</string>
+    <string name="update_biweekly">ທຸກສອງອາທິດ</string>
+    <string name="update_monthly">ທຸກເດືອນ</string>
+    <string name="update_mobile">ດາວໂຫຼດຜ່ານອິນເຕີເນັດມືຖື</string>
+    <string name="update_mobile_body">ຖ້າບໍ່ດັ່ງນັ້ນ ການອັບເດດອັດຕະໂນມັດຈະລໍຖ້າ Wi-Fi.</string>
+    <string name="update_now">ກວດຫາດຽວນີ້</string>
+    <string name="update_checking">ກຳລັງກວດຫາອັບເດດ…</string>
+    <string name="update_running">ກຳລັງອັບເດດຊຸດພາສາ %1$d ຈາກ %2$d…</string>
+    <string name="update_none">ທຸກຢ່າງເປັນເວີຊັນຫຼ້າສຸດ.</string>
+    <string name="update_done">ອັບເດດຊຸດພາສາແລ້ວ: %1$d</string>
+    <string name="update_waiting">ພົບອັບເດດ (%1$d), ກຳລັງລໍຖ້າ Wi-Fi.</string>
+    <string name="update_failed">ກວດຫາບໍ່ສຳເລັດ: %1$s</string>
+    <string name="update_never">ຍັງບໍ່ໄດ້ກວດຫາ</string>
+    <string name="update_last">ກວດຫາຫຼ້າສຸດ %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s ພ້ອມໃຫ້ໃຊ້ແລ້ວ</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">ໃຊ້ຫຼ້າສຸດ</string>
+    <string name="emoji_smileys">ໜ້າຍິ້ມ</string>
+    <string name="emoji_people">ຜູ້ຄົນ</string>
+    <string name="emoji_nature">ສັດ &amp; ທຳມະຊາດ</string>
+    <string name="emoji_food">ອາຫານ &amp; ເຄື່ອງດື່ມ</string>
+    <string name="emoji_activities">ກິດຈະກຳ</string>
+    <string name="emoji_travel">ການເດີນທາງ &amp; ສະຖານທີ່</string>
+    <string name="emoji_objects">ສິ່ງຂອງ</string>
+    <string name="emoji_symbols">ສັນຍາລັກ</string>
+    <string name="emoji_flags">ທຸງ</string>
+
+    <string name="about">ອອບລາຍທັງໝົດ · ໂອເພນຊອດ (GPL-3.0) · ໂມເດວ: tinyasr</string>
+</resources>

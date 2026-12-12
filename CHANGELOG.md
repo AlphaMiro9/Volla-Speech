@@ -14,11 +14,14 @@ danach neu herunterladen). Danach lassen sich alle weiteren Versionen direkt dr�
 - **Voilà Speech:** Schwester-App mit eigenem Repository und eigenen Updates. Sie übernimmt jede Änderung automatisch und lässt sich parallel installieren.
 - **Emoji-Auswahl** in der Tastatur, mit Kategorien und zuletzt verwendeten Emojis:
   - Enter lange drücken öffnet sie. In den Einstellungen lässt sich zusätzlich eine eigene Emoji-Taste über der Tastatur-Taste einschalten.
-  - Ein Emoji gedrückt halten zeigt es vergrößert. Loslassen fügt es ein, wegziehen nicht.
+  - Ein Emoji gedrückt halten zeigt es vergrößert. Mit dem Finger weitergleiten vergrößert das jeweils darunterliegende, Loslassen fügt es ein.
   - Das Diktat pausiert, solange die Auswahl offen ist, und geht danach weiter.
 - **Text auswählen beim Diktieren:** Wer im Textfeld etwas markiert, behält die Markierung, das Diktat pausiert. Ein Tipp auf die Form startet es wieder, das Gesprochene ersetzt dann den markierten Text.
 - **Startseite:** Die Sprachen stehen jetzt hervorgehoben über „Mehr aus Volla Speech“, und der Titel steht auf gleicher Höhe wie das Zahnrad.
 - **Einrichtung:** Der Schritt „Tastatur“ erscheint nicht mehr bei jedem Öffnen der App, und während der Einrichtung ist der Sprachen-Eintrag ausgeblendet.
+- **14 neue Sprachpakete mit 34 Sprachen**, darunter Niederländisch, Schwedisch, Norwegisch, Dänisch, Finnisch, Ungarisch, Rumänisch, Griechisch, Hebräisch, Japanisch, Kantonesisch, Thailändisch, Tamil und Bengalisch. Verbesserte Pakete für Koreanisch und Vietnamesisch.
+- **Künftige Sprachen erscheinen von selbst:** Veröffentlicht tinyasr neue Sprachpakete, zeigt die Sprachenliste sie nach der nächsten Update-Suche an, ohne App-Update.
+- **Oberfläche in 65 Sprachen:** auch in allen neu hinzugekommenen.
 - **Zurück-Geste mit Vorschau** auf allen Seiten und im Diktierfenster.
 - **Mehr Abstand unter der Tastatur**, wenn das Handy Navigationstasten oder gar keine Leiste zeigt.
 

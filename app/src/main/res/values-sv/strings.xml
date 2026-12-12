@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech röstinmatning</string>
+    <string name="ime_subtype">Röst</string>
+    <string name="tagline">Tal till text offline. Direkt. Privat.</string>
+
+    <string name="speak_now">Tala nu…</string>
+    <string name="try_it">Prova: tryck på formen och tala.</string>
+    <string name="start_listening">Börja lyssna</string>
+    <string name="stop_listening">Sluta lyssna</string>
+    <string name="status_no_permission">Mikrofonen är inte tillåten</string>
+    <string name="status_error">Något gick fel</string>
+
+    <string name="switch_keyboard">Tillbaka till tangentbordet</string>
+    <string name="back_to_keyboard">Tillbaka till tangentbordet</string>
+    <string name="backspace">Radera</string>
+    <string name="enter">Retur</string>
+    <string name="copy">Kopiera</string>
+    <string name="copied">Kopierat</string>
+    <string name="done">Klar</string>
+    <string name="ime_setup_needed">Slutför konfigurationen av Volla Speech: tillåt mikrofonen och ladda ner ett språk.</string>
+    <string name="open_app">Öppna Volla Speech</string>
+
+    <string name="setup_keyboard">Rösttangentbord</string>
+    <string name="setup_keyboard_body">Använd Volla Speech som tangentbord och diktera i alla textfält.</string>
+    <string name="setup_recognizer">Systemets röstinmatning</string>
+    <string name="setup_recognizer_body">Välj Volla Speech som assistentapp: assistentgesten startar då dikteringen.</string>
+    <string name="setup_tile">Ruta i snabbinställningarna</string>
+    <string name="setup_tile_body">Diktera var som helst, texten hamnar i urklipp.</string>
+    <string name="tile_label">Diktera</string>
+    <string name="allow">Tillåt</string>
+    <string name="choose">Välj</string>
+    <string name="add">Lägg till</string>
+    <string name="set_up">Konfigurera</string>
+
+    <string name="auto_detect">Identifiera automatiskt</string>
+    <string name="auto_short">Automatiskt</string>
+    <string name="auto_detect_all_body">Bland dina nedladdade språk</string>
+
+    <string name="downloading">Laddar ner… %1$d %%</string>
+    <string name="installing">Kontrollerar och installerar…</string>
+    <string name="failed">Misslyckades: %1$s</string>
+    <string name="download">Ladda ner</string>
+    <string name="download_size">Ladda ner %1$s (%2$s MB)</string>
+    <string name="cancel">Avbryt</string>
+    <string name="delete">Radera</string>
+    <string name="retry">Försök igen</string>
+    <string name="later">Senare</string>
+    <string name="back">Tillbaka</string>
+    <string name="clear">Rensa</string>
+
+    <string name="languages">Språk</string>
+    <string name="search_languages">Sök språk</string>
+    <string name="downloaded">Nedladdat</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · tillsammans med %2$s</string>
+    <string name="languages_summary_auto">Automatiskt · %1$s</string>
+    <string name="languages_none">Inget språk nedladdat än</string>
+    <string name="long_press_hint">Håll ett nedladdat språk intryckt för att ta bort det.</string>
+    <string name="delete_language_title">Ta bort %1$s?</string>
+    <string name="delete_language_body">Tar bort språkpaketet med %1$s (%2$s MB). Du kan ladda ner det igen när som helst.</string>
+    <string name="lang_missing_title">%1$s är inte nedladdat</string>
+    <string name="lang_missing_body">Appen bad om %1$s. Ladda ner språkpaketet för att diktera på språket eller välj ett annat språk.</string>
+    <string name="lang_unsupported_body">Appen bad om %1$s, som Volla Speech inte kan känna igen än. Välj ett annat språk.</string>
+
+    <string name="onb_step">Steg %1$d av %2$d</string>
+    <string name="onb_mic_title">Tillåt mikrofonen</string>
+    <string name="onb_mic_body">Volla Speech lyssnar bara medan du dikterar. Allt stannar på din enhet.</string>
+    <string name="onb_mic_settings">Tillåt i inställningarna</string>
+    <string name="onb_lang_title">Ladda ner ett språk</string>
+    <string name="onb_lang_body">En gång, %1$s MB. Sedan fungerar allt offline.</string>
+    <string name="onb_lang_with">Innehåller även: %1$s</string>
+    <string name="onb_lang_button">Ladda ner %1$s</string>
+    <string name="onb_lang_other">Annat språk</string>
+    <string name="onb_kb_title">Gör Volla Speech till ditt tangentbord</string>
+    <string name="onb_kb_body">Slå först på ”Volla Speech röstinmatning” i listan och kom sedan tillbaka.</string>
+    <string name="onb_kb_button">Öppna tangentbordsinställningarna</string>
+    <string name="onb_kb_choose_body">Välj nu ”Volla Speech röstinmatning” som tangentbord.</string>
+    <string name="onb_kb_choose">Välj tangentbord</string>
+    <string name="more_title">Få ut mer av Volla Speech</string>
+    <string name="dismiss">Dölj</string>
+
+    <string name="settings">Inställningar</string>
+    <string name="settings_setup">Konfiguration</string>
+    <string name="settings_keyboard">Tangentbord</string>
+    <string name="emoji_key">Emojitangent</string>
+    <string name="emoji_key_body">Som standard öppnas emojiväljaren när du håller ner Retur. Slå på detta för att även visa en extra tangent ovanför tangentbordstangenten.</string>
+    <string name="settings_updates">Uppdateringar</string>
+    <string name="update_models">Uppdatera språkpaket</string>
+    <string name="update_auto">Sök efter uppdateringar automatiskt</string>
+    <string name="update_off">Av</string>
+    <string name="update_daily">Varje dag</string>
+    <string name="update_weekly">Varje vecka</string>
+    <string name="update_biweekly">Varannan vecka</string>
+    <string name="update_monthly">Varje månad</string>
+    <string name="update_mobile">Ladda ner via mobildata</string>
+    <string name="update_mobile_body">Annars väntar automatiska uppdateringar på wifi.</string>
+    <string name="update_now">Sök nu</string>
+    <string name="update_checking">Söker efter uppdateringar…</string>
+    <string name="update_running">Uppdaterar språkpaket %1$d av %2$d…</string>
+    <string name="update_none">Allt är uppdaterat.</string>
+    <string name="update_done">Uppdaterade språkpaket: %1$d</string>
+    <string name="update_waiting">Uppdateringar hittades (%1$d), väntar på wifi.</string>
+    <string name="update_failed">Sökningen misslyckades: %1$s</string>
+    <string name="update_never">Inte sökt än</string>
+    <string name="update_last">Senast sökt %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s är tillgänglig</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Senast använda</string>
+    <string name="emoji_smileys">Smileys</string>
+    <string name="emoji_people">Människor</string>
+    <string name="emoji_nature">Djur &amp; natur</string>
+    <string name="emoji_food">Mat &amp; dryck</string>
+    <string name="emoji_activities">Aktiviteter</string>
+    <string name="emoji_travel">Resor &amp; platser</string>
+    <string name="emoji_objects">Föremål</string>
+    <string name="emoji_symbols">Symboler</string>
+    <string name="emoji_flags">Flaggor</string>
+
+    <string name="about">Helt offline · Öppen källkod (GPL-3.0) · Modeller: tinyasr</string>
+</resources>

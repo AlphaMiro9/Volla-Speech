@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Introducere vocală Volla Speech</string>
+    <string name="ime_subtype">Voce</string>
+    <string name="tagline">Vorbire în text, offline. Instant. Privat.</string>
+
+    <string name="speak_now">Vorbește acum…</string>
+    <string name="try_it">Încearcă: atinge forma și vorbește.</string>
+    <string name="start_listening">Începe ascultarea</string>
+    <string name="stop_listening">Oprește ascultarea</string>
+    <string name="status_no_permission">Microfonul nu este permis</string>
+    <string name="status_error">Ceva nu a mers bine</string>
+
+    <string name="switch_keyboard">Înapoi la tastatură</string>
+    <string name="back_to_keyboard">Înapoi la tastatură</string>
+    <string name="backspace">Șterge</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Copiază</string>
+    <string name="copied">Copiat</string>
+    <string name="done">Gata</string>
+    <string name="ime_setup_needed">Finalizează configurarea Volla Speech: permite microfonul și descarcă o limbă.</string>
+    <string name="open_app">Deschide Volla Speech</string>
+
+    <string name="setup_keyboard">Tastatură vocală</string>
+    <string name="setup_keyboard_body">Folosește Volla Speech ca tastatură și dictează în orice câmp de text.</string>
+    <string name="setup_recognizer">Introducere vocală de sistem</string>
+    <string name="setup_recognizer_body">Alege Volla Speech ca aplicație de asistență: gestul pentru asistent pornește atunci dictarea.</string>
+    <string name="setup_tile">Casetă în Setări rapide</string>
+    <string name="setup_tile_body">Dictează de oriunde, textul ajunge în clipboard.</string>
+    <string name="tile_label">Dictează</string>
+    <string name="allow">Permite</string>
+    <string name="choose">Alege</string>
+    <string name="add">Adaugă</string>
+    <string name="set_up">Configurează</string>
+
+    <string name="auto_detect">Detectează automat</string>
+    <string name="auto_short">Automat</string>
+    <string name="auto_detect_all_body">Dintre limbile descărcate</string>
+
+    <string name="downloading">Se descarcă… %1$d%%</string>
+    <string name="installing">Se verifică și se instalează…</string>
+    <string name="failed">Eșuat: %1$s</string>
+    <string name="download">Descarcă</string>
+    <string name="download_size">Descarcă %1$s (%2$s MB)</string>
+    <string name="cancel">Anulează</string>
+    <string name="delete">Șterge</string>
+    <string name="retry">Încearcă din nou</string>
+    <string name="later">Mai târziu</string>
+    <string name="back">Înapoi</string>
+    <string name="clear">Golește</string>
+
+    <string name="languages">Limbi</string>
+    <string name="search_languages">Caută limbi</string>
+    <string name="downloaded">Descărcată</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · împreună cu %2$s</string>
+    <string name="languages_summary_auto">Automat · %1$s</string>
+    <string name="languages_none">Nicio limbă descărcată încă</string>
+    <string name="long_press_hint">Apasă lung pe o limbă descărcată ca să o ștergi.</string>
+    <string name="delete_language_title">Ștergi %1$s?</string>
+    <string name="delete_language_body">Elimină pachetul lingvistic cu %1$s (%2$s MB). Îl poți descărca din nou oricând.</string>
+    <string name="lang_missing_title">%1$s nu este descărcată</string>
+    <string name="lang_missing_body">Aplicația a cerut %1$s. Descarcă pachetul lingvistic ca să dictezi în această limbă sau alege alta.</string>
+    <string name="lang_unsupported_body">Aplicația a cerut %1$s, limbă pe care Volla Speech nu o poate recunoaște încă. Alege altă limbă.</string>
+
+    <string name="onb_step">Pasul %1$d din %2$d</string>
+    <string name="onb_mic_title">Permite microfonul</string>
+    <string name="onb_mic_body">Volla Speech ascultă doar cât timp dictezi. Totul rămâne pe dispozitivul tău.</string>
+    <string name="onb_mic_settings">Permite în setări</string>
+    <string name="onb_lang_title">Descarcă o limbă</string>
+    <string name="onb_lang_body">O singură dată, %1$s MB. Apoi totul funcționează offline.</string>
+    <string name="onb_lang_with">Include și: %1$s</string>
+    <string name="onb_lang_button">Descarcă %1$s</string>
+    <string name="onb_lang_other">Altă limbă</string>
+    <string name="onb_kb_title">Setează Volla Speech ca tastatură</string>
+    <string name="onb_kb_body">Mai întâi activează „Introducere vocală Volla Speech” în listă, apoi revino.</string>
+    <string name="onb_kb_button">Deschide setările tastaturii</string>
+    <string name="onb_kb_choose_body">Acum alege „Introducere vocală Volla Speech” ca tastatură.</string>
+    <string name="onb_kb_choose">Alege tastatura</string>
+    <string name="more_title">Obține mai mult de la Volla Speech</string>
+    <string name="dismiss">Ascunde</string>
+
+    <string name="settings">Setări</string>
+    <string name="settings_setup">Configurare</string>
+    <string name="settings_keyboard">Tastatură</string>
+    <string name="emoji_key">Tastă emoji</string>
+    <string name="emoji_key_body">În mod implicit, ținând apăsat Enter se deschide selectorul de emoji. Activează opțiunea pentru a afișa și o tastă separată deasupra tastei pentru tastatură.</string>
+    <string name="settings_updates">Actualizări</string>
+    <string name="update_models">Actualizează pachetele lingvistice</string>
+    <string name="update_auto">Caută actualizări automat</string>
+    <string name="update_off">Dezactivat</string>
+    <string name="update_daily">În fiecare zi</string>
+    <string name="update_weekly">În fiecare săptămână</string>
+    <string name="update_biweekly">La două săptămâni</string>
+    <string name="update_monthly">În fiecare lună</string>
+    <string name="update_mobile">Descarcă prin date mobile</string>
+    <string name="update_mobile_body">Altfel, actualizările automate așteaptă Wi-Fi.</string>
+    <string name="update_now">Caută acum</string>
+    <string name="update_checking">Se caută actualizări…</string>
+    <string name="update_running">Se actualizează pachetul lingvistic %1$d din %2$d…</string>
+    <string name="update_none">Totul este la zi.</string>
+    <string name="update_done">Pachete lingvistice actualizate: %1$d</string>
+    <string name="update_waiting">Actualizări găsite (%1$d), se așteaptă Wi-Fi.</string>
+    <string name="update_failed">Căutarea a eșuat: %1$s</string>
+    <string name="update_never">Nu s-a căutat încă</string>
+    <string name="update_last">Ultima căutare: %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s este disponibil</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Folosite recent</string>
+    <string name="emoji_smileys">Fețe zâmbitoare</string>
+    <string name="emoji_people">Persoane</string>
+    <string name="emoji_nature">Animale &amp; natură</string>
+    <string name="emoji_food">Mâncare &amp; băutură</string>
+    <string name="emoji_activities">Activități</string>
+    <string name="emoji_travel">Călătorii &amp; locuri</string>
+    <string name="emoji_objects">Obiecte</string>
+    <string name="emoji_symbols">Simboluri</string>
+    <string name="emoji_flags">Steaguri</string>
+
+    <string name="about">Complet offline · Open source (GPL-3.0) · Modele: tinyasr</string>
+</resources>

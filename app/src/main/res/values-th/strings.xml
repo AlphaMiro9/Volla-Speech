@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">การป้อนข้อมูลด้วยเสียง Volla Speech</string>
+    <string name="ime_subtype">เสียง</string>
+    <string name="tagline">แปลงเสียงเป็นข้อความแบบออฟไลน์ ทันที เป็นส่วนตัว</string>
+
+    <string name="speak_now">พูดได้เลย…</string>
+    <string name="try_it">ลองดู: แตะที่รูปทรงแล้วพูด</string>
+    <string name="start_listening">เริ่มฟัง</string>
+    <string name="stop_listening">หยุดฟัง</string>
+    <string name="status_no_permission">ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน</string>
+    <string name="status_error">เกิดข้อผิดพลาด</string>
+
+    <string name="switch_keyboard">กลับไปที่แป้นพิมพ์</string>
+    <string name="back_to_keyboard">กลับไปที่แป้นพิมพ์</string>
+    <string name="backspace">ลบ</string>
+    <string name="enter">Enter</string>
+    <string name="copy">คัดลอก</string>
+    <string name="copied">คัดลอกแล้ว</string>
+    <string name="done">เสร็จสิ้น</string>
+    <string name="ime_setup_needed">ตั้งค่า Volla Speech ให้เสร็จ: อนุญาตไมโครโฟนและดาวน์โหลดภาษา</string>
+    <string name="open_app">เปิด Volla Speech</string>
+
+    <string name="setup_keyboard">แป้นพิมพ์เสียง</string>
+    <string name="setup_keyboard_body">ใช้ Volla Speech เป็นแป้นพิมพ์และป้อนข้อความตามคำบอกในช่องข้อความใดก็ได้</string>
+    <string name="setup_recognizer">การป้อนข้อมูลด้วยเสียงของระบบ</string>
+    <string name="setup_recognizer_body">เลือก Volla Speech เป็นแอปผู้ช่วย แล้วท่าทางสัมผัสเรียกผู้ช่วยจะเริ่มการป้อนตามคำบอก</string>
+    <string name="setup_tile">การ์ดการตั้งค่าด่วน</string>
+    <string name="setup_tile_body">ป้อนตามคำบอกได้จากทุกที่ ข้อความจะไปอยู่ในคลิปบอร์ด</string>
+    <string name="tile_label">ป้อนตามคำบอก</string>
+    <string name="allow">อนุญาต</string>
+    <string name="choose">เลือก</string>
+    <string name="add">เพิ่ม</string>
+    <string name="set_up">ตั้งค่า</string>
+
+    <string name="auto_detect">ตรวจหาอัตโนมัติ</string>
+    <string name="auto_short">อัตโนมัติ</string>
+    <string name="auto_detect_all_body">จากภาษาที่คุณดาวน์โหลดไว้</string>
+
+    <string name="downloading">กำลังดาวน์โหลด… %1$d%%</string>
+    <string name="installing">กำลังตรวจสอบและติดตั้ง…</string>
+    <string name="failed">ล้มเหลว: %1$s</string>
+    <string name="download">ดาวน์โหลด</string>
+    <string name="download_size">ดาวน์โหลด%1$s (%2$s MB)</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="delete">ลบ</string>
+    <string name="retry">ลองอีกครั้ง</string>
+    <string name="later">ไว้ทีหลัง</string>
+    <string name="back">กลับ</string>
+    <string name="clear">ล้าง</string>
+
+    <string name="languages">ภาษา</string>
+    <string name="search_languages">ค้นหาภาษา</string>
+    <string name="downloaded">ดาวน์โหลดแล้ว</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · รวมกับ %2$s</string>
+    <string name="languages_summary_auto">อัตโนมัติ · %1$s</string>
+    <string name="languages_none">ยังไม่ได้ดาวน์โหลดภาษา</string>
+    <string name="long_press_hint">กดภาษาที่ดาวน์โหลดไว้ค้างไว้เพื่อลบ</string>
+    <string name="delete_language_title">ลบ%1$sไหม</string>
+    <string name="delete_language_body">นำชุดภาษาที่มี%1$sออก (%2$s MB) คุณดาวน์โหลดใหม่ได้ทุกเมื่อ</string>
+    <string name="lang_missing_title">ยังไม่ได้ดาวน์โหลด%1$s</string>
+    <string name="lang_missing_body">แอปขอใช้%1$s ดาวน์โหลดชุดภาษาเพื่อป้อนตามคำบอกในภาษานี้ หรือเลือกภาษาอื่น</string>
+    <string name="lang_unsupported_body">แอปขอใช้%1$s ซึ่ง Volla Speech ยังไม่รู้จัก โปรดเลือกภาษาอื่น</string>
+
+    <string name="onb_step">ขั้นตอนที่ %1$d จาก %2$d</string>
+    <string name="onb_mic_title">อนุญาตไมโครโฟน</string>
+    <string name="onb_mic_body">Volla Speech จะฟังเฉพาะขณะที่คุณป้อนตามคำบอก ทุกอย่างอยู่ในอุปกรณ์ของคุณ</string>
+    <string name="onb_mic_settings">อนุญาตในการตั้งค่า</string>
+    <string name="onb_lang_title">ดาวน์โหลดภาษา</string>
+    <string name="onb_lang_body">ครั้งเดียว %1$s MB หลังจากนั้นทุกอย่างทำงานแบบออฟไลน์</string>
+    <string name="onb_lang_with">รวมถึง: %1$s</string>
+    <string name="onb_lang_button">ดาวน์โหลด%1$s</string>
+    <string name="onb_lang_other">ภาษาอื่น</string>
+    <string name="onb_kb_title">ตั้ง Volla Speech เป็นแป้นพิมพ์ของคุณ</string>
+    <string name="onb_kb_body">เปิด “การป้อนข้อมูลด้วยเสียง Volla Speech” ในรายการก่อน แล้วกลับมาที่นี่</string>
+    <string name="onb_kb_button">เปิดการตั้งค่าแป้นพิมพ์</string>
+    <string name="onb_kb_choose_body">ตอนนี้เลือก “การป้อนข้อมูลด้วยเสียง Volla Speech” เป็นแป้นพิมพ์ที่ใช้</string>
+    <string name="onb_kb_choose">เลือกแป้นพิมพ์</string>
+    <string name="more_title">ใช้ Volla Speech ให้คุ้มยิ่งขึ้น</string>
+    <string name="dismiss">ซ่อน</string>
+
+    <string name="settings">การตั้งค่า</string>
+    <string name="settings_setup">การตั้งค่าเริ่มต้น</string>
+    <string name="settings_keyboard">แป้นพิมพ์</string>
+    <string name="emoji_key">ปุ่มอีโมจิ</string>
+    <string name="emoji_key_body">โดยค่าเริ่มต้น การกด Enter ค้างไว้จะเปิดตัวเลือกอีโมจิ เปิดตัวเลือกนี้เพื่อแสดงปุ่มแยกเหนือปุ่มแป้นพิมพ์ด้วย</string>
+    <string name="settings_updates">อัปเดต</string>
+    <string name="update_models">อัปเดตชุดภาษา</string>
+    <string name="update_auto">ตรวจหาอัปเดตอัตโนมัติ</string>
+    <string name="update_off">ปิด</string>
+    <string name="update_daily">ทุกวัน</string>
+    <string name="update_weekly">ทุกสัปดาห์</string>
+    <string name="update_biweekly">ทุกสองสัปดาห์</string>
+    <string name="update_monthly">ทุกเดือน</string>
+    <string name="update_mobile">ดาวน์โหลดผ่านข้อมูลมือถือ</string>
+    <string name="update_mobile_body">ไม่เช่นนั้น การอัปเดตอัตโนมัติจะรอ Wi-Fi</string>
+    <string name="update_now">ตรวจหาตอนนี้</string>
+    <string name="update_checking">กำลังตรวจหาอัปเดต…</string>
+    <string name="update_running">กำลังอัปเดตชุดภาษา %1$d จาก %2$d…</string>
+    <string name="update_none">ทุกอย่างเป็นเวอร์ชันล่าสุด</string>
+    <string name="update_done">อัปเดตชุดภาษาแล้ว: %1$d</string>
+    <string name="update_waiting">พบอัปเดต (%1$d) กำลังรอ Wi-Fi</string>
+    <string name="update_failed">ตรวจหาไม่สำเร็จ: %1$s</string>
+    <string name="update_never">ยังไม่ได้ตรวจหา</string>
+    <string name="update_last">ตรวจหาล่าสุด %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s พร้อมให้ใช้งาน</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">ใช้ล่าสุด</string>
+    <string name="emoji_smileys">หน้ายิ้ม</string>
+    <string name="emoji_people">ผู้คน</string>
+    <string name="emoji_nature">สัตว์ &amp; ธรรมชาติ</string>
+    <string name="emoji_food">อาหาร &amp; เครื่องดื่ม</string>
+    <string name="emoji_activities">กิจกรรม</string>
+    <string name="emoji_travel">การเดินทาง &amp; สถานที่</string>
+    <string name="emoji_objects">สิ่งของ</string>
+    <string name="emoji_symbols">สัญลักษณ์</string>
+    <string name="emoji_flags">ธง</string>
+
+    <string name="about">ออฟไลน์ทั้งหมด · โอเพนซอร์ส (GPL-3.0) · โมเดล: tinyasr</string>
+</resources>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">הקלדה קולית של Volla Speech</string>
+    <string name="ime_subtype">קול</string>
+    <string name="tagline">דיבור לטקסט ללא אינטרנט. מיידי. פרטי.</string>
+
+    <string name="speak_now">אפשר לדבר עכשיו…</string>
+    <string name="try_it">כדאי לנסות: מקישים על הצורה ומדברים.</string>
+    <string name="start_listening">התחלת האזנה</string>
+    <string name="stop_listening">הפסקת האזנה</string>
+    <string name="status_no_permission">אין הרשאה למיקרופון</string>
+    <string name="status_error">משהו השתבש</string>
+
+    <string name="switch_keyboard">חזרה למקלדת</string>
+    <string name="back_to_keyboard">חזרה למקלדת</string>
+    <string name="backspace">מחיקה</string>
+    <string name="enter">Enter</string>
+    <string name="copy">העתקה</string>
+    <string name="copied">הועתק</string>
+    <string name="done">סיום</string>
+    <string name="ime_setup_needed">צריך להשלים את הגדרת Volla Speech: לאשר את המיקרופון ולהוריד שפה.</string>
+    <string name="open_app">פתיחת Volla Speech</string>
+
+    <string name="setup_keyboard">מקלדת קולית</string>
+    <string name="setup_keyboard_body">אפשר להשתמש ב‑Volla Speech כמקלדת ולהכתיב בכל שדה טקסט.</string>
+    <string name="setup_recognizer">קלט קולי של המערכת</string>
+    <string name="setup_recognizer_body">בחירה ב‑Volla Speech כאפליקציית העוזר: מחוות העוזר תתחיל אז הכתבה.</string>
+    <string name="setup_tile">לחצן בהגדרות המהירות</string>
+    <string name="setup_tile_body">הכתבה מכל מקום, והטקסט עובר ללוח.</string>
+    <string name="tile_label">הכתבה</string>
+    <string name="allow">אישור</string>
+    <string name="choose">בחירה</string>
+    <string name="add">הוספה</string>
+    <string name="set_up">הגדרה</string>
+
+    <string name="auto_detect">זיהוי אוטומטי</string>
+    <string name="auto_short">אוטומטי</string>
+    <string name="auto_detect_all_body">מבין השפות שהורדת</string>
+
+    <string name="downloading">בהורדה… %1$d%%</string>
+    <string name="installing">בבדיקה ובהתקנה…</string>
+    <string name="failed">הפעולה נכשלה: %1$s</string>
+    <string name="download">הורדה</string>
+    <string name="download_size">הורדת %1$s (%2$s MB)</string>
+    <string name="cancel">ביטול</string>
+    <string name="delete">מחיקה</string>
+    <string name="retry">ניסיון נוסף</string>
+    <string name="later">אחר כך</string>
+    <string name="back">חזרה</string>
+    <string name="clear">ניקוי</string>
+
+    <string name="languages">שפות</string>
+    <string name="search_languages">חיפוש שפות</string>
+    <string name="downloaded">הורדה הושלמה</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · יחד עם %2$s</string>
+    <string name="languages_summary_auto">אוטומטי · %1$s</string>
+    <string name="languages_none">עדיין לא הורדו שפות</string>
+    <string name="long_press_hint">כדי למחוק שפה שהורדה, לוחצים עליה לחיצה ארוכה.</string>
+    <string name="delete_language_title">למחוק את %1$s?</string>
+    <string name="delete_language_body">חבילת השפה עם %1$s (%2$s MB) תוסר. אפשר להוריד אותה שוב בכל עת.</string>
+    <string name="lang_missing_title">השפה %1$s לא הורדה</string>
+    <string name="lang_missing_body">האפליקציה ביקשה %1$s. אפשר להוריד את חבילת השפה כדי להכתיב בה, או לבחור שפה אחרת.</string>
+    <string name="lang_unsupported_body">האפליקציה ביקשה %1$s, אבל Volla Speech עדיין לא יכולה לזהות את השפה. יש לבחור שפה אחרת.</string>
+
+    <string name="onb_step">שלב %1$d מתוך %2$d</string>
+    <string name="onb_mic_title">אישור המיקרופון</string>
+    <string name="onb_mic_body">האזנה של Volla Speech מתבצעת רק בזמן הכתבה. הכול נשאר במכשיר שלך.</string>
+    <string name="onb_mic_settings">אישור בהגדרות</string>
+    <string name="onb_lang_title">הורדת שפה</string>
+    <string name="onb_lang_body">פעם אחת, %1$s MB. אחר כך הכול עובד ללא אינטרנט.</string>
+    <string name="onb_lang_with">כולל גם: %1$s</string>
+    <string name="onb_lang_button">הורדת %1$s</string>
+    <string name="onb_lang_other">שפה אחרת</string>
+    <string name="onb_kb_title">הגדרת Volla Speech כמקלדת שלך</string>
+    <string name="onb_kb_body">קודם מפעילים את „הקלדה קולית של Volla Speech” ברשימה, ואז חוזרים לכאן.</string>
+    <string name="onb_kb_button">פתיחת הגדרות המקלדת</string>
+    <string name="onb_kb_choose_body">עכשיו בוחרים ב„הקלדה קולית של Volla Speech” כמקלדת.</string>
+    <string name="onb_kb_choose">בחירת מקלדת</string>
+    <string name="more_title">להפיק יותר מ‑Volla Speech</string>
+    <string name="dismiss">הסתרה</string>
+
+    <string name="settings">הגדרות</string>
+    <string name="settings_setup">הגדרה ראשונית</string>
+    <string name="settings_keyboard">מקלדת</string>
+    <string name="emoji_key">מקש אמוג׳י</string>
+    <string name="emoji_key_body">כברירת מחדל, לחיצה ארוכה על Enter פותחת את בורר האמוג׳י. הפעלת האפשרות תציג גם מקש נפרד מעל מקש המקלדת.</string>
+    <string name="settings_updates">עדכונים</string>
+    <string name="update_models">עדכון חבילות שפה</string>
+    <string name="update_auto">חיפוש עדכונים אוטומטי</string>
+    <string name="update_off">כבוי</string>
+    <string name="update_daily">כל יום</string>
+    <string name="update_weekly">כל שבוע</string>
+    <string name="update_biweekly">כל שבועיים</string>
+    <string name="update_monthly">כל חודש</string>
+    <string name="update_mobile">הורדה דרך נתונים סלולריים</string>
+    <string name="update_mobile_body">אחרת, עדכונים אוטומטיים ממתינים ל‑Wi‑Fi.</string>
+    <string name="update_now">חיפוש עכשיו</string>
+    <string name="update_checking">בחיפוש עדכונים…</string>
+    <string name="update_running">בעדכון חבילת שפה %1$d מתוך %2$d…</string>
+    <string name="update_none">הכול מעודכן.</string>
+    <string name="update_done">חבילות שפה שעודכנו: %1$d</string>
+    <string name="update_waiting">נמצאו עדכונים (%1$d), בהמתנה ל‑Wi‑Fi.</string>
+    <string name="update_failed">החיפוש נכשל: %1$s</string>
+    <string name="update_never">עדיין לא בוצע חיפוש</string>
+    <string name="update_last">חיפוש אחרון: %1$s</string>
+    <string name="app_update_available">גרסה %1$s של Volla Speech זמינה</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">בשימוש לאחרונה</string>
+    <string name="emoji_smileys">סמיילי</string>
+    <string name="emoji_people">אנשים</string>
+    <string name="emoji_nature">חיות &amp; טבע</string>
+    <string name="emoji_food">אוכל &amp; שתייה</string>
+    <string name="emoji_activities">פעילויות</string>
+    <string name="emoji_travel">נסיעות &amp; מקומות</string>
+    <string name="emoji_objects">חפצים</string>
+    <string name="emoji_symbols">סמלים</string>
+    <string name="emoji_flags">דגלים</string>
+
+    <string name="about">ללא אינטרנט לחלוטין · קוד פתוח (GPL-3.0) · מודלים: tinyasr</string>
+</resources>

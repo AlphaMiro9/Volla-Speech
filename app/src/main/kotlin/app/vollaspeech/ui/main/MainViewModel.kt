@@ -104,8 +104,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val setup = MutableStateFlow(SetupStatus())
     val recognizer = Recognizer(application)
 
-    private val deviceLanguage = Locale.getDefault().language
-    private val suggested = Catalog.suggestedFor(deviceLanguage) ?: Catalog.packs.first()
+    private val deviceLanguage = Catalog.baseLanguage(Locale.getDefault().language)
     private val prefs = application.getSharedPreferences("setup", Application.MODE_PRIVATE)
 
     init {
@@ -120,14 +119,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         app.models.states,
         app.models.installed,
         setup,
-    ) { settings, states, installed, setup ->
+        Catalog.all,
+    ) { settings, states, installed, setup, packs ->
+        val suggested = Catalog.suggestedFor(deviceLanguage) ?: packs.first()
         val installedBases = installed.flatMap { it.languages }.map { it.substringBefore('-').substringBefore('_') }.toSet()
         val fixed = settings.fixedLanguage.takeIf { !settings.autoDetect && it in installedBases }
-        val rows = Catalog.packs.flatMap { p -> p.languages.map { it to p } }
+        val rows = packs.flatMap { p -> p.languages.map { it to p } }
             .groupBy({ it.first }, { it.second })
-            .map { (code, packs) ->
+            .map { (code, options) ->
                 // English is in several packs: show the one that is installed or loading, else the first
-                val pack = packs.firstOrNull { states[it.id] !is PackState.Available && states[it.id] != null } ?: packs.first()
+                val pack = options.firstOrNull { states[it.id] !is PackState.Available && states[it.id] != null } ?: options.first()
                 LanguageRow(
                     code = code,
                     pack = pack,

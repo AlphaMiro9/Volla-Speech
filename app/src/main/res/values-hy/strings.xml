@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech ձայնային ներածում</string>
+    <string name="ime_subtype">Ձայն</string>
+    <string name="tagline">Խոսքից տեքստ՝ առանց ինտերնետի։ Ակնթարթորեն։ Գաղտնի։</string>
+
+    <string name="speak_now">Խոսեք հիմա…</string>
+    <string name="try_it">Փորձեք՝ հպեք պատկերին և խոսեք։</string>
+    <string name="start_listening">Սկսել լսել</string>
+    <string name="stop_listening">Դադարեցնել լսելը</string>
+    <string name="status_no_permission">Խոսափողը թույլատրված չէ</string>
+    <string name="status_error">Ինչ-որ բան սխալ գնաց</string>
+
+    <string name="switch_keyboard">Վերադառնալ ստեղնաշարին</string>
+    <string name="back_to_keyboard">Վերադառնալ ստեղնաշարին</string>
+    <string name="backspace">Ջնջել</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Պատճենել</string>
+    <string name="copied">Պատճենվեց</string>
+    <string name="done">Պատրաստ է</string>
+    <string name="ime_setup_needed">Ավարտեք Volla Speech-ի կարգավորումը՝ թույլատրեք խոսափողը և ներբեռնեք լեզու։</string>
+    <string name="open_app">Բացել Volla Speech-ը</string>
+
+    <string name="setup_keyboard">Ձայնային ստեղնաշար</string>
+    <string name="setup_keyboard_body">Օգտագործեք Volla Speech-ը որպես ստեղնաշար և թելադրեք ցանկացած տեքստային դաշտում։</string>
+    <string name="setup_recognizer">Համակարգի ձայնային ներածում</string>
+    <string name="setup_recognizer_body">Ընտրեք Volla Speech-ը որպես օգնականի հավելված. օգնականի ժեստը կսկսի թելադրումը։</string>
+    <string name="setup_tile">Արագ կարգավորումների սալիկ</string>
+    <string name="setup_tile_body">Թելադրեք ցանկացած տեղից, տեքստը կհայտնվի սեղմատախտակում։</string>
+    <string name="tile_label">Թելադրել</string>
+    <string name="allow">Թույլատրել</string>
+    <string name="choose">Ընտրել</string>
+    <string name="add">Ավելացնել</string>
+    <string name="set_up">Կարգավորել</string>
+
+    <string name="auto_detect">Ճանաչել ավտոմատ</string>
+    <string name="auto_short">Ավտոմատ</string>
+    <string name="auto_detect_all_body">Ձեր ներբեռնած լեզուներից</string>
+
+    <string name="downloading">Ներբեռնվում է… %1$d%%</string>
+    <string name="installing">Ստուգվում և տեղադրվում է…</string>
+    <string name="failed">Չհաջողվեց՝ %1$s</string>
+    <string name="download">Ներբեռնել</string>
+    <string name="download_size">Ներբեռնել՝ %1$s (%2$s ՄԲ)</string>
+    <string name="cancel">Չեղարկել</string>
+    <string name="delete">Ջնջել</string>
+    <string name="retry">Կրկին փորձել</string>
+    <string name="later">Ավելի ուշ</string>
+    <string name="back">Հետ</string>
+    <string name="clear">Մաքրել</string>
+
+    <string name="languages">Լեզուներ</string>
+    <string name="search_languages">Որոնել լեզուներ</string>
+    <string name="downloaded">Ներբեռնված է</string>
+    <string name="size_mb_decimal">%1$s ՄԲ</string>
+    <string name="with_others">%1$s · %2$s լեզուների հետ</string>
+    <string name="languages_summary_auto">Ավտոմատ · %1$s</string>
+    <string name="languages_none">Դեռ ոչ մի լեզու չի ներբեռնվել</string>
+    <string name="long_press_hint">Ներբեռնված լեզուն ջնջելու համար երկար սեղմեք դրա վրա։</string>
+    <string name="delete_language_title">Ջնջե՞լ %1$s</string>
+    <string name="delete_language_body">Կհեռացվի լեզվի փաթեթը՝ %1$s (%2$s ՄԲ)։ Այն կարող եք ցանկացած ժամանակ նորից ներբեռնել։</string>
+    <string name="lang_missing_title">%1$s լեզուն ներբեռնված չէ</string>
+    <string name="lang_missing_body">Հավելվածը պահանջել է այս լեզուն՝ %1$s։ Ներբեռնեք լեզվի փաթեթը՝ այդ լեզվով թելադրելու համար, կամ ընտրեք այլ լեզու։</string>
+    <string name="lang_unsupported_body">Հավելվածը պահանջել է այս լեզուն՝ %1$s, որը Volla Speech-ը դեռ չի ճանաչում։ Ընտրեք այլ լեզու։</string>
+
+    <string name="onb_step">Քայլ %1$d՝ %2$d-ից</string>
+    <string name="onb_mic_title">Թույլատրեք խոսափողը</string>
+    <string name="onb_mic_body">Volla Speech-ը լսում է միայն թելադրելու ընթացքում։ Ամեն ինչ մնում է ձեր սարքում։</string>
+    <string name="onb_mic_settings">Թույլատրել կարգավորումներում</string>
+    <string name="onb_lang_title">Ներբեռնեք լեզու</string>
+    <string name="onb_lang_body">Մեկ անգամ՝ %1$s ՄԲ։ Դրանից հետո ամեն ինչ աշխատում է առանց ինտերնետի։</string>
+    <string name="onb_lang_with">Ներառում է նաև՝ %1$s</string>
+    <string name="onb_lang_button">Ներբեռնել՝ %1$s</string>
+    <string name="onb_lang_other">Այլ լեզու</string>
+    <string name="onb_kb_title">Դարձրեք Volla Speech-ը ձեր ստեղնաշարը</string>
+    <string name="onb_kb_body">Նախ ցանկում միացրեք «Volla Speech ձայնային ներածում»-ը, ապա վերադարձեք։</string>
+    <string name="onb_kb_button">Բացել ստեղնաշարի կարգավորումները</string>
+    <string name="onb_kb_choose_body">Այժմ ընտրեք «Volla Speech ձայնային ներածում»-ը որպես ստեղնաշար։</string>
+    <string name="onb_kb_choose">Ընտրել ստեղնաշար</string>
+    <string name="more_title">Ավելին Volla Speech-ից</string>
+    <string name="dismiss">Թաքցնել</string>
+
+    <string name="settings">Կարգավորումներ</string>
+    <string name="settings_setup">Նախնական կարգավորում</string>
+    <string name="settings_keyboard">Ստեղնաշար</string>
+    <string name="emoji_key">Էմոջիների ստեղն</string>
+    <string name="emoji_key_body">Լռելյայն Enter-ը երկար սեղմելիս բացվում է էմոջիների ընտրությունը։ Միացրեք, որպեսզի ստեղնաշարի կոճակի վերևում ցուցադրվի նաև առանձին ստեղն։</string>
+    <string name="settings_updates">Թարմացումներ</string>
+    <string name="update_models">Թարմացնել լեզվի փաթեթները</string>
+    <string name="update_auto">Ավտոմատ որոնել թարմացումներ</string>
+    <string name="update_off">Անջատված</string>
+    <string name="update_daily">Ամեն օր</string>
+    <string name="update_weekly">Ամեն շաբաթ</string>
+    <string name="update_biweekly">Երկու շաբաթը մեկ</string>
+    <string name="update_monthly">Ամեն ամիս</string>
+    <string name="update_mobile">Ներբեռնել բջջային ինտերնետով</string>
+    <string name="update_mobile_body">Հակառակ դեպքում ավտոմատ թարմացումները սպասում են Wi-Fi-ի։</string>
+    <string name="update_now">Որոնել հիմա</string>
+    <string name="update_checking">Թարմացումների որոնում…</string>
+    <string name="update_running">Թարմացվում է լեզվի փաթեթը՝ %1$d/%2$d…</string>
+    <string name="update_none">Ամեն ինչ թարմացված է։</string>
+    <string name="update_done">Թարմացված լեզվի փաթեթներ՝ %1$d</string>
+    <string name="update_waiting">Գտնվել են թարմացումներ (%1$d), սպասում ենք Wi-Fi-ի։</string>
+    <string name="update_failed">Որոնումը չհաջողվեց՝ %1$s</string>
+    <string name="update_never">Դեռ չի որոնվել</string>
+    <string name="update_last">Վերջին որոնումը՝ %1$s</string>
+    <string name="app_update_available">Հասանելի է Volla Speech %1$s</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Վերջերս օգտագործված</string>
+    <string name="emoji_smileys">Ժպիտներ</string>
+    <string name="emoji_people">Մարդիկ</string>
+    <string name="emoji_nature">Կենդանիներ &amp; բնություն</string>
+    <string name="emoji_food">Ուտելիք &amp; խմիչք</string>
+    <string name="emoji_activities">Զբաղմունքներ</string>
+    <string name="emoji_travel">Ճամփորդություն &amp; վայրեր</string>
+    <string name="emoji_objects">Առարկաներ</string>
+    <string name="emoji_symbols">Նշաններ</string>
+    <string name="emoji_flags">Դրոշներ</string>
+
+    <string name="about">Ամբողջովին առանց ինտերնետի · Բաց կոդ (GPL-3.0) · Մոդելներ՝ tinyasr</string>
+</resources>

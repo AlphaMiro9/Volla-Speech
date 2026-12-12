@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech ಧ್ವನಿ ಇನ್‌ಪುಟ್</string>
+    <string name="ime_subtype">ಧ್ವನಿ</string>
+    <string name="tagline">ಆಫ್‌ಲೈನ್ ಮಾತಿನಿಂದ ಪಠ್ಯ. ತಕ್ಷಣ. ಖಾಸಗಿ.</string>
+
+    <string name="speak_now">ಈಗ ಮಾತನಾಡಿ…</string>
+    <string name="try_it">ಪ್ರಯತ್ನಿಸಿ: ಆಕಾರವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಮಾತನಾಡಿ.</string>
+    <string name="start_listening">ಆಲಿಸಲು ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="stop_listening">ಆಲಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ</string>
+    <string name="status_no_permission">ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ಇಲ್ಲ</string>
+    <string name="status_error">ಏನೋ ತಪ್ಪಾಗಿದೆ</string>
+
+    <string name="switch_keyboard">ಕೀಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ</string>
+    <string name="back_to_keyboard">ಕೀಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ</string>
+    <string name="backspace">ಅಳಿಸಿ</string>
+    <string name="enter">Enter</string>
+    <string name="copy">ನಕಲಿಸಿ</string>
+    <string name="copied">ನಕಲಿಸಲಾಗಿದೆ</string>
+    <string name="done">ಮುಗಿದಿದೆ</string>
+    <string name="ime_setup_needed">Volla Speech ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ: ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ ಮತ್ತು ಒಂದು ಭಾಷೆಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
+    <string name="open_app">Volla Speech ತೆರೆಯಿರಿ</string>
+
+    <string name="setup_keyboard">ಧ್ವನಿ ಕೀಬೋರ್ಡ್</string>
+    <string name="setup_keyboard_body">Volla Speech ಅನ್ನು ನಿಮ್ಮ ಕೀಬೋರ್ಡ್ ಆಗಿ ಬಳಸಿ ಮತ್ತು ಯಾವುದೇ ಪಠ್ಯ ಕ್ಷೇತ್ರದಲ್ಲಿ ಡಿಕ್ಟೇಟ್ ಮಾಡಿ.</string>
+    <string name="setup_recognizer">ಸಿಸ್ಟಂ ಧ್ವನಿ ಇನ್‌ಪುಟ್</string>
+    <string name="setup_recognizer_body">Volla Speech ಅನ್ನು ಅಸಿಸ್ಟೆಂಟ್ ಆ್ಯಪ್ ಆಗಿ ಆಯ್ಕೆಮಾಡಿ: ಆಗ ಅಸಿಸ್ಟೆಂಟ್ ಗೆಸ್ಚರ್ ಡಿಕ್ಟೇಶನ್ ಪ್ರಾರಂಭಿಸುತ್ತದೆ.</string>
+    <string name="setup_tile">ತ್ವರಿತ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಟೈಲ್</string>
+    <string name="setup_tile_body">ಎಲ್ಲಿಂದಲಾದರೂ ಡಿಕ್ಟೇಟ್ ಮಾಡಿ, ಪಠ್ಯವು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಹೋಗುತ್ತದೆ.</string>
+    <string name="tile_label">ಡಿಕ್ಟೇಟ್ ಮಾಡಿ</string>
+    <string name="allow">ಅನುಮತಿಸಿ</string>
+    <string name="choose">ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="add">ಸೇರಿಸಿ</string>
+    <string name="set_up">ಸೆಟಪ್ ಮಾಡಿ</string>
+
+    <string name="auto_detect">ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪತ್ತೆಮಾಡಿ</string>
+    <string name="auto_short">ಸ್ವಯಂಚಾಲಿತ</string>
+    <string name="auto_detect_all_body">ನೀವು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಭಾಷೆಗಳಲ್ಲಿ</string>
+
+    <string name="downloading">ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ… %1$d%%</string>
+    <string name="installing">ಪರಿಶೀಲಿಸಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</string>
+    <string name="failed">ವಿಫಲವಾಗಿದೆ: %1$s</string>
+    <string name="download">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="download_size">%1$s ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (%2$s MB)</string>
+    <string name="cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="delete">ಅಳಿಸಿ</string>
+    <string name="retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="later">ನಂತರ</string>
+    <string name="back">ಹಿಂದೆ</string>
+    <string name="clear">ತೆರವುಗೊಳಿಸಿ</string>
+
+    <string name="languages">ಭಾಷೆಗಳು</string>
+    <string name="search_languages">ಭಾಷೆಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="downloaded">ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · ಇವುಗಳ ಜೊತೆ: %2$s</string>
+    <string name="languages_summary_auto">ಸ್ವಯಂಚಾಲಿತ · %1$s</string>
+    <string name="languages_none">ಇನ್ನೂ ಯಾವುದೇ ಭಾಷೆ ಡೌನ್‌ಲೋಡ್ ಆಗಿಲ್ಲ</string>
+    <string name="long_press_hint">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಭಾಷೆಯನ್ನು ಅಳಿಸಲು ಅದನ್ನು ದೀರ್ಘವಾಗಿ ಒತ್ತಿ.</string>
+    <string name="delete_language_title">%1$s ಅಳಿಸಬೇಕೇ?</string>
+    <string name="delete_language_body">%1$s ಇರುವ ಭಾಷಾ ಪ್ಯಾಕ್ ಅನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ (%2$s MB). ನೀವು ಯಾವಾಗ ಬೇಕಾದರೂ ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು.</string>
+    <string name="lang_missing_title">%1$s ಡೌನ್‌ಲೋಡ್ ಆಗಿಲ್ಲ</string>
+    <string name="lang_missing_body">ಆ್ಯಪ್ %1$s ಕೇಳಿದೆ. ಆ ಭಾಷೆಯಲ್ಲಿ ಡಿಕ್ಟೇಟ್ ಮಾಡಲು ಭಾಷಾ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಬೇರೆ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="lang_unsupported_body">ಆ್ಯಪ್ %1$s ಕೇಳಿದೆ, ಅದನ್ನು Volla Speech ಇನ್ನೂ ಗುರುತಿಸಲಾರದು. ಬೇರೆ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+
+    <string name="onb_step">ಹಂತ %1$d / %2$d</string>
+    <string name="onb_mic_title">ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ</string>
+    <string name="onb_mic_body">ನೀವು ಡಿಕ್ಟೇಟ್ ಮಾಡುವಾಗ ಮಾತ್ರ Volla Speech ಆಲಿಸುತ್ತದೆ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="onb_mic_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ</string>
+    <string name="onb_lang_title">ಒಂದು ಭಾಷೆಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="onb_lang_body">ಒಮ್ಮೆ ಮಾತ್ರ, %1$s MB. ನಂತರ ಎಲ್ಲವೂ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</string>
+    <string name="onb_lang_with">ಇವುಗಳನ್ನೂ ಒಳಗೊಂಡಿದೆ: %1$s</string>
+    <string name="onb_lang_button">%1$s ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="onb_lang_other">ಬೇರೆ ಭಾಷೆ</string>
+    <string name="onb_kb_title">Volla Speech ಅನ್ನು ನಿಮ್ಮ ಕೀಬೋರ್ಡ್ ಮಾಡಿಕೊಳ್ಳಿ</string>
+    <string name="onb_kb_body">ಮೊದಲು ಪಟ್ಟಿಯಲ್ಲಿ “Volla Speech ಧ್ವನಿ ಇನ್‌ಪುಟ್” ಆನ್ ಮಾಡಿ, ನಂತರ ಹಿಂತಿರುಗಿ.</string>
+    <string name="onb_kb_button">ಕೀಬೋರ್ಡ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="onb_kb_choose_body">ಈಗ “Volla Speech ಧ್ವನಿ ಇನ್‌ಪುಟ್” ಅನ್ನು ಬಳಕೆಯ ಕೀಬೋರ್ಡ್ ಆಗಿ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="onb_kb_choose">ಕೀಬೋರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="more_title">Volla Speech ನಿಂದ ಇನ್ನಷ್ಟು ಪಡೆಯಿರಿ</string>
+    <string name="dismiss">ಮರೆಮಾಡಿ</string>
+
+    <string name="settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="settings_setup">ಸೆಟಪ್</string>
+    <string name="settings_keyboard">ಕೀಬೋರ್ಡ್</string>
+    <string name="emoji_key">ಎಮೋಜಿ ಕೀ</string>
+    <string name="emoji_key_body">ಡೀಫಾಲ್ಟ್ ಆಗಿ, Enter ಒತ್ತಿ ಹಿಡಿದರೆ ಎಮೋಜಿ ಪಿಕರ್ ತೆರೆಯುತ್ತದೆ. ಕೀಬೋರ್ಡ್ ಕೀಯ ಮೇಲೆ ಪ್ರತ್ಯೇಕ ಕೀಯನ್ನೂ ತೋರಿಸಲು ಇದನ್ನು ಆನ್ ಮಾಡಿ.</string>
+    <string name="settings_updates">ಅಪ್‌ಡೇಟ್‌ಗಳು</string>
+    <string name="update_models">ಭಾಷಾ ಪ್ಯಾಕ್‌ಗಳನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</string>
+    <string name="update_auto">ಅಪ್‌ಡೇಟ್‌ಗಳಿಗಾಗಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ</string>
+    <string name="update_off">ಆಫ್</string>
+    <string name="update_daily">ಪ್ರತಿದಿನ</string>
+    <string name="update_weekly">ಪ್ರತಿ ವಾರ</string>
+    <string name="update_biweekly">ಎರಡು ವಾರಗಳಿಗೊಮ್ಮೆ</string>
+    <string name="update_monthly">ಪ್ರತಿ ತಿಂಗಳು</string>
+    <string name="update_mobile">ಮೊಬೈಲ್ ಡೇಟಾ ಮೂಲಕ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="update_mobile_body">ಇಲ್ಲದಿದ್ದರೆ ಸ್ವಯಂಚಾಲಿತ ಅಪ್‌ಡೇಟ್‌ಗಳು Wi-Fi ಗಾಗಿ ಕಾಯುತ್ತವೆ.</string>
+    <string name="update_now">ಈಗ ಪರಿಶೀಲಿಸಿ</string>
+    <string name="update_checking">ಅಪ್‌ಡೇಟ್‌ಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="update_running">ಭಾಷಾ ಪ್ಯಾಕ್ %1$d / %2$d ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="update_none">ಎಲ್ಲವೂ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ.</string>
+    <string name="update_done">ಅಪ್‌ಡೇಟ್ ಆದ ಭಾಷಾ ಪ್ಯಾಕ್‌ಗಳು: %1$d</string>
+    <string name="update_waiting">ಅಪ್‌ಡೇಟ್‌ಗಳು ಸಿಕ್ಕಿವೆ (%1$d), Wi-Fi ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ.</string>
+    <string name="update_failed">ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ: %1$s</string>
+    <string name="update_never">ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ</string>
+    <string name="update_last">ಕೊನೆಯ ಪರಿಶೀಲನೆ %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s ಲಭ್ಯವಿದೆ</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">ಇತ್ತೀಚೆಗೆ ಬಳಸಿದವು</string>
+    <string name="emoji_smileys">ಸ್ಮೈಲಿಗಳು</string>
+    <string name="emoji_people">ಜನರು</string>
+    <string name="emoji_nature">ಪ್ರಾಣಿಗಳು &amp; ಪ್ರಕೃತಿ</string>
+    <string name="emoji_food">ಆಹಾರ &amp; ಪಾನೀಯ</string>
+    <string name="emoji_activities">ಚಟುವಟಿಕೆಗಳು</string>
+    <string name="emoji_travel">ಪ್ರಯಾಣ &amp; ಸ್ಥಳಗಳು</string>
+    <string name="emoji_objects">ವಸ್ತುಗಳು</string>
+    <string name="emoji_symbols">ಚಿಹ್ನೆಗಳು</string>
+    <string name="emoji_flags">ಧ್ವಜಗಳು</string>
+
+    <string name="about">ಸಂಪೂರ್ಣ ಆಫ್‌ಲೈನ್ · ಓಪನ್ ಸೋರ್ಸ್ (GPL-3.0) · ಮಾದರಿಗಳು: tinyasr</string>
+</resources>

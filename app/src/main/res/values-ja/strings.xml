@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech 音声入力</string>
+    <string name="ime_subtype">音声</string>
+    <string name="tagline">オフラインの音声文字変換。すばやく、プライベートに。</string>
+
+    <string name="speak_now">お話しください…</string>
+    <string name="try_it">試してみましょう。図形をタップして話してください。</string>
+    <string name="start_listening">聞き取りを開始</string>
+    <string name="stop_listening">聞き取りを停止</string>
+    <string name="status_no_permission">マイクが許可されていません</string>
+    <string name="status_error">問題が発生しました</string>
+
+    <string name="switch_keyboard">キーボードに戻る</string>
+    <string name="back_to_keyboard">キーボードに戻る</string>
+    <string name="backspace">削除</string>
+    <string name="enter">Enter</string>
+    <string name="copy">コピー</string>
+    <string name="copied">コピーしました</string>
+    <string name="done">完了</string>
+    <string name="ime_setup_needed">Volla Speech の設定を完了してください。マイクを許可し、言語をダウンロードします。</string>
+    <string name="open_app">Volla Speech を開く</string>
+
+    <string name="setup_keyboard">音声キーボード</string>
+    <string name="setup_keyboard_body">Volla Speech をキーボードとして使い、どのテキスト欄にも音声で入力できます。</string>
+    <string name="setup_recognizer">システムの音声入力</string>
+    <string name="setup_recognizer_body">Volla Speech をアシスタントアプリに選ぶと、アシスタントのジェスチャーで音声入力が始まります。</string>
+    <string name="setup_tile">クイック設定タイル</string>
+    <string name="setup_tile_body">どこからでも音声入力でき、テキストはクリップボードに入ります。</string>
+    <string name="tile_label">音声入力</string>
+    <string name="allow">許可</string>
+    <string name="choose">選択</string>
+    <string name="add">追加</string>
+    <string name="set_up">設定する</string>
+
+    <string name="auto_detect">自動検出</string>
+    <string name="auto_short">自動</string>
+    <string name="auto_detect_all_body">ダウンロード済みの言語から検出</string>
+
+    <string name="downloading">ダウンロード中… %1$d%%</string>
+    <string name="installing">確認してインストール中…</string>
+    <string name="failed">失敗しました: %1$s</string>
+    <string name="download">ダウンロード</string>
+    <string name="download_size">%1$sをダウンロード (%2$s MB)</string>
+    <string name="cancel">キャンセル</string>
+    <string name="delete">削除</string>
+    <string name="retry">再試行</string>
+    <string name="later">後で</string>
+    <string name="back">戻る</string>
+    <string name="clear">消去</string>
+
+    <string name="languages">言語</string>
+    <string name="search_languages">言語を検索</string>
+    <string name="downloaded">ダウンロード済み</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · 同梱: %2$s</string>
+    <string name="languages_summary_auto">自動 · %1$s</string>
+    <string name="languages_none">ダウンロード済みの言語はありません</string>
+    <string name="long_press_hint">ダウンロード済みの言語を長押しすると削除できます。</string>
+    <string name="delete_language_title">%1$sを削除しますか？</string>
+    <string name="delete_language_body">言語パック（%1$s、%2$s MB）を削除します。いつでも再ダウンロードできます。</string>
+    <string name="lang_missing_title">%1$sはダウンロードされていません</string>
+    <string name="lang_missing_body">アプリが%1$sを要求しました。この言語で音声入力するには言語パックをダウンロードするか、別の言語を選んでください。</string>
+    <string name="lang_unsupported_body">アプリが%1$sを要求しましたが、Volla Speech はまだこの言語を認識できません。別の言語を選んでください。</string>
+
+    <string name="onb_step">ステップ %1$d/%2$d</string>
+    <string name="onb_mic_title">マイクを許可</string>
+    <string name="onb_mic_body">Volla Speech が聞き取るのは音声入力中だけです。データはすべて端末内に残ります。</string>
+    <string name="onb_mic_settings">設定で許可</string>
+    <string name="onb_lang_title">言語をダウンロード</string>
+    <string name="onb_lang_body">最初の 1 回だけ、%1$s MB。その後はすべてオフラインで動作します。</string>
+    <string name="onb_lang_with">含まれる他の言語: %1$s</string>
+    <string name="onb_lang_button">%1$sをダウンロード</string>
+    <string name="onb_lang_other">他の言語</string>
+    <string name="onb_kb_title">Volla Speech をキーボードに設定</string>
+    <string name="onb_kb_body">まずリストで「Volla Speech 音声入力」をオンにしてから、ここに戻ってください。</string>
+    <string name="onb_kb_button">キーボードの設定を開く</string>
+    <string name="onb_kb_choose_body">次に、使用するキーボードとして「Volla Speech 音声入力」を選んでください。</string>
+    <string name="onb_kb_choose">キーボードを選択</string>
+    <string name="more_title">Volla Speech をもっと活用</string>
+    <string name="dismiss">非表示</string>
+
+    <string name="settings">設定</string>
+    <string name="settings_setup">セットアップ</string>
+    <string name="settings_keyboard">キーボード</string>
+    <string name="emoji_key">絵文字キー</string>
+    <string name="emoji_key_body">初期設定では、Enter を長押しすると絵文字の選択画面が開きます。オンにすると、キーボードキーの上に専用キーも表示されます。</string>
+    <string name="settings_updates">アップデート</string>
+    <string name="update_models">言語パックを更新</string>
+    <string name="update_auto">アップデートを自動で確認</string>
+    <string name="update_off">オフ</string>
+    <string name="update_daily">毎日</string>
+    <string name="update_weekly">毎週</string>
+    <string name="update_biweekly">2 週間ごと</string>
+    <string name="update_monthly">毎月</string>
+    <string name="update_mobile">モバイルデータでダウンロード</string>
+    <string name="update_mobile_body">オフの場合、自動更新は Wi-Fi 接続を待ちます。</string>
+    <string name="update_now">今すぐ確認</string>
+    <string name="update_checking">アップデートを確認中…</string>
+    <string name="update_running">言語パックを更新中（%1$d/%2$d）…</string>
+    <string name="update_none">すべて最新です。</string>
+    <string name="update_done">更新した言語パック: %1$d</string>
+    <string name="update_waiting">アップデートがあります（%1$d）。Wi-Fi を待っています。</string>
+    <string name="update_failed">確認できませんでした: %1$s</string>
+    <string name="update_never">まだ確認していません</string>
+    <string name="update_last">最終確認: %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s を利用できます</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">最近使用</string>
+    <string name="emoji_smileys">スマイリー</string>
+    <string name="emoji_people">人物</string>
+    <string name="emoji_nature">動物 &amp; 自然</string>
+    <string name="emoji_food">食べ物 &amp; 飲み物</string>
+    <string name="emoji_activities">アクティビティ</string>
+    <string name="emoji_travel">旅行 &amp; 場所</string>
+    <string name="emoji_objects">物</string>
+    <string name="emoji_symbols">記号</string>
+    <string name="emoji_flags">旗</string>
+
+    <string name="about">完全オフライン · オープンソース (GPL-3.0) · モデル: tinyasr</string>
+</resources>

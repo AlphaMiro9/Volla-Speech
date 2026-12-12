@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech spraakinvoer</string>
+    <string name="ime_subtype">Spraak</string>
+    <string name="tagline">Spraak naar tekst, offline. Direct. Privé.</string>
+
+    <string name="speak_now">Spreek nu…</string>
+    <string name="try_it">Probeer het: tik op de vorm en spreek.</string>
+    <string name="start_listening">Luisteren starten</string>
+    <string name="stop_listening">Luisteren stoppen</string>
+    <string name="status_no_permission">Microfoon niet toegestaan</string>
+    <string name="status_error">Er is iets misgegaan</string>
+
+    <string name="switch_keyboard">Terug naar toetsenbord</string>
+    <string name="back_to_keyboard">Terug naar toetsenbord</string>
+    <string name="backspace">Verwijderen</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Kopiëren</string>
+    <string name="copied">Gekopieerd</string>
+    <string name="done">Klaar</string>
+    <string name="ime_setup_needed">Rond het instellen van Volla Speech af: sta de microfoon toe en download een taal.</string>
+    <string name="open_app">Volla Speech openen</string>
+
+    <string name="setup_keyboard">Spraaktoetsenbord</string>
+    <string name="setup_keyboard_body">Gebruik Volla Speech als toetsenbord en dicteer in elk tekstveld.</string>
+    <string name="setup_recognizer">Spraakinvoer van het systeem</string>
+    <string name="setup_recognizer_body">Kies Volla Speech als assistent-app: het assistentgebaar start dan het dicteren.</string>
+    <string name="setup_tile">Tegel voor Snelle instellingen</string>
+    <string name="setup_tile_body">Dicteer overal, de tekst komt op het klembord.</string>
+    <string name="tile_label">Dicteren</string>
+    <string name="allow">Toestaan</string>
+    <string name="choose">Kiezen</string>
+    <string name="add">Toevoegen</string>
+    <string name="set_up">Instellen</string>
+
+    <string name="auto_detect">Automatisch herkennen</string>
+    <string name="auto_short">Automatisch</string>
+    <string name="auto_detect_all_body">Tussen je gedownloade talen</string>
+
+    <string name="downloading">Downloaden… %1$d%%</string>
+    <string name="installing">Controleren en installeren…</string>
+    <string name="failed">Mislukt: %1$s</string>
+    <string name="download">Downloaden</string>
+    <string name="download_size">%1$s downloaden (%2$s MB)</string>
+    <string name="cancel">Annuleren</string>
+    <string name="delete">Verwijderen</string>
+    <string name="retry">Opnieuw proberen</string>
+    <string name="later">Later</string>
+    <string name="back">Terug</string>
+    <string name="clear">Wissen</string>
+
+    <string name="languages">Talen</string>
+    <string name="search_languages">Talen zoeken</string>
+    <string name="downloaded">Gedownload</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · samen met %2$s</string>
+    <string name="languages_summary_auto">Automatisch · %1$s</string>
+    <string name="languages_none">Nog geen taal gedownload</string>
+    <string name="long_press_hint">Houd een gedownloade taal ingedrukt om die te verwijderen.</string>
+    <string name="delete_language_title">%1$s verwijderen?</string>
+    <string name="delete_language_body">Verwijdert het taalpakket met %1$s (%2$s MB). Je kunt het altijd opnieuw downloaden.</string>
+    <string name="lang_missing_title">%1$s is niet gedownload</string>
+    <string name="lang_missing_body">De app vraagt om %1$s. Download het taalpakket om in die taal te dicteren of kies een andere taal.</string>
+    <string name="lang_unsupported_body">De app vraagt om %1$s, maar Volla Speech kan die taal nog niet herkennen. Kies een andere taal.</string>
+
+    <string name="onb_step">Stap %1$d van %2$d</string>
+    <string name="onb_mic_title">Microfoon toestaan</string>
+    <string name="onb_mic_body">Volla Speech luistert alleen terwijl je dicteert. Alles blijft op je apparaat.</string>
+    <string name="onb_mic_settings">Toestaan in instellingen</string>
+    <string name="onb_lang_title">Taal downloaden</string>
+    <string name="onb_lang_body">Eenmalig %1$s MB. Daarna werkt alles offline.</string>
+    <string name="onb_lang_with">Bevat ook: %1$s</string>
+    <string name="onb_lang_button">%1$s downloaden</string>
+    <string name="onb_lang_other">Andere taal</string>
+    <string name="onb_kb_title">Maak van Volla Speech je toetsenbord</string>
+    <string name="onb_kb_body">Zet eerst ‘Volla Speech spraakinvoer’ aan in de lijst en kom dan terug.</string>
+    <string name="onb_kb_button">Toetsenbordinstellingen openen</string>
+    <string name="onb_kb_choose_body">Kies nu ‘Volla Speech spraakinvoer’ als toetsenbord.</string>
+    <string name="onb_kb_choose">Toetsenbord kiezen</string>
+    <string name="more_title">Haal meer uit Volla Speech</string>
+    <string name="dismiss">Verbergen</string>
+
+    <string name="settings">Instellingen</string>
+    <string name="settings_setup">Instellen</string>
+    <string name="settings_keyboard">Toetsenbord</string>
+    <string name="emoji_key">Emojitoets</string>
+    <string name="emoji_key_body">Standaard open je de emojikiezer door Enter ingedrukt te houden. Zet dit aan om ook een aparte toets boven de toetsenbordtoets te tonen.</string>
+    <string name="settings_updates">Updates</string>
+    <string name="update_models">Taalpakketten bijwerken</string>
+    <string name="update_auto">Automatisch naar updates zoeken</string>
+    <string name="update_off">Uit</string>
+    <string name="update_daily">Elke dag</string>
+    <string name="update_weekly">Elke week</string>
+    <string name="update_biweekly">Elke twee weken</string>
+    <string name="update_monthly">Elke maand</string>
+    <string name="update_mobile">Downloaden via mobiele data</string>
+    <string name="update_mobile_body">Anders wachten automatische updates op wifi.</string>
+    <string name="update_now">Nu zoeken</string>
+    <string name="update_checking">Zoeken naar updates…</string>
+    <string name="update_running">Taalpakket %1$d van %2$d bijwerken…</string>
+    <string name="update_none">Alles is up-to-date.</string>
+    <string name="update_done">Bijgewerkte taalpakketten: %1$d</string>
+    <string name="update_waiting">Updates gevonden (%1$d), wachten op wifi.</string>
+    <string name="update_failed">Zoeken mislukt: %1$s</string>
+    <string name="update_never">Nog niet gezocht</string>
+    <string name="update_last">Laatst gezocht %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s is beschikbaar</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Recent gebruikt</string>
+    <string name="emoji_smileys">Smileys</string>
+    <string name="emoji_people">Mensen</string>
+    <string name="emoji_nature">Dieren &amp; natuur</string>
+    <string name="emoji_food">Eten &amp; drinken</string>
+    <string name="emoji_activities">Activiteiten</string>
+    <string name="emoji_travel">Reizen &amp; plaatsen</string>
+    <string name="emoji_objects">Objecten</string>
+    <string name="emoji_symbols">Symbolen</string>
+    <string name="emoji_flags">Vlaggen</string>
+
+    <string name="about">Volledig offline · Open source (GPL-3.0) · Modellen: tinyasr</string>
+</resources>

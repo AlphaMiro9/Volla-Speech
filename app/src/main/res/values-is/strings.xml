@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech raddinnsláttur</string>
+    <string name="ime_subtype">Rödd</string>
+    <string name="tagline">Tal í texta án nettengingar. Strax. Í einrúmi.</string>
+
+    <string name="speak_now">Talaðu núna…</string>
+    <string name="try_it">Prófaðu: ýttu á formið og talaðu.</string>
+    <string name="start_listening">Byrja að hlusta</string>
+    <string name="stop_listening">Hætta að hlusta</string>
+    <string name="status_no_permission">Hljóðnemi ekki leyfður</string>
+    <string name="status_error">Eitthvað fór úrskeiðis</string>
+
+    <string name="switch_keyboard">Aftur á lyklaborð</string>
+    <string name="back_to_keyboard">Aftur á lyklaborð</string>
+    <string name="backspace">Eyða</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Afrita</string>
+    <string name="copied">Afritað</string>
+    <string name="done">Lokið</string>
+    <string name="ime_setup_needed">Ljúktu við uppsetningu Volla Speech: leyfðu hljóðnemann og sæktu tungumál.</string>
+    <string name="open_app">Opna Volla Speech</string>
+
+    <string name="setup_keyboard">Raddlyklaborð</string>
+    <string name="setup_keyboard_body">Notaðu Volla Speech sem lyklaborð og lestu inn texta í hvaða textareit sem er.</string>
+    <string name="setup_recognizer">Raddinnsláttur kerfisins</string>
+    <string name="setup_recognizer_body">Veldu Volla Speech sem aðstoðarforrit: aðstoðarbendingin ræsir þá upplesturinn.</string>
+    <string name="setup_tile">Flýtistillingareitur</string>
+    <string name="setup_tile_body">Lestu inn hvar sem er, textinn fer á klippiborðið.</string>
+    <string name="tile_label">Lesa inn</string>
+    <string name="allow">Leyfa</string>
+    <string name="choose">Velja</string>
+    <string name="add">Bæta við</string>
+    <string name="set_up">Setja upp</string>
+
+    <string name="auto_detect">Greina sjálfkrafa</string>
+    <string name="auto_short">Sjálfvirkt</string>
+    <string name="auto_detect_all_body">Á milli tungumálanna sem þú hefur sótt</string>
+
+    <string name="downloading">Sækir… %1$d%%</string>
+    <string name="installing">Staðfestir og setur upp…</string>
+    <string name="failed">Mistókst: %1$s</string>
+    <string name="download">Sækja</string>
+    <string name="download_size">Sækja %1$s (%2$s MB)</string>
+    <string name="cancel">Hætta við</string>
+    <string name="delete">Eyða</string>
+    <string name="retry">Reyna aftur</string>
+    <string name="later">Seinna</string>
+    <string name="back">Til baka</string>
+    <string name="clear">Hreinsa</string>
+
+    <string name="languages">Tungumál</string>
+    <string name="search_languages">Leita að tungumálum</string>
+    <string name="downloaded">Sótt</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · ásamt %2$s</string>
+    <string name="languages_summary_auto">Sjálfvirkt · %1$s</string>
+    <string name="languages_none">Ekkert tungumál sótt enn</string>
+    <string name="long_press_hint">Haltu inni sóttu tungumáli til að eyða því.</string>
+    <string name="delete_language_title">Eyða %1$s?</string>
+    <string name="delete_language_body">Fjarlægir tungumálapakkann með %1$s (%2$s MB). Þú getur sótt hann aftur hvenær sem er.</string>
+    <string name="lang_missing_title">%1$s hefur ekki verið sótt</string>
+    <string name="lang_missing_body">Forritið bað um %1$s. Sæktu tungumálapakkann til að lesa inn á málinu eða veldu annað tungumál.</string>
+    <string name="lang_unsupported_body">Forritið bað um %1$s, sem Volla Speech getur ekki greint enn. Veldu annað tungumál.</string>
+
+    <string name="onb_step">Skref %1$d af %2$d</string>
+    <string name="onb_mic_title">Leyfðu hljóðnemann</string>
+    <string name="onb_mic_body">Volla Speech hlustar aðeins á meðan þú lest inn. Allt er áfram í tækinu þínu.</string>
+    <string name="onb_mic_settings">Leyfa í stillingum</string>
+    <string name="onb_lang_title">Sæktu tungumál</string>
+    <string name="onb_lang_body">Einu sinni, %1$s MB. Eftir það virkar allt án nettengingar.</string>
+    <string name="onb_lang_with">Inniheldur einnig: %1$s</string>
+    <string name="onb_lang_button">Sækja %1$s</string>
+    <string name="onb_lang_other">Annað tungumál</string>
+    <string name="onb_kb_title">Gerðu Volla Speech að lyklaborðinu þínu</string>
+    <string name="onb_kb_body">Kveiktu fyrst á „Volla Speech raddinnsláttur“ á listanum og komdu svo til baka.</string>
+    <string name="onb_kb_button">Opna lyklaborðsstillingar</string>
+    <string name="onb_kb_choose_body">Veldu nú „Volla Speech raddinnsláttur“ sem lyklaborð.</string>
+    <string name="onb_kb_choose">Velja lyklaborð</string>
+    <string name="more_title">Fáðu meira út úr Volla Speech</string>
+    <string name="dismiss">Fela</string>
+
+    <string name="settings">Stillingar</string>
+    <string name="settings_setup">Uppsetning</string>
+    <string name="settings_keyboard">Lyklaborð</string>
+    <string name="emoji_key">Emoji-lykill</string>
+    <string name="emoji_key_body">Sjálfgefið opnast emoji-valið þegar Enter er haldið inni. Kveiktu á þessu til að sýna einnig sérstakan lykil fyrir ofan lyklaborðslykilinn.</string>
+    <string name="settings_updates">Uppfærslur</string>
+    <string name="update_models">Uppfæra tungumálapakka</string>
+    <string name="update_auto">Leita sjálfkrafa að uppfærslum</string>
+    <string name="update_off">Slökkt</string>
+    <string name="update_daily">Daglega</string>
+    <string name="update_weekly">Vikulega</string>
+    <string name="update_biweekly">Á tveggja vikna fresti</string>
+    <string name="update_monthly">Mánaðarlega</string>
+    <string name="update_mobile">Sækja í gegnum farsímagögn</string>
+    <string name="update_mobile_body">Annars bíða sjálfvirkar uppfærslur eftir Wi-Fi.</string>
+    <string name="update_now">Leita núna</string>
+    <string name="update_checking">Leitar að uppfærslum…</string>
+    <string name="update_running">Uppfærir tungumálapakka %1$d af %2$d…</string>
+    <string name="update_none">Allt er uppfært.</string>
+    <string name="update_done">Uppfærðir tungumálapakkar: %1$d</string>
+    <string name="update_waiting">Uppfærslur fundust (%1$d), bíð eftir Wi-Fi.</string>
+    <string name="update_failed">Leit mistókst: %1$s</string>
+    <string name="update_never">Ekki leitað enn</string>
+    <string name="update_last">Síðast leitað %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s er í boði</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Nýlega notað</string>
+    <string name="emoji_smileys">Broskarlar</string>
+    <string name="emoji_people">Fólk</string>
+    <string name="emoji_nature">Dýr &amp; náttúra</string>
+    <string name="emoji_food">Matur &amp; drykkur</string>
+    <string name="emoji_activities">Afþreying</string>
+    <string name="emoji_travel">Ferðalög &amp; staðir</string>
+    <string name="emoji_objects">Hlutir</string>
+    <string name="emoji_symbols">Tákn</string>
+    <string name="emoji_flags">Fánar</string>
+
+    <string name="about">Alveg án nettengingar · Opinn hugbúnaður (GPL-3.0) · Líkön: tinyasr</string>
+</resources>

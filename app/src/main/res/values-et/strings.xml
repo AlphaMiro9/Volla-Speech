@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech kõnesisestus</string>
+    <string name="ime_subtype">Kõne</string>
+    <string name="tagline">Kõne tekstiks ilma internetita. Kohe. Privaatselt.</string>
+
+    <string name="speak_now">Räägi nüüd…</string>
+    <string name="try_it">Proovi: puuduta kujundit ja räägi.</string>
+    <string name="start_listening">Alusta kuulamist</string>
+    <string name="stop_listening">Lõpeta kuulamine</string>
+    <string name="status_no_permission">Mikrofon pole lubatud</string>
+    <string name="status_error">Midagi läks valesti</string>
+
+    <string name="switch_keyboard">Tagasi klaviatuurile</string>
+    <string name="back_to_keyboard">Tagasi klaviatuurile</string>
+    <string name="backspace">Kustuta</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Kopeeri</string>
+    <string name="copied">Kopeeritud</string>
+    <string name="done">Valmis</string>
+    <string name="ime_setup_needed">Lõpeta rakenduse Volla Speech seadistamine: luba mikrofon ja laadi alla keel.</string>
+    <string name="open_app">Ava Volla Speech</string>
+
+    <string name="setup_keyboard">Kõneklaviatuur</string>
+    <string name="setup_keyboard_body">Kasuta rakendust Volla Speech klaviatuurina ja dikteeri igale tekstiväljale.</string>
+    <string name="setup_recognizer">Süsteemi kõnesisestus</string>
+    <string name="setup_recognizer_body">Vali Volla Speech abirakenduseks: abilise liigutus käivitab siis dikteerimise.</string>
+    <string name="setup_tile">Kiirseadete paan</string>
+    <string name="setup_tile_body">Dikteeri kõikjal, tekst läheb lõikelauale.</string>
+    <string name="tile_label">Dikteeri</string>
+    <string name="allow">Luba</string>
+    <string name="choose">Vali</string>
+    <string name="add">Lisa</string>
+    <string name="set_up">Seadista</string>
+
+    <string name="auto_detect">Tuvasta automaatselt</string>
+    <string name="auto_short">Automaatne</string>
+    <string name="auto_detect_all_body">Sinu allalaaditud keelte seast</string>
+
+    <string name="downloading">Allalaadimine… %1$d%%</string>
+    <string name="installing">Kontrollimine ja installimine…</string>
+    <string name="failed">Nurjus: %1$s</string>
+    <string name="download">Laadi alla</string>
+    <string name="download_size">Laadi alla %1$s (%2$s MB)</string>
+    <string name="cancel">Tühista</string>
+    <string name="delete">Kustuta</string>
+    <string name="retry">Proovi uuesti</string>
+    <string name="later">Hiljem</string>
+    <string name="back">Tagasi</string>
+    <string name="clear">Tühjenda</string>
+
+    <string name="languages">Keeled</string>
+    <string name="search_languages">Otsi keeli</string>
+    <string name="downloaded">Alla laaditud</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · koos keeltega %2$s</string>
+    <string name="languages_summary_auto">Automaatne · %1$s</string>
+    <string name="languages_none">Ühtegi keelt pole veel alla laaditud</string>
+    <string name="long_press_hint">Allalaaditud keele kustutamiseks hoia seda all.</string>
+    <string name="delete_language_title">Kas kustutada %1$s?</string>
+    <string name="delete_language_body">Eemaldab keelepaketi: %1$s (%2$s MB). Saad selle igal ajal uuesti alla laadida.</string>
+    <string name="lang_missing_title">%1$s pole alla laaditud</string>
+    <string name="lang_missing_body">Rakendus soovis keelt %1$s. Laadi alla keelepakett, et selles keeles dikteerida, või vali teine keel.</string>
+    <string name="lang_unsupported_body">Rakendus soovis keelt %1$s, mida Volla Speech veel ei tuvasta. Vali teine keel.</string>
+
+    <string name="onb_step">%1$d. samm %2$d-st</string>
+    <string name="onb_mic_title">Luba mikrofon</string>
+    <string name="onb_mic_body">Volla Speech kuulab ainult dikteerimise ajal. Kõik jääb sinu seadmesse.</string>
+    <string name="onb_mic_settings">Luba seadetes</string>
+    <string name="onb_lang_title">Laadi alla keel</string>
+    <string name="onb_lang_body">Üks kord, %1$s MB. Pärast seda töötab kõik ilma internetita.</string>
+    <string name="onb_lang_with">Sisaldab ka: %1$s</string>
+    <string name="onb_lang_button">Laadi alla %1$s</string>
+    <string name="onb_lang_other">Muu keel</string>
+    <string name="onb_kb_title">Määra Volla Speech oma klaviatuuriks</string>
+    <string name="onb_kb_body">Lülita loendis esmalt sisse „Volla Speech kõnesisestus“ ja tule siis tagasi.</string>
+    <string name="onb_kb_button">Ava klaviatuuri seaded</string>
+    <string name="onb_kb_choose_body">Vali nüüd klaviatuuriks „Volla Speech kõnesisestus“.</string>
+    <string name="onb_kb_choose">Vali klaviatuur</string>
+    <string name="more_title">Võta rakendusest Volla Speech rohkem</string>
+    <string name="dismiss">Peida</string>
+
+    <string name="settings">Seaded</string>
+    <string name="settings_setup">Seadistus</string>
+    <string name="settings_keyboard">Klaviatuur</string>
+    <string name="emoji_key">Emoji-klahv</string>
+    <string name="emoji_key_body">Vaikimisi avab emoji-valija Enteri all hoidmine. Lülita see sisse, et kuvada klaviatuuriklahvi kohal ka eraldi klahv.</string>
+    <string name="settings_updates">Värskendused</string>
+    <string name="update_models">Värskenda keelepakette</string>
+    <string name="update_auto">Otsi värskendusi automaatselt</string>
+    <string name="update_off">Väljas</string>
+    <string name="update_daily">Iga päev</string>
+    <string name="update_weekly">Iga nädal</string>
+    <string name="update_biweekly">Iga kahe nädala tagant</string>
+    <string name="update_monthly">Iga kuu</string>
+    <string name="update_mobile">Laadi alla mobiilse andmesidega</string>
+    <string name="update_mobile_body">Muidu ootavad automaatsed värskendused WiFi-ühendust.</string>
+    <string name="update_now">Otsi kohe</string>
+    <string name="update_checking">Värskenduste otsimine…</string>
+    <string name="update_running">Keelepaketi %1$d/%2$d värskendamine…</string>
+    <string name="update_none">Kõik on ajakohane.</string>
+    <string name="update_done">Värskendatud keelepakette: %1$d</string>
+    <string name="update_waiting">Leiti värskendusi (%1$d), ootan WiFi-ühendust.</string>
+    <string name="update_failed">Otsing nurjus: %1$s</string>
+    <string name="update_never">Pole veel otsitud</string>
+    <string name="update_last">Viimati otsitud %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s on saadaval</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Viimati kasutatud</string>
+    <string name="emoji_smileys">Naerunäod</string>
+    <string name="emoji_people">Inimesed</string>
+    <string name="emoji_nature">Loomad &amp; loodus</string>
+    <string name="emoji_food">Söök &amp; jook</string>
+    <string name="emoji_activities">Tegevused</string>
+    <string name="emoji_travel">Reisimine &amp; kohad</string>
+    <string name="emoji_objects">Esemed</string>
+    <string name="emoji_symbols">Sümbolid</string>
+    <string name="emoji_flags">Lipud</string>
+
+    <string name="about">Täiesti internetita · Avatud lähtekood (GPL-3.0) · Mudelid: tinyasr</string>
+</resources>

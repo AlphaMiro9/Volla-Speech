@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech үн менен киргизүү</string>
+    <string name="ime_subtype">Үн</string>
+    <string name="tagline">Сөздү текстке оффлайн айландыруу. Заматта. Купуя.</string>
+
+    <string name="speak_now">Азыр сүйлөңүз…</string>
+    <string name="try_it">Байкап көрүңүз: фигураны таптап, сүйлөңүз.</string>
+    <string name="start_listening">Угууну баштоо</string>
+    <string name="stop_listening">Угууну токтотуу</string>
+    <string name="status_no_permission">Микрофонго уруксат жок</string>
+    <string name="status_error">Бир жерден ката кетти</string>
+
+    <string name="switch_keyboard">Баскычтопко кайтуу</string>
+    <string name="back_to_keyboard">Баскычтопко кайтуу</string>
+    <string name="backspace">Өчүрүү</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Көчүрүү</string>
+    <string name="copied">Көчүрүлдү</string>
+    <string name="done">Даяр</string>
+    <string name="ime_setup_needed">Volla Speech колдонмосун тууралап бүтүңүз: микрофонго уруксат берип, тил жүктөп алыңыз.</string>
+    <string name="open_app">Volla Speech колдонмосун ачуу</string>
+
+    <string name="setup_keyboard">Үн баскычтобу</string>
+    <string name="setup_keyboard_body">Volla Speech колдонмосун баскычтоп катары колдонуп, каалаган текст талаасына айтып жаздырыңыз.</string>
+    <string name="setup_recognizer">Системанын үн киргизүүсү</string>
+    <string name="setup_recognizer_body">Volla Speech колдонмосун жардамчы катары тандаңыз: жардамчы жаңсоосу айтып жаздырууну баштайт.</string>
+    <string name="setup_tile">Ыкчам жөндөөлөр плиткасы</string>
+    <string name="setup_tile_body">Каалаган жерден айтып жаздырыңыз, текст буферге түшөт.</string>
+    <string name="tile_label">Айтып жаздыруу</string>
+    <string name="allow">Уруксат берүү</string>
+    <string name="choose">Тандоо</string>
+    <string name="add">Кошуу</string>
+    <string name="set_up">Тууралоо</string>
+
+    <string name="auto_detect">Автоматтык түрдө аныктоо</string>
+    <string name="auto_short">Автоматтык</string>
+    <string name="auto_detect_all_body">Жүктөлүп алынган тилдериңиздин арасынан</string>
+
+    <string name="downloading">Жүктөлүүдө… %1$d%%</string>
+    <string name="installing">Текшерилип, орнотулууда…</string>
+    <string name="failed">Ишке ашкан жок: %1$s</string>
+    <string name="download">Жүктөп алуу</string>
+    <string name="download_size">Жүктөп алуу: %1$s (%2$s МБ)</string>
+    <string name="cancel">Жокко чыгаруу</string>
+    <string name="delete">Өчүрүү</string>
+    <string name="retry">Кайталап көрүү</string>
+    <string name="later">Кийинчерээк</string>
+    <string name="back">Артка</string>
+    <string name="clear">Тазалоо</string>
+
+    <string name="languages">Тилдер</string>
+    <string name="search_languages">Тилдерди издөө</string>
+    <string name="downloaded">Жүктөлүп алынды</string>
+    <string name="size_mb_decimal">%1$s МБ</string>
+    <string name="with_others">%1$s · чогуу: %2$s</string>
+    <string name="languages_summary_auto">Автоматтык · %1$s</string>
+    <string name="languages_none">Азырынча бир да тил жүктөлүп алынган эмес</string>
+    <string name="long_press_hint">Жүктөлгөн тилди өчүрүү үчүн аны коё бербей басып туруңуз.</string>
+    <string name="delete_language_title">%1$s өчүрүлсүнбү?</string>
+    <string name="delete_language_body">Тил топтомун өчүрөт: %1$s (%2$s МБ). Аны каалаган убакта кайра жүктөп алсаңыз болот.</string>
+    <string name="lang_missing_title">%1$s жүктөлүп алынган эмес</string>
+    <string name="lang_missing_body">Колдонмо бул тилди сурады: %1$s. Ал тилде айтып жаздыруу үчүн тил топтомун жүктөп алыңыз же башка тил тандаңыз.</string>
+    <string name="lang_unsupported_body">Колдонмо бул тилди сурады: %1$s, бирок Volla Speech аны азырынча тааный албайт. Башка тил тандаңыз.</string>
+
+    <string name="onb_step">%1$d-кадам, баары %2$d</string>
+    <string name="onb_mic_title">Микрофонго уруксат бериңиз</string>
+    <string name="onb_mic_body">Volla Speech сиз айтып жаздырып жатканда гана угат. Баары түзмөгүңүздө калат.</string>
+    <string name="onb_mic_settings">Жөндөөлөрдөн уруксат берүү</string>
+    <string name="onb_lang_title">Тил жүктөп алыңыз</string>
+    <string name="onb_lang_body">Бир жолу, %1$s МБ. Андан кийин баары оффлайн иштейт.</string>
+    <string name="onb_lang_with">Буларды да камтыйт: %1$s</string>
+    <string name="onb_lang_button">Жүктөп алуу: %1$s</string>
+    <string name="onb_lang_other">Башка тил</string>
+    <string name="onb_kb_title">Volla Speech колдонмосун баскычтобуңуз кылыңыз</string>
+    <string name="onb_kb_body">Адегенде тизмеден «Volla Speech үн менен киргизүү» дегенди күйгүзүп, анан кайтып келиңиз.</string>
+    <string name="onb_kb_button">Баскычтоп жөндөөлөрүн ачуу</string>
+    <string name="onb_kb_choose_body">Эми баскычтоп катары «Volla Speech үн менен киргизүү» тандаңыз.</string>
+    <string name="onb_kb_choose">Баскычтоп тандоо</string>
+    <string name="more_title">Volla Speech мүмкүнчүлүктөрүн көбүрөөк колдонуңуз</string>
+    <string name="dismiss">Жашыруу</string>
+
+    <string name="settings">Жөндөөлөр</string>
+    <string name="settings_setup">Тууралоо</string>
+    <string name="settings_keyboard">Баскычтоп</string>
+    <string name="emoji_key">Эмодзи баскычы</string>
+    <string name="emoji_key_body">Демейде Enter баскычын басып турганда эмодзи тандагыч ачылат. Баскычтоп баскычынын үстүндө өзүнчө баскыч да көрсөтүү үчүн муну күйгүзүңүз.</string>
+    <string name="settings_updates">Жаңыртуулар</string>
+    <string name="update_models">Тил топтомдорун жаңыртуу</string>
+    <string name="update_auto">Жаңыртууларды автоматтык издөө</string>
+    <string name="update_off">Өчүк</string>
+    <string name="update_daily">Күн сайын</string>
+    <string name="update_weekly">Жума сайын</string>
+    <string name="update_biweekly">Эки жумада бир</string>
+    <string name="update_monthly">Ай сайын</string>
+    <string name="update_mobile">Мобилдик интернет менен жүктөө</string>
+    <string name="update_mobile_body">Болбосо автоматтык жаңыртуулар Wi-Fi күтөт.</string>
+    <string name="update_now">Азыр издөө</string>
+    <string name="update_checking">Жаңыртуулар изделүүдө…</string>
+    <string name="update_running">Тил топтому жаңыртылууда: %1$d/%2$d…</string>
+    <string name="update_none">Баары жаңыртылган.</string>
+    <string name="update_done">Жаңыртылган тил топтомдору: %1$d</string>
+    <string name="update_waiting">Жаңыртуулар табылды (%1$d), Wi-Fi күтүлүүдө.</string>
+    <string name="update_failed">Издөө ишке ашкан жок: %1$s</string>
+    <string name="update_never">Азырынча изделген жок</string>
+    <string name="update_last">Акыркы издөө: %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s жеткиликтүү</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Жакында колдонулган</string>
+    <string name="emoji_smileys">Смайликтер</string>
+    <string name="emoji_people">Адамдар</string>
+    <string name="emoji_nature">Жаныбарлар &amp; табият</string>
+    <string name="emoji_food">Тамак &amp; суусундук</string>
+    <string name="emoji_activities">Иш-аракеттер</string>
+    <string name="emoji_travel">Саякат &amp; жерлер</string>
+    <string name="emoji_objects">Буюмдар</string>
+    <string name="emoji_symbols">Белгилер</string>
+    <string name="emoji_flags">Желектер</string>
+
+    <string name="about">Толугу менен оффлайн · Ачык код (GPL-3.0) · Моделдер: tinyasr</string>
+</resources>

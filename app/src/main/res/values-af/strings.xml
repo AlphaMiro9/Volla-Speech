@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech-steminvoer</string>
+    <string name="ime_subtype">Stem</string>
+    <string name="tagline">Spraak na teks, vanlyn. Onmiddellik. Privaat.</string>
+
+    <string name="speak_now">Praat nou…</string>
+    <string name="try_it">Probeer dit: tik op die vorm en praat.</string>
+    <string name="start_listening">Begin luister</string>
+    <string name="stop_listening">Hou op luister</string>
+    <string name="status_no_permission">Mikrofoon nie toegelaat nie</string>
+    <string name="status_error">Iets het verkeerd geloop</string>
+
+    <string name="switch_keyboard">Terug na sleutelbord</string>
+    <string name="back_to_keyboard">Terug na sleutelbord</string>
+    <string name="backspace">Vee uit</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Kopieer</string>
+    <string name="copied">Gekopieer</string>
+    <string name="done">Klaar</string>
+    <string name="ime_setup_needed">Voltooi die opstelling van Volla Speech: laat die mikrofoon toe en laai ’n taal af.</string>
+    <string name="open_app">Maak Volla Speech oop</string>
+
+    <string name="setup_keyboard">Stemsleutelbord</string>
+    <string name="setup_keyboard_body">Gebruik Volla Speech as jou sleutelbord en dikteer in enige teksveld.</string>
+    <string name="setup_recognizer">Stelsel se steminvoer</string>
+    <string name="setup_recognizer_body">Kies Volla Speech as die assistent-app: die assistentgebaar begin dan dikteer.</string>
+    <string name="setup_tile">Kitsinstellings-teël</string>
+    <string name="setup_tile_body">Dikteer van enige plek af, die teks gaan na die knipbord.</string>
+    <string name="tile_label">Dikteer</string>
+    <string name="allow">Laat toe</string>
+    <string name="choose">Kies</string>
+    <string name="add">Voeg by</string>
+    <string name="set_up">Stel op</string>
+
+    <string name="auto_detect">Bespeur outomaties</string>
+    <string name="auto_short">Outomaties</string>
+    <string name="auto_detect_all_body">Onder jou afgelaaide tale</string>
+
+    <string name="downloading">Laai tans af… %1$d%%</string>
+    <string name="installing">Verifieer en installeer tans…</string>
+    <string name="failed">Misluk: %1$s</string>
+    <string name="download">Laai af</string>
+    <string name="download_size">Laai %1$s af (%2$s MB)</string>
+    <string name="cancel">Kanselleer</string>
+    <string name="delete">Vee uit</string>
+    <string name="retry">Probeer weer</string>
+    <string name="later">Later</string>
+    <string name="back">Terug</string>
+    <string name="clear">Maak skoon</string>
+
+    <string name="languages">Tale</string>
+    <string name="search_languages">Soek tale</string>
+    <string name="downloaded">Afgelaai</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · saam met %2$s</string>
+    <string name="languages_summary_auto">Outomaties · %1$s</string>
+    <string name="languages_none">Nog geen taal afgelaai nie</string>
+    <string name="long_press_hint">Hou ’n afgelaaide taal in om dit uit te vee.</string>
+    <string name="delete_language_title">Vee %1$s uit?</string>
+    <string name="delete_language_body">Verwyder die taalpakket met %1$s (%2$s MB). Jy kan dit enige tyd weer aflaai.</string>
+    <string name="lang_missing_title">%1$s is nie afgelaai nie</string>
+    <string name="lang_missing_body">Die app het vir %1$s gevra. Laai die taalpakket af om daarin te dikteer, of kies ’n ander taal.</string>
+    <string name="lang_unsupported_body">Die app het vir %1$s gevra, wat Volla Speech nog nie kan herken nie. Kies ’n ander taal.</string>
+
+    <string name="onb_step">Stap %1$d van %2$d</string>
+    <string name="onb_mic_title">Laat die mikrofoon toe</string>
+    <string name="onb_mic_body">Volla Speech luister net terwyl jy dikteer. Alles bly op jou toestel.</string>
+    <string name="onb_mic_settings">Laat toe in instellings</string>
+    <string name="onb_lang_title">Laai ’n taal af</string>
+    <string name="onb_lang_body">Een keer, %1$s MB. Daarna werk alles vanlyn.</string>
+    <string name="onb_lang_with">Sluit ook in: %1$s</string>
+    <string name="onb_lang_button">Laai %1$s af</string>
+    <string name="onb_lang_other">Ander taal</string>
+    <string name="onb_kb_title">Maak Volla Speech jou sleutelbord</string>
+    <string name="onb_kb_body">Skakel eers “Volla Speech-steminvoer” in die lys aan en kom dan terug.</string>
+    <string name="onb_kb_button">Maak sleutelbordinstellings oop</string>
+    <string name="onb_kb_choose_body">Kies nou “Volla Speech-steminvoer” as die sleutelbord.</string>
+    <string name="onb_kb_choose">Kies sleutelbord</string>
+    <string name="more_title">Kry meer uit Volla Speech</string>
+    <string name="dismiss">Versteek</string>
+
+    <string name="settings">Instellings</string>
+    <string name="settings_setup">Opstelling</string>
+    <string name="settings_keyboard">Sleutelbord</string>
+    <string name="emoji_key">Emoji-sleutel</string>
+    <string name="emoji_key_body">By verstek maak die emoji-kieser oop wanneer jy Enter inhou. Skakel dit aan om ook ’n ekstra sleutel bo die sleutelbordsleutel te wys.</string>
+    <string name="settings_updates">Opdaterings</string>
+    <string name="update_models">Dateer taalpakkette op</string>
+    <string name="update_auto">Soek outomaties na opdaterings</string>
+    <string name="update_off">Af</string>
+    <string name="update_daily">Elke dag</string>
+    <string name="update_weekly">Elke week</string>
+    <string name="update_biweekly">Elke twee weke</string>
+    <string name="update_monthly">Elke maand</string>
+    <string name="update_mobile">Laai oor mobiele data af</string>
+    <string name="update_mobile_body">Andersins wag outomatiese opdaterings vir wi-fi.</string>
+    <string name="update_now">Soek nou</string>
+    <string name="update_checking">Soek tans na opdaterings…</string>
+    <string name="update_running">Dateer tans taalpakket %1$d van %2$d op…</string>
+    <string name="update_none">Alles is op datum.</string>
+    <string name="update_done">Taalpakkette opgedateer: %1$d</string>
+    <string name="update_waiting">Opdaterings gevind (%1$d), wag vir wi-fi.</string>
+    <string name="update_failed">Soektog het misluk: %1$s</string>
+    <string name="update_never">Nog nie gesoek nie</string>
+    <string name="update_last">Laas gesoek %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s is beskikbaar</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Onlangs gebruik</string>
+    <string name="emoji_smileys">Gesiggies</string>
+    <string name="emoji_people">Mense</string>
+    <string name="emoji_nature">Diere &amp; natuur</string>
+    <string name="emoji_food">Kos &amp; drank</string>
+    <string name="emoji_activities">Aktiwiteite</string>
+    <string name="emoji_travel">Reis &amp; plekke</string>
+    <string name="emoji_objects">Voorwerpe</string>
+    <string name="emoji_symbols">Simbole</string>
+    <string name="emoji_flags">Vlae</string>
+
+    <string name="about">Heeltemal vanlyn · Oopbron (GPL-3.0) · Modelle: tinyasr</string>
+</resources>

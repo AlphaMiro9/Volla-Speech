@@ -62,7 +62,7 @@ fun MissingLanguage(
 ) {
     val app = LocalContext.current.vollaApp
     val locale = LocalLocale.current.platformLocale
-    val base = tag.replace('_', '-').substringBefore('-').lowercase()
+    val base = Catalog.baseLanguage(tag)
     val name = languageName(base, locale)
     val pack = Catalog.suggestedFor(base)
     val states by app.models.states.collectAsStateWithLifecycle()

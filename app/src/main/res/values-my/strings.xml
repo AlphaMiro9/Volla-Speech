@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech အသံဖြင့် ထည့်သွင်းခြင်း</string>
+    <string name="ime_subtype">အသံ</string>
+    <string name="tagline">အော့ဖ်လိုင်း အသံမှ စာသို့။ ချက်ချင်း။ သီးသန့်။</string>
+
+    <string name="speak_now">ယခု ပြောပါ…</string>
+    <string name="try_it">စမ်းကြည့်ပါ- ပုံသဏ္ဌာန်ကို တို့ပြီး ပြောပါ။</string>
+    <string name="start_listening">နားထောင်ခြင်း စတင်ရန်</string>
+    <string name="stop_listening">နားထောင်ခြင်း ရပ်ရန်</string>
+    <string name="status_no_permission">မိုက်ခရိုဖုန်းကို ခွင့်မပြုထားပါ</string>
+    <string name="status_error">တစ်ခုခု မှားယွင်းသွားသည်</string>
+
+    <string name="switch_keyboard">ကီးဘုတ်သို့ ပြန်သွားရန်</string>
+    <string name="back_to_keyboard">ကီးဘုတ်သို့ ပြန်သွားရန်</string>
+    <string name="backspace">ဖျက်ရန်</string>
+    <string name="enter">Enter</string>
+    <string name="copy">ကူးယူရန်</string>
+    <string name="copied">ကူးယူပြီးပါပြီ</string>
+    <string name="done">ပြီးပါပြီ</string>
+    <string name="ime_setup_needed">Volla Speech ကို အပြီးသတ် စနစ်ထည့်သွင်းပါ- မိုက်ခရိုဖုန်းကို ခွင့်ပြုပြီး ဘာသာစကားတစ်ခု ဒေါင်းလုဒ်လုပ်ပါ။</string>
+    <string name="open_app">Volla Speech ကို ဖွင့်ရန်</string>
+
+    <string name="setup_keyboard">အသံကီးဘုတ်</string>
+    <string name="setup_keyboard_body">Volla Speech ကို ကီးဘုတ်အဖြစ် သုံးပြီး မည်သည့်စာသားအကွက်တွင်မဆို နှုတ်တိုက်ရေးပါ။</string>
+    <string name="setup_recognizer">စနစ်၏ အသံထည့်သွင်းမှု</string>
+    <string name="setup_recognizer_body">Volla Speech ကို အကူအညီပေးအက်ပ်အဖြစ် ရွေးပါ- အကူအညီပေးလက်ဟန်ဖြင့် နှုတ်တိုက်ရေးခြင်း စတင်ပါမည်။</string>
+    <string name="setup_tile">အမြန်ဆက်တင် အကွက်</string>
+    <string name="setup_tile_body">မည်သည့်နေရာမှမဆို နှုတ်တိုက်ရေးပါ၊ စာသားသည် ကလစ်ဘုတ်သို့ ရောက်ပါမည်။</string>
+    <string name="tile_label">နှုတ်တိုက်ရေးရန်</string>
+    <string name="allow">ခွင့်ပြုရန်</string>
+    <string name="choose">ရွေးရန်</string>
+    <string name="add">ထည့်ရန်</string>
+    <string name="set_up">စနစ်ထည့်သွင်းရန်</string>
+
+    <string name="auto_detect">အလိုအလျောက် သိရှိရန်</string>
+    <string name="auto_short">အလိုအလျောက်</string>
+    <string name="auto_detect_all_body">သင်ဒေါင်းလုဒ်လုပ်ထားသော ဘာသာစကားများထဲမှ</string>
+
+    <string name="downloading">ဒေါင်းလုဒ်လုပ်နေသည်… %1$d%%</string>
+    <string name="installing">စစ်ဆေးပြီး ထည့်သွင်းနေသည်…</string>
+    <string name="failed">မအောင်မြင်ပါ- %1$s</string>
+    <string name="download">ဒေါင်းလုဒ်</string>
+    <string name="download_size">%1$s ဒေါင်းလုဒ်လုပ်ရန် (%2$s MB)</string>
+    <string name="cancel">မလုပ်တော့</string>
+    <string name="delete">ဖျက်ရန်</string>
+    <string name="retry">ထပ်စမ်းကြည့်ရန်</string>
+    <string name="later">နောက်မှ</string>
+    <string name="back">နောက်သို့</string>
+    <string name="clear">ရှင်းရန်</string>
+
+    <string name="languages">ဘာသာစကားများ</string>
+    <string name="search_languages">ဘာသာစကားများ ရှာရန်</string>
+    <string name="downloaded">ဒေါင်းလုဒ်လုပ်ပြီး</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · %2$s နှင့်အတူ</string>
+    <string name="languages_summary_auto">အလိုအလျောက် · %1$s</string>
+    <string name="languages_none">ဘာသာစကား မဒေါင်းလုဒ်လုပ်ရသေးပါ</string>
+    <string name="long_press_hint">ဒေါင်းလုဒ်လုပ်ထားသော ဘာသာစကားကို ဖျက်ရန် ကြာကြာနှိပ်ပါ။</string>
+    <string name="delete_language_title">%1$s ကို ဖျက်မလား။</string>
+    <string name="delete_language_body">%1$s ပါသော ဘာသာစကားအတွဲကို ဖယ်ရှားပါမည် (%2$s MB)။ အချိန်မရွေး ပြန်ဒေါင်းလုဒ်လုပ်နိုင်ပါသည်။</string>
+    <string name="lang_missing_title">%1$s ကို ဒေါင်းလုဒ်မလုပ်ရသေးပါ</string>
+    <string name="lang_missing_body">အက်ပ်က %1$s ကို တောင်းဆိုထားသည်။ ထိုဘာသာစကားဖြင့် နှုတ်တိုက်ရေးရန် ဘာသာစကားအတွဲကို ဒေါင်းလုဒ်လုပ်ပါ သို့မဟုတ် အခြားဘာသာစကား ရွေးပါ။</string>
+    <string name="lang_unsupported_body">အက်ပ်က %1$s ကို တောင်းဆိုထားသော်လည်း Volla Speech က မသိရှိနိုင်သေးပါ။ အခြားဘာသာစကား ရွေးပါ။</string>
+
+    <string name="onb_step">အဆင့် %1$d / %2$d</string>
+    <string name="onb_mic_title">မိုက်ခရိုဖုန်းကို ခွင့်ပြုပါ</string>
+    <string name="onb_mic_body">သင် နှုတ်တိုက်ရေးနေချိန်တွင်သာ Volla Speech က နားထောင်ပါသည်။ အားလုံးသည် သင့်စက်ထဲတွင်သာ ရှိပါသည်။</string>
+    <string name="onb_mic_settings">ဆက်တင်တွင် ခွင့်ပြုရန်</string>
+    <string name="onb_lang_title">ဘာသာစကား ဒေါင်းလုဒ်လုပ်ပါ</string>
+    <string name="onb_lang_body">တစ်ကြိမ်တည်း၊ %1$s MB။ ထို့နောက် အားလုံး အော့ဖ်လိုင်း အလုပ်လုပ်ပါသည်။</string>
+    <string name="onb_lang_with">ပါဝင်သည်များ- %1$s</string>
+    <string name="onb_lang_button">%1$s ဒေါင်းလုဒ်လုပ်ရန်</string>
+    <string name="onb_lang_other">အခြားဘာသာစကား</string>
+    <string name="onb_kb_title">Volla Speech ကို သင့်ကီးဘုတ်အဖြစ် သတ်မှတ်ပါ</string>
+    <string name="onb_kb_body">စာရင်းထဲတွင် “Volla Speech အသံဖြင့် ထည့်သွင်းခြင်း” ကို အရင်ဖွင့်ပြီး ပြန်လာပါ။</string>
+    <string name="onb_kb_button">ကီးဘုတ်ဆက်တင် ဖွင့်ရန်</string>
+    <string name="onb_kb_choose_body">ယခု အသုံးပြုမည့် ကီးဘုတ်အဖြစ် “Volla Speech အသံဖြင့် ထည့်သွင်းခြင်း” ကို ရွေးပါ။</string>
+    <string name="onb_kb_choose">ကီးဘုတ် ရွေးရန်</string>
+    <string name="more_title">Volla Speech ကို ပိုမို အသုံးချပါ</string>
+    <string name="dismiss">ဝှက်ရန်</string>
+
+    <string name="settings">ဆက်တင်များ</string>
+    <string name="settings_setup">စနစ်ထည့်သွင်းမှု</string>
+    <string name="settings_keyboard">ကီးဘုတ်</string>
+    <string name="emoji_key">အီမိုဂျီ ခလုတ်</string>
+    <string name="emoji_key_body">မူလအတိုင်းဆိုလျှင် Enter ကို ဖိထားပါက အီမိုဂျီ ရွေးရန် ပွင့်လာပါသည်။ ကီးဘုတ်ခလုတ်အပေါ်တွင် သီးသန့်ခလုတ်ပါ ပြရန် ဤအရာကို ဖွင့်ပါ။</string>
+    <string name="settings_updates">အပ်ဒိတ်များ</string>
+    <string name="update_models">ဘာသာစကားအတွဲများ အပ်ဒိတ်လုပ်ရန်</string>
+    <string name="update_auto">အပ်ဒိတ်များ အလိုအလျောက် စစ်ဆေးရန်</string>
+    <string name="update_off">ပိတ်</string>
+    <string name="update_daily">နေ့တိုင်း</string>
+    <string name="update_weekly">အပတ်တိုင်း</string>
+    <string name="update_biweekly">နှစ်ပတ်တစ်ကြိမ်</string>
+    <string name="update_monthly">လတိုင်း</string>
+    <string name="update_mobile">မိုဘိုင်းဒေတာဖြင့် ဒေါင်းလုဒ်လုပ်ရန်</string>
+    <string name="update_mobile_body">မဟုတ်ပါက အလိုအလျောက် အပ်ဒိတ်များသည် Wi-Fi ကို စောင့်ပါမည်။</string>
+    <string name="update_now">ယခု စစ်ဆေးရန်</string>
+    <string name="update_checking">အပ်ဒိတ်များ စစ်ဆေးနေသည်…</string>
+    <string name="update_running">ဘာသာစကားအတွဲ %1$d / %2$d ကို အပ်ဒိတ်လုပ်နေသည်…</string>
+    <string name="update_none">အားလုံး နောက်ဆုံးဗားရှင်း ဖြစ်ပါသည်။</string>
+    <string name="update_done">အပ်ဒိတ်လုပ်ပြီးသော ဘာသာစကားအတွဲများ- %1$d</string>
+    <string name="update_waiting">အပ်ဒိတ်များ တွေ့သည် (%1$d)၊ Wi-Fi ကို စောင့်နေသည်။</string>
+    <string name="update_failed">စစ်ဆေးမှု မအောင်မြင်ပါ- %1$s</string>
+    <string name="update_never">မစစ်ဆေးရသေးပါ</string>
+    <string name="update_last">နောက်ဆုံး စစ်ဆေးချိန် %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s ရနိုင်ပါပြီ</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">မကြာသေးမီက သုံးထားသည်</string>
+    <string name="emoji_smileys">အပြုံးများ</string>
+    <string name="emoji_people">လူများ</string>
+    <string name="emoji_nature">တိရစ္ဆာန် &amp; သဘာဝ</string>
+    <string name="emoji_food">အစား &amp; အသောက်</string>
+    <string name="emoji_activities">လှုပ်ရှားမှုများ</string>
+    <string name="emoji_travel">ခရီးသွား &amp; နေရာများ</string>
+    <string name="emoji_objects">အရာဝတ္ထုများ</string>
+    <string name="emoji_symbols">သင်္ကေတများ</string>
+    <string name="emoji_flags">အလံများ</string>
+
+    <string name="about">လုံးဝ အော့ဖ်လိုင်း · အိုးပင်းဆော့စ် (GPL-3.0) · မော်ဒယ်များ- tinyasr</string>
+</resources>

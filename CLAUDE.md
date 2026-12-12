@@ -14,7 +14,7 @@ Erkennung in Rust (`rust/volla-core`, baut auf [tinyasr](https://github.com/dkar
 - Sichtbare Änderungen unter „Unreleased“ in `CHANGELOG.md` eintragen (Deutsch, nutzerverständlich).
 - Getestet wird auf einem echten Volla Phone (Android 16). Dinge, die nur am Gerät prüfbar sind (Mikrofon, IME,
   Assistent-Geste), klar als „ungetestet“ benennen, statt Erfolg zu behaupten.
-- Neue UI-Texte in allen 31 Sprachen ergänzen: `values/strings.xml` (Englisch) und die 30 `values-*/strings.xml`,
+- Neue UI-Texte in allen 65 Sprachen ergänzen: `values/strings.xml` (Englisch) und die 64 `values-*/strings.xml`,
   sonst schlägt Lint fehl bzw. fehlen Übersetzungen.
 
 <!-- keep-names -->

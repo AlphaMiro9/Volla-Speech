@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech ਵੌਇਸ ਇਨਪੁੱਟ</string>
+    <string name="ime_subtype">ਵੌਇਸ</string>
+    <string name="tagline">ਆਫ਼ਲਾਈਨ ਬੋਲੀ ਤੋਂ ਲਿਖਤ। ਤੁਰੰਤ। ਨਿੱਜੀ।</string>
+
+    <string name="speak_now">ਹੁਣ ਬੋਲੋ…</string>
+    <string name="try_it">ਅਜ਼ਮਾਓ: ਆਕਾਰ \'ਤੇ ਟੈਪ ਕਰੋ ਅਤੇ ਬੋਲੋ।</string>
+    <string name="start_listening">ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="stop_listening">ਸੁਣਨਾ ਬੰਦ ਕਰੋ</string>
+    <string name="status_no_permission">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ</string>
+    <string name="status_error">ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ</string>
+
+    <string name="switch_keyboard">ਕੀ-ਬੋਰਡ \'ਤੇ ਵਾਪਸ ਜਾਓ</string>
+    <string name="back_to_keyboard">ਕੀ-ਬੋਰਡ \'ਤੇ ਵਾਪਸ ਜਾਓ</string>
+    <string name="backspace">ਮਿਟਾਓ</string>
+    <string name="enter">Enter</string>
+    <string name="copy">ਕਾਪੀ ਕਰੋ</string>
+    <string name="copied">ਕਾਪੀ ਹੋ ਗਿਆ</string>
+    <string name="done">ਹੋ ਗਿਆ</string>
+    <string name="ime_setup_needed">Volla Speech ਦਾ ਸੈੱਟਅੱਪ ਪੂਰਾ ਕਰੋ: ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ ਅਤੇ ਇੱਕ ਭਾਸ਼ਾ ਡਾਊਨਲੋਡ ਕਰੋ।</string>
+    <string name="open_app">Volla Speech ਖੋਲ੍ਹੋ</string>
+
+    <string name="setup_keyboard">ਵੌਇਸ ਕੀ-ਬੋਰਡ</string>
+    <string name="setup_keyboard_body">Volla Speech ਨੂੰ ਆਪਣੇ ਕੀ-ਬੋਰਡ ਵਜੋਂ ਵਰਤੋ ਅਤੇ ਕਿਸੇ ਵੀ ਲਿਖਤ ਖੇਤਰ ਵਿੱਚ ਬੋਲ ਕੇ ਲਿਖੋ।</string>
+    <string name="setup_recognizer">ਸਿਸਟਮ ਵੌਇਸ ਇਨਪੁੱਟ</string>
+    <string name="setup_recognizer_body">Volla Speech ਨੂੰ ਸਹਾਇਕ ਐਪ ਵਜੋਂ ਚੁਣੋ: ਫਿਰ ਸਹਾਇਕ ਸੰਕੇਤ ਬੋਲ ਕੇ ਲਿਖਣਾ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ।</string>
+    <string name="setup_tile">ਤਤਕਾਲ ਸੈਟਿੰਗਾਂ ਦੀ ਟਾਇਲ</string>
+    <string name="setup_tile_body">ਕਿਤੋਂ ਵੀ ਬੋਲ ਕੇ ਲਿਖੋ, ਲਿਖਤ ਕਲਿੱਪਬੋਰਡ \'ਤੇ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="tile_label">ਬੋਲ ਕੇ ਲਿਖੋ</string>
+    <string name="allow">ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="choose">ਚੁਣੋ</string>
+    <string name="add">ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="set_up">ਸੈੱਟਅੱਪ ਕਰੋ</string>
+
+    <string name="auto_detect">ਆਪਣੇ ਆਪ ਪਛਾਣੋ</string>
+    <string name="auto_short">ਸਵੈਚਲਿਤ</string>
+    <string name="auto_detect_all_body">ਤੁਹਾਡੀਆਂ ਡਾਊਨਲੋਡ ਕੀਤੀਆਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚੋਂ</string>
+
+    <string name="downloading">ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ… %1$d%%</string>
+    <string name="installing">ਜਾਂਚ ਕੇ ਸਥਾਪਤ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
+    <string name="failed">ਅਸਫਲ: %1$s</string>
+    <string name="download">ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="download_size">%1$s ਡਾਊਨਲੋਡ ਕਰੋ (%2$s MB)</string>
+    <string name="cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="delete">ਮਿਟਾਓ</string>
+    <string name="retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="later">ਬਾਅਦ ਵਿੱਚ</string>
+    <string name="back">ਪਿੱਛੇ</string>
+    <string name="clear">ਸਾਫ਼ ਕਰੋ</string>
+
+    <string name="languages">ਭਾਸ਼ਾਵਾਂ</string>
+    <string name="search_languages">ਭਾਸ਼ਾਵਾਂ ਖੋਜੋ</string>
+    <string name="downloaded">ਡਾਊਨਲੋਡ ਕੀਤੀ ਗਈ</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · ਇਨ੍ਹਾਂ ਨਾਲ: %2$s</string>
+    <string name="languages_summary_auto">ਸਵੈਚਲਿਤ · %1$s</string>
+    <string name="languages_none">ਹਾਲੇ ਕੋਈ ਭਾਸ਼ਾ ਡਾਊਨਲੋਡ ਨਹੀਂ ਕੀਤੀ ਗਈ</string>
+    <string name="long_press_hint">ਡਾਊਨਲੋਡ ਕੀਤੀ ਭਾਸ਼ਾ ਮਿਟਾਉਣ ਲਈ ਉਸਨੂੰ ਦਬਾਈ ਰੱਖੋ।</string>
+    <string name="delete_language_title">ਕੀ %1$s ਮਿਟਾਉਣੀ ਹੈ?</string>
+    <string name="delete_language_body">%1$s ਵਾਲਾ ਭਾਸ਼ਾ ਪੈਕ ਹਟਾਉਂਦਾ ਹੈ (%2$s MB)। ਤੁਸੀਂ ਇਸਨੂੰ ਕਦੇ ਵੀ ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="lang_missing_title">%1$s ਡਾਊਨਲੋਡ ਨਹੀਂ ਕੀਤੀ ਗਈ</string>
+    <string name="lang_missing_body">ਐਪ ਨੇ %1$s ਮੰਗੀ ਹੈ। ਇਸ ਭਾਸ਼ਾ ਵਿੱਚ ਬੋਲ ਕੇ ਲਿਖਣ ਲਈ ਭਾਸ਼ਾ ਪੈਕ ਡਾਊਨਲੋਡ ਕਰੋ ਜਾਂ ਕੋਈ ਹੋਰ ਭਾਸ਼ਾ ਚੁਣੋ।</string>
+    <string name="lang_unsupported_body">ਐਪ ਨੇ %1$s ਮੰਗੀ ਹੈ, ਜਿਸਨੂੰ Volla Speech ਹਾਲੇ ਪਛਾਣ ਨਹੀਂ ਸਕਦਾ। ਕੋਈ ਹੋਰ ਭਾਸ਼ਾ ਚੁਣੋ।</string>
+
+    <string name="onb_step">ਪੜਾਅ %1$d / %2$d</string>
+    <string name="onb_mic_title">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="onb_mic_body">Volla Speech ਸਿਰਫ਼ ਉਦੋਂ ਸੁਣਦਾ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਬੋਲ ਕੇ ਲਿਖਦੇ ਹੋ। ਸਭ ਕੁਝ ਤੁਹਾਡੇ ਡੀਵਾਈਸ \'ਤੇ ਹੀ ਰਹਿੰਦਾ ਹੈ।</string>
+    <string name="onb_mic_settings">ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="onb_lang_title">ਇੱਕ ਭਾਸ਼ਾ ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="onb_lang_body">ਸਿਰਫ਼ ਇੱਕ ਵਾਰ, %1$s MB। ਉਸ ਤੋਂ ਬਾਅਦ ਸਭ ਕੁਝ ਆਫ਼ਲਾਈਨ ਚੱਲਦਾ ਹੈ।</string>
+    <string name="onb_lang_with">ਇਹ ਵੀ ਸ਼ਾਮਲ ਹਨ: %1$s</string>
+    <string name="onb_lang_button">%1$s ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="onb_lang_other">ਹੋਰ ਭਾਸ਼ਾ</string>
+    <string name="onb_kb_title">Volla Speech ਨੂੰ ਆਪਣਾ ਕੀ-ਬੋਰਡ ਬਣਾਓ</string>
+    <string name="onb_kb_body">ਪਹਿਲਾਂ ਸੂਚੀ ਵਿੱਚ “Volla Speech ਵੌਇਸ ਇਨਪੁੱਟ” ਚਾਲੂ ਕਰੋ, ਫਿਰ ਵਾਪਸ ਆਓ।</string>
+    <string name="onb_kb_button">ਕੀ-ਬੋਰਡ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
+    <string name="onb_kb_choose_body">ਹੁਣ ਵਰਤੇ ਜਾਣ ਵਾਲੇ ਕੀ-ਬੋਰਡ ਵਜੋਂ “Volla Speech ਵੌਇਸ ਇਨਪੁੱਟ” ਚੁਣੋ।</string>
+    <string name="onb_kb_choose">ਕੀ-ਬੋਰਡ ਚੁਣੋ</string>
+    <string name="more_title">Volla Speech ਤੋਂ ਹੋਰ ਲਾਭ ਲਓ</string>
+    <string name="dismiss">ਲੁਕਾਓ</string>
+
+    <string name="settings">ਸੈਟਿੰਗਾਂ</string>
+    <string name="settings_setup">ਸੈੱਟਅੱਪ</string>
+    <string name="settings_keyboard">ਕੀ-ਬੋਰਡ</string>
+    <string name="emoji_key">ਇਮੋਜੀ ਕੁੰਜੀ</string>
+    <string name="emoji_key_body">ਪੂਰਵ-ਨਿਰਧਾਰਤ ਤੌਰ \'ਤੇ, Enter ਦਬਾਈ ਰੱਖਣ ਨਾਲ ਇਮੋਜੀ ਚੋਣਕਾਰ ਖੁੱਲ੍ਹਦਾ ਹੈ। ਕੀ-ਬੋਰਡ ਕੁੰਜੀ ਦੇ ਉੱਪਰ ਵੱਖਰੀ ਕੁੰਜੀ ਵੀ ਦਿਖਾਉਣ ਲਈ ਇਸਨੂੰ ਚਾਲੂ ਕਰੋ।</string>
+    <string name="settings_updates">ਅੱਪਡੇਟ</string>
+    <string name="update_models">ਭਾਸ਼ਾ ਪੈਕ ਅੱਪਡੇਟ ਕਰੋ</string>
+    <string name="update_auto">ਅੱਪਡੇਟਾਂ ਦੀ ਆਪਣੇ ਆਪ ਜਾਂਚ ਕਰੋ</string>
+    <string name="update_off">ਬੰਦ</string>
+    <string name="update_daily">ਹਰ ਦਿਨ</string>
+    <string name="update_weekly">ਹਰ ਹਫ਼ਤੇ</string>
+    <string name="update_biweekly">ਹਰ ਦੋ ਹਫ਼ਤਿਆਂ ਬਾਅਦ</string>
+    <string name="update_monthly">ਹਰ ਮਹੀਨੇ</string>
+    <string name="update_mobile">ਮੋਬਾਈਲ ਡਾਟਾ ਰਾਹੀਂ ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="update_mobile_body">ਨਹੀਂ ਤਾਂ ਸਵੈਚਲਿਤ ਅੱਪਡੇਟ ਵਾਈ-ਫਾਈ ਦੀ ਉਡੀਕ ਕਰਦੇ ਹਨ।</string>
+    <string name="update_now">ਹੁਣੇ ਜਾਂਚ ਕਰੋ</string>
+    <string name="update_checking">ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="update_running">ਭਾਸ਼ਾ ਪੈਕ %1$d / %2$d ਅੱਪਡੇਟ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="update_none">ਸਭ ਕੁਝ ਅੱਪ-ਟੂ-ਡੇਟ ਹੈ।</string>
+    <string name="update_done">ਅੱਪਡੇਟ ਕੀਤੇ ਭਾਸ਼ਾ ਪੈਕ: %1$d</string>
+    <string name="update_waiting">ਅੱਪਡੇਟ ਮਿਲੇ (%1$d), ਵਾਈ-ਫਾਈ ਦੀ ਉਡੀਕ ਹੈ।</string>
+    <string name="update_failed">ਜਾਂਚ ਅਸਫਲ: %1$s</string>
+    <string name="update_never">ਹਾਲੇ ਜਾਂਚ ਨਹੀਂ ਕੀਤੀ</string>
+    <string name="update_last">ਪਿਛਲੀ ਜਾਂਚ %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s ਉਪਲਬਧ ਹੈ</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">ਹਾਲ ਹੀ ਵਿੱਚ ਵਰਤੇ</string>
+    <string name="emoji_smileys">ਸਮਾਈਲੀ</string>
+    <string name="emoji_people">ਲੋਕ</string>
+    <string name="emoji_nature">ਜਾਨਵਰ &amp; ਕੁਦਰਤ</string>
+    <string name="emoji_food">ਖਾਣਾ &amp; ਪੀਣਾ</string>
+    <string name="emoji_activities">ਸਰਗਰਮੀਆਂ</string>
+    <string name="emoji_travel">ਯਾਤਰਾ &amp; ਥਾਵਾਂ</string>
+    <string name="emoji_objects">ਵਸਤੂਆਂ</string>
+    <string name="emoji_symbols">ਚਿੰਨ੍ਹ</string>
+    <string name="emoji_flags">ਝੰਡੇ</string>
+
+    <string name="about">ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਫ਼ਲਾਈਨ · ਓਪਨ ਸੋਰਸ (GPL-3.0) · ਮਾਡਲ: tinyasr</string>
+</resources>

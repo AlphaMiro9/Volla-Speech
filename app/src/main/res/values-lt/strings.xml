@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech įvestis balsu</string>
+    <string name="ime_subtype">Balsas</string>
+    <string name="tagline">Kalba tekstu be interneto. Iškart. Privačiai.</string>
+
+    <string name="speak_now">Kalbėkite dabar…</string>
+    <string name="try_it">Išbandykite: bakstelėkite figūrą ir kalbėkite.</string>
+    <string name="start_listening">Pradėti klausytis</string>
+    <string name="stop_listening">Baigti klausytis</string>
+    <string name="status_no_permission">Mikrofonas neleidžiamas</string>
+    <string name="status_error">Kažkas nepavyko</string>
+
+    <string name="switch_keyboard">Atgal į klaviatūrą</string>
+    <string name="back_to_keyboard">Atgal į klaviatūrą</string>
+    <string name="backspace">Ištrinti</string>
+    <string name="enter">Įvesti</string>
+    <string name="copy">Kopijuoti</string>
+    <string name="copied">Nukopijuota</string>
+    <string name="done">Atlikta</string>
+    <string name="ime_setup_needed">Užbaikite „Volla Speech“ sąranką: leiskite mikrofoną ir atsisiųskite kalbą.</string>
+    <string name="open_app">Atidaryti „Volla Speech“</string>
+
+    <string name="setup_keyboard">Klaviatūra balsu</string>
+    <string name="setup_keyboard_body">Naudokite „Volla Speech“ kaip klaviatūrą ir diktuokite bet kuriame teksto lauke.</string>
+    <string name="setup_recognizer">Sistemos įvestis balsu</string>
+    <string name="setup_recognizer_body">Pasirinkite „Volla Speech“ kaip pagelbiklio programą: pagelbiklio gestas pradės diktavimą.</string>
+    <string name="setup_tile">Sparčiųjų nustatymų išklotinė</string>
+    <string name="setup_tile_body">Diktuokite bet kur, tekstas pateks į iškarpinę.</string>
+    <string name="tile_label">Diktuoti</string>
+    <string name="allow">Leisti</string>
+    <string name="choose">Pasirinkti</string>
+    <string name="add">Pridėti</string>
+    <string name="set_up">Nustatyti</string>
+
+    <string name="auto_detect">Atpažinti automatiškai</string>
+    <string name="auto_short">Automatiškai</string>
+    <string name="auto_detect_all_body">Iš jūsų atsisiųstų kalbų</string>
+
+    <string name="downloading">Atsisiunčiama… %1$d %%</string>
+    <string name="installing">Tikrinama ir diegiama…</string>
+    <string name="failed">Nepavyko: %1$s</string>
+    <string name="download">Atsisiųsti</string>
+    <string name="download_size">Atsisiųsti: %1$s (%2$s MB)</string>
+    <string name="cancel">Atšaukti</string>
+    <string name="delete">Ištrinti</string>
+    <string name="retry">Bandyti dar kartą</string>
+    <string name="later">Vėliau</string>
+    <string name="back">Atgal</string>
+    <string name="clear">Išvalyti</string>
+
+    <string name="languages">Kalbos</string>
+    <string name="search_languages">Ieškoti kalbų</string>
+    <string name="downloaded">Atsisiųsta</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · kartu su: %2$s</string>
+    <string name="languages_summary_auto">Automatiškai · %1$s</string>
+    <string name="languages_none">Dar neatsisiųsta jokia kalba</string>
+    <string name="long_press_hint">Norėdami ištrinti atsisiųstą kalbą, palaikykite ją nuspaudę.</string>
+    <string name="delete_language_title">Ištrinti: %1$s?</string>
+    <string name="delete_language_body">Pašalinamas kalbos paketas: %1$s (%2$s MB). Galėsite bet kada atsisiųsti iš naujo.</string>
+    <string name="lang_missing_title">Neatsisiųsta: %1$s</string>
+    <string name="lang_missing_body">Programa prašo kalbos: %1$s. Atsisiųskite kalbos paketą, kad diktuotumėte šia kalba, arba pasirinkite kitą.</string>
+    <string name="lang_unsupported_body">Programa prašo kalbos: %1$s, kurios „Volla Speech“ dar neatpažįsta. Pasirinkite kitą kalbą.</string>
+
+    <string name="onb_step">%1$d veiksmas iš %2$d</string>
+    <string name="onb_mic_title">Leiskite mikrofoną</string>
+    <string name="onb_mic_body">„Volla Speech“ klausosi tik jums diktuojant. Viskas lieka jūsų įrenginyje.</string>
+    <string name="onb_mic_settings">Leisti nustatymuose</string>
+    <string name="onb_lang_title">Atsisiųskite kalbą</string>
+    <string name="onb_lang_body">Vieną kartą, %1$s MB. Po to viskas veikia be interneto.</string>
+    <string name="onb_lang_with">Taip pat yra: %1$s</string>
+    <string name="onb_lang_button">Atsisiųsti: %1$s</string>
+    <string name="onb_lang_other">Kita kalba</string>
+    <string name="onb_kb_title">Naudokite „Volla Speech“ kaip klaviatūrą</string>
+    <string name="onb_kb_body">Pirmiausia sąraše įjunkite „Volla Speech įvestis balsu“, tada grįžkite.</string>
+    <string name="onb_kb_button">Atidaryti klaviatūros nustatymus</string>
+    <string name="onb_kb_choose_body">Dabar pasirinkite „Volla Speech įvestis balsu“ kaip klaviatūrą.</string>
+    <string name="onb_kb_choose">Pasirinkti klaviatūrą</string>
+    <string name="more_title">Išnaudokite „Volla Speech“ geriau</string>
+    <string name="dismiss">Slėpti</string>
+
+    <string name="settings">Nustatymai</string>
+    <string name="settings_setup">Sąranka</string>
+    <string name="settings_keyboard">Klaviatūra</string>
+    <string name="emoji_key">Jaustukų klavišas</string>
+    <string name="emoji_key_body">Pagal numatytuosius nustatymus jaustukų parinkiklis atidaromas palaikius Enter. Įjunkite, kad virš klaviatūros mygtuko būtų rodomas ir atskiras klavišas.</string>
+    <string name="settings_updates">Naujiniai</string>
+    <string name="update_models">Atnaujinti kalbų paketus</string>
+    <string name="update_auto">Automatiškai ieškoti naujinių</string>
+    <string name="update_off">Išjungta</string>
+    <string name="update_daily">Kasdien</string>
+    <string name="update_weekly">Kas savaitę</string>
+    <string name="update_biweekly">Kas dvi savaites</string>
+    <string name="update_monthly">Kas mėnesį</string>
+    <string name="update_mobile">Atsisiųsti naudojant mobiliuosius duomenis</string>
+    <string name="update_mobile_body">Kitaip automatiniai naujiniai laukia „Wi-Fi“.</string>
+    <string name="update_now">Ieškoti dabar</string>
+    <string name="update_checking">Ieškoma naujinių…</string>
+    <string name="update_running">Atnaujinamas kalbos paketas %1$d iš %2$d…</string>
+    <string name="update_none">Viskas atnaujinta.</string>
+    <string name="update_done">Atnaujinta kalbų paketų: %1$d</string>
+    <string name="update_waiting">Rasta naujinių (%1$d), laukiama „Wi-Fi“.</string>
+    <string name="update_failed">Paieška nepavyko: %1$s</string>
+    <string name="update_never">Dar neieškota</string>
+    <string name="update_last">Paskutinį kartą ieškota %1$s</string>
+    <string name="app_update_available">Galima „Volla Speech“ %1$s versija</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Neseniai naudoti</string>
+    <string name="emoji_smileys">Šypsenėlės</string>
+    <string name="emoji_people">Žmonės</string>
+    <string name="emoji_nature">Gyvūnai &amp; gamta</string>
+    <string name="emoji_food">Maistas &amp; gėrimai</string>
+    <string name="emoji_activities">Veikla</string>
+    <string name="emoji_travel">Kelionės &amp; vietos</string>
+    <string name="emoji_objects">Daiktai</string>
+    <string name="emoji_symbols">Simboliai</string>
+    <string name="emoji_flags">Vėliavos</string>
+
+    <string name="about">Visiškai be interneto · Atvirasis kodas (GPL-3.0) · Modeliai: tinyasr</string>
+</resources>

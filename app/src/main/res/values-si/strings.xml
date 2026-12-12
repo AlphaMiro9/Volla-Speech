@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech හඬ ආදානය</string>
+    <string name="ime_subtype">හඬ</string>
+    <string name="tagline">නොබැඳිව කථනය පෙළට. ක්ෂණිකව. පෞද්ගලිකව.</string>
+
+    <string name="speak_now">දැන් කතා කරන්න…</string>
+    <string name="try_it">උත්සාහ කරන්න: හැඩය තට්ටු කර කතා කරන්න.</string>
+    <string name="start_listening">සවන් දීම අරඹන්න</string>
+    <string name="stop_listening">සවන් දීම නවත්වන්න</string>
+    <string name="status_no_permission">මයික්‍රෆෝනයට අවසර නැත</string>
+    <string name="status_error">යමක් වැරදී ඇත</string>
+
+    <string name="switch_keyboard">යතුරුපුවරුවට ආපසු</string>
+    <string name="back_to_keyboard">යතුරුපුවරුවට ආපසු</string>
+    <string name="backspace">මකන්න</string>
+    <string name="enter">Enter</string>
+    <string name="copy">පිටපත් කරන්න</string>
+    <string name="copied">පිටපත් කළා</string>
+    <string name="done">නිමයි</string>
+    <string name="ime_setup_needed">Volla Speech පිහිටුවීම අවසන් කරන්න: මයික්‍රෆෝනයට අවසර දී භාෂාවක් බාගන්න.</string>
+    <string name="open_app">Volla Speech විවෘත කරන්න</string>
+
+    <string name="setup_keyboard">හඬ යතුරුපුවරුව</string>
+    <string name="setup_keyboard_body">Volla Speech ඔබේ යතුරුපුවරුව ලෙස භාවිත කර ඕනෑම පෙළ ක්ෂේත්‍රයක කියා ලියන්න.</string>
+    <string name="setup_recognizer">පද්ධති හඬ ආදානය</string>
+    <string name="setup_recognizer_body">Volla Speech සහායක යෙදුම ලෙස තෝරන්න: එවිට සහායක ඉංගිතය කියා ලිවීම අරඹයි.</string>
+    <string name="setup_tile">ඉක්මන් සැකසීම් ටයිලය</string>
+    <string name="setup_tile_body">ඕනෑම තැනක සිට කියා ලියන්න, පෙළ පසුරු පුවරුවට යයි.</string>
+    <string name="tile_label">කියා ලියන්න</string>
+    <string name="allow">අවසර දෙන්න</string>
+    <string name="choose">තෝරන්න</string>
+    <string name="add">එක් කරන්න</string>
+    <string name="set_up">පිහිටුවන්න</string>
+
+    <string name="auto_detect">ස්වයංක්‍රීයව හඳුනාගන්න</string>
+    <string name="auto_short">ස්වයංක්‍රීය</string>
+    <string name="auto_detect_all_body">ඔබ බාගත් භාෂා අතරින්</string>
+
+    <string name="downloading">බාගනිමින්… %1$d%%</string>
+    <string name="installing">සත්‍යාපනය කර ස්ථාපනය කරමින්…</string>
+    <string name="failed">අසාර්ථකයි: %1$s</string>
+    <string name="download">බාගන්න</string>
+    <string name="download_size">%1$s බාගන්න (%2$s MB)</string>
+    <string name="cancel">අවලංගු කරන්න</string>
+    <string name="delete">මකන්න</string>
+    <string name="retry">නැවත උත්සාහ කරන්න</string>
+    <string name="later">පසුව</string>
+    <string name="back">ආපසු</string>
+    <string name="clear">හිස් කරන්න</string>
+
+    <string name="languages">භාෂා</string>
+    <string name="search_languages">භාෂා සොයන්න</string>
+    <string name="downloaded">බාගත කළා</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · මේවා සමඟ: %2$s</string>
+    <string name="languages_summary_auto">ස්වයංක්‍රීය · %1$s</string>
+    <string name="languages_none">තවම කිසිදු භාෂාවක් බාගෙන නැත</string>
+    <string name="long_press_hint">බාගත් භාෂාවක් මැකීමට එය දිගු වේලාවක් ඔබන්න.</string>
+    <string name="delete_language_title">%1$s මකන්නද?</string>
+    <string name="delete_language_body">%1$s අඩංගු භාෂා ඇසුරුම ඉවත් කරයි (%2$s MB). ඔබට ඕනෑම විටක එය නැවත බාගත හැක.</string>
+    <string name="lang_missing_title">%1$s බාගෙන නැත</string>
+    <string name="lang_missing_body">යෙදුම %1$s ඉල්ලා ඇත. එම භාෂාවෙන් කියා ලිවීමට භාෂා ඇසුරුම බාගන්න, නැතහොත් වෙනත් භාෂාවක් තෝරන්න.</string>
+    <string name="lang_unsupported_body">යෙදුම %1$s ඉල්ලා ඇත, නමුත් Volla Speech හට එය තවම හඳුනාගත නොහැක. වෙනත් භාෂාවක් තෝරන්න.</string>
+
+    <string name="onb_step">පියවර %1$d / %2$d</string>
+    <string name="onb_mic_title">මයික්‍රෆෝනයට අවසර දෙන්න</string>
+    <string name="onb_mic_body">Volla Speech සවන් දෙන්නේ ඔබ කියා ලියන විට පමණි. සියල්ල ඔබේ උපාංගයේම පවතී.</string>
+    <string name="onb_mic_settings">සැකසීම් තුළ අවසර දෙන්න</string>
+    <string name="onb_lang_title">භාෂාවක් බාගන්න</string>
+    <string name="onb_lang_body">එක් වරක් පමණි, %1$s MB. ඉන්පසු සියල්ල නොබැඳිව ක්‍රියා කරයි.</string>
+    <string name="onb_lang_with">මේවාද ඇතුළත්: %1$s</string>
+    <string name="onb_lang_button">%1$s බාගන්න</string>
+    <string name="onb_lang_other">වෙනත් භාෂාවක්</string>
+    <string name="onb_kb_title">Volla Speech ඔබේ යතුරුපුවරුව කරගන්න</string>
+    <string name="onb_kb_body">මුලින්ම ලැයිස්තුවේ “Volla Speech හඬ ආදානය” සක්‍රිය කර, ඉන්පසු ආපසු එන්න.</string>
+    <string name="onb_kb_button">යතුරුපුවරු සැකසීම් විවෘත කරන්න</string>
+    <string name="onb_kb_choose_body">දැන් භාවිත කරන යතුරුපුවරුව ලෙස “Volla Speech හඬ ආදානය” තෝරන්න.</string>
+    <string name="onb_kb_choose">යතුරුපුවරුව තෝරන්න</string>
+    <string name="more_title">Volla Speech වෙතින් තවත් ලබාගන්න</string>
+    <string name="dismiss">සඟවන්න</string>
+
+    <string name="settings">සැකසීම්</string>
+    <string name="settings_setup">පිහිටුවීම</string>
+    <string name="settings_keyboard">යතුරුපුවරුව</string>
+    <string name="emoji_key">ඉමෝජි යතුර</string>
+    <string name="emoji_key_body">පෙරනිමියෙන්, Enter ඔබාගෙන සිටීමෙන් ඉමෝජි තේරීම විවෘත වේ. යතුරුපුවරු යතුරට ඉහළින් වෙනම යතුරක්ද පෙන්වීමට මෙය සක්‍රිය කරන්න.</string>
+    <string name="settings_updates">යාවත්කාලීන</string>
+    <string name="update_models">භාෂා ඇසුරුම් යාවත්කාලීන කරන්න</string>
+    <string name="update_auto">යාවත්කාලීන ස්වයංක්‍රීයව පරීක්ෂා කරන්න</string>
+    <string name="update_off">අක්‍රිය</string>
+    <string name="update_daily">සෑම දිනකම</string>
+    <string name="update_weekly">සෑම සතියකම</string>
+    <string name="update_biweekly">සති දෙකකට වරක්</string>
+    <string name="update_monthly">සෑම මසකම</string>
+    <string name="update_mobile">ජංගම දත්ත හරහා බාගන්න</string>
+    <string name="update_mobile_body">නැතහොත් ස්වයංක්‍රීය යාවත්කාලීන Wi-Fi එනතෙක් රැඳී සිටී.</string>
+    <string name="update_now">දැන් පරීක්ෂා කරන්න</string>
+    <string name="update_checking">යාවත්කාලීන පරීක්ෂා කරමින්…</string>
+    <string name="update_running">භාෂා ඇසුරුම %1$d / %2$d යාවත්කාලීන කරමින්…</string>
+    <string name="update_none">සියල්ල යාවත්කාලීනයි.</string>
+    <string name="update_done">යාවත්කාලීන කළ භාෂා ඇසුරුම්: %1$d</string>
+    <string name="update_waiting">යාවත්කාලීන හමු විය (%1$d), Wi-Fi එනතෙක් රැඳී සිටී.</string>
+    <string name="update_failed">පරීක්ෂාව අසාර්ථකයි: %1$s</string>
+    <string name="update_never">තවම පරීක්ෂා කර නැත</string>
+    <string name="update_last">අවසන් වරට පරීක්ෂා කළේ %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s ලබාගත හැක</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">මෑතදී භාවිත කළ</string>
+    <string name="emoji_smileys">සිනහ මුහුණු</string>
+    <string name="emoji_people">මිනිසුන්</string>
+    <string name="emoji_nature">සතුන් &amp; ස්වභාවය</string>
+    <string name="emoji_food">ආහාර &amp; පාන</string>
+    <string name="emoji_activities">ක්‍රියාකාරකම්</string>
+    <string name="emoji_travel">සංචාර &amp; ස්ථාන</string>
+    <string name="emoji_objects">වස්තු</string>
+    <string name="emoji_symbols">සංකේත</string>
+    <string name="emoji_flags">කොඩි</string>
+
+    <string name="about">සම්පූර්ණයෙන්ම නොබැඳි · විවෘත මූලාශ්‍ර (GPL-3.0) · ආකෘති: tinyasr</string>
+</resources>

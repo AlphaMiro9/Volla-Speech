@@ -40,6 +40,9 @@ import kotlinx.coroutines.launch
 
 private enum class Page { Home, Languages, Settings }
 
+/** How far a page goes along with the back gesture before the finger lets go. */
+private const val BACK_PREVIEW = 0.35f
+
 /**
  * Moves [pages] to [page], and during a back gesture to the home page in step with the finger (predictive back).
  * Letting go goes on from there; a cancelled gesture runs back.
@@ -50,7 +53,8 @@ private fun PageTransitions(pages: SeekableTransitionState<Page>, page: Page, on
     LaunchedEffect(page) { pages.animateTo(page) }
     PredictiveBackHandler(enabled = page != Page.Home) { events ->
         try {
-            events.collect { pages.seekTo(it.progress, Page.Home) }
+            // a preview only: the page follows the finger a part of the way, letting go finishes it
+            events.collect { pages.seekTo(it.progress * BACK_PREVIEW, Page.Home) }
             onBack()
         } catch (e: CancellationException) {
             // this coroutine ends with the gesture, so the way back runs outside of it

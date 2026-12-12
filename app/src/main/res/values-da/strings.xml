@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech taleinput</string>
+    <string name="ime_subtype">Tale</string>
+    <string name="tagline">Tale til tekst offline. Med det samme. Privat.</string>
+
+    <string name="speak_now">Tal nu…</string>
+    <string name="try_it">Prøv det: tryk på formen, og tal.</string>
+    <string name="start_listening">Begynd at lytte</string>
+    <string name="stop_listening">Stop med at lytte</string>
+    <string name="status_no_permission">Mikrofonen er ikke tilladt</string>
+    <string name="status_error">Noget gik galt</string>
+
+    <string name="switch_keyboard">Tilbage til tastaturet</string>
+    <string name="back_to_keyboard">Tilbage til tastaturet</string>
+    <string name="backspace">Slet</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Kopiér</string>
+    <string name="copied">Kopieret</string>
+    <string name="done">Færdig</string>
+    <string name="ime_setup_needed">Gør opsætningen af Volla Speech færdig: Tillad mikrofonen, og download et sprog.</string>
+    <string name="open_app">Åbn Volla Speech</string>
+
+    <string name="setup_keyboard">Taletastatur</string>
+    <string name="setup_keyboard_body">Brug Volla Speech som tastatur, og diktér i alle tekstfelter.</string>
+    <string name="setup_recognizer">Systemets taleinput</string>
+    <string name="setup_recognizer_body">Vælg Volla Speech som assistentapp: Assistentbevægelsen starter så diktering.</string>
+    <string name="setup_tile">Felt i Kvikmenu</string>
+    <string name="setup_tile_body">Diktér overalt, teksten lægges i udklipsholderen.</string>
+    <string name="tile_label">Diktér</string>
+    <string name="allow">Tillad</string>
+    <string name="choose">Vælg</string>
+    <string name="add">Tilføj</string>
+    <string name="set_up">Konfigurer</string>
+
+    <string name="auto_detect">Genkend automatisk</string>
+    <string name="auto_short">Automatisk</string>
+    <string name="auto_detect_all_body">Blandt dine downloadede sprog</string>
+
+    <string name="downloading">Downloader… %1$d %%</string>
+    <string name="installing">Kontrollerer og installerer…</string>
+    <string name="failed">Mislykkedes: %1$s</string>
+    <string name="download">Download</string>
+    <string name="download_size">Download %1$s (%2$s MB)</string>
+    <string name="cancel">Annuller</string>
+    <string name="delete">Slet</string>
+    <string name="retry">Prøv igen</string>
+    <string name="later">Senere</string>
+    <string name="back">Tilbage</string>
+    <string name="clear">Ryd</string>
+
+    <string name="languages">Sprog</string>
+    <string name="search_languages">Søg efter sprog</string>
+    <string name="downloaded">Downloadet</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · sammen med %2$s</string>
+    <string name="languages_summary_auto">Automatisk · %1$s</string>
+    <string name="languages_none">Intet sprog downloadet endnu</string>
+    <string name="long_press_hint">Hold et downloadet sprog nede for at slette det.</string>
+    <string name="delete_language_title">Vil du slette %1$s?</string>
+    <string name="delete_language_body">Fjerner sprogpakken med %1$s (%2$s MB). Du kan altid downloade den igen.</string>
+    <string name="lang_missing_title">%1$s er ikke downloadet</string>
+    <string name="lang_missing_body">Appen bad om %1$s. Download sprogpakken for at diktere på sproget, eller vælg et andet sprog.</string>
+    <string name="lang_unsupported_body">Appen bad om %1$s, som Volla Speech endnu ikke kan genkende. Vælg et andet sprog.</string>
+
+    <string name="onb_step">Trin %1$d af %2$d</string>
+    <string name="onb_mic_title">Tillad mikrofonen</string>
+    <string name="onb_mic_body">Volla Speech lytter kun, mens du dikterer. Alt bliver på din enhed.</string>
+    <string name="onb_mic_settings">Tillad i indstillingerne</string>
+    <string name="onb_lang_title">Download et sprog</string>
+    <string name="onb_lang_body">Én gang, %1$s MB. Derefter fungerer alt offline.</string>
+    <string name="onb_lang_with">Indeholder også: %1$s</string>
+    <string name="onb_lang_button">Download %1$s</string>
+    <string name="onb_lang_other">Andet sprog</string>
+    <string name="onb_kb_title">Gør Volla Speech til dit tastatur</string>
+    <string name="onb_kb_body">Slå først “Volla Speech taleinput” til på listen, og kom så tilbage.</string>
+    <string name="onb_kb_button">Åbn tastaturindstillinger</string>
+    <string name="onb_kb_choose_body">Vælg nu “Volla Speech taleinput” som tastatur.</string>
+    <string name="onb_kb_choose">Vælg tastatur</string>
+    <string name="more_title">Få mere ud af Volla Speech</string>
+    <string name="dismiss">Skjul</string>
+
+    <string name="settings">Indstillinger</string>
+    <string name="settings_setup">Opsætning</string>
+    <string name="settings_keyboard">Tastatur</string>
+    <string name="emoji_key">Emojitast</string>
+    <string name="emoji_key_body">Som standard åbnes emojivælgeren, når du holder Enter nede. Slå dette til for også at vise en ekstra tast over tastaturtasten.</string>
+    <string name="settings_updates">Opdateringer</string>
+    <string name="update_models">Opdater sprogpakker</string>
+    <string name="update_auto">Søg automatisk efter opdateringer</string>
+    <string name="update_off">Fra</string>
+    <string name="update_daily">Hver dag</string>
+    <string name="update_weekly">Hver uge</string>
+    <string name="update_biweekly">Hver anden uge</string>
+    <string name="update_monthly">Hver måned</string>
+    <string name="update_mobile">Download via mobildata</string>
+    <string name="update_mobile_body">Ellers venter automatiske opdateringer på wi-fi.</string>
+    <string name="update_now">Søg nu</string>
+    <string name="update_checking">Søger efter opdateringer…</string>
+    <string name="update_running">Opdaterer sprogpakke %1$d af %2$d…</string>
+    <string name="update_none">Alt er opdateret.</string>
+    <string name="update_done">Opdaterede sprogpakker: %1$d</string>
+    <string name="update_waiting">Opdateringer fundet (%1$d), venter på wi-fi.</string>
+    <string name="update_failed">Søgningen mislykkedes: %1$s</string>
+    <string name="update_never">Ikke søgt endnu</string>
+    <string name="update_last">Sidst søgt %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s er tilgængelig</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Senest brugt</string>
+    <string name="emoji_smileys">Smileyer</string>
+    <string name="emoji_people">Mennesker</string>
+    <string name="emoji_nature">Dyr &amp; natur</string>
+    <string name="emoji_food">Mad &amp; drikke</string>
+    <string name="emoji_activities">Aktiviteter</string>
+    <string name="emoji_travel">Rejser &amp; steder</string>
+    <string name="emoji_objects">Genstande</string>
+    <string name="emoji_symbols">Symboler</string>
+    <string name="emoji_flags">Flag</string>
+
+    <string name="about">Helt offline · Open source (GPL-3.0) · Modeller: tinyasr</string>
+</resources>

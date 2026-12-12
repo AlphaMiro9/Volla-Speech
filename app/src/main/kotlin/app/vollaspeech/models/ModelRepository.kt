@@ -46,10 +46,10 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
     private val manifest = File(modelDir, "installed.json")
     /** Installed file name -> git blob id of the version on disk (files from before updates existed: the catalog one). */
     private val versionsFile = File(modelDir, "versions.json")
-    /** Repository path -> newest version an update check found; new downloads use it too. */
+    /** Repository path -> newest version an update check found, and packs new since this app version; downloads use it. */
     private val latestFile = File(modelDir, "latest.json")
     private val versions = readJsonMap(versionsFile).toMutableMap()
-    private val latest = readLatest().toMutableMap()
+    @Volatile private var latest = readLatest()
     private val coreLock = Mutex()
     private val manifestLock = Any()
     private val jobs = mutableMapOf<String, Job>()
@@ -61,6 +61,7 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
     val installed: StateFlow<List<InstalledPack>> = _installed.asStateFlow()
 
     init {
+        discover(latest)
         val packs = readManifest().filter { File(it.path).exists() }
         _installed.value = packs
         _states.value = Catalog.packs.associate { p ->
@@ -95,7 +96,13 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
                     setState(packId, PackState.Installing)
                     install(pack.file)
                     val path = file(pack.file).absolutePath
-                    val langs = JSONArray(NativeEngine.nativeModelLangs(path, file(Catalog.vad).absolutePath))
+                    val langs = try {
+                        JSONArray(NativeEngine.nativeModelLangs(path, file(Catalog.vad).absolutePath))
+                    } catch (e: RuntimeException) {
+                        // a newer model format than this app version knows
+                        file(pack.file).delete()
+                        throw IOException("incompatible model: ${e.message}")
+                    }
                     val installedPack = InstalledPack(packId, path, List(langs.length()) { langs.getString(it) })
                     synchronized(manifestLock) {
                         _installed.update { list -> list.filterNot { it.id == packId } + installedPack }
@@ -219,15 +226,27 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
     /** The git blob id of the version of [f] on the device. */
     fun installedVersion(f: Catalog.RemoteFile): String = synchronized(versions) { versions[f.installedName] } ?: f.sha1
 
-    /** Remembers what an update check found, so that later downloads fetch the newest files. */
-    fun rememberLatest(files: List<Catalog.RemoteFile>) {
-        synchronized(latest) {
-            files.forEach { latest[it.path] = it }
-            val o = JSONObject()
-            latest.values.forEach { o.put(it.path, JSONObject().put("sha", it.sha1).put("size", it.size).put("commit", it.commit)) }
-            writeAtomically(latestFile, o.toString())
+    /**
+     * Remembers what an update check found, so that later downloads fetch the newest files: newer versions of the
+     * built-in [files], and [added] packs, which show up in the list of languages from now on.
+     */
+    fun rememberLatest(files: List<Catalog.RemoteFile>, added: List<Catalog.Pack>) {
+        // a pack that is gone from the repository stays while it is in use
+        val kept = Catalog.packs.filter { p ->
+            p.file.path in latest && Catalog.builtInFiles.none { it.path == p.file.path } &&
+                added.none { it.id == p.id } && _states.value[p.id].let { it != null && it !is PackState.Available }
         }
+        val next = (files + (added + kept).map { it.file }).associateBy { it.path }
+        latest = next
+        val o = JSONObject()
+        next.values.forEach { o.put(it.path, JSONObject().put("sha", it.sha1).put("size", it.size).put("commit", it.commit)) }
+        writeAtomically(latestFile, o.toString())
+        discover(next)
+        _states.update { old -> Catalog.packs.associate { it.id to (old[it.id] ?: PackState.Available) } }
     }
+
+    private fun discover(files: Map<String, Catalog.RemoteFile>) =
+        Catalog.discover(files.values.mapNotNull { Catalog.newPack(it.path, it.size, it.sha1, it.commit) }.sortedBy { it.id })
 
     /**
      * Replaces an installed file with [f] (a newer version): downloads and verifies it next to the old one, makes
@@ -276,9 +295,12 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
     private fun readLatest(): Map<String, Catalog.RemoteFile> = runCatching {
         val o = JSONObject(latestFile.readText())
         o.keys().asSequence().mapNotNull { path ->
-            val known = (Catalog.packs.map { it.file } + Catalog.core).firstOrNull { it.path == path } ?: return@mapNotNull null
             val v = o.getJSONObject(path)
-            path to known.copy(sha1 = v.getString("sha"), size = v.getLong("size"), commit = v.getString("commit"))
+            val (sha, size, commit) = Triple(v.getString("sha"), v.getLong("size"), v.getString("commit"))
+            val file = Catalog.builtInFiles.firstOrNull { it.path == path }?.copy(sha1 = sha, size = size, commit = commit)
+                ?: Catalog.newPack(path, size, sha, commit)?.file
+                ?: return@mapNotNull null
+            path to file
         }.toMap()
     }.getOrDefault(emptyMap())
 
@@ -357,8 +379,8 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
         fun matchLanguage(tag: String, installed: List<String>): String? {
             val t = tag.replace('_', '-')
             installed.firstOrNull { it.equals(t, ignoreCase = true) }?.let { return it }
-            val base = t.substringBefore('-').lowercase()
-            return installed.firstOrNull { it.substringBefore('-').substringBefore('_').lowercase() == base }
+            val base = Catalog.baseLanguage(t)
+            return installed.firstOrNull { Catalog.baseLanguage(it) == base }
         }
     }
 }

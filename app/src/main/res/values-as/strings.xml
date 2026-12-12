@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech ভইচ ইনপুট</string>
+    <string name="ime_subtype">ভইচ</string>
+    <string name="tagline">অফলাইনত কথাৰ পৰা লিখনি। তৎক্ষণাৎ। ব্যক্তিগত।</string>
+
+    <string name="speak_now">এতিয়া কওক…</string>
+    <string name="try_it">চেষ্টা কৰি চাওক: আকৃতিটোত টিপি কথা কওক।</string>
+    <string name="start_listening">শুনা আৰম্ভ কৰক</string>
+    <string name="stop_listening">শুনা বন্ধ কৰক</string>
+    <string name="status_no_permission">মাইক্ৰ’ফ’নৰ অনুমতি নাই</string>
+    <string name="status_error">কিবা এটা ভুল হ’ল</string>
+
+    <string name="switch_keyboard">কীব’ৰ্ডলৈ উভতি যাওক</string>
+    <string name="back_to_keyboard">কীব’ৰ্ডলৈ উভতি যাওক</string>
+    <string name="backspace">মচক</string>
+    <string name="enter">Enter</string>
+    <string name="copy">প্ৰতিলিপি কৰক</string>
+    <string name="copied">প্ৰতিলিপি কৰা হ’ল</string>
+    <string name="done">হ’ল</string>
+    <string name="ime_setup_needed">Volla Speech ছেট আপ সম্পূৰ্ণ কৰক: মাইক্ৰ’ফ’নৰ অনুমতি দিয়ক আৰু এটা ভাষা ডাউনল’ড কৰক।</string>
+    <string name="open_app">Volla Speech খোলক</string>
+
+    <string name="setup_keyboard">ভইচ কীব’ৰ্ড</string>
+    <string name="setup_keyboard_body">Volla Speech-ক আপোনাৰ কীব’ৰ্ড হিচাপে ব্যৱহাৰ কৰক আৰু যিকোনো পাঠৰ ক্ষেত্ৰত কৈ লিখক।</string>
+    <string name="setup_recognizer">ছিষ্টেমৰ ভইচ ইনপুট</string>
+    <string name="setup_recognizer_body">Volla Speech-ক সহায়ক এপ্ হিচাপে বাছনি কৰক: তেতিয়া সহায়কৰ নিৰ্দেশে কৈ লিখা আৰম্ভ কৰিব।</string>
+    <string name="setup_tile">ক্ষিপ্ৰ ছেটিঙৰ টাইল</string>
+    <string name="setup_tile_body">যিকোনো ঠাইৰ পৰা কৈ লিখক, পাঠ ক্লিপব’ৰ্ডলৈ যায়।</string>
+    <string name="tile_label">কৈ লিখক</string>
+    <string name="allow">অনুমতি দিয়ক</string>
+    <string name="choose">বাছনি কৰক</string>
+    <string name="add">যোগ কৰক</string>
+    <string name="set_up">ছেট আপ কৰক</string>
+
+    <string name="auto_detect">স্বয়ংক্ৰিয়ভাৱে চিনাক্ত কৰক</string>
+    <string name="auto_short">স্বয়ংক্ৰিয়</string>
+    <string name="auto_detect_all_body">আপুনি ডাউনল’ড কৰা ভাষাসমূহৰ মাজত</string>
+
+    <string name="downloading">ডাউনল’ড হৈ আছে… %1$d%%</string>
+    <string name="installing">পৰীক্ষা কৰি ইনষ্টল কৰি থকা হৈছে…</string>
+    <string name="failed">বিফল হ’ল: %1$s</string>
+    <string name="download">ডাউনল’ড কৰক</string>
+    <string name="download_size">%1$s ডাউনল’ড কৰক (%2$s MB)</string>
+    <string name="cancel">বাতিল কৰক</string>
+    <string name="delete">মচক</string>
+    <string name="retry">পুনৰ চেষ্টা কৰক</string>
+    <string name="later">পাছত</string>
+    <string name="back">উভতি যাওক</string>
+    <string name="clear">খালী কৰক</string>
+
+    <string name="languages">ভাষা</string>
+    <string name="search_languages">ভাষা বিচাৰক</string>
+    <string name="downloaded">ডাউনল’ড কৰা হৈছে</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · এইবোৰৰ সৈতে: %2$s</string>
+    <string name="languages_summary_auto">স্বয়ংক্ৰিয় · %1$s</string>
+    <string name="languages_none">এতিয়ালৈকে কোনো ভাষা ডাউনল’ড কৰা হোৱা নাই</string>
+    <string name="long_press_hint">ডাউনল’ড কৰা ভাষা মচিবলৈ সেইটো হেঁচি ধৰি থাকক।</string>
+    <string name="delete_language_title">%1$s মচিবনে?</string>
+    <string name="delete_language_body">%1$s থকা ভাষাৰ পেকটো আঁতৰায় (%2$s MB)। আপুনি যিকোনো সময়তে পুনৰ ডাউনল’ড কৰিব পাৰে।</string>
+    <string name="lang_missing_title">%1$s ডাউনল’ড কৰা হোৱা নাই</string>
+    <string name="lang_missing_body">এপ্‌টোৱে %1$s বিচাৰিছে। সেই ভাষাত কৈ লিখিবলৈ ভাষাৰ পেকটো ডাউনল’ড কৰক বা আন ভাষা বাছনি কৰক।</string>
+    <string name="lang_unsupported_body">এপ্‌টোৱে %1$s বিচাৰিছে, যিটো Volla Speech-এ এতিয়াও চিনাক্ত কৰিব নোৱাৰে। আন ভাষা বাছনি কৰক।</string>
+
+    <string name="onb_step">পদক্ষেপ %1$d / %2$d</string>
+    <string name="onb_mic_title">মাইক্ৰ’ফ’নৰ অনুমতি দিয়ক</string>
+    <string name="onb_mic_body">আপুনি কৈ লিখাৰ সময়তহে Volla Speech-এ শুনে। সকলো আপোনাৰ ডিভাইচতে থাকে।</string>
+    <string name="onb_mic_settings">ছেটিঙত অনুমতি দিয়ক</string>
+    <string name="onb_lang_title">এটা ভাষা ডাউনল’ড কৰক</string>
+    <string name="onb_lang_body">এবাৰেই, %1$s MB। তাৰ পাছত সকলো অফলাইনত চলে।</string>
+    <string name="onb_lang_with">এইবোৰো আছে: %1$s</string>
+    <string name="onb_lang_button">%1$s ডাউনল’ড কৰক</string>
+    <string name="onb_lang_other">আন ভাষা</string>
+    <string name="onb_kb_title">Volla Speech-ক আপোনাৰ কীব’ৰ্ড কৰি লওক</string>
+    <string name="onb_kb_body">প্ৰথমে তালিকাত “Volla Speech ভইচ ইনপুট” অন কৰক, তাৰ পাছত উভতি আহক।</string>
+    <string name="onb_kb_button">কীব’ৰ্ডৰ ছেটিং খোলক</string>
+    <string name="onb_kb_choose_body">এতিয়া ব্যৱহাৰৰ কীব’ৰ্ড হিচাপে “Volla Speech ভইচ ইনপুট” বাছনি কৰক।</string>
+    <string name="onb_kb_choose">কীব’ৰ্ড বাছনি কৰক</string>
+    <string name="more_title">Volla Speech-ৰ পৰা অধিক লাভ কৰক</string>
+    <string name="dismiss">লুকুৱাওক</string>
+
+    <string name="settings">ছেটিং</string>
+    <string name="settings_setup">ছেট আপ</string>
+    <string name="settings_keyboard">কীব’ৰ্ড</string>
+    <string name="emoji_key">ইম’জি কী</string>
+    <string name="emoji_key_body">ডিফ’ল্টভাৱে, Enter হেঁচি ধৰি ৰাখিলে ইম’জি পিকাৰ খোলে। কীব’ৰ্ড কীৰ ওপৰত এটা বেলেগ কীও দেখুৱাবলৈ এইটো অন কৰক।</string>
+    <string name="settings_updates">আপডে’ট</string>
+    <string name="update_models">ভাষাৰ পেক আপডে’ট কৰক</string>
+    <string name="update_auto">স্বয়ংক্ৰিয়ভাৱে আপডে’ট পৰীক্ষা কৰক</string>
+    <string name="update_off">অফ</string>
+    <string name="update_daily">প্ৰতিদিনে</string>
+    <string name="update_weekly">প্ৰতি সপ্তাহে</string>
+    <string name="update_biweekly">প্ৰতি দুসপ্তাহত</string>
+    <string name="update_monthly">প্ৰতি মাহে</string>
+    <string name="update_mobile">ম’বাইল ডেটাৰে ডাউনল’ড কৰক</string>
+    <string name="update_mobile_body">অন্যথা স্বয়ংক্ৰিয় আপডে’টে ৱাই-ফাইৰ বাবে অপেক্ষা কৰে।</string>
+    <string name="update_now">এতিয়াই পৰীক্ষা কৰক</string>
+    <string name="update_checking">আপডে’ট পৰীক্ষা কৰি থকা হৈছে…</string>
+    <string name="update_running">ভাষাৰ পেক %1$d / %2$d আপডে’ট হৈ আছে…</string>
+    <string name="update_none">সকলো আপ-টু-ডে’ট আছে।</string>
+    <string name="update_done">আপডে’ট হোৱা ভাষাৰ পেক: %1$d</string>
+    <string name="update_waiting">আপডে’ট পোৱা গৈছে (%1$d), ৱাই-ফাইৰ বাবে অপেক্ষা কৰি থকা হৈছে।</string>
+    <string name="update_failed">পৰীক্ষা বিফল হ’ল: %1$s</string>
+    <string name="update_never">এতিয়াও পৰীক্ষা কৰা হোৱা নাই</string>
+    <string name="update_last">শেহতীয়া পৰীক্ষা %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s উপলব্ধ</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">শেহতীয়াকৈ ব্যৱহৃত</string>
+    <string name="emoji_smileys">স্মাইলী</string>
+    <string name="emoji_people">মানুহ</string>
+    <string name="emoji_nature">জীৱ-জন্তু &amp; প্ৰকৃতি</string>
+    <string name="emoji_food">খাদ্য &amp; পানীয়</string>
+    <string name="emoji_activities">কাৰ্যকলাপ</string>
+    <string name="emoji_travel">ভ্ৰমণ &amp; স্থান</string>
+    <string name="emoji_objects">বস্তু</string>
+    <string name="emoji_symbols">প্ৰতীক</string>
+    <string name="emoji_flags">পতাকা</string>
+
+    <string name="about">সম্পূৰ্ণ অফলাইন · মুক্ত উৎস (GPL-3.0) · মডেল: tinyasr</string>
+</resources>

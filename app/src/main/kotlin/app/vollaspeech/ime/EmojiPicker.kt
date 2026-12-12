@@ -30,10 +30,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -76,7 +77,8 @@ private data class Preview(val emoji: String, val x: Float, val y: Float)
 
 /**
  * The emoji picker in place of the voice panel: category tabs, one scrolling grid with the recent ones on top, and
- * [keys] below. Tap picks an emoji. Holding it shows it enlarged; letting go picks it, sliding off does not.
+ * [keys] below. Tap picks an emoji. Holding one shows it enlarged, sliding on does the same with each emoji under the
+ * finger; letting go picks the one shown, outside of the grid none.
  */
 @Composable
 fun EmojiPicker(onPick: (String) -> Unit, modifier: Modifier = Modifier, keys: @Composable () -> Unit) {
@@ -98,18 +100,20 @@ fun EmojiPicker(onPick: (String) -> Unit, modifier: Modifier = Modifier, keys: @
                         groups = g,
                         onPick = onPick,
                         onPreview = { emoji, cell ->
-                            preview = root?.takeIf { it.isAttached && cell.isAttached }?.let { r ->
+                            val r = root
+                            preview = if (emoji == null || cell == null || r == null || !cell.isAttached || !r.isAttached) {
+                                null
+                            } else {
                                 val at = r.localPositionOf(cell, Offset(cell.size.width / 2f, 0f))
                                 Preview(emoji, at.x, at.y)
                             }
                         },
-                        onPreviewEnd = { preview = null },
                     )
                 }
             }
             keys()
         }
-        preview?.let { p -> key(p) { PreviewBubble(p, width = root?.size?.width ?: 0) } }
+        preview?.let { p -> PreviewBubble(p, width = root?.size?.width ?: 0) }
     }
 }
 
@@ -117,10 +121,20 @@ fun EmojiPicker(onPick: (String) -> Unit, modifier: Modifier = Modifier, keys: @
 private fun EmojiGrid(
     groups: List<EmojiGroup>,
     onPick: (String) -> Unit,
-    onPreview: (String, LayoutCoordinates) -> Unit,
-    onPreviewEnd: () -> Unit,
+    /** The emoji under the holding finger and its cell; null when there is none. */
+    onPreview: (String?, LayoutCoordinates?) -> Unit,
 ) {
     val grid = rememberLazyGridState()
+    val cells = remember(groups) { EmojiCells() }
+    val haptics = LocalHapticFeedback.current
+    val show by rememberUpdatedState(onPreview)
+    val onHold: (EmojiCells.Cell?) -> Unit = { cell ->
+        if (cell != cells.held) {
+            cells.held = cell
+            if (cell != null) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            show(cell?.emoji, cell?.at)
+        }
+    }
     val scope = rememberCoroutineScope()
     // where each category's title sits in the grid
     val starts = remember(groups) { groups.runningFold(0) { at, g -> at + 1 + g.emoji.size }.dropLast(1) }
@@ -150,7 +164,7 @@ private fun EmojiGrid(
             columns = GridCells.Adaptive(CELL),
             state = grid,
             contentPadding = PaddingValues(horizontal = 12.dp),
-            modifier = Modifier.fillMaxWidth().height(GRID_HEIGHT),
+            modifier = Modifier.fillMaxWidth().height(GRID_HEIGHT).onGloballyPositioned { cells.grid = it },
         ) {
             groups.forEach { g ->
                 item(span = { GridItemSpan(maxLineSpan) }, contentType = "title") {
@@ -161,7 +175,7 @@ private fun EmojiGrid(
                         modifier = Modifier.padding(start = 8.dp, top = 12.dp, bottom = 4.dp).semantics { heading() },
                     )
                 }
-                items(g.emoji, contentType = { "emoji" }) { EmojiCell(it, onPick, onPreview, onPreviewEnd) }
+                items(g.emoji, contentType = { "emoji" }) { EmojiCell(it, cells, onPick, onHold) }
             }
         }
     }
@@ -186,30 +200,55 @@ private fun Tab(icon: String, label: String, selected: Boolean, onClick: () -> U
     }
 }
 
+/** The emoji cells on screen, to find the one under a finger that slides over the grid. */
+@Stable
+private class EmojiCells {
+    class Cell(val emoji: String) {
+        var at: LayoutCoordinates? = null
+    }
+
+    val shown = mutableSetOf<Cell>()
+    var grid: LayoutCoordinates? = null
+
+    /** The cell shown enlarged. */
+    var held by mutableStateOf<Cell?>(null)
+
+    /** The cell at [position], given in the coordinates of [from]. */
+    fun find(from: Cell, position: Offset): Cell? {
+        val start = from.at?.takeIf { it.isAttached } ?: return null
+        fun LayoutCoordinates?.hit(): Boolean {
+            if (this == null || !isAttached) return false
+            val p = localPositionOf(start, position)
+            return p.x >= 0 && p.y >= 0 && p.x < size.width && p.y < size.height
+        }
+        // cells scrolled halfway out reach beyond the grid
+        return if (grid.hit()) shown.firstOrNull { it.at.hit() } else null
+    }
+}
+
 @Composable
-private fun EmojiCell(
-    emoji: String,
-    onPick: (String) -> Unit,
-    onPreview: (String, LayoutCoordinates) -> Unit,
-    onPreviewEnd: () -> Unit,
-) {
+private fun EmojiCell(emoji: String, cells: EmojiCells, onPick: (String) -> Unit, onHold: (EmojiCells.Cell?) -> Unit) {
     val haptics = LocalHapticFeedback.current
     val pick by rememberUpdatedState(onPick)
-    val show by rememberUpdatedState(onPreview)
-    val hide by rememberUpdatedState(onPreviewEnd)
+    val hold by rememberUpdatedState(onHold)
     var pressed by remember { mutableStateOf(false) }
-    val place = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    val cell = remember(emoji) { EmojiCells.Cell(emoji) }
+    val held by remember(cells, cell) { derivedStateOf { cells.held == cell } }
+    DisposableEffect(cells, cell) {
+        cells.shown += cell
+        onDispose { cells.shown -= cell }
+    }
     Box(
         Modifier
             .height(CELL)
-            .onGloballyPositioned { place[0] = it }
+            .onGloballyPositioned { cell.at = it }
             .clip(MaterialTheme.shapes.medium)
-            .background(if (pressed) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer)
+            .background(if (pressed || held) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer)
             .semantics(mergeDescendants = true) {
                 role = Role.Button
                 onClick { pick(emoji); true }
             }
-            .pointerInput(emoji) {
+            .pointerInput(cells, cell) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     pressed = true
@@ -220,22 +259,22 @@ private fun EmojiCell(
                         }
                         if (tapped == true) pick(emoji)
                         if (tapped != null) return@awaitEachGesture
+                        pressed = false // from here on the held cell is marked
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        place[0]?.let { show(emoji, it) }
+                        hold(cell)
                         while (true) {
                             val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
                             change.consume() // the grid must not scroll under the enlarged emoji
-                            val p = change.position
-                            val inside = p.x >= 0 && p.y >= 0 && p.x < size.width && p.y < size.height
+                            val under = cells.find(cell, change.position)
                             if (!change.pressed) {
-                                if (inside) pick(emoji)
+                                under?.let { pick(it.emoji) }
                                 break
                             }
-                            if (!inside) break
+                            hold(under)
                         }
                     } finally {
                         pressed = false
-                        hide()
+                        hold(null)
                     }
                 }
             },
@@ -245,11 +284,15 @@ private fun EmojiCell(
     }
 }
 
-/** The enlarged emoji, growing out of its cell; kept inside the picker, which ends at the window's edge. */
+/** The enlarged emoji, growing out of its cell and following the finger from cell to cell; kept inside the picker, which ends at the window's edge. */
 @Composable
 private fun PreviewBubble(preview: Preview, width: Int) {
     val scale = remember { Animatable(0.3f) }
-    LaunchedEffect(Unit) { scale.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow)) }
+    LaunchedEffect(preview) {
+        // the next emoji only gives a little bounce
+        if (scale.value > 0.85f) scale.snapTo(0.85f)
+        scale.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow))
+    }
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainerHighest,

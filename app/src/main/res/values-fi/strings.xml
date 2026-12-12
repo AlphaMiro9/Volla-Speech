@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech ‑puhesyöttö</string>
+    <string name="ime_subtype">Puhe</string>
+    <string name="tagline">Puhe tekstiksi ilman verkkoa. Heti. Yksityisesti.</string>
+
+    <string name="speak_now">Puhu nyt…</string>
+    <string name="try_it">Kokeile: napauta kuviota ja puhu.</string>
+    <string name="start_listening">Aloita kuuntelu</string>
+    <string name="stop_listening">Lopeta kuuntelu</string>
+    <string name="status_no_permission">Mikrofonia ei ole sallittu</string>
+    <string name="status_error">Jokin meni vikaan</string>
+
+    <string name="switch_keyboard">Takaisin näppäimistöön</string>
+    <string name="back_to_keyboard">Takaisin näppäimistöön</string>
+    <string name="backspace">Poista</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Kopioi</string>
+    <string name="copied">Kopioitu</string>
+    <string name="done">Valmis</string>
+    <string name="ime_setup_needed">Viimeistele sovelluksen Volla Speech käyttöönotto: salli mikrofoni ja lataa kieli.</string>
+    <string name="open_app">Avaa Volla Speech</string>
+
+    <string name="setup_keyboard">Puhenäppäimistö</string>
+    <string name="setup_keyboard_body">Käytä Volla Speech ‑sovellusta näppäimistönä ja sanele mihin tahansa tekstikenttään.</string>
+    <string name="setup_recognizer">Järjestelmän puhesyöttö</string>
+    <string name="setup_recognizer_body">Valitse Volla Speech avustajasovellukseksi: avustajaele käynnistää silloin sanelun.</string>
+    <string name="setup_tile">Pika-asetusten ruutu</string>
+    <string name="setup_tile_body">Sanele missä vain, teksti menee leikepöydälle.</string>
+    <string name="tile_label">Sanele</string>
+    <string name="allow">Salli</string>
+    <string name="choose">Valitse</string>
+    <string name="add">Lisää</string>
+    <string name="set_up">Ota käyttöön</string>
+
+    <string name="auto_detect">Tunnista automaattisesti</string>
+    <string name="auto_short">Automaattinen</string>
+    <string name="auto_detect_all_body">Lataamiesi kielten joukosta</string>
+
+    <string name="downloading">Ladataan… %1$d %%</string>
+    <string name="installing">Tarkistetaan ja asennetaan…</string>
+    <string name="failed">Epäonnistui: %1$s</string>
+    <string name="download">Lataa</string>
+    <string name="download_size">Lataa %1$s (%2$s Mt)</string>
+    <string name="cancel">Peruuta</string>
+    <string name="delete">Poista</string>
+    <string name="retry">Yritä uudelleen</string>
+    <string name="later">Myöhemmin</string>
+    <string name="back">Takaisin</string>
+    <string name="clear">Tyhjennä</string>
+
+    <string name="languages">Kielet</string>
+    <string name="search_languages">Hae kieliä</string>
+    <string name="downloaded">Ladattu</string>
+    <string name="size_mb_decimal">%1$s Mt</string>
+    <string name="with_others">%1$s · samassa paketissa: %2$s</string>
+    <string name="languages_summary_auto">Automaattinen · %1$s</string>
+    <string name="languages_none">Ei vielä ladattuja kieliä</string>
+    <string name="long_press_hint">Poista ladattu kieli painamalla sitä pitkään.</string>
+    <string name="delete_language_title">Poistetaanko %1$s?</string>
+    <string name="delete_language_body">Poistaa kielipaketin: %1$s (%2$s Mt). Voit ladata sen uudelleen milloin tahansa.</string>
+    <string name="lang_missing_title">%1$s ei ole ladattuna</string>
+    <string name="lang_missing_body">Sovellus pyysi kieltä %1$s. Lataa kielipaketti, jos haluat sanella sillä, tai valitse toinen kieli.</string>
+    <string name="lang_unsupported_body">Sovellus pyysi kieltä %1$s, jota Volla Speech ei vielä tunnista. Valitse toinen kieli.</string>
+
+    <string name="onb_step">Vaihe %1$d/%2$d</string>
+    <string name="onb_mic_title">Salli mikrofoni</string>
+    <string name="onb_mic_body">Volla Speech kuuntelee vain sanelun aikana. Kaikki pysyy laitteellasi.</string>
+    <string name="onb_mic_settings">Salli asetuksissa</string>
+    <string name="onb_lang_title">Lataa kieli</string>
+    <string name="onb_lang_body">Kerran, %1$s Mt. Sen jälkeen kaikki toimii ilman verkkoa.</string>
+    <string name="onb_lang_with">Sisältää myös: %1$s</string>
+    <string name="onb_lang_button">Lataa %1$s</string>
+    <string name="onb_lang_other">Muu kieli</string>
+    <string name="onb_kb_title">Ota Volla Speech näppäimistöksi</string>
+    <string name="onb_kb_body">Laita ensin ”Volla Speech ‑puhesyöttö” päälle luettelosta ja palaa sitten takaisin.</string>
+    <string name="onb_kb_button">Avaa näppäimistöasetukset</string>
+    <string name="onb_kb_choose_body">Valitse nyt ”Volla Speech ‑puhesyöttö” käytettäväksi näppäimistöksi.</string>
+    <string name="onb_kb_choose">Valitse näppäimistö</string>
+    <string name="more_title">Ota Volla Speech ‑sovelluksesta enemmän irti</string>
+    <string name="dismiss">Piilota</string>
+
+    <string name="settings">Asetukset</string>
+    <string name="settings_setup">Käyttöönotto</string>
+    <string name="settings_keyboard">Näppäimistö</string>
+    <string name="emoji_key">Emojinäppäin</string>
+    <string name="emoji_key_body">Oletuksena emojivalitsin avautuu, kun painat Enteriä pitkään. Ota tämä käyttöön, jos haluat lisäksi oman näppäimen näppäimistöpainikkeen yläpuolelle.</string>
+    <string name="settings_updates">Päivitykset</string>
+    <string name="update_models">Päivitä kielipaketit</string>
+    <string name="update_auto">Hae päivityksiä automaattisesti</string>
+    <string name="update_off">Ei käytössä</string>
+    <string name="update_daily">Joka päivä</string>
+    <string name="update_weekly">Joka viikko</string>
+    <string name="update_biweekly">Joka toinen viikko</string>
+    <string name="update_monthly">Joka kuukausi</string>
+    <string name="update_mobile">Lataa mobiilidatalla</string>
+    <string name="update_mobile_body">Muuten automaattiset päivitykset odottavat Wi-Fiä.</string>
+    <string name="update_now">Hae nyt</string>
+    <string name="update_checking">Haetaan päivityksiä…</string>
+    <string name="update_running">Päivitetään kielipakettia %1$d/%2$d…</string>
+    <string name="update_none">Kaikki on ajan tasalla.</string>
+    <string name="update_done">Päivitettyjä kielipaketteja: %1$d</string>
+    <string name="update_waiting">Päivityksiä löytyi (%1$d), odotetaan Wi-Fiä.</string>
+    <string name="update_failed">Haku epäonnistui: %1$s</string>
+    <string name="update_never">Ei vielä haettu</string>
+    <string name="update_last">Viimeksi haettu %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s on saatavilla</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Viimeksi käytetyt</string>
+    <string name="emoji_smileys">Hymiöt</string>
+    <string name="emoji_people">Ihmiset</string>
+    <string name="emoji_nature">Eläimet &amp; luonto</string>
+    <string name="emoji_food">Ruoka &amp; juoma</string>
+    <string name="emoji_activities">Aktiviteetit</string>
+    <string name="emoji_travel">Matkailu &amp; paikat</string>
+    <string name="emoji_objects">Esineet</string>
+    <string name="emoji_symbols">Symbolit</string>
+    <string name="emoji_flags">Liput</string>
+
+    <string name="about">Täysin ilman verkkoa · Avointa lähdekoodia (GPL-3.0) · Mallit: tinyasr</string>
+</resources>
