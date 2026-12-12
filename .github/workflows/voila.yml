@@ -1,0 +1,46 @@
+name: Voila
+
+# Keeps the branch `voila` (the fork Voilà Speech) in step with main: every push to main is renamed and merged into it.
+# Pull requests build the renamed app, so a change that breaks the fork shows up before it is merged.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/build.yml
+    with:
+      voila: true
+
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: voila-sync
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # the newest state, also when several pushes queued up
+          fetch-depth: 0
+      - name: Merge main into voila
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git rev-parse -q --verify origin/voila; then git branch voila origin/voila; fi
+          scripts/voila/sync.sh HEAD
+          git push origin voila
+
+  build:
+    needs: sync
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: voila

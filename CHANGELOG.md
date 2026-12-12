@@ -11,6 +11,7 @@ Wer 0.3.0 oder älter installiert hat, muss die App einmal deinstallieren und ne
 danach neu herunterladen). Danach lassen sich alle weiteren Versionen direkt drüber installieren.
 
 - Releases werden automatisch gebaut, signiert und mit SHA-256-Prüfsumme veröffentlicht.
+- **Voilà Speech:** Schwester-App mit eigenem Namen, die jede Änderung automatisch übernimmt und sich parallel installieren lässt.
 
 ## [0.3.0] – 2026-12-07
 

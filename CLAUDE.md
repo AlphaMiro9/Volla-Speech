@@ -17,6 +17,22 @@ Erkennung in Rust (`rust/volla-core`, baut auf [tinyasr](https://github.com/dkar
 - Neue UI-Texte in allen 31 Sprachen ergänzen: `values/strings.xml` (Englisch) und die 30 `values-*/strings.xml`,
   sonst schlägt Lint fehl bzw. fehlen Übersetzungen.
 
+<!-- keep-names -->
+## Voilà Speech (Fork im selben Repository)
+
+- Branch `main` = Volla Speech, Branch `voila` = Voilà Speech (`app.voilaspeech`, parallel installierbar). GitHub
+  erlaubt keinen Fork im selben Konto, deshalb ein dauerhafter Branch.
+- `.github/workflows/voila.yml` übernimmt jeden Push auf `main` sofort nach `voila`: `scripts/voila/rename.sh` ersetzt
+  „Volla“ (Texte: „Voilà“, Bezeichner und Pfade: „Voila“), `scripts/voila/sync.sh` merged das Ergebnis. PRs gegen
+  `main` bauen den Fork zur Probe mit.
+- Was beide Apps betrifft, nur auf `main` ändern. Nur was allein Voilà Speech betrifft: Branch von `voila`, PR gegen
+  `voila`. Solche Änderungen bleiben beim Sync erhalten. Nie von `voila` nach `main` mergen.
+- Ändern beide Seiten dieselben Zeilen, schlägt der Workflow „Voila“ fehl und `voila` bleibt stehen. Dann die
+  Zeilen auf `voila` per PR an die neue Fassung angleichen und den Workflow neu starten.
+- Workflows sind auf beiden Branches gleich (nur auf `main` ändern). Releases gibt es bisher nur von Volla Speech.
+- Text, der in beiden Apps „Volla“ behalten soll, zwischen `keep-names`-Kommentare setzen (wie dieser Abschnitt).
+<!-- /keep-names -->
+
 ## Release
 
 1. PR „Version X.Y.Z“: `versionCode` +1 und `versionName` in `app/build.gradle.kts`; in `CHANGELOG.md` „Unreleased“

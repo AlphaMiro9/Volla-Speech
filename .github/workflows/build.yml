@@ -4,9 +4,17 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call: # from voila.yml, for the fork Voilà Speech
+    inputs:
+      ref:
+        description: Branch to build instead of the triggering commit
+        type: string
+      voila:
+        description: Rename the checkout to Voilà Speech first
+        type: boolean
 
 concurrency:
-  group: build-${{ github.ref }}
+  group: build-${{ github.ref }}-${{ inputs.ref }}-${{ inputs.voila }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -17,20 +25,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Rename to Voilà Speech
+        if: inputs.voila
+        run: scripts/voila/rename.sh
+      - name: Find the Rust core # its folder is named after the app
+        run: echo "CORE=$(echo rust/*-core)" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust/volla-core -> target
+          workspaces: ${{ env.CORE }} -> target
       - name: Format
-        working-directory: rust/volla-core
+        working-directory: ${{ env.CORE }}
         run: cargo fmt --check
       - name: Clippy
-        working-directory: rust/volla-core
+        working-directory: ${{ env.CORE }}
         run: cargo clippy --locked --all-targets -- -D warnings
       - name: Test core
-        working-directory: rust/volla-core
+        working-directory: ${{ env.CORE }}
         run: cargo test --locked --lib
 
   android:
@@ -38,6 +53,13 @@ jobs:
     needs: rust
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Rename to Voilà Speech
+        if: inputs.voila
+        run: scripts/voila/rename.sh
+      - name: Find the Rust core # its folder is named after the app
+        run: echo "CORE=$(echo rust/*-core)" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -47,7 +69,7 @@ jobs:
           targets: aarch64-linux-android,x86_64-linux-android
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust/volla-core -> ../target
+          workspaces: ${{ env.CORE }} -> ../target
       - uses: android-actions/setup-android@v4
         with:
           packages: '' # its default ('tools') no longer exists; the packages we need follow
@@ -58,7 +80,7 @@ jobs:
         run: ./gradlew :app:assembleDebug :app:lintDebug :app:testDebugUnitTest --console=plain
       - uses: actions/upload-artifact@v7
         with:
-          name: volla-speech-debug
+          name: ${{ (inputs.voila || inputs.ref == 'voila' || github.base_ref == 'voila') && 'voila-speech-debug' || 'volla-speech-debug' }}
           path: app/build/outputs/apk/debug/*.apk
       - uses: actions/upload-artifact@v7
         if: failure()
