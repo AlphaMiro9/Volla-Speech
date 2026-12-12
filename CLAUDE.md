@@ -18,19 +18,24 @@ Erkennung in Rust (`rust/volla-core`, baut auf [tinyasr](https://github.com/dkar
   sonst schlägt Lint fehl bzw. fehlen Übersetzungen.
 
 <!-- keep-names -->
-## Voilà Speech (Fork im selben Repository)
+## Zwei Apps, zwei Repositories
 
-- Branch `main` = Volla Speech, Branch `voila` = Voilà Speech (`app.voilaspeech`, parallel installierbar). GitHub
-  erlaubt keinen Fork im selben Konto, deshalb ein dauerhafter Branch.
-- `.github/workflows/voila.yml` übernimmt jeden Push auf `main` sofort nach `voila`: `scripts/voila/rename.sh` ersetzt
-  „Volla“ (Texte: „Voilà“, Bezeichner und Pfade: „Voila“), `scripts/voila/sync.sh` merged das Ergebnis. PRs gegen
-  `main` bauen den Fork zur Probe mit.
-- Was beide Apps betrifft, nur auf `main` ändern. Nur was allein Voilà Speech betrifft: Branch von `voila`, PR gegen
-  `voila`. Solche Änderungen bleiben beim Sync erhalten. Nie von `voila` nach `main` mergen.
-- Ändern beide Seiten dieselben Zeilen, schlägt der Workflow „Voila“ fehl und `voila` bleibt stehen. Dann die
-  Zeilen auf `voila` per PR an die neue Fassung angleichen und den Workflow neu starten.
-- Workflows sind auf beiden Branches gleich (nur auf `main` ändern). Releases gibt es bisher nur von Volla Speech.
-- Text, der in beiden Apps „Volla“ behalten soll, zwischen `keep-names`-Kommentare setzen (wie dieser Abschnitt).
+- **Volla Speech:** `AlphaMiro9/Volla-Speech`, Paket `app.vollaspeech`. **Voilà Speech:** `AlphaMiro9/Voila-Speech`,
+  Paket `app.voilaspeech`. Beide sind parallel installierbar und suchen App-Updates in ihrem eigenen Repository.
+- Jeder Push auf `main` von Volla Speech wird sofort nach `main` von Voilà Speech übernommen, jeder Versions-Tag
+  (`v*`) ebenso; das löst dort CI und Release aus. Es läuft nur in diese Richtung.
+- Zuständig sind im Volla-Repository `.github/workflows/voila.yml`, `scripts/voila/rename.sh` („Volla Speech“ →
+  „Voilà Speech“, Bezeichner → „Voila“) und `scripts/voila/sync.sh` (Merge). PRs bauen den Fork dort zur Probe mit.
+- **Das „Volla Phone“ behält immer seinen Namen:** „Volla“ allein ist die Marke des Telefons, nicht die App.
+- Was beide Apps betrifft, nur in Volla Speech ändern. Nur was allein Voilà Speech betrifft, per PR in dessen
+  Repository; solche Änderungen bleiben beim Übernehmen erhalten.
+- Ändern beide Seiten dieselben Zeilen, schlägt der Workflow „Voila“ fehl und Voilà Speech bleibt stehen. Dann die
+  Zeilen dort per PR an die neue Fassung angleichen und den Workflow neu starten.
+- Der Workflow pusht mit einem Deploy-Key (Secret `VOILA_DEPLOY_KEY` im Volla-Repository). Er darf direkt auf `main`
+  von Voilà Speech pushen; ein Branch-Schutz dort muss ihn ausnehmen.
+- Voilà Speech braucht für Releases eigene Secrets: `VOILA_KEYSTORE_BASE64`, `VOILA_KEYSTORE_PASSWORD`,
+  `VOILA_KEY_ALIAS`, `VOILA_KEY_PASSWORD`.
+- Text, der in beiden Apps gleich bleiben soll, zwischen `keep-names`-Kommentare setzen (wie dieser Abschnitt).
 <!-- /keep-names -->
 
 ## Release

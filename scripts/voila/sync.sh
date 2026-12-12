@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Merges a commit of main into the local branch `voila`, the fork Voilà Speech (created if missing).
+# Merges a commit of main into the local branch `voila`, which holds main of the Voila-Speech repository (created if
+# missing). Fetching and pushing that branch is up to the caller, see .github/workflows/voila.yml.
 #
 #   scripts/voila/sync.sh [<commit of main>]
 #

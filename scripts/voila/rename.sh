@@ -1,27 +1,29 @@
 #!/usr/bin/env bash
-# Turns the checkout in the current directory into Voilà Speech: replaces "Volla" in all tracked files and paths.
-# Display text gets "Voilà", identifiers (packages, classes, crates, files) get the ASCII form "Voila".
+# Turns the checkout in the current directory into Voilà Speech: replaces the app name in all tracked files and paths.
+# "Volla Speech" becomes "Voilà Speech", identifiers (packages, classes, crates, files, secrets, the GitHub repository)
+# get the ASCII form "Voila". "Volla" on its own is the phone's brand ("Volla Phone") and stays.
 #
-# Left alone:
-# - .github/workflows: shared by both apps, and GITHUB_TOKEN may only push workflow files identical to those on main
-# - names of things that exist outside the code: the GitHub repository, signing secrets and key, the cloud environment
+# Also left alone:
+# - names of things both apps share: the release key and the Claude cloud environment
+# - changelog links to versions from before the fork, which exist only in the Volla Speech repository
 # - text between <!-- keep-names --> and <!-- /keep-names -->
 set -euo pipefail
 
 main() {
   cd "$(git rev-parse --show-toplevel)"
-  git rm -rq --cached scripts/voila
-  rm -rf scripts/voila
+  # the sync runs only in the Volla Speech repository
+  git rm -rq --cached scripts/voila .github/workflows/voila.yml
+  rm -rf scripts/voila .github/workflows/voila.yml
 
-  git grep -Ilzi volla -- . ':!.github/workflows' | xargs -0 perl -0777 -pi -e '
+  git grep -Ilzi volla | xargs -0 perl -0777 -pi -e '
     my @kept;
     s{(<!--\ keep-names\ -->.*?<!--\ /keep-names\ -->
-      | AlphaMiro9/volla-speech
-      | VOLLA_(?:KEY\w*|\*)
+      | AlphaMiro9/volla-speech/(?:releases/tag|compare)/v0\.[123]\.0
       | CN=Volla\ Speech
       | (?:Alias|Umgebung)\ `volla-speech`
-    )}{push @kept, $1; "\0$#kept\0"}gisex;
-    s/(?<![A-Za-z0-9_])Volla(?![A-Za-z0-9_-])/Voil\xc3\xa0/g;
+      | (?<![A-Za-z0-9_])Volla(?![A-Za-z0-9_-]|\ Speech)
+    )}{push @kept, $1; "\0$#kept\0"}gsex;
+    s/(?<![A-Za-z0-9_])Volla(?= Speech)/Voil\xc3\xa0/g;
     s/Volla/Voila/g; s/volla/voila/g; s/VOLLA/VOILA/g;
     s/\0(\d+)\0/$kept[$1]/g;
   '

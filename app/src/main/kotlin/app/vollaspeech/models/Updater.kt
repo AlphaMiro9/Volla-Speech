@@ -138,10 +138,10 @@ class Updater(
         val version = o.getString("tag_name").removePrefix("v")
         val assets: JSONArray = o.optJSONArray("assets") ?: JSONArray()
         val apk = (0 until assets.length()).map { assets.getJSONObject(it) }
-            .firstOrNull { it.getString("name").run { startsWith(APK_PREFIX) && endsWith(".apk") } }
-        val url = apk?.getString("browser_download_url")
+            .firstOrNull { it.getString("name").endsWith(".apk") }
+        val url = apk?.getString("browser_download_url") ?: o.getString("html_url")
         val current = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
-        val release = url?.let { AppRelease(version, it) }?.takeIf { newer(version, current) }
+        val release = AppRelease(version, url).takeIf { newer(version, current) }
         prefs.edit().putString(APP_VERSION, release?.version).putString(APP_URL, release?.url).apply()
         _appRelease.value = release
     }
@@ -174,9 +174,6 @@ class Updater(
     companion object {
         private const val JOB_ID = 1001
         private const val APP_REPO = "AlphaMiro9/Volla-Speech"
-
-        /** Volla Speech and its fork share the repository: only an APK of this app counts as an update. */
-        private const val APK_PREFIX = "VollaSpeech-"
         private const val LAST_CHECK = "last_check"
         private const val REJECTED = "rejected"
         private const val APP_VERSION = "app_version"

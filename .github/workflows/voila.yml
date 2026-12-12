@@ -1,12 +1,13 @@
 name: Voila
 
-# Keeps the branch `voila` (the fork Voilà Speech) in step with main: every push to main is renamed and merged into it.
+# Keeps the repository AlphaMiro9/Voila-Speech (the fork Voilà Speech) in step: every push to main is renamed and merged
+# into its main, every version tag is set there too. CI and releases then run over there.
 # Pull requests build the renamed app, so a change that breaks the fork shows up before it is merged.
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,27 +21,43 @@ jobs:
       voila: true
 
   sync:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     concurrency:
-      group: voila-sync
+      group: voila-sync-${{ github.ref_type == 'tag' && github.ref_name || 'main' }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main # the newest state, also when several pushes queued up
           fetch-depth: 0
-      - name: Merge main into voila
+      - name: Connect to Voila-Speech
+        env:
+          DEPLOY_KEY: ${{ secrets.VOILA_DEPLOY_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          if [ -z "$DEPLOY_KEY" ]; then echo "::error::Secret VOILA_DEPLOY_KEY is not set"; exit 1; fi
+          (umask 077; echo "$DEPLOY_KEY" > "$RUNNER_TEMP/voila_key")
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$RUNNER_TEMP/known_hosts"
+          echo "GIT_SSH_COMMAND=ssh -i $RUNNER_TEMP/voila_key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts" >> "$GITHUB_ENV"
+          git remote add voila git@github.com:AlphaMiro9/Voila-Speech.git
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git rev-parse -q --verify origin/voila; then git branch voila origin/voila; fi
-          scripts/voila/sync.sh HEAD
-          git push origin voila
-
-  build:
-    needs: sync
-    uses: ./.github/workflows/build.yml
-    with:
-      ref: voila
+      - name: Merge main
+        run: |
+          for attempt in 1 2 3; do # again if Voila-Speech moved on in the meantime
+            heads=$(git ls-remote voila refs/heads/main)
+            if [ -n "$heads" ]; then git fetch --no-tags voila +main:voila; fi
+            scripts/voila/sync.sh HEAD
+            if git push voila voila:main; then exit 0; fi
+          done
+          exit 1
+      - name: Set the version tag
+        if: github.ref_type == 'tag'
+        run: |
+          # the first commit of Voilà Speech that contains the tagged one
+          commit=$(git rev-list --first-parent --ancestry-path --reverse "$GITHUB_REF_NAME^{commit}..voila" | head -n 1)
+          if [ -z "$commit" ]; then echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; fi
+          git push voila "$commit:refs/tags/$GITHUB_REF_NAME"
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/voila_key"
