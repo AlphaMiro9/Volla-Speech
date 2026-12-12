@@ -105,9 +105,11 @@ impl Lid {
         self.dealloc.call(&mut self.store, (o, o_len))?;
         let out = result?;
         let mut guesses: Vec<Guess> = out
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .zip(&self.langs)
-            .map(|(b, l)| Guess { lang: l.clone(), p: f32::from_le_bytes([b[0], b[1], b[2], b[3]]) })
+            .map(|(b, l)| Guess { lang: l.clone(), p: f32::from_le_bytes(*b) })
             .collect();
         guesses.sort_by(|a, b| b.p.total_cmp(&a.p));
         Ok(guesses)

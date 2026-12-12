@@ -18,7 +18,7 @@ fn read_wav(path: &str) -> Vec<f32> {
         let n = u32::from_le_bytes(b[i + 4..i + 8].try_into().unwrap()) as usize;
         if id == b"data" {
             let pcm: Vec<i16> =
-                b[i + 8..(i + 8 + n).min(b.len())].chunks_exact(2).map(|c| i16::from_le_bytes([c[0], c[1]])).collect();
+                b[i + 8..(i + 8 + n).min(b.len())].as_chunks::<2>().0.iter().map(|c| i16::from_le_bytes(*c)).collect();
             let mut out = Vec::new();
             volla_core::audio::pcm16_to_f32(&pcm, &mut out);
             return out;
