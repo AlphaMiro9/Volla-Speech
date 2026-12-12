@@ -64,6 +64,12 @@ damit ein neuer Build ohne Deinstallation über den alten passt. Für Release-Bu
 `keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) im Projektordner anlegen; sie wird nie
 committet.
 
+## Mitarbeit und Releases
+
+Änderungen laufen über Pull Requests; `main` nimmt sie erst an, wenn die CI (Rust: Format, Clippy, Tests; Android:
+Build, Lint, Unit-Tests) grün ist. Ein Tag `vX.Y.Z` baut, signiert und veröffentlicht das Release automatisch
+(`.github/workflows/release.yml`), die Release-Notes kommen aus [`CHANGELOG.md`](CHANGELOG.md).
+
 Gradle baut den Rust-Kern automatisch (`cargoBuild`, ohne cargo-ndk, 16-KB-Seiten-Alignment).
 ABIs über `volla.abis` in `gradle.properties`. Nur Kotlin bauen: `-Pvolla.skipRust=true`.
 

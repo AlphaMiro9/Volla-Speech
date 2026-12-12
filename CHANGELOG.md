@@ -1,0 +1,79 @@
+# Changelog
+
+Alle nennenswerten Änderungen an Volla Speech. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
+Versionen nach [Semantic Versioning](https://semver.org/lang/de/). Der Abschnitt einer Version wird beim Release
+automatisch zu den Release-Notes auf GitHub.
+
+## [Unreleased]
+
+**Wichtig:** Ab der nächsten Version signiert GitHub Actions die Releases mit einem eigenen Release-Schlüssel.
+Wer 0.3.0 oder älter installiert hat, muss die App einmal deinstallieren und neu installieren (Sprachpakete
+danach neu herunterladen). Danach lassen sich alle weiteren Versionen direkt drüber installieren.
+
+- Releases werden automatisch gebaut, signiert und mit SHA-256-Prüfsumme veröffentlicht.
+
+## [0.3.0] – 2026-12-07
+
+- **Einstellungen** über das Zahnrad oben rechts:
+  - Einrichtung von Tastatur, System-Spracheingabe und Kachel, auch wenn sie ausgeblendet wurden.
+  - Automatische Update-Suche: aus, täglich, wöchentlich, alle zwei Wochen oder monatlich (Standard).
+  - Download über mobile Daten (standardmäßig aus).
+- **Updates:** Sprachpakete werden automatisch aktualisiert. Das alte Paket bleibt aktiv, bis das neue geprüft ist. Eine neue App-Version erscheint als Hinweis auf der Startseite.
+- **Tastatur:**
+  - Löschen gedrückt halten löscht fortlaufend und immer schneller.
+  - Nach links wischen auf Löschen markiert Wort für Wort, beim Loslassen wird die Markierung gelöscht.
+  - Enter beendet das Zuhören nicht mehr.
+  - Hinweise sind entfallen.
+  - Volla Speech erscheint jetzt in der Tastaturauswahl des Systems.
+  - Die Einrichtung als Tastatur ist Teil des Onboardings.
+- **Absturz behoben** beim Tastaturwechsel über die Weltkugel.
+- **Sprachauswahl** auch in der Demo der App und im Diktierfenster für andere Apps.
+- **Fehlende Sprache:** Fordert eine App eine Sprache an, die nicht installiert ist, erscheint ein klarer Hinweis mit Download-Knopf, statt still auf eine andere Sprache zu wechseln.
+- **Sprachliste** mit Suche und Aktualisieren-Knopf.
+- **Oberfläche in 31 Sprachen**, allen Sprachen der Modelle.
+- **Leistungsoptionen entfernt:** Es läuft immer mit den besten Einstellungen.
+
+**Getestet** auf SHIFTphone 8 und Volla Phone Quintus (Android 16).
+
+**Hinweis:** Wie die bisherigen Versionen mit Debug-Schlüssel signiert, lässt sich also direkt über 0.2.0 installieren.
+
+## [0.2.0] – 2026-12-06
+
+- **Geführte Einrichtung:** Beim ersten Start führt die App Schritt für Schritt durch Mikrofon, Sprache und Tastatur. Erledigte Schritte verschwinden, optionale Extras (System-Spracheingabe, Kachel) lassen sich ausblenden.
+- **Form bedienen:** Tippen startet, nochmal Tippen beendet. Gedrückt halten heißt sprechen, solange man hält. Ein Hinweis darunter erklärt das.
+- **Aufnahme-Optik:** Beim Aufnehmen wird die Form kräftig in den Material-You-Farben und leuchtet mit der Stimme mit. Die Statusanzeige ist dadurch entfallen.
+- **Kopieren-Knopf** oben rechts, sobald Text da ist.
+- **Tastatur:**
+  - Der Text geht direkt ins Textfeld, die Tastatur zeigt ihn nicht noch einmal und ist dadurch kompakter.
+  - Enter- und Löschtaste sitzen rechts neben der Form, die Leertaste ist entfallen.
+  - Über den Sprach-Knopf lässt sich im Pop-up eine Sprache oder „Automatisch erkennen“ wählen.
+- **Sprachen-Seite** im Stil einer Liste: Automatisch erkennen, Herunterladen/Auswählen je Sprache, Löschen per langem Druck.
+- **Schnelleinstellungen-Kachel** „Diktieren“ lässt sich direkt aus der App hinzufügen (Android 13+).
+- **Sprachstart:** Die Erkennung beginnt mit der zuletzt gehörten Sprache, sonst mit der Handysprache.
+
+**Getestet** auf SHIFTphone 8 und Volla Phone Quintus (Android 16).
+
+**Hinweis:** Wie 0.1.0 mit Debug-Schlüssel signiert, lässt sich also direkt über 0.1.0 installieren.
+
+## [0.1.0] – 2026-12-06
+
+Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Expressive, Erkennung in Rust (tinyasr).
+
+**Neu**
+- Sprach-Tastatur: Mikrofon-Taste der Tastatur → Volla Speech hört sofort zu, Live-Text im Textfeld, Tastatur-Taste wechselt zurück
+- Overlay für `ACTION_RECOGNIZE_SPEECH` und System-`RecognitionService`
+- Als Assistent-App wählbar (Android 16 auf dem Volla Phone hat keine eigene Spracheingabe-Auswahl)
+- Schnelleinstellungen-Kachel „Diktieren“ (Text in die Zwischenablage)
+- Sprachen einzeln herunterladen/auswählen oder automatisch erkennen (15 Sprachpakete, je ~30 MB, per git-Blob-Hash geprüft)
+- Nur zwei Berechtigungen: Mikrofon und Internet (nur für den Download der Sprachpakete)
+
+**Getestet** auf Volla Phone Quintus (Android 16): Tastatur, Overlay, Kachel, deutsche Erkennung mit automatischer Spracherkennung.
+
+**Hinweise**
+- Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
+- Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
+
+[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.3.0
+[0.2.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.2.0
+[0.1.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.1.0

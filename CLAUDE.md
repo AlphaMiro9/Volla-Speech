@@ -8,22 +8,33 @@ Erkennung in Rust (`rust/volla-core`, baut auf [tinyasr](https://github.com/dkar
 
 - Mit dem Nutzer auf **Deutsch** sprechen. Code, Kommentare, Commit-Messages und Gradle-/Rust-Bezeichner auf **Englisch**.
 - Commit-Messages kurz, im Stil `Bereich: was sich ändert` (z. B. `Keyboard: more space below the keys`).
-- Gearbeitet wird bisher direkt auf `main`; GitHub Actions baut jeden Push (`.github/workflows/build.yml`).
+- **Nie direkt auf `main`.** Jede Änderung: Branch `claude/<thema>` → Pull Request (Vorlage
+  `.github/pull_request_template.md`) → Pflicht-Checks `rust` und `android` grün → Squash-Merge.
+  `main` ist geschützt. Gemergt wird, wenn der Nutzer es sagt.
+- Sichtbare Änderungen unter „Unreleased“ in `CHANGELOG.md` eintragen (Deutsch, nutzerverständlich).
 - Getestet wird auf einem echten Volla Phone (Android 16). Dinge, die nur am Gerät prüfbar sind (Mikrofon, IME,
   Assistent-Geste), klar als „ungetestet“ benennen, statt Erfolg zu behaupten.
 - Neue UI-Texte in allen 31 Sprachen ergänzen: `values/strings.xml` (Englisch) und die 30 `values-*/strings.xml`,
   sonst schlägt Lint fehl bzw. fehlen Übersetzungen.
-- Version steht in `app/build.gradle.kts` (`versionCode`/`versionName`); bei einem Release beide erhöhen.
+
+## Release
+
+1. PR „Version X.Y.Z“: `versionCode` +1 und `versionName` in `app/build.gradle.kts`; in `CHANGELOG.md` „Unreleased“
+   zu `## [X.Y.Z] – <Datum>` machen, neues leeres „Unreleased“ darüber, Links unten ergänzen.
+2. Nach dem Merge: `git tag vX.Y.Z <merge-commit> && git push origin vX.Y.Z`.
+3. `.github/workflows/release.yml` prüft Tag == `versionName`, baut, signiert mit dem Release-Schlüssel, prüft die
+   Signatur und veröffentlicht das GitHub-Release mit `VollaSpeech-X.Y.Z.apk`, `.sha256` und dem CHANGELOG-Abschnitt
+   als Notes. Tags mit Suffix (`vX.Y.Z-rc1`) werden Pre-Releases.
 
 ## Bauen & Testen
 
 ```bash
-# Rust-Kern (schnell, braucht kein Android SDK)
-cd rust/volla-core && cargo test --locked --lib
+# Rust-Kern (schnell, braucht kein Android SDK) – genau das prüft auch die CI
+cd rust/volla-core && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked --lib
 
 # App (braucht JDK 21, Android SDK Platform 37.2, NDK 30.0.16248370, Rust-Targets)
 rustup target add aarch64-linux-android x86_64-linux-android
-./gradlew :app:assembleDebug :app:lintDebug
+./gradlew :app:assembleDebug :app:lintDebug :app:testDebugUnitTest
 ./gradlew :app:installDebug          # auf angeschlossenes Gerät (adb)
 ```
 
@@ -31,8 +42,11 @@ rustup target add aarch64-linux-android x86_64-linux-android
 - `volla.abis` in `gradle.properties` steuert die ABIs (`arm64-v8a` fürs Telefon, `x86_64` für den Emulator).
 - Der Rust-Kern wird über `buildSrc/src/main/kotlin/CargoNdkBuild.kt` direkt mit dem NDK-clang gebaut
   (kein cargo-ndk), immer optimiert, mit 16-KB-Seitenausrichtung. Funktioniert auf Linux, macOS und Windows.
-- In Claude-Cloud-Sitzungen gibt es kein Android SDK (dl.google.com gesperrt): dort nur `cargo test` lokal,
-  den App-Build prüft die CI nach dem Push.
+- `rustfmt.toml` setzt 120 Zeichen Breite (wie der Kotlin-Code, siehe `.editorconfig`).
+- **Claude-Cloud:** Die Umgebung `volla-speech` erlaubt `dl.google.com`; ihr Setup-Skript installiert SDK/NDK nach
+  `/opt/android-sdk` und schreibt `local.properties`. Der Proxy antwortet bei vielen parallelen Maven-Downloads
+  manchmal mit 429: dann Gradle mit `--max-workers=2` einfach erneut starten, der Cache wächst mit jedem Lauf.
+  Das Release-Keystore gibt es dort nicht (nur als GitHub-Secret).
 
 ## Signierung (wichtig beim Rechnerwechsel)
 
@@ -40,10 +54,14 @@ rustup target add aarch64-linux-android x86_64-linux-android
   die CI signieren Debug-Builds damit gleich, also lässt sich jeder Build über den vorherigen installieren, ohne
   Deinstallation und ohne dass die heruntergeladenen Sprachpakete verloren gehen.
   SHA-256: `12:53:02:A3:DE:72:43:89:DB:E9:C2:71:B9:95:CF:9C:25:65:2A:19:4D:A1:9D:21:6D:C6:57:57:EE:37:7C:F2`
-- Release-Builds nehmen einen eigenen Schlüssel aus `keystore.properties` im Projektordner
-  (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) oder aus den Umgebungsvariablen `VOLLA_KEYSTORE_FILE`,
-  `VOLLA_KEYSTORE_PASSWORD`, `VOLLA_KEY_ALIAS`, `VOLLA_KEY_PASSWORD`. Fehlt beides, wird mit dem Debug-Schlüssel signiert.
-  Echte Release-Schlüssel und `keystore.properties` **nie committen** (stehen in `.gitignore`).
+- **Release-Schlüssel** (Alias `volla-speech`, `CN=Volla Speech, O=AlphaMiro9`), SHA-256:
+  `31:24:F1:18:7A:E5:AF:9D:5F:01:81:9F:35:66:A5:D5:E8:41:20:0C:09:1B:FF:8C:CB:BF:C6:D5:09:8D:84:25`.
+  Liegt als GitHub-Secrets `VOLLA_KEYSTORE_BASE64`, `VOLLA_KEYSTORE_PASSWORD`, `VOLLA_KEY_ALIAS`, `VOLLA_KEY_PASSWORD`;
+  die einzige Sicherungskopie (Datei + Passwort) hat der Nutzer. Ohne ihn keine Updates mehr – nie neu erzeugen,
+  ohne dass der Nutzer es ausdrücklich will.
+- Lokal signiert Gradle Releases mit `keystore.properties` im Projektordner (`storeFile`, `storePassword`, `keyAlias`,
+  `keyPassword`) oder den Umgebungsvariablen `VOLLA_KEYSTORE_FILE` + die drei obigen. Fehlt beides, nimmt es den
+  Debug-Schlüssel. Release-Schlüssel und `keystore.properties` **nie committen** (stehen in `.gitignore`).
 
 ## Neuer Rechner einrichten
 
