@@ -74,6 +74,9 @@
     <string name="dismiss">Skryť</string>
     <string name="settings">Nastavenia</string>
     <string name="settings_setup">Nastavenie</string>
+    <string name="settings_keyboard">Klávesnica</string>
+    <string name="emoji_key">Kláves emoji</string>
+    <string name="emoji_key_body">Predvolene sa výber emoji otvorí podržaním klávesu Enter. Zapnutím zobrazíte aj samostatný kláves nad klávesom klávesnice.</string>
     <string name="settings_updates">Aktualizácie</string>
     <string name="update_models">Aktualizovať jazykové balíky</string>
     <string name="update_auto">Automaticky hľadať aktualizácie</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Zatiaľ nekontrolované</string>
     <string name="update_last">Naposledy kontrolované %1$s</string>
     <string name="app_update_available">Je dostupná verzia Volla Speech %1$s</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Naposledy použité</string>
+    <string name="emoji_smileys">Smajlíky</string>
+    <string name="emoji_people">Ľudia</string>
+    <string name="emoji_nature">Zvieratá a príroda</string>
+    <string name="emoji_food">Jedlo a nápoje</string>
+    <string name="emoji_activities">Aktivity</string>
+    <string name="emoji_travel">Cestovanie a miesta</string>
+    <string name="emoji_objects">Predmety</string>
+    <string name="emoji_symbols">Symboly</string>
+    <string name="emoji_flags">Vlajky</string>
+
     <string name="about">Úplne offline · Open source (GPL-3.0) · Modely: tinyasr</string>
 </resources>

@@ -74,6 +74,9 @@
     <string name="dismiss">Sembunyikan</string>
     <string name="settings">Tetapan</string>
     <string name="settings_setup">Persediaan</string>
+    <string name="settings_keyboard">Papan kekunci</string>
+    <string name="emoji_key">Kekunci emoji</string>
+    <string name="emoji_key_body">Secara lalai, menahan Enter membuka pemilih emoji. Hidupkan ini untuk turut memaparkan kekunci tambahan di atas kekunci papan kekunci.</string>
     <string name="settings_updates">Kemas kini</string>
     <string name="update_models">Kemas kini pek bahasa</string>
     <string name="update_auto">Semak kemas kini secara automatik</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Belum disemak</string>
     <string name="update_last">Kali terakhir disemak %1$s</string>
     <string name="app_update_available">Volla Speech %1$s tersedia</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Digunakan baru-baru ini</string>
+    <string name="emoji_smileys">Smiley</string>
+    <string name="emoji_people">Orang</string>
+    <string name="emoji_nature">Haiwan &amp; alam semula jadi</string>
+    <string name="emoji_food">Makanan &amp; minuman</string>
+    <string name="emoji_activities">Aktiviti</string>
+    <string name="emoji_travel">Perjalanan &amp; tempat</string>
+    <string name="emoji_objects">Objek</string>
+    <string name="emoji_symbols">Simbol</string>
+    <string name="emoji_flags">Bendera</string>
+
     <string name="about">Sepenuhnya luar talian · Sumber terbuka (GPL-3.0) · Model: tinyasr</string>
 </resources>

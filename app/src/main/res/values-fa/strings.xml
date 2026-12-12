@@ -74,6 +74,9 @@
     <string name="dismiss">پنهان کردن</string>
     <string name="settings">تنظیمات</string>
     <string name="settings_setup">راه‌اندازی</string>
+    <string name="settings_keyboard">صفحه‌کلید</string>
+    <string name="emoji_key">کلید ایموجی</string>
+    <string name="emoji_key_body">به‌طور پیش‌فرض، نگه‌داشتن Enter انتخابگر ایموجی را باز می‌کند. این گزینه را روشن کنید تا کلید جداگانه‌ای هم بالای کلید صفحه‌کلید نمایش داده شود.</string>
     <string name="settings_updates">به‌روزرسانی‌ها</string>
     <string name="update_models">به‌روزرسانی بسته‌های زبانی</string>
     <string name="update_auto">بررسی خودکار به‌روزرسانی‌ها</string>
@@ -94,5 +97,17 @@
     <string name="update_never">هنوز بررسی نشده</string>
     <string name="update_last">آخرین بررسی %1$s</string>
     <string name="app_update_available">Volla Speech %1$s در دسترس است</string>
+    <string name="emoji">ایموجی</string>
+    <string name="emoji_recent">اخیراً استفاده‌شده</string>
+    <string name="emoji_smileys">شکلک‌ها</string>
+    <string name="emoji_people">افراد</string>
+    <string name="emoji_nature">حیوانات و طبیعت</string>
+    <string name="emoji_food">غذا و نوشیدنی</string>
+    <string name="emoji_activities">فعالیت‌ها</string>
+    <string name="emoji_travel">سفر و مکان‌ها</string>
+    <string name="emoji_objects">اشیا</string>
+    <string name="emoji_symbols">نمادها</string>
+    <string name="emoji_flags">پرچم‌ها</string>
+
     <string name="about">کاملاً آفلاین · متن‌باز (GPL-3.0) · مدل‌ها: tinyasr</string>
 </resources>

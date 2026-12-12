@@ -74,6 +74,9 @@
     <string name="dismiss">Gizlət</string>
     <string name="settings">Ayarlar</string>
     <string name="settings_setup">Quraşdırma</string>
+    <string name="settings_keyboard">Klaviatura</string>
+    <string name="emoji_key">Emoji düyməsi</string>
+    <string name="emoji_key_body">Standart olaraq Enter düyməsini basıb saxlamaq emoji seçimini açır. Klaviatura düyməsinin üstündə əlavə düymə də göstərmək üçün bunu yandırın.</string>
     <string name="settings_updates">Yeniləmələr</string>
     <string name="update_models">Dil paketlərini yenilə</string>
     <string name="update_auto">Yeniləmələri avtomatik yoxla</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Hələ yoxlanılmayıb</string>
     <string name="update_last">Son yoxlama %1$s</string>
     <string name="app_update_available">Volla Speech %1$s mövcuddur</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Son istifadə olunanlar</string>
+    <string name="emoji_smileys">Smayliklər</string>
+    <string name="emoji_people">İnsanlar</string>
+    <string name="emoji_nature">Heyvanlar və təbiət</string>
+    <string name="emoji_food">Yemək və içki</string>
+    <string name="emoji_activities">Fəaliyyətlər</string>
+    <string name="emoji_travel">Səyahət və yerlər</string>
+    <string name="emoji_objects">Əşyalar</string>
+    <string name="emoji_symbols">Simvollar</string>
+    <string name="emoji_flags">Bayraqlar</string>
+
     <string name="about">Tam oflayn · Açıq mənbə (GPL-3.0) · Modellər: tinyasr</string>
 </resources>

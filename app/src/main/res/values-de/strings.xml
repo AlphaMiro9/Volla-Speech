@@ -82,6 +82,9 @@
 
     <string name="settings">Einstellungen</string>
     <string name="settings_setup">Einrichtung</string>
+    <string name="settings_keyboard">Tastatur</string>
+    <string name="emoji_key">Emoji-Taste</string>
+    <string name="emoji_key_body">Standardmäßig öffnet langes Drücken auf Enter die Emoji-Auswahl. Schalte dies ein, um zusätzlich eine eigene Taste über der Tastatur-Taste zu zeigen.</string>
     <string name="settings_updates">Updates</string>
     <string name="update_models">Sprachpakete aktualisieren</string>
     <string name="update_auto">Automatisch nach Updates suchen</string>
@@ -102,6 +105,18 @@
     <string name="update_never">Noch nicht gesucht</string>
     <string name="update_last">Zuletzt gesucht %1$s</string>
     <string name="app_update_available">Volla Speech %1$s ist verfügbar</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Zuletzt verwendet</string>
+    <string name="emoji_smileys">Smileys</string>
+    <string name="emoji_people">Personen</string>
+    <string name="emoji_nature">Tiere &amp; Natur</string>
+    <string name="emoji_food">Essen &amp; Trinken</string>
+    <string name="emoji_activities">Aktivitäten</string>
+    <string name="emoji_travel">Reisen &amp; Orte</string>
+    <string name="emoji_objects">Objekte</string>
+    <string name="emoji_symbols">Symbole</string>
+    <string name="emoji_flags">Flaggen</string>
 
     <string name="about">Komplett offline · Open Source (GPL-3.0) · Modelle: tinyasr</string>
 </resources>

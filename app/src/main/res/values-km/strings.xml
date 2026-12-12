@@ -74,6 +74,9 @@
     <string name="dismiss">លាក់</string>
     <string name="settings">ការកំណត់</string>
     <string name="settings_setup">ការរៀបចំ</string>
+    <string name="settings_keyboard">ក្ដារចុច</string>
+    <string name="emoji_key">គ្រាប់ចុចអ៊ីម៉ូជី</string>
+    <string name="emoji_key_body">តាមលំនាំដើម ការចុច Enter ឱ្យជាប់នឹងបើកកម្មវិធីជ្រើសរើសអ៊ីម៉ូជី។ បើកមុខងារនេះ ដើម្បីបង្ហាញគ្រាប់ចុចបន្ថែមនៅខាងលើគ្រាប់ចុចក្ដារចុច។</string>
     <string name="settings_updates">បច្ចុប្បន្នភាព</string>
     <string name="update_models">ធ្វើបច្ចុប្បន្នភាពកញ្ចប់ភាសា</string>
     <string name="update_auto">ពិនិត្យបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិ</string>
@@ -94,5 +97,17 @@
     <string name="update_never">មិនទាន់បានពិនិត្យ</string>
     <string name="update_last">ពិនិត្យចុងក្រោយ %1$s</string>
     <string name="app_update_available">Volla Speech %1$s អាចប្រើបានហើយ</string>
+    <string name="emoji">អ៊ីម៉ូជី</string>
+    <string name="emoji_recent">បានប្រើថ្មីៗ</string>
+    <string name="emoji_smileys">រូបទឹកមុខ</string>
+    <string name="emoji_people">មនុស្ស</string>
+    <string name="emoji_nature">សត្វ និងធម្មជាតិ</string>
+    <string name="emoji_food">អាហារ និងភេសជ្ជៈ</string>
+    <string name="emoji_activities">សកម្មភាព</string>
+    <string name="emoji_travel">ដំណើរ និងទីកន្លែង</string>
+    <string name="emoji_objects">វត្ថុ</string>
+    <string name="emoji_symbols">និមិត្តសញ្ញា</string>
+    <string name="emoji_flags">ទង់ជាតិ</string>
+
     <string name="about">ក្រៅបណ្ដាញទាំងស្រុង · កូដចំហ (GPL-3.0) · ម៉ូដែល៖ tinyasr</string>
 </resources>

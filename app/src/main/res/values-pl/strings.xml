@@ -74,6 +74,9 @@
     <string name="dismiss">Ukryj</string>
     <string name="settings">Ustawienia</string>
     <string name="settings_setup">Konfiguracja</string>
+    <string name="settings_keyboard">Klawiatura</string>
+    <string name="emoji_key">Klawisz emoji</string>
+    <string name="emoji_key_body">Domyślnie przytrzymanie klawisza Enter otwiera wybór emoji. Włącz, aby pokazać też osobny klawisz nad klawiszem klawiatury.</string>
     <string name="settings_updates">Aktualizacje</string>
     <string name="update_models">Aktualizuj pakiety językowe</string>
     <string name="update_auto">Automatycznie szukaj aktualizacji</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Jeszcze nie sprawdzano</string>
     <string name="update_last">Ostatnio sprawdzono %1$s</string>
     <string name="app_update_available">Dostępna jest wersja Volla Speech %1$s</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Ostatnio używane</string>
+    <string name="emoji_smileys">Buźki</string>
+    <string name="emoji_people">Ludzie</string>
+    <string name="emoji_nature">Zwierzęta i przyroda</string>
+    <string name="emoji_food">Jedzenie i napoje</string>
+    <string name="emoji_activities">Aktywności</string>
+    <string name="emoji_travel">Podróże i miejsca</string>
+    <string name="emoji_objects">Przedmioty</string>
+    <string name="emoji_symbols">Symbole</string>
+    <string name="emoji_flags">Flagi</string>
+
     <string name="about">Całkowicie offline · Open source (GPL-3.0) · Modele: tinyasr</string>
 </resources>

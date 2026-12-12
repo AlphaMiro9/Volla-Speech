@@ -74,6 +74,9 @@
     <string name="dismiss">إخفاء</string>
     <string name="settings">الإعدادات</string>
     <string name="settings_setup">الإعداد</string>
+    <string name="settings_keyboard">لوحة المفاتيح</string>
+    <string name="emoji_key">مفتاح الرموز التعبيرية</string>
+    <string name="emoji_key_body">افتراضيًا، يؤدي الضغط المطوّل على Enter إلى فتح قائمة الرموز التعبيرية. فعّل هذا الخيار لإظهار مفتاح إضافي فوق مفتاح لوحة المفاتيح.</string>
     <string name="settings_updates">التحديثات</string>
     <string name="update_models">تحديث حزم اللغات</string>
     <string name="update_auto">البحث عن التحديثات تلقائيًا</string>
@@ -94,5 +97,17 @@
     <string name="update_never">لم يتم البحث بعد</string>
     <string name="update_last">آخر بحث %1$s</string>
     <string name="app_update_available">يتوفر Volla Speech %1$s</string>
+    <string name="emoji">رموز تعبيرية</string>
+    <string name="emoji_recent">المستخدمة مؤخرًا</string>
+    <string name="emoji_smileys">وجوه تعبيرية</string>
+    <string name="emoji_people">أشخاص</string>
+    <string name="emoji_nature">حيوانات وطبيعة</string>
+    <string name="emoji_food">طعام وشراب</string>
+    <string name="emoji_activities">أنشطة</string>
+    <string name="emoji_travel">سفر وأماكن</string>
+    <string name="emoji_objects">أشياء</string>
+    <string name="emoji_symbols">رموز</string>
+    <string name="emoji_flags">أعلام</string>
+
     <string name="about">دون اتصال بالكامل · مفتوح المصدر (GPL-3.0) · النماذج: tinyasr</string>
 </resources>

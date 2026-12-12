@@ -74,6 +74,9 @@
     <string name="dismiss">Sembunyikan</string>
     <string name="settings">Setelan</string>
     <string name="settings_setup">Penyiapan</string>
+    <string name="settings_keyboard">Keyboard</string>
+    <string name="emoji_key">Tombol emoji</string>
+    <string name="emoji_key_body">Secara default, menahan Enter membuka pemilih emoji. Aktifkan ini untuk menampilkan juga tombol tambahan di atas tombol keyboard.</string>
     <string name="settings_updates">Pembaruan</string>
     <string name="update_models">Perbarui paket bahasa</string>
     <string name="update_auto">Periksa pembaruan otomatis</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Belum diperiksa</string>
     <string name="update_last">Terakhir diperiksa %1$s</string>
     <string name="app_update_available">Volla Speech %1$s tersedia</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Terakhir digunakan</string>
+    <string name="emoji_smileys">Smiley</string>
+    <string name="emoji_people">Orang</string>
+    <string name="emoji_nature">Hewan &amp; alam</string>
+    <string name="emoji_food">Makanan &amp; minuman</string>
+    <string name="emoji_activities">Aktivitas</string>
+    <string name="emoji_travel">Perjalanan &amp; tempat</string>
+    <string name="emoji_objects">Objek</string>
+    <string name="emoji_symbols">Simbol</string>
+    <string name="emoji_flags">Bendera</string>
+
     <string name="about">Sepenuhnya offline · Sumber terbuka (GPL-3.0) · Model: tinyasr</string>
 </resources>

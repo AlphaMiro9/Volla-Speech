@@ -27,6 +27,8 @@ data class Settings(
     /** Automatic updates may download over mobile data, not only Wi-Fi. */
     val updateOnMobile: Boolean = false,
     val haptics: Boolean = true,
+    /** An extra emoji key on the voice keyboard; holding Enter opens the picker either way. */
+    val emojiKey: Boolean = false,
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -42,6 +44,8 @@ class SettingsRepository(context: Context) {
         val updateIntervalDays = intPreferencesKey("update_interval_days")
         val updateOnMobile = booleanPreferencesKey("update_on_mobile")
         val haptics = booleanPreferencesKey("haptics")
+        val emojiKey = booleanPreferencesKey("emoji_key")
+        val recentEmoji = stringPreferencesKey("recent_emoji")
     }
 
     val settings: Flow<Settings> = store.data.map { p ->
@@ -53,6 +57,7 @@ class SettingsRepository(context: Context) {
             updateIntervalDays = p[Keys.updateIntervalDays] ?: 30,
             updateOnMobile = p[Keys.updateOnMobile] ?: false,
             haptics = p[Keys.haptics] ?: true,
+            emojiKey = p[Keys.emojiKey] ?: false,
         )
     }.distinctUntilChanged()
 
@@ -73,8 +78,23 @@ class SettingsRepository(context: Context) {
     suspend fun setUpdateInterval(days: Int) = store.edit { it[Keys.updateIntervalDays] = days }
     suspend fun setUpdateOnMobile(v: Boolean) = store.edit { it[Keys.updateOnMobile] = v }
     suspend fun setHaptics(v: Boolean) = store.edit { it[Keys.haptics] = v }
+    suspend fun setEmojiKey(v: Boolean) = store.edit { it[Keys.emojiKey] = v }
+
+    /** The emoji used last, newest first. */
+    suspend fun recentEmoji(): List<String> = store.data.first()[Keys.recentEmoji].toEmojiList()
+
+    suspend fun rememberEmoji(emoji: String) = store.edit {
+        val next = listOf(emoji) + (it[Keys.recentEmoji].toEmojiList() - emoji)
+        it[Keys.recentEmoji] = next.take(RECENT_EMOJI).joinToString(" ")
+    }
+
+    private fun String?.toEmojiList(): List<String> = orEmpty().split(' ').filter(String::isNotEmpty)
 
     suspend fun rememberLanguage(code: String) {
         if (code.isNotEmpty()) store.edit { if (it[Keys.lastLanguage] != code) it[Keys.lastLanguage] = code }
+    }
+
+    private companion object {
+        const val RECENT_EMOJI = 24
     }
 }

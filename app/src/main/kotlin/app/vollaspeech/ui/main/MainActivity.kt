@@ -8,26 +8,61 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.SeekableTransitionState
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.IntOffset
 import app.vollaspeech.tile.DictationTileService
 import app.vollaspeech.ui.theme.VollaTheme
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 private enum class Page { Home, Languages, Settings }
+
+/**
+ * Moves [pages] to [page], and during a back gesture to the home page in step with the finger (predictive back).
+ * Letting go goes on from there; a cancelled gesture runs back.
+ */
+@Composable
+private fun PageTransitions(pages: SeekableTransitionState<Page>, page: Page, onBack: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(page) { pages.animateTo(page) }
+    PredictiveBackHandler(enabled = page != Page.Home) { events ->
+        try {
+            events.collect { pages.seekTo(it.progress, Page.Home) }
+            onBack()
+        } catch (e: CancellationException) {
+            // this coroutine ends with the gesture, so the way back runs outside of it
+            scope.launch {
+                animate(pages.fraction, 0f) { value, _ ->
+                    launch { if (value > 0f) pages.seekTo(value, Page.Home) else pages.snapTo(page) }
+                }
+            }
+            throw e
+        }
+    }
+}
 
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
@@ -38,16 +73,19 @@ class MainActivity : ComponentActivity() {
         setContent {
             VollaTheme {
                 var page by rememberSaveable { mutableStateOf(Page.Home) }
-                BackHandler(enabled = page != Page.Home) { page = Page.Home }
-                AnimatedContent(
-                    targetState = page,
+                val pages = remember { SeekableTransitionState(page) }
+                PageTransitions(pages, page, onBack = { page = Page.Home })
+                rememberTransition(pages, label = "page").AnimatedContent(
                     transitionSpec = {
                         val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1
                         val motion = spring<IntOffset>(dampingRatio = 0.9f, stiffness = 500f)
                         (slideInHorizontally(motion) { it * dir / 3 } + fadeIn())
-                            .togetherWith(slideOutHorizontally(motion) { -it * dir / 3 } + fadeOut())
+                            .togetherWith(
+                                slideOutHorizontally(motion) { -it * dir / 3 } + fadeOut() +
+                                    // going back, the page shrinks away under the finger
+                                    if (dir < 0) scaleOut(targetScale = 0.9f) else ExitTransition.None,
+                            )
                     },
-                    label = "page",
                 ) { p ->
                     when (p) {
                         Page.Languages -> LanguagesScreen(vm, onBack = { page = Page.Home })

@@ -74,6 +74,9 @@
     <string name="dismiss">Skrij</string>
     <string name="settings">Nastavitve</string>
     <string name="settings_setup">Nastavitev</string>
+    <string name="settings_keyboard">Tipkovnica</string>
+    <string name="emoji_key">Tipka za emodžije</string>
+    <string name="emoji_key_body">Privzeto se izbirnik emodžijev odpre z dolgim pritiskom na Enter. Vklopite to, če želite nad tipko za tipkovnico prikazati še dodatno tipko.</string>
     <string name="settings_updates">Posodobitve</string>
     <string name="update_models">Posodobi jezikovne pakete</string>
     <string name="update_auto">Samodejno išči posodobitve</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Še ni preverjeno</string>
     <string name="update_last">Zadnje preverjanje %1$s</string>
     <string name="app_update_available">Volla Speech %1$s je na voljo</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Nedavno uporabljeno</string>
+    <string name="emoji_smileys">Smeški</string>
+    <string name="emoji_people">Ljudje</string>
+    <string name="emoji_nature">Živali in narava</string>
+    <string name="emoji_food">Hrana in pijača</string>
+    <string name="emoji_activities">Dejavnosti</string>
+    <string name="emoji_travel">Potovanja in kraji</string>
+    <string name="emoji_objects">Predmeti</string>
+    <string name="emoji_symbols">Simboli</string>
+    <string name="emoji_flags">Zastave</string>
+
     <string name="about">Popolnoma brez povezave · Odprta koda (GPL-3.0) · Modeli: tinyasr</string>
 </resources>

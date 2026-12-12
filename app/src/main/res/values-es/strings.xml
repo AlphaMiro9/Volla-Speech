@@ -74,6 +74,9 @@
     <string name="dismiss">Ocultar</string>
     <string name="settings">Ajustes</string>
     <string name="settings_setup">Configuración</string>
+    <string name="settings_keyboard">Teclado</string>
+    <string name="emoji_key">Tecla de emojis</string>
+    <string name="emoji_key_body">De forma predeterminada, al mantener pulsado Intro se abre el selector de emojis. Actívalo para mostrar también una tecla adicional encima de la tecla del teclado.</string>
     <string name="settings_updates">Actualizaciones</string>
     <string name="update_models">Actualizar paquetes de idioma</string>
     <string name="update_auto">Buscar actualizaciones automáticamente</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Aún no se ha buscado</string>
     <string name="update_last">Última búsqueda %1$s</string>
     <string name="app_update_available">Volla Speech %1$s está disponible</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Usados recientemente</string>
+    <string name="emoji_smileys">Caritas</string>
+    <string name="emoji_people">Personas</string>
+    <string name="emoji_nature">Animales y naturaleza</string>
+    <string name="emoji_food">Comida y bebida</string>
+    <string name="emoji_activities">Actividades</string>
+    <string name="emoji_travel">Viajes y lugares</string>
+    <string name="emoji_objects">Objetos</string>
+    <string name="emoji_symbols">Símbolos</string>
+    <string name="emoji_flags">Banderas</string>
+
     <string name="about">Totalmente sin conexión · Código abierto (GPL-3.0) · Modelos: tinyasr</string>
 </resources>

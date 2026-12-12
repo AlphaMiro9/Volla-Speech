@@ -74,6 +74,9 @@
     <string name="dismiss">Sakrij</string>
     <string name="settings">Postavke</string>
     <string name="settings_setup">Postavljanje</string>
+    <string name="settings_keyboard">Tipkovnica</string>
+    <string name="emoji_key">Tipka za emoji</string>
+    <string name="emoji_key_body">Prema zadanim postavkama izbor emojija otvara se dugim pritiskom na Enter. Uključite ovo da se iznad tipke za tipkovnicu prikaže i dodatna tipka.</string>
     <string name="settings_updates">Ažuriranja</string>
     <string name="update_models">Ažuriraj jezične pakete</string>
     <string name="update_auto">Automatski traži ažuriranja</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Još nije provjereno</string>
     <string name="update_last">Zadnja provjera %1$s</string>
     <string name="app_update_available">Volla Speech %1$s je dostupan</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Nedavno korišteno</string>
+    <string name="emoji_smileys">Smajlići</string>
+    <string name="emoji_people">Ljudi</string>
+    <string name="emoji_nature">Životinje i priroda</string>
+    <string name="emoji_food">Hrana i piće</string>
+    <string name="emoji_activities">Aktivnosti</string>
+    <string name="emoji_travel">Putovanja i mjesta</string>
+    <string name="emoji_objects">Predmeti</string>
+    <string name="emoji_symbols">Simboli</string>
+    <string name="emoji_flags">Zastave</string>
+
     <string name="about">Potpuno izvanmrežno · Otvoreni kod (GPL-3.0) · Modeli: tinyasr</string>
 </resources>

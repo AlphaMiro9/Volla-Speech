@@ -74,6 +74,9 @@
     <string name="dismiss">Ocultar</string>
     <string name="settings">Configurações</string>
     <string name="settings_setup">Configuração</string>
+    <string name="settings_keyboard">Teclado</string>
+    <string name="emoji_key">Tecla de emojis</string>
+    <string name="emoji_key_body">Por padrão, manter Enter pressionado abre o seletor de emojis. Ative esta opção para mostrar também uma tecla extra acima da tecla do teclado.</string>
     <string name="settings_updates">Atualizações</string>
     <string name="update_models">Atualizar pacotes de idioma</string>
     <string name="update_auto">Procurar atualizações automaticamente</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Ainda não verificado</string>
     <string name="update_last">Última verificação %1$s</string>
     <string name="app_update_available">Volla Speech %1$s está disponível</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Usados recentemente</string>
+    <string name="emoji_smileys">Smileys</string>
+    <string name="emoji_people">Pessoas</string>
+    <string name="emoji_nature">Animais e natureza</string>
+    <string name="emoji_food">Comida e bebida</string>
+    <string name="emoji_activities">Atividades</string>
+    <string name="emoji_travel">Viagens e lugares</string>
+    <string name="emoji_objects">Objetos</string>
+    <string name="emoji_symbols">Símbolos</string>
+    <string name="emoji_flags">Bandeiras</string>
+
     <string name="about">Totalmente offline · Código aberto (GPL-3.0) · Modelos: tinyasr</string>
 </resources>

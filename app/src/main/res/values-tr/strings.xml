@@ -74,6 +74,9 @@
     <string name="dismiss">Gizle</string>
     <string name="settings">Ayarlar</string>
     <string name="settings_setup">Kurulum</string>
+    <string name="settings_keyboard">Klavye</string>
+    <string name="emoji_key">Emoji tuşu</string>
+    <string name="emoji_key_body">Varsayılan olarak Enter tuşunu basılı tutmak emoji seçiciyi açar. Klavye tuşunun üzerinde ek bir tuş da göstermek için bunu açın.</string>
     <string name="settings_updates">Güncellemeler</string>
     <string name="update_models">Dil paketlerini güncelle</string>
     <string name="update_auto">Güncellemeleri otomatik denetle</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Henüz denetlenmedi</string>
     <string name="update_last">Son denetim %1$s</string>
     <string name="app_update_available">Volla Speech %1$s kullanılabilir</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Son kullanılanlar</string>
+    <string name="emoji_smileys">Gülen yüzler</string>
+    <string name="emoji_people">İnsanlar</string>
+    <string name="emoji_nature">Hayvanlar ve doğa</string>
+    <string name="emoji_food">Yiyecek ve içecek</string>
+    <string name="emoji_activities">Etkinlikler</string>
+    <string name="emoji_travel">Seyahat ve yerler</string>
+    <string name="emoji_objects">Nesneler</string>
+    <string name="emoji_symbols">Semboller</string>
+    <string name="emoji_flags">Bayraklar</string>
+
     <string name="about">Tamamen çevrimdışı · Açık kaynak (GPL-3.0) · Modeller: tinyasr</string>
 </resources>

@@ -87,6 +87,17 @@ fun SettingsScreen(
                     }
                 }
             }
+            item(key = "keyboard") {
+                Group(stringResource(R.string.settings_keyboard)) {
+                    ListItem(
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                        supportingContent = { Text(stringResource(R.string.emoji_key_body)) },
+                        trailingContent = {
+                            Switch(checked = state.settings.emojiKey, onCheckedChange = { vm.setEmojiKey(it) })
+                        },
+                    ) { Text(stringResource(R.string.emoji_key)) }
+                }
+            }
             item(key = "updates") {
                 Group(stringResource(R.string.settings_updates)) {
                     IntervalRow(state.settings.updateIntervalDays, vm::setUpdateInterval)

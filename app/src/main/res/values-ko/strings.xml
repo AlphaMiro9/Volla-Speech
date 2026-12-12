@@ -74,6 +74,9 @@
     <string name="dismiss">숨기기</string>
     <string name="settings">설정</string>
     <string name="settings_setup">설정하기</string>
+    <string name="settings_keyboard">키보드</string>
+    <string name="emoji_key">이모티콘 키</string>
+    <string name="emoji_key_body">기본적으로 Enter를 길게 누르면 이모티콘 선택 창이 열립니다. 켜면 키보드 키 위에 별도의 키도 표시됩니다.</string>
     <string name="settings_updates">업데이트</string>
     <string name="update_models">언어 팩 업데이트</string>
     <string name="update_auto">자동으로 업데이트 확인</string>
@@ -94,5 +97,17 @@
     <string name="update_never">아직 확인하지 않음</string>
     <string name="update_last">마지막 확인 %1$s</string>
     <string name="app_update_available">Volla Speech %1$s 사용 가능</string>
+    <string name="emoji">이모티콘</string>
+    <string name="emoji_recent">최근 사용</string>
+    <string name="emoji_smileys">스마일리</string>
+    <string name="emoji_people">사람</string>
+    <string name="emoji_nature">동물 및 자연</string>
+    <string name="emoji_food">음식 및 음료</string>
+    <string name="emoji_activities">활동</string>
+    <string name="emoji_travel">여행 및 장소</string>
+    <string name="emoji_objects">사물</string>
+    <string name="emoji_symbols">기호</string>
+    <string name="emoji_flags">깃발</string>
+
     <string name="about">완전 오프라인 · 오픈 소스(GPL-3.0) · 모델: tinyasr</string>
 </resources>

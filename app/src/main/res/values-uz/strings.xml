@@ -74,6 +74,9 @@
     <string name="dismiss">Yashirish</string>
     <string name="settings">Sozlamalar</string>
     <string name="settings_setup">Sozlash</string>
+    <string name="settings_keyboard">Klaviatura</string>
+    <string name="emoji_key">Emoji tugmasi</string>
+    <string name="emoji_key_body">Odatda Enter tugmasini bosib turish emoji tanlash oynasini ochadi. Klaviatura tugmasi ustida alohida tugmani ham ko‘rsatish uchun buni yoqing.</string>
     <string name="settings_updates">Yangilanishlar</string>
     <string name="update_models">Til paketlarini yangilash</string>
     <string name="update_auto">Yangilanishlarni avtomatik tekshirish</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Hali tekshirilmagan</string>
     <string name="update_last">Oxirgi tekshiruv %1$s</string>
     <string name="app_update_available">Volla Speech %1$s mavjud</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Yaqinda ishlatilgan</string>
+    <string name="emoji_smileys">Smayliklar</string>
+    <string name="emoji_people">Odamlar</string>
+    <string name="emoji_nature">Hayvonlar va tabiat</string>
+    <string name="emoji_food">Taom va ichimliklar</string>
+    <string name="emoji_activities">Mashg‘ulotlar</string>
+    <string name="emoji_travel">Sayohat va joylar</string>
+    <string name="emoji_objects">Buyumlar</string>
+    <string name="emoji_symbols">Belgilar</string>
+    <string name="emoji_flags">Bayroqlar</string>
+
     <string name="about">To‘liq oflayn · Ochiq manba (GPL-3.0) · Modellar: tinyasr</string>
 </resources>

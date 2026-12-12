@@ -74,6 +74,9 @@
     <string name="dismiss">Nascondi</string>
     <string name="settings">Impostazioni</string>
     <string name="settings_setup">Configurazione</string>
+    <string name="settings_keyboard">Tastiera</string>
+    <string name="emoji_key">Tasto emoji</string>
+    <string name="emoji_key_body">Per impostazione predefinita, tenendo premuto Invio si apre il selettore di emoji. Attiva questa opzione per mostrare anche un tasto dedicato sopra il tasto della tastiera.</string>
     <string name="settings_updates">Aggiornamenti</string>
     <string name="update_models">Aggiorna pacchetti lingua</string>
     <string name="update_auto">Cerca aggiornamenti automaticamente</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Non ancora cercato</string>
     <string name="update_last">Ultima ricerca %1$s</string>
     <string name="app_update_available">Volla Speech %1$s è disponibile</string>
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Usati di recente</string>
+    <string name="emoji_smileys">Faccine</string>
+    <string name="emoji_people">Persone</string>
+    <string name="emoji_nature">Animali e natura</string>
+    <string name="emoji_food">Cibo e bevande</string>
+    <string name="emoji_activities">Attività</string>
+    <string name="emoji_travel">Viaggi e luoghi</string>
+    <string name="emoji_objects">Oggetti</string>
+    <string name="emoji_symbols">Simboli</string>
+    <string name="emoji_flags">Bandiere</string>
+
     <string name="about">Completamente offline · Open source (GPL-3.0) · Modelli: tinyasr</string>
 </resources>

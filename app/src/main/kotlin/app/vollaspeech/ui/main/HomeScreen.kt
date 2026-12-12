@@ -4,28 +4,16 @@ import android.Manifest
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,22 +22,21 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.core.app.ActivityCompat
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -57,13 +44,14 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
 import app.vollaspeech.ui.voice.VoicePanel
 import app.vollaspeech.ui.voice.languageName
 import app.vollaspeech.ui.voice.rememberLanguageChoice
-import androidx.compose.material3.IconButton
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -81,7 +69,7 @@ fun HomeScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val release by vm.appRelease.collectAsStateWithLifecycle()
     val voice by vm.recognizer.state.collectAsStateWithLifecycle()
-    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scroll = TopAppBarDefaults.pinnedScrollBehavior()
     val activity = LocalActivity.current
     var micAsked by rememberSaveable { mutableStateOf(false) }
     val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -104,9 +92,17 @@ fun HomeScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold) },
-                subtitle = { Text(stringResource(R.string.tagline)) },
+            // one row: the title sits level with the settings icon
+            TopAppBar(
+                title = {
+                    Text(
+                        stringResource(R.string.app_name),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
                         Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings))
@@ -119,7 +115,7 @@ fun HomeScreen(
         LazyColumn(
             contentPadding = PaddingValues(
                 start = 16.dp, end = 16.dp,
-                top = padding.calculateTopPadding() + 8.dp,
+                top = padding.calculateTopPadding(),
                 bottom = padding.calculateBottomPadding() + 32.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -127,6 +123,15 @@ fun HomeScreen(
         ) {
             if (!state.loaded) return@LazyColumn
             val step = state.guidedStep
+
+            item(key = "tagline") {
+                Text(
+                    stringResource(R.string.tagline),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 4.dp),
+                )
+            }
 
             release?.let { r ->
                 item(key = "appUpdate") {
@@ -147,6 +152,7 @@ fun HomeScreen(
             if (step != null) {
                 // first run: one step at a time
                 item(key = "guide") {
+                    if (step == SetupStep.Keyboard) LaunchedEffect(Unit) { vm.keyboardStepShown() }
                     GuidedSetup(state, step, micBlocked, setupActions)
                 }
             } else {
@@ -162,6 +168,10 @@ fun HomeScreen(
                         )
                     }
                 }
+                // languages: one highlighted entry, the list is its own page
+                if (state.installed.isNotEmpty()) {
+                    item(key = "languages") { LanguagesEntry(state, onOpenLanguages) }
+                }
                 // optional extras: only what is still open
                 item(key = "extras") {
                     ExtrasCard(
@@ -175,15 +185,6 @@ fun HomeScreen(
                         },
                         onDismiss = { vm.dismiss(it.name) },
                     )
-                }
-            }
-
-            // languages: one entry, the list is its own page
-            if (state.installed.isNotEmpty()) {
-                item(key = "languages") {
-                    Section {
-                        LanguagesEntry(state, onOpenLanguages)
-                    }
                 }
             }
 
@@ -238,13 +239,24 @@ private fun LanguagesEntry(state: HomeState, onClick: () -> Unit) {
         fixed != null -> languageName(fixed, locale)
         else -> stringResource(R.string.languages_summary_auto, names)
     }
-    ListItem(
-        modifier = Modifier.clickable(onClick = onClick),
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        leadingContent = { Icon(painterResource(R.drawable.ic_translate), null) },
-        supportingContent = { Text(summary) },
-        trailingContent = { Icon(painterResource(R.drawable.ic_chevron_right), null) },
+    Surface(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        modifier = Modifier.fillMaxWidth(),
     ) {
-        Text(stringResource(R.string.languages), style = MaterialTheme.typography.titleMedium)
+        Row(
+            Modifier.padding(horizontal = 20.dp, vertical = 18.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(painterResource(R.drawable.ic_translate), null)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.languages), style = MaterialTheme.typography.titleMedium)
+                Text(summary, style = MaterialTheme.typography.bodyMedium)
+            }
+            Icon(painterResource(R.drawable.ic_chevron_right), null)
+        }
     }
 }

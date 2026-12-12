@@ -74,6 +74,9 @@
     <string name="dismiss">Ẩn</string>
     <string name="settings">Cài đặt</string>
     <string name="settings_setup">Thiết lập</string>
+    <string name="settings_keyboard">Bàn phím</string>
+    <string name="emoji_key">Phím biểu tượng cảm xúc</string>
+    <string name="emoji_key_body">Theo mặc định, nhấn giữ Enter sẽ mở bảng chọn biểu tượng cảm xúc. Bật tùy chọn này để hiện thêm một phím riêng phía trên phím bàn phím.</string>
     <string name="settings_updates">Cập nhật</string>
     <string name="update_models">Cập nhật gói ngôn ngữ</string>
     <string name="update_auto">Tự động kiểm tra cập nhật</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Chưa kiểm tra</string>
     <string name="update_last">Kiểm tra lần cuối %1$s</string>
     <string name="app_update_available">Đã có Volla Speech %1$s</string>
+    <string name="emoji">Biểu tượng cảm xúc</string>
+    <string name="emoji_recent">Dùng gần đây</string>
+    <string name="emoji_smileys">Mặt cười</string>
+    <string name="emoji_people">Con người</string>
+    <string name="emoji_nature">Động vật và thiên nhiên</string>
+    <string name="emoji_food">Đồ ăn và đồ uống</string>
+    <string name="emoji_activities">Hoạt động</string>
+    <string name="emoji_travel">Du lịch và địa điểm</string>
+    <string name="emoji_objects">Đồ vật</string>
+    <string name="emoji_symbols">Ký hiệu</string>
+    <string name="emoji_flags">Cờ</string>
+
     <string name="about">Hoàn toàn ngoại tuyến · Mã nguồn mở (GPL-3.0) · Mô hình: tinyasr</string>
 </resources>

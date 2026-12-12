@@ -74,6 +74,9 @@
     <string name="dismiss">چھپائیں</string>
     <string name="settings">ترتیبات</string>
     <string name="settings_setup">سیٹ اپ</string>
+    <string name="settings_keyboard">کی بورڈ</string>
+    <string name="emoji_key">ایموجی کلید</string>
+    <string name="emoji_key_body">بطور ڈیفالٹ Enter کو دبائے رکھنے سے ایموجی کا انتخاب کھلتا ہے۔ کی بورڈ کی کلید کے اوپر ایک اضافی کلید بھی دکھانے کے لیے اسے آن کریں۔</string>
     <string name="settings_updates">اپ ڈیٹس</string>
     <string name="update_models">زبان پیک اپ ڈیٹ کریں</string>
     <string name="update_auto">اپ ڈیٹس خودکار طور پر چیک کریں</string>
@@ -94,5 +97,17 @@
     <string name="update_never">ابھی تک چیک نہیں کیا گیا</string>
     <string name="update_last">آخری چیک %1$s</string>
     <string name="app_update_available">Volla Speech %1$s دستیاب ہے</string>
+    <string name="emoji">ایموجی</string>
+    <string name="emoji_recent">حال ہی میں استعمال شدہ</string>
+    <string name="emoji_smileys">سمائلیز</string>
+    <string name="emoji_people">لوگ</string>
+    <string name="emoji_nature">جانور اور فطرت</string>
+    <string name="emoji_food">کھانا پینا</string>
+    <string name="emoji_activities">سرگرمیاں</string>
+    <string name="emoji_travel">سفر اور مقامات</string>
+    <string name="emoji_objects">اشیاء</string>
+    <string name="emoji_symbols">علامات</string>
+    <string name="emoji_flags">جھنڈے</string>
+
     <string name="about">مکمل آف لائن · اوپن سورس (GPL-3.0) · ماڈلز: tinyasr</string>
 </resources>

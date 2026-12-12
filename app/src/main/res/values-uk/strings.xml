@@ -74,6 +74,9 @@
     <string name="dismiss">Сховати</string>
     <string name="settings">Налаштування</string>
     <string name="settings_setup">Налаштування</string>
+    <string name="settings_keyboard">Клавіатура</string>
+    <string name="emoji_key">Клавіша емодзі</string>
+    <string name="emoji_key_body">За замовчуванням вибір емодзі відкривається довгим натисканням на Enter. Увімкніть, щоб також показувати окрему клавішу над клавішею клавіатури.</string>
     <string name="settings_updates">Оновлення</string>
     <string name="update_models">Оновити мовні пакети</string>
     <string name="update_auto">Перевіряти оновлення автоматично</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Ще не перевірялося</string>
     <string name="update_last">Остання перевірка %1$s</string>
     <string name="app_update_available">Доступна версія Volla Speech %1$s</string>
+    <string name="emoji">Емодзі</string>
+    <string name="emoji_recent">Нещодавні</string>
+    <string name="emoji_smileys">Смайлики</string>
+    <string name="emoji_people">Люди</string>
+    <string name="emoji_nature">Тварини й природа</string>
+    <string name="emoji_food">Їжа та напої</string>
+    <string name="emoji_activities">Активності</string>
+    <string name="emoji_travel">Подорожі й місця</string>
+    <string name="emoji_objects">Предмети</string>
+    <string name="emoji_symbols">Символи</string>
+    <string name="emoji_flags">Прапори</string>
+
     <string name="about">Повністю офлайн · Відкритий код (GPL-3.0) · Моделі: tinyasr</string>
 </resources>

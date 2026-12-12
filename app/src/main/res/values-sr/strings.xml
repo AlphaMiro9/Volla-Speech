@@ -74,6 +74,9 @@
     <string name="dismiss">Сакриј</string>
     <string name="settings">Подешавања</string>
     <string name="settings_setup">Подешавање</string>
+    <string name="settings_keyboard">Тастатура</string>
+    <string name="emoji_key">Тастер за емоџије</string>
+    <string name="emoji_key_body">Подразумевано се избор емоџија отвара дугим притиском на Enter. Укључите ово да се изнад тастера за тастатуру прикаже и додатни тастер.</string>
     <string name="settings_updates">Ажурирања</string>
     <string name="update_models">Ажурирај језичке пакете</string>
     <string name="update_auto">Аутоматски тражи ажурирања</string>
@@ -94,5 +97,17 @@
     <string name="update_never">Још није проверено</string>
     <string name="update_last">Последња провера %1$s</string>
     <string name="app_update_available">Volla Speech %1$s је доступан</string>
+    <string name="emoji">Емоџи</string>
+    <string name="emoji_recent">Недавно коришћено</string>
+    <string name="emoji_smileys">Смајлији</string>
+    <string name="emoji_people">Људи</string>
+    <string name="emoji_nature">Животиње и природа</string>
+    <string name="emoji_food">Храна и пиће</string>
+    <string name="emoji_activities">Активности</string>
+    <string name="emoji_travel">Путовања и места</string>
+    <string name="emoji_objects">Предмети</string>
+    <string name="emoji_symbols">Симболи</string>
+    <string name="emoji_flags">Заставе</string>
+
     <string name="about">Потпуно офлајн · Отворени код (GPL-3.0) · Модели: tinyasr</string>
 </resources>

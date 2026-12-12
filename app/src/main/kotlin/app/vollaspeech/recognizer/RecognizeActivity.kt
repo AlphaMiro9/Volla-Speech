@@ -12,16 +12,20 @@ import android.speech.RecognizerIntent
 import android.view.HapticFeedbackConstants
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -43,9 +47,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -54,15 +61,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import app.vollaspeech.R
 import app.vollaspeech.engine.Recognizer
+import app.vollaspeech.models.ModelRepository
 import app.vollaspeech.ui.main.MainActivity
 import app.vollaspeech.ui.theme.VollaTheme
-import app.vollaspeech.ui.voice.VoicePanel
 import app.vollaspeech.ui.voice.LanguageChoice
+import app.vollaspeech.ui.voice.VoicePanel
 import app.vollaspeech.ui.voice.rememberLanguageChoice
-import app.vollaspeech.models.ModelRepository
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.togetherWith
 import app.vollaspeech.vollaApp
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -99,6 +105,18 @@ class RecognizeActivity : ComponentActivity() {
             VollaTheme {
                 val state by recognizer.state.collectAsStateWithLifecycle()
                 LaunchedEffect(Unit) { sheetVisible = true }
+                // predictive back: the sheet follows the gesture down, letting go closes it
+                val back = remember { Animatable(0f) }
+                val scope = rememberCoroutineScope()
+                PredictiveBackHandler { events ->
+                    try {
+                        events.collect { back.snapTo(it.progress) }
+                        cancel()
+                    } catch (e: CancellationException) {
+                        scope.launch { back.animateTo(0f) }
+                        throw e
+                    }
+                }
                 Box(
                     Modifier.fillMaxSize().clickable(
                         interactionSource = remember { MutableInteractionSource() },
@@ -112,7 +130,13 @@ class RecognizeActivity : ComponentActivity() {
                         exit = slideOutVertically { it } + fadeOut(),
                     ) {
                         Surface(
-                            modifier = Modifier.fillMaxWidth().clickable(
+                            modifier = Modifier.graphicsLayer {
+                                val scale = 1f - 0.1f * back.value
+                                scaleX = scale
+                                scaleY = scale
+                                translationY = size.height * 0.15f * back.value
+                                transformOrigin = TransformOrigin(0.5f, 1f)
+                            }.fillMaxWidth().clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
                             ) {},

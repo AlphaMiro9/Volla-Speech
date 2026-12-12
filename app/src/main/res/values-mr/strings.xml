@@ -74,6 +74,9 @@
     <string name="dismiss">लपवा</string>
     <string name="settings">सेटिंग्ज</string>
     <string name="settings_setup">सेटअप</string>
+    <string name="settings_keyboard">कीबोर्ड</string>
+    <string name="emoji_key">इमोजी बटण</string>
+    <string name="emoji_key_body">डीफॉल्टनुसार Enter दाबून ठेवल्यावर इमोजी निवड उघडते. कीबोर्ड बटणाच्या वर वेगळे बटणही दाखवण्यासाठी हे सुरू करा.</string>
     <string name="settings_updates">अपडेट</string>
     <string name="update_models">भाषा पॅक अपडेट करा</string>
     <string name="update_auto">अपडेट आपोआप तपासा</string>
@@ -94,5 +97,17 @@
     <string name="update_never">अजून तपासले नाही</string>
     <string name="update_last">शेवटची तपासणी %1$s</string>
     <string name="app_update_available">Volla Speech %1$s उपलब्ध आहे</string>
+    <string name="emoji">इमोजी</string>
+    <string name="emoji_recent">अलीकडे वापरलेले</string>
+    <string name="emoji_smileys">स्मायली</string>
+    <string name="emoji_people">लोक</string>
+    <string name="emoji_nature">प्राणी आणि निसर्ग</string>
+    <string name="emoji_food">खाद्यपदार्थ आणि पेये</string>
+    <string name="emoji_activities">अ‍ॅक्टिव्हिटी</string>
+    <string name="emoji_travel">प्रवास आणि ठिकाणे</string>
+    <string name="emoji_objects">वस्तू</string>
+    <string name="emoji_symbols">चिन्हे</string>
+    <string name="emoji_flags">ध्वज</string>
+
     <string name="about">पूर्णपणे ऑफलाइन · ओपन सोर्स (GPL-3.0) · मॉडेल: tinyasr</string>
 </resources>

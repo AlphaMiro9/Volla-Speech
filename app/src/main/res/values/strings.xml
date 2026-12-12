@@ -83,6 +83,9 @@
 
     <string name="settings">Settings</string>
     <string name="settings_setup">Setup</string>
+    <string name="settings_keyboard">Keyboard</string>
+    <string name="emoji_key">Emoji key</string>
+    <string name="emoji_key_body">By default, holding Enter opens the emoji picker. Turn this on to also show an extra key above the keyboard key.</string>
     <string name="settings_updates">Updates</string>
     <string name="update_models">Update language packs</string>
     <string name="update_auto">Check for updates automatically</string>
@@ -103,6 +106,18 @@
     <string name="update_never">Not checked yet</string>
     <string name="update_last">Last checked %1$s</string>
     <string name="app_update_available">Volla Speech %1$s is available</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Recently used</string>
+    <string name="emoji_smileys">Smileys</string>
+    <string name="emoji_people">People</string>
+    <string name="emoji_nature">Animals &amp; nature</string>
+    <string name="emoji_food">Food &amp; drink</string>
+    <string name="emoji_activities">Activities</string>
+    <string name="emoji_travel">Travel &amp; places</string>
+    <string name="emoji_objects">Objects</string>
+    <string name="emoji_symbols">Symbols</string>
+    <string name="emoji_flags">Flags</string>
 
     <string name="about">Fully offline · Open source (GPL-3.0) · Models: tinyasr</string>
 </resources>
