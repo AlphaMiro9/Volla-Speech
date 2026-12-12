@@ -27,8 +27,11 @@ Erkennung in Rust (`rust/volla-core`, baut auf [tinyasr](https://github.com/dkar
 - Zuständig sind im Volla-Repository `.github/workflows/voila.yml`, `scripts/voila/rename.sh` („Volla Speech“ →
   „Voilà Speech“, Bezeichner → „Voila“) und `scripts/voila/sync.sh` (Merge). PRs bauen den Fork dort zur Probe mit.
 - **Das „Volla Phone“ behält immer seinen Namen:** „Volla“ allein ist die Marke des Telefons, nicht die App.
-- Was beide Apps betrifft, nur in Volla Speech ändern. Nur was allein Voilà Speech betrifft, per PR in dessen
-  Repository; solche Änderungen bleiben beim Übernehmen erhalten.
+- **Volla Speech ist der gemeinsame Kern**, er soll in beiden Apps gleich bleiben. Was beide Apps betrifft, nur dort
+  ändern. Voilà Speech bekommt darüber hinaus eigene Zusätze; die kommen per PR nur in dessen Repository, bleiben beim
+  Übernehmen erhalten und fließen nie zurück.
+- **Zusätze von Voilà Speech möglichst in eigene Dateien legen** und im Kern nur mit wenigen Zeilen einhängen. Claude
+  ist als Entwickler dafür verantwortlich, dass die Übernahme konfliktfrei bleibt, und löst Konflikte selbst.
 - Ändern beide Seiten dieselben Zeilen, schlägt der Workflow „Voila“ fehl und Voilà Speech bleibt stehen. Dann die
   Zeilen dort per PR an die neue Fassung angleichen und den Workflow neu starten.
 - Der Workflow pusht mit einem Deploy-Key (Secret `VOILA_DEPLOY_KEY` im Volla-Repository). Er darf direkt auf `main`
