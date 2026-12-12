@@ -46,7 +46,10 @@ unsafe fn session<'a>(handle: jlong) -> &'a mut LiveSession {
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativeInit<'l>(mut env: EnvUnowned<'l>, _c: JClass<'l>) {
+pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativeInit<'l>(
+    mut env: EnvUnowned<'l>,
+    _c: JClass<'l>,
+) {
     env.with_env(|_| -> Result<(), Error> {
         crate::init_logging();
         Ok(())
@@ -108,7 +111,10 @@ pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativePreload<'l
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativeTrim<'l>(mut env: EnvUnowned<'l>, _c: JClass<'l>) {
+pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativeTrim<'l>(
+    mut env: EnvUnowned<'l>,
+    _c: JClass<'l>,
+) {
     env.with_env(|_| -> Result<(), Error> {
         engine::trim();
         Ok(())

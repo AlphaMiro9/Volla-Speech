@@ -22,9 +22,7 @@ pub fn init_logging() {
         static ONCE: std::sync::Once = std::sync::Once::new();
         ONCE.call_once(|| {
             android_logger::init_once(
-                android_logger::Config::default()
-                    .with_max_level(log::LevelFilter::Info)
-                    .with_tag("VollaCore"),
+                android_logger::Config::default().with_max_level(log::LevelFilter::Info).with_tag("VollaCore"),
             );
         });
     }

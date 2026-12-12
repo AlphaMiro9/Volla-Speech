@@ -21,7 +21,9 @@ impl std::fmt::Display for InstallError {
         match self {
             InstallError::Io(e) => write!(f, "io: {e}"),
             InstallError::Size { expected, actual } => write!(f, "size mismatch: expected {expected}, got {actual}"),
-            InstallError::Hash { expected, actual } => write!(f, "checksum mismatch: expected {expected}, got {actual}"),
+            InstallError::Hash { expected, actual } => {
+                write!(f, "checksum mismatch: expected {expected}, got {actual}")
+            }
         }
     }
 }

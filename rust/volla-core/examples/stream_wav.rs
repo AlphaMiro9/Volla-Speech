@@ -47,7 +47,14 @@ fn main() {
             if first_text.is_none() && !snap.full_text().is_empty() {
                 first_text = Some(t.elapsed());
             }
-            println!("{:>6.2}s [{}] {}|{}|{}", t.elapsed().as_secs_f32(), snap.lang, snap.committed, snap.open, snap.tail);
+            println!(
+                "{:>6.2}s [{}] {}|{}|{}",
+                t.elapsed().as_secs_f32(),
+                snap.lang,
+                snap.committed,
+                snap.open,
+                snap.tail
+            );
         }
     }
     let fin = Instant::now();

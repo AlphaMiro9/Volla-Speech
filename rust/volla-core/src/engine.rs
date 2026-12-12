@@ -251,10 +251,10 @@ impl Plan {
     fn session_langs(&self, lang: &str) -> Vec<String> {
         let mut v = vec![lang.to_owned()];
         let pack = self.pack_of(lang);
-        if let Some((en, _)) = self.langs.iter().find(|(l, p)| base_lang(l) == "en" && Some(*p) == pack) {
-            if base_lang(lang) != "en" {
-                v.push(en.clone());
-            }
+        if let Some((en, _)) = self.langs.iter().find(|(l, p)| base_lang(l) == "en" && Some(*p) == pack)
+            && base_lang(lang) != "en"
+        {
+            v.push(en.clone());
         }
         v
     }
@@ -536,17 +536,17 @@ impl Worker<'_> {
             let (_, min_p) = lid::CHECKPOINTS[self.next_check.saturating_sub(1)];
             if let Some((base, p)) = self.plan.best_guess(&guesses) {
                 log::info!("tinylid: {base} p={p:.2}");
-                if p >= min_p {
-                    if let Some(l) = self.plan.candidate_for(&base, current) {
-                        if l != current {
-                            self.confirmations = 0;
-                            return Some(l);
-                        }
-                        self.confirmations += 1;
-                        if self.confirmations >= 2 {
-                            self.lid = None; // settled
-                            return None;
-                        }
+                if p >= min_p
+                    && let Some(l) = self.plan.candidate_for(&base, current)
+                {
+                    if l != current {
+                        self.confirmations = 0;
+                        return Some(l);
+                    }
+                    self.confirmations += 1;
+                    if self.confirmations >= 2 {
+                        self.lid = None; // settled
+                        return None;
                     }
                 }
             }
