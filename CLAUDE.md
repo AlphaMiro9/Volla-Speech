@@ -25,6 +25,8 @@ Erkennung in Rust (`rust/volla-core`, baut auf [tinyasr](https://github.com/dkar
 3. `.github/workflows/release.yml` prüft Tag == `versionName`, baut, signiert mit dem Release-Schlüssel, prüft die
    Signatur und veröffentlicht das GitHub-Release mit `VollaSpeech-X.Y.Z.apk`, `.sha256` und dem CHANGELOG-Abschnitt
    als Notes. Tags mit Suffix (`vX.Y.Z-rc1`) werden Pre-Releases.
+4. Signatur einer APK von Hand prüfen: `apksigner verify --print-certs <apk>`, nicht `keytool`. Die APK hat nur eine
+   v2-Signatur (minSdk 29), die `keytool` nicht lesen kann.
 
 ## Bauen & Testen
 
@@ -42,6 +44,8 @@ rustup target add aarch64-linux-android x86_64-linux-android
 - `volla.abis` in `gradle.properties` steuert die ABIs (`arm64-v8a` fürs Telefon, `x86_64` für den Emulator).
 - Der Rust-Kern wird über `buildSrc/src/main/kotlin/CargoNdkBuild.kt` direkt mit dem NDK-clang gebaut
   (kein cargo-ndk), immer optimiert, mit 16-KB-Seitenausrichtung. Funktioniert auf Linux, macOS und Windows.
+- GitHub Actions: `gradle/actions` bleibt auf v5. Ab v6 ist der Cache proprietär und verlangt die Zustimmung zu
+  Gradles Nutzungsbedingungen; nur mit Freigabe des Nutzers anheben.
 - `rustfmt.toml` setzt 120 Zeichen Breite (wie der Kotlin-Code, siehe `.editorconfig`).
 - **Claude-Cloud:** Die Umgebung `volla-speech` erlaubt `dl.google.com`; ihr Setup-Skript installiert SDK/NDK nach
   `/opt/android-sdk` und schreibt `local.properties`. Der Proxy antwortet bei vielen parallelen Maven-Downloads
