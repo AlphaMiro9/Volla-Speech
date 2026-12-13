@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s ਖੋਲ੍ਹੋ</string>
+    <string name="app_update_install">ਅੱਪਡੇਟ ਕਰੋ</string>
+    <string name="app_update_permission">ਆਪਣੇ ਆਪ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਲਈ Volla Speech ਨੂੰ ਐਪਾਂ ਸਥਾਪਤ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ।</string>
+</resources>

@@ -7,8 +7,10 @@ import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
 import android.net.ConnectivityManager
+import androidx.core.content.pm.PackageInfoCompat
 import app.vollaspeech.settings.Settings
 import app.vollaspeech.settings.SettingsRepository
+import app.vollaspeech.update.UpdateSource
 import app.vollaspeech.vollaApp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -65,8 +67,11 @@ class Updater(
         try {
             _status.value = Status.Checking
             withContext(Dispatchers.IO) {
-                runCatching { checkApp() }
-                _status.value = checkModels(manual, settings.current())
+                val app = runCatching { checkApp() }
+                val packs = checkModels(manual, settings.current())
+                // "up to date" would be wrong if nobody could say so for the app
+                if (manual && packs == Status.UpToDate(0)) app.getOrThrow()
+                _status.value = packs
             }
             val now = System.currentTimeMillis()
             prefs.edit().putLong(LAST_CHECK, now).apply()
@@ -86,7 +91,7 @@ class Updater(
     suspend fun checkIfDue() {
         val days = settings.current().updateIntervalDays
         if (days <= 0) return
-        if (System.currentTimeMillis() - _lastCheck.value < TimeUnit.DAYS.toMillis(days.toLong())) return
+        if (System.currentTimeMillis() - _lastCheck.value < TimeUnit.DAYS.toMillis(days.toLong())) return retryApp(days)
         check(manual = false)
     }
 
@@ -134,7 +139,24 @@ class Updater(
         return Status.UpToDate(done)
     }
 
+    /** If only the question for a new app version failed last time, it does not wait for another interval. */
+    private suspend fun retryApp(days: Int) {
+        val since = System.currentTimeMillis() - prefs.getLong(LAST_APP_CHECK, 0L)
+        if (since in 0 until TimeUnit.DAYS.toMillis(days.toLong())) return
+        withContext(Dispatchers.IO) { runCatching { checkApp() } }
+    }
+
     private fun checkApp() {
+        if (UpdateSource.isFDroid(UpdateSource.of(context))) {
+            val installed = PackageInfoCompat.getLongVersionCode(context.packageManager.getPackageInfo(context.packageName, 0))
+            val answer = try {
+                get(UpdateSource.fDroidApi(context))
+            } catch (e: IOException) {
+                // from another repository in the F-Droid app: that app has to notice new versions by itself
+                if (e.message == "HTTP 404") null else throw e
+            }
+            return remember(answer?.let { UpdateSource.fDroidVersion(it, installed) }?.let { AppRelease(it, "") })
+        }
         val o = JSONObject(get("https://api.github.com/repos/$APP_REPO/releases/latest"))
         val version = o.getString("tag_name").removePrefix("v")
         val assets: JSONArray = o.optJSONArray("assets") ?: JSONArray()
@@ -142,8 +164,12 @@ class Updater(
             .firstOrNull { it.getString("name").endsWith(".apk") }
         val url = apk?.getString("browser_download_url") ?: o.getString("html_url")
         val current = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
-        val release = AppRelease(version, url).takeIf { newer(version, current) }
-        prefs.edit().putString(APP_VERSION, release?.version).putString(APP_URL, release?.url).apply()
+        remember(AppRelease(version, url).takeIf { newer(version, current) })
+    }
+
+    private fun remember(release: AppRelease?) {
+        prefs.edit().putString(APP_VERSION, release?.version).putString(APP_URL, release?.url)
+            .putLong(LAST_APP_CHECK, System.currentTimeMillis()).apply()
         _appRelease.value = release
     }
 
@@ -176,6 +202,7 @@ class Updater(
         private const val JOB_ID = 1001
         private const val APP_REPO = "AlphaMiro9/Volla-Speech"
         private const val LAST_CHECK = "last_check"
+        private const val LAST_APP_CHECK = "last_app_check"
         private const val REJECTED = "rejected"
         private const val APP_VERSION = "app_version"
         private const val APP_URL = "app_url"

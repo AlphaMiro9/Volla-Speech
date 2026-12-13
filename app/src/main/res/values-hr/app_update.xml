@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">Otvori %1$s</string>
+    <string name="app_update_install">Ažuriraj</string>
+    <string name="app_update_permission">Da bi se ažurirao, Volla Speech treba dopuštenje za instaliranje aplikacija.</string>
+</resources>

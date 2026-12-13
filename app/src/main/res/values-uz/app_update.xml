@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s ilovasini ochish</string>
+    <string name="app_update_install">Yangilash</string>
+    <string name="app_update_permission">Volla Speech o‘zini yangilashi uchun ilovalarni o‘rnatish ruxsati kerak.</string>
+</resources>

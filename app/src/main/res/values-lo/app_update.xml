@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">ເປີດ %1$s</string>
+    <string name="app_update_install">ອັບເດດ</string>
+    <string name="app_update_permission">ເພື່ອອັບເດດຕົວເອງ, Volla Speech ຕ້ອງການການອະນຸຍາດໃຫ້ຕິດຕັ້ງແອັບ.</string>
+</resources>

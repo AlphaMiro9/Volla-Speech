@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s کھولیں</string>
+    <string name="app_update_install">اپ ڈیٹ کریں</string>
+    <string name="app_update_permission">خود کو اپ ڈیٹ کرنے کے لیے Volla Speech کو ایپس انسٹال کرنے کی اجازت درکار ہے۔</string>
+</resources>

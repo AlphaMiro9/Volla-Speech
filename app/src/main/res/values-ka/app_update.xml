@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">გახსნა: %1$s</string>
+    <string name="app_update_install">განახლება</string>
+    <string name="app_update_permission">თავის განსაახლებლად Volla Speech-ს აპების დაყენების ნებართვა სჭირდება.</string>
+</resources>

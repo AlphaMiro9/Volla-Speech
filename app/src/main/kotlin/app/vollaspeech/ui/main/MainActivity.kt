@@ -115,7 +115,6 @@ class MainActivity : ComponentActivity() {
                             },
                             onChooseKeyboard = ::chooseKeyboard,
                             onOpenSettings = { page = Page.Settings },
-                            onOpenUrl = { url -> runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } },
                         )
                     }
                 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s を開く</string>
+    <string name="app_update_install">アップデート</string>
+    <string name="app_update_permission">Volla Speech を更新するには、アプリのインストールを許可する必要があります。</string>
+</resources>

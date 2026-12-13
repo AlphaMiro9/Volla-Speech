@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">Otevřít %1$s</string>
+    <string name="app_update_install">Aktualizovat</string>
+    <string name="app_update_permission">Aby se Volla Speech mohl sám aktualizovat, potřebuje oprávnění instalovat aplikace.</string>
+</resources>

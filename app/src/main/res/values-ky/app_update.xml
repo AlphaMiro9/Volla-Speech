@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s колдонмосун ачуу</string>
+    <string name="app_update_install">Жаңыртуу</string>
+    <string name="app_update_permission">Volla Speech өзүн жаңыртышы үчүн колдонмолорду орнотууга уруксат керек.</string>
+</resources>

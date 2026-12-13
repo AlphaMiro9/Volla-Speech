@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">باز کردن %1$s</string>
+    <string name="app_update_install">به‌روزرسانی</string>
+    <string name="app_update_permission">Volla Speech برای به‌روزرسانی خود به اجازهٔ نصب برنامه نیاز دارد.</string>
+</resources>

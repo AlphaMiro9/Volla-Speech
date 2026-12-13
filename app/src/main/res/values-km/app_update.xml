@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">បើក %1$s</string>
+    <string name="app_update_install">ធ្វើបច្ចុប្បន្នភាព</string>
+    <string name="app_update_permission">ដើម្បីធ្វើបច្ចុប្បន្នភាពខ្លួនឯង Volla Speech ត្រូវការការអនុញ្ញាតដើម្បីដំឡើងកម្មវិធី។</string>
+</resources>

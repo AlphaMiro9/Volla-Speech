@@ -20,11 +20,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -52,6 +49,7 @@ import app.vollaspeech.R
 import app.vollaspeech.ui.voice.VoicePanel
 import app.vollaspeech.ui.voice.languageName
 import app.vollaspeech.ui.voice.rememberLanguageChoice
+import app.vollaspeech.update.AppUpdateCard
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -64,7 +62,6 @@ fun HomeScreen(
     onOpenAppSettings: () -> Unit,
     onChooseKeyboard: () -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenUrl: (String) -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val release by vm.appRelease.collectAsStateWithLifecycle()
@@ -136,17 +133,7 @@ fun HomeScreen(
 
             release?.let { r ->
                 item(key = "appUpdate") {
-                    Section {
-                        ListItem(
-                            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                            leadingContent = { Icon(painterResource(R.drawable.ic_download), null) },
-                            supportingContent = {
-                                Row(Modifier.padding(top = 8.dp)) {
-                                    FilledTonalButton(onClick = { onOpenUrl(r.url) }) { Text(stringResource(R.string.download)) }
-                                }
-                            },
-                        ) { Text(stringResource(R.string.app_update_available, r.version)) }
-                    }
+                    AppUpdateCard(r.version)
                 }
             }
 

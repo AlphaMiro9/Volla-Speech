@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">Maak %1$s oop</string>
+    <string name="app_update_install">Dateer op</string>
+    <string name="app_update_permission">Om homself op te dateer, benodig Volla Speech toestemming om programme te installeer.</string>
+</resources>

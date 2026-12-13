@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s megnyitása</string>
+    <string name="app_update_install">Frissítés</string>
+    <string name="app_update_permission">A Volla Speech csak akkor tudja frissíteni magát, ha engedélyt kap alkalmazások telepítésére.</string>
+</resources>

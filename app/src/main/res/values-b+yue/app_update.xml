@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">開啟 %1$s</string>
+    <string name="app_update_install">更新</string>
+    <string name="app_update_permission">Volla Speech 需要安裝應用程式嘅權限先可以自行更新。</string>
+</resources>

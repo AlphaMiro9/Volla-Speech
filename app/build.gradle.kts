@@ -129,5 +129,6 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    testImplementation(libs.json) // the real one: android.jar only has stubs for unit tests
     testImplementation(libs.kotlinx.coroutines.test)
 }

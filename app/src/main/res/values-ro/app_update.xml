@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">Deschide %1$s</string>
+    <string name="app_update_install">Actualizează</string>
+    <string name="app_update_permission">Pentru a se actualiza, Volla Speech are nevoie de permisiunea de a instala aplicații.</string>
+</resources>

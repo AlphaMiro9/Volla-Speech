@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s ကို ဖွင့်ရန်</string>
+    <string name="app_update_install">အပ်ဒိတ်လုပ်ရန်</string>
+    <string name="app_update_permission">မိမိကိုယ်ကို အပ်ဒိတ်လုပ်ရန် Volla Speech သည် အက်ပ်များ ထည့်သွင်းခွင့် လိုအပ်သည်။</string>
+</resources>

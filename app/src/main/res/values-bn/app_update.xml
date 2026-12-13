@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s খুলুন</string>
+    <string name="app_update_install">আপডেট করুন</string>
+    <string name="app_update_permission">নিজেকে আপডেট করতে Volla Speech-এর অ্যাপ ইনস্টল করার অনুমতি প্রয়োজন।</string>
+</resources>

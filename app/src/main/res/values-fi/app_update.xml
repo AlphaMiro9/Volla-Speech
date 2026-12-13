@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">Avaa %1$s</string>
+    <string name="app_update_install">Päivitä</string>
+    <string name="app_update_permission">Volla Speech tarvitsee luvan asentaa sovelluksia, jotta se voi päivittää itsensä.</string>
+</resources>

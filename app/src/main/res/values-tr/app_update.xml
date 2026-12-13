@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s uygulamasını aç</string>
+    <string name="app_update_install">Güncelle</string>
+    <string name="app_update_permission">Volla Speech’in kendini güncelleyebilmesi için uygulama yükleme izni gerekiyor.</string>
+</resources>

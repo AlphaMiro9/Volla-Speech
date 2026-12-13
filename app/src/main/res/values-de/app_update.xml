@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s öffnen</string>
+    <string name="app_update_install">Aktualisieren</string>
+    <string name="app_update_permission">Um sich selbst zu aktualisieren, braucht Volla Speech die Berechtigung, Apps zu installieren.</string>
+</resources>

@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Updates itself from its GitHub release, on the user's tap and only if no app store installed it. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <uses-feature android:name="android.hardware.microphone" android:required="true" />
 
@@ -15,6 +17,10 @@
         <intent>
             <action android:name="android.view.InputMethod" />
         </intent>
+        <!-- The app stores that may have installed this app: updates lead back there. -->
+        <package android:name="org.fdroid.fdroid" />
+        <package android:name="org.fdroid.basic" />
+        <package android:name="dev.zapstore.app" />
     </queries>
 
     <application
@@ -115,6 +121,11 @@
             android:name=".models.UpdateJobService"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- The system's answers while the app installs its own update. -->
+        <receiver
+            android:name=".update.InstallResult"
+            android:exported="false" />
 
         <!-- The voice keyboard: keyboards switch to it from their microphone key. -->
         <service

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">Atvērt %1$s</string>
+    <string name="app_update_install">Atjaunināt</string>
+    <string name="app_update_permission">Lai varētu sevi atjaunināt, Volla Speech ir nepieciešama atļauja instalēt lietotnes.</string>
+</resources>

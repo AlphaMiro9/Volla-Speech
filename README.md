@@ -19,6 +19,8 @@ Erkennung kein Netz mehr.
   „Automatisch erkennen“ unter allen heruntergeladenen Sprachen. Mit Suche.
 - **Updates:** Die Sprachpakete werden automatisch aktuell gehalten (Standard: monatlich, nur im WLAN; einstellbar).
   Jedes neue Modell wird geprüft und nur übernommen, wenn die App es laden kann.
+- **App-Updates** kommen aus der Quelle der Installation: F-Droid und Zapstore öffnen sich mit der App-Seite. Von GitHub
+  installiert, lädt die App die neue Version auf Tippen selbst, prüft sie (SHA-256, Schlüssel) und installiert sie.
 - Fordert eine App eine Sprache an, die nicht heruntergeladen ist, erscheint ein Hinweis mit Download statt
   eines stillen Wechsels zu einer anderen Sprache.
 - Neue Sprachpakete von tinyasr erscheinen nach der nächsten Update-Suche von selbst in der Sprachenliste.
@@ -47,8 +49,10 @@ tinyasr-Repository entspricht (zunächst ein festgelegter Commit, danach der neu
 
 ## Berechtigungen
 
-`RECORD_AUDIO` (nur während des Diktierens), `INTERNET` (nur für Download und Update der Sprachpakete von GitHub,
-nur HTTPS) und `ACCESS_NETWORK_STATE` (damit automatische Updates auf WLAN warten). Kein Backup, keine Analytics.
+`RECORD_AUDIO` (nur während des Diktierens), `INTERNET` (nur für Download und Update der Sprachpakete und der App von
+GitHub, nur HTTPS; aus F-Droid installiert, fragt die App dort nach neuen Versionen), `ACCESS_NETWORK_STATE` (damit
+automatische Updates auf WLAN warten) und `REQUEST_INSTALL_PACKAGES` (damit die App sich auf Wunsch selbst aktualisiert,
+wenn sie nicht aus einem Store stammt). Kein Backup, keine Analytics.
 Einziger Hintergrundjob ist die Update-Prüfung, abschaltbar in den Einstellungen.
 
 ## Bauen

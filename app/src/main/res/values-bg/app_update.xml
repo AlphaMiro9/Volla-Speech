@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">Отваряне на %1$s</string>
+    <string name="app_update_install">Актуализиране</string>
+    <string name="app_update_permission">За да се актуализира, Volla Speech се нуждае от разрешение да инсталира приложения.</string>
+</resources>

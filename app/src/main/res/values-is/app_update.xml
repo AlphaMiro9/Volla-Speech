@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">Opna %1$s</string>
+    <string name="app_update_install">Uppfæra</string>
+    <string name="app_update_permission">Til að uppfæra sig þarf Volla Speech heimild til að setja upp forrit.</string>
+</resources>

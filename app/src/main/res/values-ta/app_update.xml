@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s ஐத் திற</string>
+    <string name="app_update_install">புதுப்பி</string>
+    <string name="app_update_permission">தன்னைப் புதுப்பித்துக்கொள்ள, Volla Speech க்கு ஆப்ஸை நிறுவும் அனுமதி தேவை.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">فتح %1$s</string>
+    <string name="app_update_install">تحديث</string>
+    <string name="app_update_permission">ليتمكن Volla Speech من تحديث نفسه، يحتاج إلى إذن لتثبيت التطبيقات.</string>
+</resources>
