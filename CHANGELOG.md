@@ -6,6 +6,8 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+## [0.6.0] – 2026-12-13
+
 - **Mikrofontaste anderer Tastaturen:** Sie öffnet wieder die Sprach-Tastatur. Das ging seit 0.3.0 zum Beispiel mit der Android-Tastatur (AOSP) nicht mehr.
 
 ## [0.5.0] – 2026-12-13
@@ -102,7 +104,8 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
 - Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
 
-[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.6.0
 [0.5.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.5.0
 [0.4.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.4.0
 [0.3.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.3.0
