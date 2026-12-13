@@ -3,7 +3,6 @@ package app.vollaspeech.ime
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.icu.util.ULocale
 import android.inputmethodservice.InputMethodService
 import android.os.Build
 import android.os.SystemClock
@@ -352,44 +351,30 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         }
     }
 
-    /** Back to the keyboard the user came from. */
+    /** Back to the keyboard the user came from, in the language spoken here if it has that one. */
     private suspend fun switchBack() {
         val imm = getSystemService(InputMethodManager::class.java)
-        val used = imm?.let { skippedOver(it, vollaApp.settings.current().lastLanguage) }
-        if (used != null) {
-            switchInputMethod(used.first, used.second)
+        val spoken = imm?.let { keyboardFor(it, vollaApp.settings.current()) }
+        if (spoken != null) {
+            switchInputMethod(spoken.first, spoken.second)
         } else if (!switchToPreviousInputMethod()) {
             imm?.showInputMethodPicker()
         }
     }
 
     /**
-     * The globe key steps through all languages of a keyboard (German, Russian, then this one), so the last one may
-     * only have been passed on the way here. Nothing tells them apart but the language: if the last one is neither
-     * that of the phone nor the one [dictated] nor the one of the text in the field, this is the same keyboard in a
-     * language that is. Null: the last one is right.
+     * The last keyboard in the language chosen here or, with automatic detection, heard last. Its own last language
+     * may only have been passed on the way: the globe key steps through all of them before it gets here.
      */
-    private fun skippedOver(imm: InputMethodManager, dictated: String): Pair<String, InputMethodSubtype>? {
+    private fun keyboardFor(imm: InputMethodManager, settings: Settings): Pair<String, InputMethodSubtype>? {
+        val language = Catalog.baseLanguage(if (settings.autoDetect) settings.lastLanguage else settings.fixedLanguage)
         val last = imm.lastInputMethodSubtype ?: return null
+        if (language.isEmpty() || Catalog.baseLanguage(last.tag) == language) return null
         val (id, subtypes) = imm.enabledInputMethodList.asSequence()
             .filter { it.packageName != packageName }
             .map { it.id to imm.getEnabledInputMethodSubtypeList(it, true) }
             .firstOrNull { (_, subtypes) -> last in subtypes } ?: return null
-        val locales = resources.configuration.locales
-        val phone = List(locales.size()) { Catalog.baseLanguage(locales[it].toLanguageTag()) }
-        val wanted = (listOf(dictated) + phone).filter { it.isNotEmpty() }.map(Catalog::baseLanguage)
-        if (last.tag.isEmpty() || Catalog.baseLanguage(last.tag) in wanted || isWritingIn(last)) return null
-        val other = wanted.firstNotNullOfOrNull { l -> subtypes.find { it.tag.isNotEmpty() && Catalog.baseLanguage(it.tag) == l } }
-        return other?.let { id to it }
-    }
-
-    /** Whether the text before the cursor is in the script of [keyboard], and that is not the Latin one, which says little. */
-    private fun isWritingIn(keyboard: InputMethodSubtype): Boolean {
-        val letter = currentInputConnection?.getTextBeforeCursor(SCRIPT_LOOKBACK, 0)?.lastOrNull { it.isLetter() } ?: return false
-        val script = Character.UnicodeScript.of(letter.code)
-        if (script == Character.UnicodeScript.LATIN) return false
-        val code = ULocale.addLikelySubtags(ULocale.forLanguageTag(keyboard.tag)).script
-        return runCatching { Character.UnicodeScript.forName(code) }.getOrNull() == script
+        return subtypes.find { Catalog.baseLanguage(it.tag) == language }?.let { id to it }
     }
 
     /** The language tag; many keyboards only fill in the older locale ("de_CH"). */
@@ -411,7 +396,6 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
 
     companion object {
         private const val SELECT_LOOKBACK = 2_000
-        private const val SCRIPT_LOOKBACK = 50
         private const val SELECT_GRACE_MS = 500L
 
         /**
