@@ -15,11 +15,12 @@ danach neu herunterladen). Danach lassen sich alle weiteren Versionen direkt dr�
 - **Emoji-Auswahl** in der Tastatur, mit Kategorien und zuletzt verwendeten Emojis:
   - Enter lange drücken öffnet sie. In den Einstellungen lässt sich zusätzlich eine eigene Emoji-Taste über der Tastatur-Taste einschalten.
   - Ein Emoji gedrückt halten zeigt es vergrößert. Mit dem Finger weitergleiten vergrößert das jeweils darunterliegende, Loslassen fügt es ein.
-  - Mikrofon, Kategorien und Löschen liegen in einer Leiste unten, darüber ist alles Platz für Emojis. Antippen, Gleiten und Kategoriewechsel sind spürbar.
+  - Mikrofon, Kategorien und Löschen liegen in einer Leiste unten, darüber ist alles Platz für Emojis. Die Kategorien lassen sich seitlich scrollen. Antippen, Gleiten und Kategoriewechsel sind spürbar.
   - Das Diktat pausiert, solange die Auswahl offen ist, und geht danach weiter.
 - **Löschen:** Nach links wischen markiert Emojis jetzt einzeln statt alle auf einmal und löst nicht mehr die Zurück-Geste aus.
 - **Passende Tastatur:** Die Tastatur-Taste öffnet die vorherige Tastatur in der Sprache, in der du diktiert hast. Hat sie diese Sprache nicht, bleibt es bei der zuletzt verwendeten.
 - **Text auswählen beim Diktieren:** Wer im Textfeld etwas markiert, behält die Markierung, das Diktat pausiert. Ein Tipp auf die Form startet es wieder, das Gesprochene ersetzt dann den markierten Text.
+- **Flüssigere Animationen** in der Tastatur, vor allem beim Zuhören und beim Öffnen der Emoji-Auswahl.
 - **Startseite:** Die Sprachen stehen jetzt hervorgehoben über „Mehr aus Volla Speech“, und der Titel steht auf gleicher Höhe wie das Zahnrad.
 - **Einrichtung:** Der Schritt „Tastatur“ erscheint nicht mehr bei jedem Öffnen der App, und während der Einrichtung ist der Sprachen-Eintrag ausgeblendet.
 - **14 neue Sprachpakete mit 34 Sprachen**, darunter Niederländisch, Schwedisch, Norwegisch, Dänisch, Finnisch, Ungarisch, Rumänisch, Griechisch, Hebräisch, Japanisch, Kantonesisch, Thailändisch, Tamil und Bengalisch. Verbesserte Pakete für Koreanisch und Vietnamesisch.

@@ -23,8 +23,6 @@ class Recognizer(private val context: Context) {
     data class State(
         val phase: Phase = Phase.Idle,
         val transcript: Transcript = Transcript.Empty,
-        /** Input level 0..1, updated every 40 ms while listening. */
-        val level: Float = 0f,
         val error: String? = null,
     )
 
@@ -47,6 +45,11 @@ class Recognizer(private val context: Context) {
 
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state.asStateFlow()
+
+    private val _level = MutableStateFlow(0f)
+
+    /** Input level 0..1, updated every 40 ms while listening: apart from [state], so only what shows it follows. */
+    val level: StateFlow<Float> = _level.asStateFlow()
 
     private val handle = AtomicLong(0)
 
@@ -107,9 +110,9 @@ class Recognizer(private val context: Context) {
         }
         _state.update { s ->
             val t = if (json.isEmpty()) s.transcript else Transcript.parse(json)
-            if (t.error != null) s.copy(phase = Phase.Error, error = t.error, level = 0f)
-            else s.copy(transcript = t, level = level)
+            if (t.error != null) s.copy(phase = Phase.Error, error = t.error) else s.copy(transcript = t)
         }
+        _level.value = level
         checkEndpoint(now)
     }
 
@@ -134,7 +137,8 @@ class Recognizer(private val context: Context) {
         mic = null
         val h = release()
         if (h == 0L) return@withContext _state.value.transcript
-        _state.update { it.copy(phase = Phase.Finishing, level = 0f) }
+        _state.update { it.copy(phase = Phase.Finishing) }
+        _level.value = 0f
         val t = Transcript.parse(NativeEngine.nativeFinish(h))
         _state.update {
             if (t.error != null) it.copy(phase = Phase.Error, error = t.error, transcript = t)
@@ -149,6 +153,7 @@ class Recognizer(private val context: Context) {
         mic = null
         release().takeIf { it != 0L }?.let(NativeEngine::nativeCancel)
         _state.value = State()
+        _level.value = 0f
     }
 
     /** Back to idle after a finished session (keeps nothing). */
@@ -162,7 +167,8 @@ class Recognizer(private val context: Context) {
     private fun fail(message: String) {
         mic = null
         release().takeIf { it != 0L }?.let(NativeEngine::nativeCancel)
-        _state.update { it.copy(phase = Phase.Error, error = message, level = 0f) }
+        _state.update { it.copy(phase = Phase.Error, error = message) }
+        _level.value = 0f
     }
 
     companion object {
