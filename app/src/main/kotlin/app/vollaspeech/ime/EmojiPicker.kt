@@ -12,14 +12,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -80,13 +81,20 @@ import kotlinx.coroutines.withContext
 private data class Preview(val emoji: String, val x: Float, val y: Float)
 
 /**
- * The emoji picker in place of the voice panel: category tabs and one scrolling grid with the recent ones on top. The
- * grid runs to the screen's edge, below the floating [keys]; it scrolls on until its last row is clear of them, and
- * they keep [bottomSpace] to the edge. Tap picks an emoji. Holding one shows it enlarged, sliding on does the same with each emoji under the
- * finger; letting go picks the one shown, outside of the grid none.
+ * The emoji picker in place of the voice panel: one scrolling grid with the recent emoji on top, and a single bar below
+ * with the category tabs between the keys [start] and [end]. [bottomSpace] is kept free below the keys.
+ *
+ * Tap picks an emoji. Holding one shows it enlarged, sliding on does the same with each emoji under the finger;
+ * letting go picks the one shown, outside of the grid none.
  */
 @Composable
-fun EmojiPicker(onPick: (String) -> Unit, bottomSpace: Dp, modifier: Modifier = Modifier, keys: @Composable () -> Unit) {
+fun EmojiPicker(
+    onPick: (String) -> Unit,
+    bottomSpace: Dp,
+    modifier: Modifier = Modifier,
+    start: @Composable () -> Unit,
+    end: @Composable () -> Unit,
+) {
     val context = LocalContext.current
     // read once per opening: the recent ones do not move around while picking
     val groups by produceState<List<EmojiGroup>?>(null) {
@@ -98,26 +106,33 @@ fun EmojiPicker(onPick: (String) -> Unit, bottomSpace: Dp, modifier: Modifier = 
     var root by remember { mutableStateOf<LayoutCoordinates?>(null) }
 
     Box(modifier.fillMaxWidth().onGloballyPositioned { root = it }) {
-        val keysSpace = KEYS_HEIGHT + bottomSpace
-        Box(Modifier.fillMaxWidth().height(TABS_HEIGHT + GRID_HEIGHT + keysSpace)) {
-            groups?.let { g ->
-                EmojiGrid(
-                    groups = g,
-                    keysSpace = keysSpace,
-                    onPick = onPick,
-                    onPreview = { emoji, cell ->
-                        val r = root
-                        preview = if (emoji == null || cell == null || r == null || !cell.isAttached || !r.isAttached) {
-                            null
-                        } else {
-                            val at = r.localPositionOf(cell, Offset(cell.size.width / 2f, 0f))
-                            Preview(emoji, at.x, at.y)
-                        }
-                    },
-                )
+        EmojiGrid(
+            groups = groups.orEmpty(),
+            onPick = onPick,
+            onPreview = { emoji, cell ->
+                val r = root
+                preview = if (emoji == null || cell == null || r == null || !cell.isAttached || !r.isAttached) {
+                    null
+                } else {
+                    val at = r.localPositionOf(cell, Offset(cell.size.width / 2f, 0f))
+                    Preview(emoji, at.x, at.y)
+                }
+            },
+        ) { tabs ->
+            val corners = MaterialTheme.shapes.extraLarge.copy(bottomStart = CornerSize(0.dp), bottomEnd = CornerSize(0.dp))
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, corners)
+                    .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = bottomSpace)
+                    .height(48.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                start()
+                Row(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 6.dp)) { tabs() }
+                end()
             }
         }
-        Box(Modifier.align(Alignment.BottomCenter).padding(bottom = bottomSpace)) { keys() }
         preview?.let { p -> PreviewBubble(p, width = root?.size?.width ?: 0) }
     }
 }
@@ -125,11 +140,11 @@ fun EmojiPicker(onPick: (String) -> Unit, bottomSpace: Dp, modifier: Modifier = 
 @Composable
 private fun EmojiGrid(
     groups: List<EmojiGroup>,
-    /** What the floating keys cover at the bottom. */
-    keysSpace: Dp,
     onPick: (String) -> Unit,
     /** The emoji under the holding finger and its cell; null when there is none. */
     onPreview: (String?, LayoutCoordinates?) -> Unit,
+    /** The bar below the grid, around the tabs. */
+    bar: @Composable (tabs: @Composable RowScope.() -> Unit) -> Unit,
 ) {
     val grid = rememberLazyGridState()
     val cells = remember(groups) { EmojiCells() }
@@ -163,7 +178,25 @@ private fun EmojiGrid(
         }
     }
     Column {
-        Row(Modifier.fillMaxWidth().height(TABS_HEIGHT).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(CELL),
+            state = grid,
+            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 8.dp),
+            modifier = Modifier.fillMaxWidth().height(GRID_HEIGHT).onGloballyPositioned { cells.grid = it },
+        ) {
+            groups.forEach { g ->
+                item(span = { GridItemSpan(maxLineSpan) }, contentType = "title") {
+                    Text(
+                        stringResource(g.title),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 8.dp, top = 12.dp, bottom = 4.dp).semantics { heading() },
+                    )
+                }
+                items(g.emoji, contentType = { "emoji" }) { EmojiCell(it, cells, onPick, onHold) }
+            }
+        }
+        bar {
             groups.forEachIndexed { i, g ->
                 Tab(
                     icon = g.icon,
@@ -185,24 +218,6 @@ private fun EmojiGrid(
                 )
             }
         }
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(CELL),
-            state = grid,
-            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = keysSpace),
-            modifier = Modifier.fillMaxWidth().height(GRID_HEIGHT + keysSpace).onGloballyPositioned { cells.grid = it },
-        ) {
-            groups.forEach { g ->
-                item(span = { GridItemSpan(maxLineSpan) }, contentType = "title") {
-                    Text(
-                        stringResource(g.title),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 8.dp, top = 12.dp, bottom = 4.dp).semantics { heading() },
-                    )
-                }
-                items(g.emoji, contentType = { "emoji" }) { EmojiCell(it, cells, onPick, onHold) }
-            }
-        }
     }
 }
 
@@ -214,14 +229,15 @@ private fun Tab(icon: String, label: String, selected: Boolean, onClick: () -> U
     )
     Box(
         modifier
-            .height(36.dp)
+            .fillMaxHeight()
             .clip(CircleShape)
-            .background(color)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
-        Emoji(icon, 20.dp, Modifier.graphicsLayer { alpha = if (selected) 1f else 0.6f })
+        Box(Modifier.fillMaxWidth().height(36.dp).background(color, CircleShape), contentAlignment = Alignment.Center) {
+            Emoji(icon, 18.dp, Modifier.graphicsLayer { alpha = if (selected) 1f else 0.6f })
+        }
     }
 }
 
@@ -355,19 +371,6 @@ private fun Emoji(emoji: String, size: Dp, modifier: Modifier = Modifier) {
     )
 }
 
-/** The floating keys: [start] on the left, [end] on the right, right where the voice panel has its keys. */
-@Composable
-fun EmojiPickerKeys(start: @Composable () -> Unit, end: @Composable () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { start() }
-        Spacer(Modifier.width(88.dp)) // the orb
-        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { end() }
-    }
-}
-
-private val TABS_HEIGHT = 44.dp
-private val GRID_HEIGHT = 224.dp
-/** The floating keys with some air above them. */
-private val KEYS_HEIGHT = 64.dp
+private val GRID_HEIGHT = 264.dp
 private val CELL = 44.dp
 private val BUBBLE = 104.dp

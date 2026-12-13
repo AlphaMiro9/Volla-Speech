@@ -15,7 +15,7 @@ danach neu herunterladen). Danach lassen sich alle weiteren Versionen direkt dr�
 - **Emoji-Auswahl** in der Tastatur, mit Kategorien und zuletzt verwendeten Emojis:
   - Enter lange drücken öffnet sie. In den Einstellungen lässt sich zusätzlich eine eigene Emoji-Taste über der Tastatur-Taste einschalten.
   - Ein Emoji gedrückt halten zeigt es vergrößert. Mit dem Finger weitergleiten vergrößert das jeweils darunterliegende, Loslassen fügt es ein.
-  - Die Liste läuft bis zum unteren Rand, die Tasten schweben darüber. Antippen, Gleiten und Kategoriewechsel sind spürbar.
+  - Mikrofon, Kategorien und Löschen liegen in einer Leiste unten, darüber ist alles Platz für Emojis. Antippen, Gleiten und Kategoriewechsel sind spürbar.
   - Das Diktat pausiert, solange die Auswahl offen ist, und geht danach weiter.
 - **Löschen:** Nach links wischen markiert Emojis jetzt einzeln statt alle auf einmal und löst nicht mehr die Zurück-Geste aus.
 - **Passende Tastatur:** Die Tastatur-Taste öffnet die vorherige Tastatur in der Sprache, in der du diktiert hast. Hat sie diese Sprache nicht, bleibt es bei der zuletzt verwendeten.

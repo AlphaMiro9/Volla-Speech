@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.tappableElement
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.Button
@@ -50,7 +49,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -150,12 +148,12 @@ fun VoiceKeyboard(
             ) { panel ->
                 when (panel) {
                     Panel.Setup -> SetupNeeded(actions.setup, actions.keyboard, Modifier.padding(bottom = bottom))
-                    Panel.Emoji -> EmojiPicker(onPick = actions.emoji, bottomSpace = bottom) {
-                        EmojiPickerKeys(
-                            start = { Key(R.drawable.ic_mic, R.string.back, actions.emojiClose, prominent = true, floating = true) },
-                            end = { DeleteKey(actions, floating = true) },
-                        )
-                    }
+                    Panel.Emoji -> EmojiPicker(
+                        onPick = actions.emoji,
+                        bottomSpace = bottom - 20.dp, // the bar itself already sets the keys apart
+                        start = { Key(R.drawable.ic_mic, R.string.back, actions.emojiClose, prominent = true, size = 48.dp) },
+                        end = { DeleteKey(actions, size = 48.dp) },
+                    )
                     Panel.Voice -> VoicePanel(
                         state = state,
                         onOrbClick = actions.orb,
@@ -183,11 +181,11 @@ fun VoiceKeyboard(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun Key(icon: Int, label: Int, onClick: () -> Unit, prominent: Boolean = false, floating: Boolean = false) {
+private fun Key(icon: Int, label: Int, onClick: () -> Unit, prominent: Boolean = false, size: Dp = 56.dp) {
     FilledTonalIconButton(
         onClick = onClick,
         shapes = IconButtonDefaults.shapes(),
-        modifier = Modifier.size(56.dp).then(if (floating) Modifier.shadow(FLOATING, CircleShape) else Modifier),
+        modifier = Modifier.size(size),
         colors = if (prominent) {
             IconButtonDefaults.filledTonalIconButtonColors(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -213,7 +211,6 @@ private fun GestureSurface(
     height: Dp,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
-    shadow: Dp = 0.dp,
     content: @Composable () -> Unit,
 ) {
     val corner by animateDpAsState(
@@ -225,7 +222,6 @@ private fun GestureSurface(
         shape = RoundedCornerShape(corner),
         color = if (pressed) MaterialTheme.colorScheme.secondaryContainer else color,
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        shadowElevation = shadow,
         modifier = modifier.width(width).height(height),
     ) {
         Box(contentAlignment = Alignment.Center) { content() }
@@ -265,16 +261,15 @@ private fun EnterKey(actions: KeyboardActions) {
  * and deletes the selection on release (swipe back to keep the text).
  */
 @Composable
-private fun DeleteKey(actions: KeyboardActions, floating: Boolean = false) {
+private fun DeleteKey(actions: KeyboardActions, size: Dp = 56.dp) {
     val haptics = LocalHapticFeedback.current
     val a by rememberUpdatedState(actions)
     var pressed by remember { mutableStateOf(false) }
     val label = stringResource(R.string.backspace)
     GestureSurface(
         pressed = pressed,
-        width = 56.dp,
-        height = 56.dp,
-        shadow = if (floating) FLOATING else 0.dp,
+        width = size,
+        height = size,
         modifier = Modifier
             .systemGestureExclusion() // swiping left must not go back
             .semantics {
@@ -333,9 +328,6 @@ private fun DeleteKey(actions: KeyboardActions, floating: Boolean = false) {
         Icon(painterResource(R.drawable.ic_backspace), null, Modifier.size(24.dp))
     }
 }
-
-/** Shadow of the keys above the emoji grid. */
-private val FLOATING = 4.dp
 
 private const val REPEAT_DELAY_MS = 400L
 private const val REPEAT_START_MS = 90L
