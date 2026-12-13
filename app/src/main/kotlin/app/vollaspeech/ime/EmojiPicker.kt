@@ -5,6 +5,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -12,7 +14,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -48,7 +50,12 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -74,6 +81,7 @@ import app.vollaspeech.vollaApp
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -129,7 +137,7 @@ fun EmojiPicker(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 start()
-                Row(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 6.dp)) { tabs() }
+                Box(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 4.dp)) { tabs() }
                 end()
             }
         }
@@ -144,7 +152,7 @@ private fun EmojiGrid(
     /** The emoji under the holding finger and its cell; null when there is none. */
     onPreview: (String?, LayoutCoordinates?) -> Unit,
     /** The bar below the grid, around the tabs. */
-    bar: @Composable (tabs: @Composable RowScope.() -> Unit) -> Unit,
+    bar: @Composable (tabs: @Composable () -> Unit) -> Unit,
 ) {
     val grid = rememberLazyGridState()
     val cells = remember(groups) { EmojiCells() }
@@ -197,26 +205,55 @@ private fun EmojiGrid(
             }
         }
         bar {
-            groups.forEachIndexed { i, g ->
-                Tab(
-                    icon = g.icon,
-                    label = stringResource(g.title),
-                    selected = i == current,
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
-                        scope.launch {
-                            jumping = true
-                            try {
-                                grid.scrollToItem(starts[i])
-                                repeat(2) { withFrameNanos {} } // until the new category is known
-                            } finally {
-                                jumping = false
-                            }
-                        }
-                    },
-                    modifier = Modifier.weight(1f),
+            Tabs(groups, current) { i ->
+                haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+                scope.launch {
+                    jumping = true
+                    try {
+                        grid.scrollToItem(starts[i])
+                        repeat(2) { withFrameNanos {} } // until the new category is known
+                    } finally {
+                        jumping = false
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The category tabs: more than fit, so they scroll, fade out at the edges and keep the [current] one in the middle. */
+@Composable
+private fun Tabs(groups: List<EmojiGroup>, current: Int, onSelect: (Int) -> Unit) {
+    val scroll = rememberScrollState()
+    val density = LocalDensity.current
+    LaunchedEffect(current) {
+        val tab = with(density) { TAB.toPx() }
+        val width = snapshotFlow { scroll.viewportSize }.first { it > 0 } // 0 until it is laid out
+        scroll.animateScrollTo((tab * (current + 0.5f) - width / 2f).roundToInt().coerceAtLeast(0))
+    }
+    Row(
+        Modifier
+            .fillMaxHeight()
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithContent {
+                drawContent()
+                val edge = 20.dp.toPx()
+                val left = (scroll.value / edge).coerceAtMost(1f)
+                val right = ((scroll.maxValue - scroll.value) / edge).coerceAtMost(1f)
+                drawRect(
+                    Brush.horizontalGradient(
+                        0f to Color.Black.copy(alpha = 1f - left),
+                        edge / size.width to Color.Black,
+                        1f - edge / size.width to Color.Black,
+                        1f to Color.Black.copy(alpha = 1f - right),
+                    ),
+                    blendMode = BlendMode.DstIn,
                 )
             }
+            .horizontalScroll(scroll),
+    ) {
+        groups.forEachIndexed { i, g ->
+            Tab(g.icon, stringResource(g.title), selected = i == current, onClick = { onSelect(i) }, Modifier.width(TAB))
         }
     }
 }
@@ -235,8 +272,8 @@ private fun Tab(icon: String, label: String, selected: Boolean, onClick: () -> U
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.fillMaxWidth().height(36.dp).background(color, CircleShape), contentAlignment = Alignment.Center) {
-            Emoji(icon, 18.dp, Modifier.graphicsLayer { alpha = if (selected) 1f else 0.6f })
+        Box(Modifier.size(40.dp).background(color, CircleShape), contentAlignment = Alignment.Center) {
+            Emoji(icon, 22.dp, Modifier.graphicsLayer { alpha = if (selected) 1f else 0.6f })
         }
     }
 }
@@ -372,5 +409,6 @@ private fun Emoji(emoji: String, size: Dp, modifier: Modifier = Modifier) {
 }
 
 private val GRID_HEIGHT = 264.dp
+private val TAB = 46.dp
 private val CELL = 44.dp
 private val BUBBLE = 104.dp

@@ -2,8 +2,10 @@ package app.vollaspeech.ime
 
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -120,6 +122,7 @@ fun VoiceKeyboard(
     actions: KeyboardActions,
 ) {
     val state by recognizer.state.collectAsStateWithLifecycle()
+    val level = recognizer.level.collectAsStateWithLifecycle()
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.extraLarge.copy(
@@ -143,6 +146,8 @@ fun VoiceKeyboard(
                 transitionSpec = {
                     (scaleIn(spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow), initialScale = 0.92f) + fadeIn())
                         .togetherWith(scaleOut(targetScale = 0.92f) + fadeOut())
+                        // the new height at once: every step of it would make the app behind lay out again
+                        .using(SizeTransform(clip = false) { _, _ -> snap() })
                 },
                 label = "panel",
             ) { panel ->
@@ -156,6 +161,7 @@ fun VoiceKeyboard(
                     )
                     Panel.Voice -> VoicePanel(
                         state = state,
+                        level = { level.value },
                         onOrbClick = actions.orb,
                         showTranscript = false,
                         languageChoice = languageChoice,

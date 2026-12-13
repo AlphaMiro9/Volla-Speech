@@ -80,6 +80,8 @@ fun languageName(code: String, locale: Locale = Locale.getDefault()): String {
 @Composable
 fun VoicePanel(
     state: Recognizer.State,
+    /** [Recognizer.level]; read only while drawing. */
+    level: () -> Float,
     onOrbClick: () -> Unit,
     modifier: Modifier = Modifier,
     prompt: String? = null,
@@ -135,7 +137,7 @@ fun VoicePanel(
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { leading() }
             VoiceOrb(
                 phase = phase,
-                level = state.level,
+                level = level,
                 onClick = onOrbClick,
                 contentDescription = stringResource(
                     if (phase == OrbPhase.Listening || phase == OrbPhase.Loading) R.string.stop_listening else R.string.start_listening,

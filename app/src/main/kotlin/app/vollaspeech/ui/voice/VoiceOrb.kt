@@ -34,15 +34,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.asComposePath
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -63,6 +64,7 @@ import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.toPath
 import app.vollaspeech.R
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withTimeoutOrNull
 
 enum class OrbPhase { Idle, Loading, Listening, Processing, Done }
@@ -78,7 +80,7 @@ const val HOLD_MS = 450L
 @Composable
 fun VoiceOrb(
     phase: OrbPhase,
-    level: Float,
+    level: () -> Float,
     onClick: () -> Unit,
     contentDescription: String,
     modifier: Modifier = Modifier,
@@ -124,18 +126,18 @@ fun VoiceOrb(
         animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessLow),
         label = "rec",
     )
-    val bodyColors = listOf(
-        lerp(colors.primary, recPrimary, rec), lerp(colors.tertiary, recTertiary, rec),
-        lerp(colors.secondary, recSecondary, rec), lerp(colors.primary, recPrimary, rec),
-    )
-    val glowColor = lerp(colors.primary, recPrimary, rec)
-    val iconTint = lerp(colors.onPrimary, Color.White, rec)
 
-    val loud by animateFloatAsState(
-        targetValue = if (phase == OrbPhase.Listening) level else 0f,
-        animationSpec = spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow),
-        label = "level",
-    )
+    // changes all the time: read only while drawing, so nothing is composed again
+    val loudness = remember { Animatable(0f) }
+    val currentLevel by rememberUpdatedState(level)
+    LaunchedEffect(phase) {
+        val bouncy = spring<Float>(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow)
+        if (phase == OrbPhase.Listening) {
+            snapshotFlow { currentLevel() }.collectLatest { loudness.animateTo(it, bouncy) }
+        } else {
+            loudness.animateTo(0f, bouncy)
+        }
+    }
     var pressed by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val isActive by rememberUpdatedState(active)
@@ -201,6 +203,11 @@ fun VoiceOrb(
         Canvas(Modifier.fillMaxSize()) {
             val r = size.toPx() / 2f
             val c = center
+            val loud = loudness.value
+            val glowColor = lerp(colors.primary, recPrimary, rec)
+            val bodyColors = listOf(
+                glowColor, lerp(colors.tertiary, recTertiary, rec), lerp(colors.secondary, recSecondary, rec), glowColor,
+            )
 
             // glow: a soft aura behind the orb that swells with the voice while recording
             if (rec > 0.01f) {
@@ -290,8 +297,11 @@ fun VoiceOrb(
                 )
                 else -> Icon(
                     painterResource(R.drawable.ic_mic), contentDescription,
-                    tint = iconTint,
-                    modifier = Modifier.size(size * 0.36f).scale(1f + 0.12f * loud),
+                    tint = lerp(colors.onPrimary, Color.White, rec),
+                    modifier = Modifier.size(size * 0.36f).graphicsLayer {
+                        scaleX = 1f + 0.12f * loudness.value
+                        scaleY = scaleX
+                    },
                 )
             }
         }

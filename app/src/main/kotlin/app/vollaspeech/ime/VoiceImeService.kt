@@ -42,6 +42,7 @@ import app.vollaspeech.ui.theme.VollaTheme
 import app.vollaspeech.ui.voice.rememberLanguageChoice
 import app.vollaspeech.vollaApp
 import java.text.BreakIterator
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
@@ -65,6 +66,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var session: Job? = null
     /** Separator to put before the dictated text (a space after a word already in the field). */
     private var prefix = ""
+    /** The dictated text in the field so far (without [prefix]). */
+    private var shown = ""
     private var needsSetup by mutableStateOf(false)
 
     /** Every action on the text field, in order: finishing a session takes a moment and must not be overtaken. */
@@ -88,6 +91,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
         recognizer = Recognizer(this)
         lifecycleScope.launch { for (e in edits) e() }
+        // ready before the picker opens, not in the middle of its animation
+        lifecycleScope.launch(Dispatchers.Default) { EmojiData.groups }
         vollaApp.prewarm()
     }
 
@@ -206,6 +211,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         needsSetup = config == null || !granted
         if (needsSetup || config == null) return
         prefix = separatorBeforeCursor()
+        shown = ""
         if (!recognizer.start(config, Recognizer.Endpointing.Dictation) { edit { finishAndCommit() } }) {
             needsSetup = true
             return
@@ -221,7 +227,12 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
 
     private fun showComposing(t: Transcript) {
         val text = t.text
-        if (text.isNotEmpty()) currentInputConnection?.setComposingText(prefix + text, 1)
+        // only what is new: setting the text again would undo a selection and put the cursor back at the end
+        if (text.isEmpty() || text == shown) return
+        val ic = currentInputConnection ?: return
+        if (shown.isNotEmpty() && !ic.getSelectedText(0).isNullOrEmpty()) return pauseForSelection()
+        shown = text
+        ic.setComposingText(prefix + text, 1)
     }
 
     /** Stops the session and commits its final text (formatted with punctuation and paragraphs). */

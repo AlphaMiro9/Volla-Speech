@@ -69,6 +69,7 @@ fun HomeScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val release by vm.appRelease.collectAsStateWithLifecycle()
     val voice by vm.recognizer.state.collectAsStateWithLifecycle()
+    val level = vm.recognizer.level.collectAsStateWithLifecycle()
     val scroll = TopAppBarDefaults.pinnedScrollBehavior()
     val activity = LocalActivity.current
     var micAsked by rememberSaveable { mutableStateOf(false) }
@@ -161,6 +162,7 @@ fun HomeScreen(
                     Section {
                         VoicePanel(
                             state = voice,
+                            level = { level.value },
                             onOrbClick = vm::toggleTest,
                             prompt = stringResource(R.string.try_it),
                             languageChoice = rememberLanguageChoice(onChanged = { vm.restartTest() }),

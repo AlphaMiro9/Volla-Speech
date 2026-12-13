@@ -104,6 +104,7 @@ class RecognizeActivity : ComponentActivity() {
         setContent {
             VollaTheme {
                 val state by recognizer.state.collectAsStateWithLifecycle()
+                val level = recognizer.level.collectAsStateWithLifecycle()
                 LaunchedEffect(Unit) { sheetVisible = true }
                 // predictive back: the sheet follows the gesture down, letting go closes it
                 val back = remember { Animatable(0f) }
@@ -164,6 +165,7 @@ class RecognizeActivity : ComponentActivity() {
                             val saved = rememberLanguageChoice(onChanged = { pick(null, persisted = true) })
                             VoicePanel(
                                 state = state,
+                                level = { level.value },
                                 prompt = prompt,
                                 languageChoice = saved?.let { c ->
                                     request?.let { r -> LanguageChoice(c.options, ModelRepository.matchLanguage(r, c.options), c.onSelect) } ?: c

@@ -58,10 +58,10 @@ class VollaRecognitionService : RecognitionService() {
             listener.readyForSpeech(Bundle())
             var began = false
             watch = launch {
-                recognizer.state.collect { s ->
+                recognizer.level.collect { level ->
                     // the platform's RMS scale is roughly -2..10 dB
-                    listener.rmsChanged(-2f + 12f * s.level)
-                    if (!began && s.level > 0.32f) {
+                    listener.rmsChanged(-2f + 12f * level)
+                    if (!began && level > 0.32f) {
                         began = true
                         listener.beginningOfSpeech()
                     }
