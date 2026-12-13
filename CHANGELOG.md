@@ -6,12 +6,11 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
-- **App-Updates:** Gibt es eine neue Version, lädt die App sie auf Tippen selbst herunter, prüft sie und installiert sie nach deiner Bestätigung. Stammt sie aus einem Store, öffnet sie ihn stattdessen.
-
 ## [0.5.0] – 2026-12-13
 
 - **Tastatur in der App-Sprache:** Wer der App in den Android-Einstellungen eine eigene Sprache gibt, sieht jetzt auch die Sprach-Tastatur in dieser Sprache.
 - **Beta-Versionen:** Wer eine Beta installiert hat, bekommt die fertige Version als Update angezeigt.
+- **App-Updates:** Gibt es eine neue Version, lädt die App sie auf Tippen selbst herunter, prüft sie und installiert sie nach deiner Bestätigung. Stammt sie aus einem Store, öffnet sie ihn stattdessen.
 
 ## [0.4.0] – 2026-12-13
 
