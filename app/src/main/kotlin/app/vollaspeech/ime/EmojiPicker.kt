@@ -123,7 +123,7 @@ fun EmojiPicker(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, corners)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest, corners)
                     .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = bottomSpace)
                     .height(48.dp),
                 verticalAlignment = Alignment.CenterVertically,

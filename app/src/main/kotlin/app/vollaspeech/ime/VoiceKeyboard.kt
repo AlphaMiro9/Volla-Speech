@@ -150,9 +150,9 @@ fun VoiceKeyboard(
                     Panel.Setup -> SetupNeeded(actions.setup, actions.keyboard, Modifier.padding(bottom = bottom))
                     Panel.Emoji -> EmojiPicker(
                         onPick = actions.emoji,
-                        bottomSpace = bottom - 20.dp, // the bar itself already sets the keys apart
+                        bottomSpace = bottom,
                         start = { Key(R.drawable.ic_mic, R.string.back, actions.emojiClose, prominent = true, size = 48.dp) },
-                        end = { DeleteKey(actions, size = 48.dp) },
+                        end = { DeleteKey(actions, prominent = true, size = 48.dp) },
                     )
                     Panel.Voice -> VoicePanel(
                         state = state,
@@ -261,7 +261,7 @@ private fun EnterKey(actions: KeyboardActions) {
  * and deletes the selection on release (swipe back to keep the text).
  */
 @Composable
-private fun DeleteKey(actions: KeyboardActions, size: Dp = 56.dp) {
+private fun DeleteKey(actions: KeyboardActions, prominent: Boolean = false, size: Dp = 56.dp) {
     val haptics = LocalHapticFeedback.current
     val a by rememberUpdatedState(actions)
     var pressed by remember { mutableStateOf(false) }
@@ -270,6 +270,7 @@ private fun DeleteKey(actions: KeyboardActions, size: Dp = 56.dp) {
         pressed = pressed,
         width = size,
         height = size,
+        color = if (prominent) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
         modifier = Modifier
             .systemGestureExclusion() // swiping left must not go back
             .semantics {
@@ -325,7 +326,12 @@ private fun DeleteKey(actions: KeyboardActions, size: Dp = 56.dp) {
                 }
             },
     ) {
-        Icon(painterResource(R.drawable.ic_backspace), null, Modifier.size(24.dp))
+        Icon(
+            painterResource(R.drawable.ic_backspace),
+            null,
+            Modifier.size(24.dp),
+            tint = if (prominent) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
