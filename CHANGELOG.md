@@ -6,6 +6,8 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Mikrofontaste anderer Tastaturen:** Sie öffnet wieder die Sprach-Tastatur. Das ging seit 0.3.0 zum Beispiel mit der Android-Tastatur (AOSP) nicht mehr.
+
 ## [0.5.0] – 2026-12-13
 
 - **Tastatur in der App-Sprache:** Wer der App in den Android-Einstellungen eine eigene Sprache gibt, sieht jetzt auch die Sprach-Tastatur in dieser Sprache.

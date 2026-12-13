@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A voice input method that can be the main keyboard: the subtype is not auxiliary, so the system keyboard
-     picker lists it; its "voice" mode still lets other keyboards' microphone keys find it. -->
+     picker lists it. Other keyboards' microphone keys look for an enabled "voice" subtype: one without a locale
+     counts as enabled only because it overrides the implicitly enabled ones. -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
     android:settingsActivity="app.vollaspeech.ui.main.MainActivity"
     android:supportsSwitchingToNextInputMethod="true">
@@ -9,5 +10,6 @@
         android:imeSubtypeLocale=""
         android:imeSubtypeMode="voice"
         android:isAuxiliary="false"
-        android:label="@string/ime_subtype" />
+        android:label="@string/ime_subtype"
+        android:overridesImplicitlyEnabledSubtype="true" />
 </input-method>
