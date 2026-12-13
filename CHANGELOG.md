@@ -6,7 +6,9 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
-**Wichtig:** Ab der nächsten Version signiert GitHub Actions die Releases mit einem eigenen Release-Schlüssel.
+## [0.4.0] – 2026-12-13
+
+**Wichtig:** Ab dieser Version signiert GitHub Actions die Releases mit einem eigenen Release-Schlüssel.
 Wer 0.3.0 oder älter installiert hat, muss die App einmal deinstallieren und neu installieren (Sprachpakete
 danach neu herunterladen). Danach lassen sich alle weiteren Versionen direkt drüber installieren.
 
@@ -27,6 +29,8 @@ danach neu herunterladen). Danach lassen sich alle weiteren Versionen direkt dr�
 - **Oberfläche in 65 Sprachen:** auch in allen neu hinzugekommenen.
 - **Zurück-Geste mit Vorschau** auf allen Seiten und im Diktierfenster.
 - **Mehr Abstand unter der Tastatur**, wenn das Handy Navigationstasten oder gar keine Leiste zeigt.
+
+**Getestet** auf SHIFTphone 8. Noch nicht am Gerät geprüft: die Spracherkennung in den neuen Sprachen, die neuen Übersetzungen der Oberfläche und der Abstand bei Navigationstasten.
 
 ## [0.3.0] – 2026-12-07
 
@@ -89,7 +93,8 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
 - Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
 
-[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.4.0
 [0.3.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.3.0
 [0.2.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.2.0
 [0.1.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.1.0
