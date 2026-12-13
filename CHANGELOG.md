@@ -6,6 +6,8 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+## [0.5.0] – 2026-12-13
+
 - **Tastatur in der App-Sprache:** Wer der App in den Android-Einstellungen eine eigene Sprache gibt, sieht jetzt auch die Sprach-Tastatur in dieser Sprache.
 - **Beta-Versionen:** Wer eine Beta installiert hat, bekommt die fertige Version als Update angezeigt.
 
@@ -97,7 +99,8 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
 - Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
 
-[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.5.0
 [0.4.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.4.0
 [0.3.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.3.0
 [0.2.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.2.0
