@@ -21,15 +21,19 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.tappableElement
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
@@ -46,6 +50,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -91,15 +96,15 @@ class KeyboardActions(
 private enum class Panel { Voice, Emoji, Setup }
 
 /**
- * Space below the keys on top of the system's inset. The gesture bar already brings some; without any bar the keys
+ * Space below the keys, the system's inset included. The gesture bar already brings some; without any bar the keys
  * would sit at the screen's edge, and above navigation buttons they need distance so neither is hit by mistake.
  */
 @Composable
 private fun bottomSpace(): Dp {
     val density = LocalDensity.current
-    val noBar = WindowInsets.navigationBars.getBottom(density) == 0
+    val inset = WindowInsets.navigationBars.getBottom(density)
     val buttons = WindowInsets.tappableElement.getBottom(density) > 0
-    return if (noBar || buttons) 44.dp else 28.dp
+    return with(density) { inset.toDp() } + if (inset == 0 || buttons) 44.dp else 28.dp
 }
 
 /**
@@ -125,8 +130,12 @@ fun VoiceKeyboard(
         ),
     ) {
         Column(
-            Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(top = 12.dp, bottom = bottomSpace()),
+            Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))
+                .padding(top = 12.dp),
         ) {
+            val bottom = bottomSpace()
             AnimatedContent(
                 targetState = when {
                     emojiOpen -> Panel.Emoji
@@ -140,11 +149,11 @@ fun VoiceKeyboard(
                 label = "panel",
             ) { panel ->
                 when (panel) {
-                    Panel.Setup -> SetupNeeded(onSetup = actions.setup, onKeyboard = actions.keyboard)
-                    Panel.Emoji -> EmojiPicker(onPick = actions.emoji) {
+                    Panel.Setup -> SetupNeeded(actions.setup, actions.keyboard, Modifier.padding(bottom = bottom))
+                    Panel.Emoji -> EmojiPicker(onPick = actions.emoji, bottomSpace = bottom) {
                         EmojiPickerKeys(
-                            start = { Key(R.drawable.ic_mic, R.string.back, actions.emojiClose, prominent = true) },
-                            end = { DeleteKey(actions) },
+                            start = { Key(R.drawable.ic_mic, R.string.back, actions.emojiClose, prominent = true, floating = true) },
+                            end = { DeleteKey(actions, floating = true) },
                         )
                     }
                     Panel.Voice -> VoicePanel(
@@ -152,6 +161,7 @@ fun VoiceKeyboard(
                         onOrbClick = actions.orb,
                         showTranscript = false,
                         languageChoice = languageChoice,
+                        modifier = Modifier.padding(bottom = bottom),
                         leading = {
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 if (emojiKey) Key(R.drawable.ic_emoji, R.string.emoji, actions.emojiOpen)
@@ -173,18 +183,22 @@ fun VoiceKeyboard(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun Key(icon: Int, label: Int, onClick: () -> Unit, prominent: Boolean = false) {
+private fun Key(icon: Int, label: Int, onClick: () -> Unit, prominent: Boolean = false, floating: Boolean = false) {
     FilledTonalIconButton(
         onClick = onClick,
         shapes = IconButtonDefaults.shapes(),
-        modifier = Modifier.size(56.dp),
+        modifier = Modifier.size(56.dp).then(if (floating) Modifier.shadow(FLOATING, CircleShape) else Modifier),
         colors = if (prominent) {
             IconButtonDefaults.filledTonalIconButtonColors(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
             )
         } else {
-            IconButtonDefaults.filledTonalIconButtonColors()
+            // like delete, which it sits opposite of
+            IconButtonDefaults.filledTonalIconButtonColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         },
     ) {
         Icon(painterResource(icon), stringResource(label), Modifier.size(24.dp))
@@ -199,6 +213,7 @@ private fun GestureSurface(
     height: Dp,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+    shadow: Dp = 0.dp,
     content: @Composable () -> Unit,
 ) {
     val corner by animateDpAsState(
@@ -210,6 +225,7 @@ private fun GestureSurface(
         shape = RoundedCornerShape(corner),
         color = if (pressed) MaterialTheme.colorScheme.secondaryContainer else color,
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        shadowElevation = shadow,
         modifier = modifier.width(width).height(height),
     ) {
         Box(contentAlignment = Alignment.Center) { content() }
@@ -249,7 +265,7 @@ private fun EnterKey(actions: KeyboardActions) {
  * and deletes the selection on release (swipe back to keep the text).
  */
 @Composable
-private fun DeleteKey(actions: KeyboardActions) {
+private fun DeleteKey(actions: KeyboardActions, floating: Boolean = false) {
     val haptics = LocalHapticFeedback.current
     val a by rememberUpdatedState(actions)
     var pressed by remember { mutableStateOf(false) }
@@ -258,7 +274,9 @@ private fun DeleteKey(actions: KeyboardActions) {
         pressed = pressed,
         width = 56.dp,
         height = 56.dp,
+        shadow = if (floating) FLOATING else 0.dp,
         modifier = Modifier
+            .systemGestureExclusion() // swiping left must not go back
             .semantics {
                 role = Role.Button
                 contentDescription = label
@@ -316,15 +334,17 @@ private fun DeleteKey(actions: KeyboardActions) {
     }
 }
 
+/** Shadow of the keys above the emoji grid. */
+private val FLOATING = 4.dp
 
 private const val REPEAT_DELAY_MS = 400L
 private const val REPEAT_START_MS = 90L
 private const val REPEAT_MIN_MS = 35L
 
 @Composable
-private fun SetupNeeded(onSetup: () -> Unit, onKeyboard: () -> Unit) {
+private fun SetupNeeded(onSetup: () -> Unit, onKeyboard: () -> Unit, modifier: Modifier = Modifier) {
     Column(
-        Modifier.fillMaxWidth().padding(24.dp),
+        modifier.fillMaxWidth().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -334,7 +354,7 @@ private fun SetupNeeded(onSetup: () -> Unit, onKeyboard: () -> Unit) {
         )
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Key(R.drawable.ic_keyboard, R.string.switch_keyboard, onKeyboard)
+            Key(R.drawable.ic_keyboard, R.string.switch_keyboard, onKeyboard, prominent = true)
             Spacer(Modifier.width(16.dp))
             Button(onClick = onSetup) { Text(stringResource(R.string.open_app)) }
         }

@@ -3,6 +3,7 @@ package app.vollaspeech.ime
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.icu.util.ULocale
 import android.inputmethodservice.InputMethodService
 import android.os.Build
 import android.os.SystemClock
@@ -12,6 +13,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputMethodManager
+import android.view.inputmethod.InputMethodSubtype
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import androidx.compose.runtime.getValue
@@ -34,11 +36,13 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import app.vollaspeech.engine.Recognizer
 import app.vollaspeech.engine.Transcript
+import app.vollaspeech.models.Catalog
 import app.vollaspeech.settings.Settings
 import app.vollaspeech.ui.main.MainActivity
 import app.vollaspeech.ui.theme.VollaTheme
 import app.vollaspeech.ui.voice.rememberLanguageChoice
 import app.vollaspeech.vollaApp
+import java.text.BreakIterator
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
@@ -349,11 +353,48 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     }
 
     /** Back to the keyboard the user came from. */
-    private fun switchBack() {
-        if (!switchToPreviousInputMethod()) {
-            getSystemService(InputMethodManager::class.java)?.showInputMethodPicker()
+    private suspend fun switchBack() {
+        val imm = getSystemService(InputMethodManager::class.java)
+        val used = imm?.let { skippedOver(it, vollaApp.settings.current().lastLanguage) }
+        if (used != null) {
+            switchInputMethod(used.first, used.second)
+        } else if (!switchToPreviousInputMethod()) {
+            imm?.showInputMethodPicker()
         }
     }
+
+    /**
+     * The globe key steps through all languages of a keyboard (German, Russian, then this one), so the last one may
+     * only have been passed on the way here. Nothing tells them apart but the language: if the last one is neither
+     * that of the phone nor the one [dictated] nor the one of the text in the field, this is the same keyboard in a
+     * language that is. Null: the last one is right.
+     */
+    private fun skippedOver(imm: InputMethodManager, dictated: String): Pair<String, InputMethodSubtype>? {
+        val last = imm.lastInputMethodSubtype ?: return null
+        val (id, subtypes) = imm.enabledInputMethodList.asSequence()
+            .filter { it.packageName != packageName }
+            .map { it.id to imm.getEnabledInputMethodSubtypeList(it, true) }
+            .firstOrNull { (_, subtypes) -> last in subtypes } ?: return null
+        val locales = resources.configuration.locales
+        val phone = List(locales.size()) { Catalog.baseLanguage(locales[it].toLanguageTag()) }
+        val wanted = (listOf(dictated) + phone).filter { it.isNotEmpty() }.map(Catalog::baseLanguage)
+        if (last.tag.isEmpty() || Catalog.baseLanguage(last.tag) in wanted || isWritingIn(last)) return null
+        val other = wanted.firstNotNullOfOrNull { l -> subtypes.find { it.tag.isNotEmpty() && Catalog.baseLanguage(it.tag) == l } }
+        return other?.let { id to it }
+    }
+
+    /** Whether the text before the cursor is in the script of [keyboard], and that is not the Latin one, which says little. */
+    private fun isWritingIn(keyboard: InputMethodSubtype): Boolean {
+        val letter = currentInputConnection?.getTextBeforeCursor(SCRIPT_LOOKBACK, 0)?.lastOrNull { it.isLetter() } ?: return false
+        val script = Character.UnicodeScript.of(letter.code)
+        if (script == Character.UnicodeScript.LATIN) return false
+        val code = ULocale.addLikelySubtags(ULocale.forLanguageTag(keyboard.tag)).script
+        return runCatching { Character.UnicodeScript.forName(code) }.getOrNull() == script
+    }
+
+    /** The language tag; many keyboards only fill in the older locale ("de_CH"). */
+    @Suppress("DEPRECATION")
+    private val InputMethodSubtype.tag: String get() = languageTag.ifEmpty { locale.replace('_', '-') }
 
     private fun separatorBeforeCursor(): String {
         val before = currentInputConnection?.getTextBeforeCursor(1, 0)
@@ -370,16 +411,33 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
 
     companion object {
         private const val SELECT_LOOKBACK = 2_000
+        private const val SCRIPT_LOOKBACK = 50
         private const val SELECT_GRACE_MS = 500L
 
-        /** Characters from the end of [text] back to the start of the [n]th word before it (with its spaces). */
+        /**
+         * Characters from the end of [text] back to the start of the [n]th word before it (with its spaces). Every
+         * emoji counts as a word of its own: they usually stand in a row without spaces.
+         */
         internal fun wordsBack(text: String, n: Int): Int {
+            val chars = BreakIterator.getCharacterInstance().apply { setText(text) }
+            fun before(i: Int) = chars.preceding(i).coerceAtLeast(0)
             var i = text.length
             repeat(n) {
                 while (i > 0 && text[i - 1].isWhitespace()) i--
-                while (i > 0 && !text[i - 1].isWhitespace()) i--
+                if (i > 0 && isEmoji(text, before(i), i)) {
+                    i = before(i)
+                } else {
+                    while (i > 0 && !text[i - 1].isWhitespace() && !isEmoji(text, before(i), i)) i = before(i)
+                }
             }
             return text.length - i
+        }
+
+        /** Whether the character at [start] until [end] is an emoji: a pictogram, or a sign or digit drawn as one. */
+        private fun isEmoji(text: String, start: Int, end: Int): Boolean {
+            val first = text.codePointAt(start)
+            return (first >= 0x2600 && Character.getType(first) == Character.OTHER_SYMBOL.toInt()) ||
+                (start until end).any { text[it] == '\uFE0F' || text[it] == '\u20E3' }
         }
     }
 }
