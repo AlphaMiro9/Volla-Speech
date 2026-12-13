@@ -81,6 +81,7 @@ import app.vollaspeech.vollaApp
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -227,7 +228,8 @@ private fun Tabs(groups: List<EmojiGroup>, current: Int, onSelect: (Int) -> Unit
     val density = LocalDensity.current
     LaunchedEffect(current) {
         val tab = with(density) { TAB.toPx() }
-        scroll.animateScrollTo((tab * (current + 0.5f) - scroll.viewportSize / 2f).roundToInt().coerceAtLeast(0))
+        val width = snapshotFlow { scroll.viewportSize }.first { it > 0 } // 0 until it is laid out
+        scroll.animateScrollTo((tab * (current + 0.5f) - width / 2f).roundToInt().coerceAtLeast(0))
     }
     Row(
         Modifier
