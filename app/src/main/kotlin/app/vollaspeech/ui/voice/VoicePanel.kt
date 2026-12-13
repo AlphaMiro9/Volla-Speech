@@ -2,6 +2,7 @@ package app.vollaspeech.ui.voice
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Context
 import android.os.Build
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
@@ -43,7 +44,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -71,6 +71,9 @@ fun languageName(code: String, locale: Locale = Locale.getDefault()): String {
     val variant = parts.drop(1).joinToString(", ") { it.replaceFirstChar { c -> c.titlecase(locale) } }
     return if (variant.isEmpty()) name else "$name ($variant)"
 }
+
+/** The language of the texts around it. In the keyboard, Compose's LocalLocale is the phone's, not the app's. */
+private fun Context.uiLocale(): Locale = resources.configuration.locales[0]
 
 /**
  * The voice surface used by the keyboard, the recognizer overlay and the try-it panel: language picker, copy,
@@ -204,7 +207,7 @@ private fun CopyButton(text: String) {
 /** Language chip that opens a menu: "Detect automatically" plus every downloaded language. */
 @Composable
 private fun LanguagePicker(state: Recognizer.State, phase: OrbPhase, choice: LanguageChoice) {
-    val locale = LocalLocale.current.platformLocale
+    val locale = LocalContext.current.uiLocale()
     var open by remember { mutableStateOf(false) }
     // automatic: name what is being heard right now
     val heard = state.transcript.lang.takeIf { phase == OrbPhase.Listening || phase == OrbPhase.Done }.orEmpty()
@@ -301,7 +304,7 @@ private fun LanguageChip(code: String, visible: Boolean) {
                     label = "lang",
                 ) { c ->
                     Text(
-                        languageName(c, LocalLocale.current.platformLocale),
+                        languageName(c, LocalContext.current.uiLocale()),
                         style = MaterialTheme.typography.labelLarge,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(start = 6.dp),

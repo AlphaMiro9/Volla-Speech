@@ -6,6 +6,9 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Tastatur in der App-Sprache:** Wer der App in den Android-Einstellungen eine eigene Sprache gibt, sieht jetzt auch die Sprach-Tastatur in dieser Sprache.
+- **Beta-Versionen:** Wer eine Beta installiert hat, bekommt die fertige Version als Update angezeigt.
+
 ## [0.4.0] – 2026-12-13
 
 **Wichtig:** Ab dieser Version signiert GitHub Actions die Releases mit einem eigenen Release-Schlüssel.

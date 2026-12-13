@@ -1,7 +1,7 @@
 name: Release
 
 # Push a tag vX.Y.Z (matching versionName in app/build.gradle.kts) to build, sign and publish a release.
-# Tags with a suffix (vX.Y.Z-rc1) become pre-releases.
+# Tags with a suffix (vX.Y.Z-beta1) become pre-releases; versionName may carry the suffix too (F-Droid, Zapstore).
 on:
   push:
     tags: ['v*']
@@ -19,7 +19,7 @@ jobs:
         run: |
           tag="${GITHUB_REF_NAME#v}"
           version=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
-          if [ "${tag%%-*}" != "$version" ]; then
+          if [ "$tag" != "$version" ] && [ "${tag%%-*}" != "$version" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match versionName $version"; exit 1
           fi
           echo "version=$tag" >> "$GITHUB_OUTPUT"

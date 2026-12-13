@@ -1,10 +1,14 @@
 package app.vollaspeech.ime
 
 import android.Manifest
+import android.app.LocaleManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.inputmethodservice.InputMethodService
 import android.os.Build
+import android.os.LocaleList
 import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
@@ -81,6 +85,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var emojiOpen by mutableStateOf(false)
     /** Android 13+: the back gesture closes the emoji picker before the keyboard. */
     private val closeEmojiOnBack = if (Build.VERSION.SDK_INT >= 33) OnBackInvokedCallback { closeEmoji() } else null
+    /** The app language the input view was made for, see [appLocales]. */
+    private var viewLocales: LocaleList = LocaleList.getEmptyLocaleList()
     /** When listening began (uptime). */
     private var listeningSince = 0L
 
@@ -102,7 +108,10 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             root.setViewTreeViewModelStoreOwner(this)
             root.setViewTreeSavedStateRegistryOwner(this)
         }
-        return ComposeView(this).apply {
+        viewLocales = appLocales()
+        val context = localized(viewLocales)
+        return ComposeView(context).apply {
+            layoutDirection = context.resources.configuration.layoutDirection // not taken from the context by itself
             setViewTreeLifecycleOwner(this@VoiceImeService)
             setViewTreeViewModelStoreOwner(this@VoiceImeService)
             setViewTreeSavedStateRegistryOwner(this@VoiceImeService)
@@ -135,10 +144,24 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         }
     }
 
+    /** The language chosen for this app in the system settings (Android 13+); empty: the phone's language. */
+    private fun appLocales(): LocaleList {
+        if (Build.VERSION.SDK_INT < 33) return LocaleList.getEmptyLocaleList()
+        return getSystemService(LocaleManager::class.java)?.applicationLocales ?: LocaleList.getEmptyLocaleList()
+    }
+
+    /** Activities get the app language from the system, a keyboard does not. */
+    private fun localized(locales: LocaleList): Context {
+        if (locales.isEmpty) return this
+        return createConfigurationContext(Configuration(resources.configuration).apply { setLocales(locales) })
+    }
+
     override fun onEvaluateFullscreenMode(): Boolean = false
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
+        // the app language was changed since the view was made
+        if (!restarting && appLocales() != viewLocales) setInputView(onCreateInputView())
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
         if (!restarting) edit { startListening() }
     }

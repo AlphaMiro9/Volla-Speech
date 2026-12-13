@@ -180,16 +180,24 @@ class Updater(
         private const val APP_VERSION = "app_version"
         private const val APP_URL = "app_url"
 
-        /** "0.10.0" is newer than "0.9.2". */
+        /** "0.10.0" is newer than "0.9.2", and "0.5.0" newer than its pre-releases "0.5.0-beta2" and "0.5.0-beta1". */
         internal fun newer(candidate: String, current: String): Boolean {
-            val a = candidate.split('.', '-').map { it.toIntOrNull() ?: 0 }
-            val b = current.split('.', '-').map { it.toIntOrNull() ?: 0 }
-            for (i in 0 until maxOf(a.size, b.size)) {
-                val d = a.getOrElse(i) { 0 } - b.getOrElse(i) { 0 }
-                if (d != 0) return d > 0
-            }
-            return false
+            val byNumber = compareParts(numbers(candidate), numbers(current))
+            if (byNumber != 0) return byNumber > 0
+            val a = candidate.substringAfter('-', "")
+            val b = current.substringAfter('-', "")
+            if (a.isEmpty() || b.isEmpty()) return a.isEmpty() && b.isNotEmpty()
+            val byName = a.trimEnd(Char::isDigit).compareTo(b.trimEnd(Char::isDigit)) // alpha < beta < rc
+            return if (byName != 0) byName > 0 else suffixNumber(a) > suffixNumber(b)
         }
+
+        private fun numbers(version: String) = version.substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
+
+        private fun suffixNumber(suffix: String) = suffix.takeLastWhile(Char::isDigit).toIntOrNull() ?: 0
+
+        private fun compareParts(a: List<Int>, b: List<Int>): Int =
+            (0 until maxOf(a.size, b.size)).map { a.getOrElse(it) { 0 }.compareTo(b.getOrElse(it) { 0 }) }
+                .firstOrNull { it != 0 } ?: 0
 
         /** (Re)plans the periodic check from the settings; interval 0 cancels it. */
         fun schedule(context: Context, s: Settings) {
