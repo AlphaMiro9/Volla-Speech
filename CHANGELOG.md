@@ -6,6 +6,10 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+## [0.8.0] – 2026-12-15
+
+- Erkennung und Tastatur sind unverändert gegenüber 0.7.0. Die neue Nummer hält beide Schwester-Apps auf demselben Stand.
+
 ## [0.7.0] – 2026-12-15
 
 - **Kein Punkt nach einem einzelnen Wort:** Wer nur ein Wort diktiert, etwa einen Namen oder einen Suchbegriff, bekommt es ohne Punkt. Spricht man weiter, erscheint der Punkt wieder, falls der Satz dort zu Ende war. „?“ und „!“ bleiben.
@@ -108,7 +112,8 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
 - Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
 
-[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.8.0
 [0.7.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.7.0
 [0.6.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.6.0
 [0.5.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.5.0
