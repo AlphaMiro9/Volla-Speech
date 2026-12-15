@@ -23,6 +23,30 @@ pub fn join_words(words: &[Word]) -> String {
     s
 }
 
+/// `text` without its full stop if it is a single word: one word is rarely a sentence (a name, a search). `?`, `!`, `...`
+/// and abbreviations ("z.B.") stay, and so does text in scripts written without spaces, where a word cannot be told
+/// from a sentence.
+pub fn without_lone_full_stop(text: &str) -> &str {
+    // Latin and others, Hindi and its neighbors, Urdu, Armenian, Amharic
+    let Some(word) = text.strip_suffix(['.', '।', '۔', '։', '።']) else {
+        return text;
+    };
+    let abbreviation = word.rsplit_once('.').is_some_and(|(_, last)| {
+        let mut letters = last.chars();
+        letters.next().is_none_or(char::is_alphabetic) && letters.next().is_none()
+    });
+    if word.is_empty() || abbreviation || word.contains(|c: char| c.is_whitespace() || unspaced(c)) {
+        return text;
+    }
+    word
+}
+
+/// Scripts without spaces between words: Thai, Lao, Burmese, Khmer, Japanese, Chinese.
+fn unspaced(c: char) -> bool {
+    matches!(c, '\u{0E00}'..='\u{0EFF}' | '\u{1000}'..='\u{109F}' | '\u{1780}'..='\u{17FF}')
+        || matches!(c, '\u{3040}'..='\u{30FF}' | '\u{3400}'..='\u{9FFF}' | '\u{20000}'..='\u{3FFFF}')
+}
+
 /// Base language of a code: `"uz_cyrillic"`, `"uz-Cyrl"` -> `"uz"`.
 pub fn base_lang(code: &str) -> String {
     code.split(['-', '_']).next().unwrap_or(code).to_ascii_lowercase()
@@ -40,6 +64,32 @@ mod tests {
     fn joins_with_spaces() {
         assert_eq!(join_words(&[w("Hallo", false), w("Welt.", false)]), "Hallo Welt.");
         assert_eq!(join_words(&[w("你", false), w("好", true)]), "你好");
+    }
+
+    #[test]
+    fn single_word_has_no_full_stop() {
+        for (text, shown) in [
+            ("Ja.", "Ja"),
+            ("E-Mail.", "E-Mail"),
+            ("example.com.", "example.com"),
+            ("3.5.", "3.5"),
+            ("हाँ।", "हाँ"),
+            ("ہاں۔", "ہاں"),
+            ("Այո։", "Այո"),
+        ] {
+            assert_eq!(without_lone_full_stop(text), shown);
+        }
+    }
+
+    #[test]
+    fn other_full_stops_stay() {
+        for text in ["", ".", "Ja", "Ja?", "Ja!", "Ja...", "Ja…", "z.B."] {
+            assert_eq!(without_lone_full_stop(text), text);
+        }
+        assert_eq!(without_lone_full_stop("Ja. Ich komme."), "Ja. Ich komme.");
+        for text in ["はい。", "สวัสดี.", "ទៅ។"] {
+            assert_eq!(without_lone_full_stop(text), text);
+        }
     }
 
     #[test]

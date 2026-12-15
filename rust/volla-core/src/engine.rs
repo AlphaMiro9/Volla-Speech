@@ -24,7 +24,7 @@ use tinyasr::{Event, Files, Models, Options, Session, Word};
 
 use crate::audio;
 use crate::lid::{self, Lid};
-use crate::text::{append_words, base_lang, join_words};
+use crate::text::{append_words, base_lang, join_words, without_lone_full_stop};
 
 /// One installed language pack (a `.tzf` recognizer) and the codes it recognizes.
 #[derive(Clone, Debug, Deserialize)]
@@ -73,7 +73,8 @@ fn default_beam() -> usize {
 /// What the UI shows, sent to Kotlin as JSON whenever it changes.
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct Snapshot {
-    /// Final text; never changes except for one formatting pass at the end.
+    /// Final text; never changes except for one formatting pass at the end, and the full stop after the first word,
+    /// which shows only once more words follow.
     pub committed: String,
     /// Re-decoded part of the open sentence (likely right).
     pub open: String,
@@ -399,6 +400,8 @@ impl Transcript {
         append_words(&mut all, &self.open);
         let o = all.len();
         append_words(&mut all, &self.tail);
+        all.truncate(without_lone_full_stop(&all).len());
+        let (c, o) = (c.min(all.len()), o.min(all.len()));
         Snapshot {
             committed: all[..c].to_owned(),
             open: all[c..o].to_owned(),
@@ -637,6 +640,17 @@ mod tests {
             beam: 1,
             low_cpu: false,
         }
+    }
+
+    #[test]
+    fn full_stop_after_the_first_word_waits_for_more() {
+        let word = |t: &str| Word { text: t.into(), start: 0.0, end: 0.0, join: false };
+        let mut t = Transcript::default();
+        t.apply(vec![Event::Commit(vec![word("Ja.")])]);
+        assert_eq!(t.snapshot(true, true).committed, "Ja");
+        t.apply(vec![Event::Partial { open: vec![word("Ich")], tail: vec![word("komme")] }]);
+        let s = t.snapshot(true, false);
+        assert_eq!((s.committed.as_str(), s.open.as_str(), s.tail.as_str()), ("Ja.", " Ich", " komme"));
     }
 
     #[test]

@@ -6,6 +6,8 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Kein Punkt nach einem einzelnen Wort:** Wer nur ein Wort diktiert, etwa einen Namen oder einen Suchbegriff, bekommt es ohne Punkt. Spricht man weiter, erscheint der Punkt wieder, falls der Satz dort zu Ende war. „?“ und „!“ bleiben.
+
 ## [0.6.0] – 2026-12-13
 
 - **Mikrofontaste anderer Tastaturen:** Sie öffnet wieder die Sprach-Tastatur. Das ging seit 0.3.0 zum Beispiel mit der Android-Tastatur (AOSP) nicht mehr.
