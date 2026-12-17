@@ -14,7 +14,7 @@
 
 use std::collections::HashMap;
 use std::path::Path;
-use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
+use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender, TryRecvError};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
@@ -432,7 +432,7 @@ struct Worker<'a> {
     plan: Plan,
     rx: Receiver<Input>,
     shared: &'a Mutex<Shared>,
-    /// All audio of the session (for restarts and language ID).
+    /// Everything heard, for language ID and a restart in another language; empty once the language is settled.
     audio: Vec<f32>,
     lid: Option<LidThread>,
     /// Next checkpoint index in [`lid::CHECKPOINTS`].
@@ -495,6 +495,9 @@ impl Worker<'_> {
         if !self.audio.is_empty() {
             t.apply(s.push(&self.audio));
         }
+        if self.lid.is_none() {
+            self.settle(); // not needed for another restart
+        }
         self.publish(&t, true, false);
 
         loop {
@@ -517,7 +520,9 @@ impl Worker<'_> {
                 }
             }
             if !chunk.is_empty() {
-                self.audio.extend_from_slice(&chunk);
+                if self.lid.is_some() {
+                    self.audio.extend_from_slice(&chunk);
+                }
                 if t.apply(s.push(&chunk)) {
                     self.publish(&t, true, false);
                 }
@@ -538,10 +543,20 @@ impl Worker<'_> {
         }
     }
 
+    /// The language stays as it is from here on: frees the audio (4 MB a minute), however long the dictation gets.
+    fn settle(&mut self) {
+        self.lid = None;
+        self.audio = Vec::new();
+    }
+
     /// Feeds tinylid at its checkpoints; a language to switch to when it is sure of another candidate.
     fn check_language(&mut self, current: &str) -> Option<String> {
-        let lid = self.lid.as_ref()?;
-        if let Some(guesses) = lid.result() {
+        let result = self.lid.as_ref()?.result();
+        if result == Err(TryRecvError::Disconnected) {
+            self.settle(); // tinylid is not available
+            return None;
+        }
+        if let Ok(guesses) = result {
             let (_, min_p) = lid::CHECKPOINTS[self.next_check.saturating_sub(1)];
             if let Some((l, p)) = self.plan.best_guess(&guesses, current) {
                 log::info!("tinylid: {l} p={p:.2}");
@@ -552,25 +567,33 @@ impl Worker<'_> {
                     }
                     self.confirmations += 1;
                     if self.confirmations >= 2 {
-                        self.lid = None; // settled
+                        self.settle();
                         return None;
                     }
                 }
             }
         }
         let lid = self.lid.as_ref()?;
-        if self.next_check < lid::CHECKPOINTS.len() && !lid.busy() {
-            let (sec, _) = lid::CHECKPOINTS[self.next_check];
+        if !lid.busy() {
+            let Some(&(sec, _)) = lid::CHECKPOINTS.get(self.next_check) else {
+                self.settle(); // every check is done
+                return None;
+            };
             let speech = audio::speech_only(&self.audio);
             let need = (sec * 16_000.0) as usize;
             if speech.len() >= need {
                 lid.request(speech[..need].to_vec());
                 self.next_check += 1;
+            } else if self.audio.len() > LISTEN_MAX {
+                self.audio = speech;
             }
         }
         None
     }
 }
+
+/// Samples (20 s) kept while language ID waits for enough speech; beyond that the pauses are dropped.
+const LISTEN_MAX: usize = 20 * 16_000;
 
 /// tinylid on its own thread: one request at a time.
 struct LidThread {
@@ -613,9 +636,9 @@ impl LidThread {
         self.busy.get()
     }
 
-    fn result(&self) -> Option<Vec<lid::Guess>> {
-        let r = self.rx.try_recv().ok();
-        if r.is_some() {
+    fn result(&self) -> Result<Vec<lid::Guess>, TryRecvError> {
+        let r = self.rx.try_recv();
+        if r.is_ok() {
             self.busy.set(false);
         }
         r
@@ -699,6 +722,76 @@ mod tests {
         let (l, prob) = p.best_guess(&[g("uz", 0.4), g("ku-Sorani", 0.3), g("ku-Kurmanji", 0.3)], "uz").unwrap();
         assert_eq!(l, "ku-Sorani");
         assert!((prob - 0.6).abs() < 1e-6);
+    }
+
+    /// Loud and quiet by turns, so that it counts as speech.
+    fn speech(sec: usize) -> Vec<f32> {
+        (0..sec * 16_000).map(|i| if i % 8_000 < 1_600 { 0.0 } else { (i as f32 * 0.1).sin() * 0.3 }).collect()
+    }
+
+    /// Runs `f` with a worker that has heard `sec` seconds of speech, and tinylid's side of the channels.
+    fn with_worker(sec: usize, f: impl FnOnce(&mut Worker, Receiver<Vec<f32>>, Sender<Vec<lid::Guess>>)) {
+        let cfg = cfg(vec![("fr-de", vec!["fr", "de"])], vec![], "de");
+        let plan = Plan::new(&cfg).unwrap();
+        let shared = Mutex::new(Shared { snapshot: Snapshot::default(), version: 0 });
+        let (_input, rx) = mpsc::channel();
+        let (tx, requests) = mpsc::channel();
+        let (answers, results) = mpsc::channel();
+        let lid = Some(LidThread { tx, rx: results, busy: std::cell::Cell::new(false) });
+        let audio = speech(sec);
+        f(
+            &mut Worker { cfg, plan, rx, shared: &shared, audio, lid, next_check: 0, confirmations: 0 },
+            requests,
+            answers,
+        );
+    }
+
+    #[test]
+    fn audio_is_freed_once_the_language_is_settled() {
+        let guess = |l: &str| vec![lid::Guess { lang: l.into(), p: 0.99 }];
+        // agreed twice
+        with_worker(5, |w, requests, answers| {
+            assert_eq!(w.check_language("de"), None);
+            assert_eq!(requests.try_iter().count(), 1);
+            answers.send(guess("de")).unwrap();
+            assert_eq!(w.check_language("de"), None);
+            assert!(!w.audio.is_empty());
+            answers.send(guess("de")).unwrap();
+            assert_eq!(w.check_language("de"), None);
+            assert!(w.lid.is_none() && w.audio.is_empty());
+        });
+        // another language: the audio is kept for the restart
+        with_worker(5, |w, _requests, answers| {
+            w.check_language("de");
+            answers.send(guess("fr")).unwrap();
+            assert_eq!(w.check_language("de").as_deref(), Some("fr"));
+            assert!(!w.audio.is_empty());
+        });
+        // never sure
+        with_worker(5, |w, _requests, answers| {
+            for _ in lid::CHECKPOINTS {
+                w.check_language("de");
+                assert!(!w.audio.is_empty());
+                answers.send(vec![]).unwrap();
+            }
+            w.check_language("de");
+            assert!(w.lid.is_none() && w.audio.is_empty());
+        });
+        // a long silence is not kept, and what is said after it still counts
+        with_worker(0, |w, requests, _answers| {
+            w.audio = vec![0.0; LISTEN_MAX + 1];
+            w.check_language("de");
+            assert!(w.lid.is_some() && w.audio.is_empty());
+            w.audio = speech(5);
+            w.check_language("de");
+            assert_eq!(requests.try_iter().count(), 1);
+        });
+        // tinylid could not be loaded
+        with_worker(5, |w, _requests, answers| {
+            drop(answers);
+            w.check_language("de");
+            assert!(w.lid.is_none() && w.audio.is_empty());
+        });
     }
 
     #[test]
