@@ -73,7 +73,7 @@ fun LiveTranscript(
     ) {
         if (words.isEmpty()) {
             Text(placeholder, style = style, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
-        } else if (words.any { it.first.length > 24 }) {
+        } else if (words.any { (w, _) -> w.any(::unspaced) }) {
             // unspaced scripts (Chinese, Khmer): one flowing text instead of words
             Text(transcript.text, style = style, color = MaterialTheme.colorScheme.onSurface)
         } else {
@@ -87,6 +87,15 @@ fun LiveTranscript(
             }
         }
     }
+}
+
+/** Of a script written without spaces between words. */
+private fun unspaced(c: Char): Boolean = when (Character.UnicodeScript.of(c.code)) {
+    Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA,
+    Character.UnicodeScript.KHMER, Character.UnicodeScript.THAI, Character.UnicodeScript.LAO,
+    Character.UnicodeScript.MYANMAR,
+    -> true
+    else -> false
 }
 
 @Composable

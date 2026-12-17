@@ -9,6 +9,11 @@ automatisch zu den Release-Notes auf GitHub.
 - **Automatische Sprache:** Welche Sprache gesprochen wird, erkennt jetzt der Erkennungskern selbst. Das geht deutlich schneller als bisher und braucht eine Datei weniger beim ersten Download.
 - **Weniger Akkuverbrauch:** Der Mikrofonknopf bewegt sich nur noch, während die App zuhört oder den Text fertigstellt. Bisher lief seine Animation, solange die Tastatur offen war.
 - **Lange Diktate:** Sobald die Sprache feststeht, behält die App die Aufnahme nicht mehr im Arbeitsspeicher.
+- **Mikrofon geht sicher aus:** Wer das Diktierfenster oder die Tastatur sofort wieder schließt, lässt das Mikrofon nicht mehr versehentlich an. Das gilt auch, wenn die Erkennung einen Fehler meldet.
+- **Text ohne Verzögerung:** Am Ende eines Satzes erschien der Text manchmal erst beim Weitersprechen.
+- **Diktieren in anderen Apps:** Apps bekommen keine Zwischenergebnisse aus späteren Aufnahmen mehr.
+- **Richtige Meldung:** Ist das Mikrofon belegt, steht dort nicht mehr, die Berechtigung fehle.
+- **Weitere Korrekturen:** Ein gerade gelöschtes Sprachpaket taucht nicht wieder auf, Updates mit unpassenden Dateien werden nicht immer wieder geladen, und lange Wörter lassen den Text nicht mehr springen.
 
 ## [0.8.0] – 2026-12-15
 

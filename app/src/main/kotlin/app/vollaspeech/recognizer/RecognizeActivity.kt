@@ -69,6 +69,7 @@ import app.vollaspeech.ui.voice.VoicePanel
 import app.vollaspeech.ui.voice.rememberLanguageChoice
 import app.vollaspeech.vollaApp
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -86,6 +87,12 @@ class RecognizeActivity : ComponentActivity() {
     private var forceAuto = false
     /** The requested language has no pack on the device: shown instead of listening. */
     private var missing by mutableStateOf<String?>(null)
+
+    /** Getting ready to listen. */
+    private var starting: Job? = null
+    /** The result is on its way. */
+    private var ending: Job? = null
+    private var finished = false
 
     /** Opened from the assist gesture or the Quick Settings tile: nobody waits for a result, so copy it. */
     private val toClipboard: Boolean get() = intent.getBooleanExtra(EXTRA_TO_CLIPBOARD, false)
@@ -202,8 +209,10 @@ class RecognizeActivity : ComponentActivity() {
     }
 
     private fun listen() {
+        if (ending != null || finished) return
         val app = vollaApp
-        lifecycleScope.launch {
+        starting?.cancel()
+        starting = lifecycleScope.launch {
             val m = app.models.missingLanguage(request)
             missing = m
             if (m != null) return@launch
@@ -224,8 +233,11 @@ class RecognizeActivity : ComponentActivity() {
         listen()
     }
 
+    /** From the orb, the check key or the end of speech, whichever is first. */
     private fun done() {
-        lifecycleScope.launch {
+        if (ending != null || finished) return
+        starting?.cancel()
+        ending = lifecycleScope.launch {
             val t = recognizer.stop()
             vollaApp.settings.rememberLanguage(t.lang)
             delay(260) // let the check mark land
@@ -234,11 +246,15 @@ class RecognizeActivity : ComponentActivity() {
     }
 
     private fun cancel() {
+        starting?.cancel()
+        ending?.cancel()
         recognizer.cancel()
         finishWith(null)
     }
 
     private fun finishWith(text: String?) {
+        if (finished) return
+        finished = true
         if (text != null && toClipboard) {
             getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), text))
             // Android 13+ confirms clipboard writes itself
@@ -270,7 +286,12 @@ class RecognizeActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        if (!isFinishing && recognizer.isActive) cancel()
+        if (!isFinishing && (recognizer.isActive || starting?.isActive == true)) cancel()
+    }
+
+    override fun onDestroy() {
+        recognizer.cancel() // the microphone never outlives the sheet
+        super.onDestroy()
     }
 }
 

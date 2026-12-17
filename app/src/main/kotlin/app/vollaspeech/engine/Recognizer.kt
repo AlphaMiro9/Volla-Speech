@@ -55,7 +55,7 @@ class Recognizer(private val context: Context) {
 
     // guards the handle between the audio thread (push/poll) and its release on another thread
     private val lock = Any()
-    private var mic: MicRecorder? = null
+    @Volatile private var mic: MicRecorder? = null
 
     @Volatile private var endpointing: Endpointing? = null
     @Volatile private var onEndpoint: (() -> Unit)? = null
@@ -69,7 +69,7 @@ class Recognizer(private val context: Context) {
     /**
      * Starts listening with [config] (from [app.vollaspeech.models.ModelRepository.engineConfig]).
      * [onEndpoint] is called (on the audio thread) once when [endpointing] decides the speaker has finished.
-     * Returns false without the microphone permission.
+     * Returns false if the microphone cannot be used: [State.error] is [PERMISSION] when the permission is missing.
      */
     fun start(config: String, endpointing: Endpointing? = null, onEndpoint: (() -> Unit)? = null): Boolean {
         if (isActive) return true
@@ -88,7 +88,8 @@ class Recognizer(private val context: Context) {
         if (!m.start(context)) {
             mic = null
             release().takeIf { it != 0L }?.let(NativeEngine::nativeCancel)
-            _state.value = State(phase = Phase.Error, error = PERMISSION)
+            // the recorder reported any other reason itself
+            _state.update { if (it.phase == Phase.Error) it else State(phase = Phase.Error, error = PERMISSION) }
             return false
         }
         return true
@@ -108,9 +109,10 @@ class Recognizer(private val context: Context) {
             lastVoiceAt = now
             speechSeen = true
         }
-        _state.update { s ->
-            val t = if (json.isEmpty()) s.transcript else Transcript.parse(json)
-            if (t.error != null) s.copy(phase = Phase.Error, error = t.error) else s.copy(transcript = t)
+        if (json.isNotEmpty()) {
+            val t = Transcript.parse(json)
+            if (t.error != null) return fail(t.error)
+            _state.update { it.copy(transcript = t) }
         }
         _level.value = level
         checkEndpoint(now)
@@ -164,7 +166,9 @@ class Recognizer(private val context: Context) {
     /** Takes the handle away from the audio thread; the caller releases it natively. */
     private fun release(): Long = synchronized(lock) { handle.getAndSet(0) }
 
+    /** Audio thread, or [start]: ends the session, microphone included. */
     private fun fail(message: String) {
+        mic?.stop()
         mic = null
         release().takeIf { it != 0L }?.let(NativeEngine::nativeCancel)
         _state.update { it.copy(phase = Phase.Error, error = message) }

@@ -122,7 +122,6 @@ pub fn models(asr: &str, vad: &str, para: Option<&str>, threads: usize) -> Resul
             return Ok(m);
         }
     }
-    let t = Instant::now();
     let vad_bytes = {
         let cached = cache().lock().unwrap().vad.get(vad).cloned();
         match cached {
@@ -134,15 +133,7 @@ pub fn models(asr: &str, vad: &str, para: Option<&str>, threads: usize) -> Resul
             }
         }
     };
-    let asr_bytes = read(asr)?;
-    let mut m = Models::load(Files { asr: &asr_bytes, vad: &vad_bytes }).map_err(|e| format!("{asr}: {e}"))?;
-    drop(asr_bytes);
-    if let Some(p) = para.filter(|p| Path::new(p).exists()) {
-        m.set_para(Some(&read(p)?)).map_err(|e| format!("{p}: {e}"))?;
-    }
-    m.set_threads(threads.max(1));
-    let m = Arc::new(m);
-    log::info!("loaded {asr} in {:?}", t.elapsed());
+    let m = Arc::new(load(asr, &vad_bytes, para, threads)?);
     let mut c = cache().lock().unwrap();
     if let Some(i) = c.entries.iter().position(|(p, _)| p == asr) {
         // another thread loaded it meanwhile: keep theirs
@@ -150,6 +141,19 @@ pub fn models(asr: &str, vad: &str, para: Option<&str>, threads: usize) -> Resul
     }
     c.entries.insert(0, (asr.to_owned(), m.clone()));
     c.entries.truncate(CACHE_SIZE);
+    Ok(m)
+}
+
+fn load(asr: &str, vad: &[u8], para: Option<&str>, threads: usize) -> Result<Models, String> {
+    let t = Instant::now();
+    let asr_bytes = read(asr)?;
+    let mut m = Models::load(Files { asr: &asr_bytes, vad }).map_err(|e| format!("{asr}: {e}"))?;
+    drop(asr_bytes);
+    if let Some(p) = para.filter(|p| Path::new(p).exists()) {
+        m.set_para(Some(&read(p)?)).map_err(|e| format!("{p}: {e}"))?;
+    }
+    m.set_threads(threads.max(1));
+    log::info!("loaded {asr} in {:?}", t.elapsed());
     Ok(m)
 }
 
@@ -161,9 +165,10 @@ pub fn trim() {
     *lid_slot().lock().unwrap() = None;
 }
 
-/// The recognizer's own language codes (loads and caches it).
+/// The recognizer's own language codes. Not cached: sessions need it with their own settings.
 pub fn model_langs(asr: &str, vad: &str) -> Result<Vec<String>, String> {
-    Ok(models(asr, vad, None, 1)?.langs().into_iter().map(str::to_owned).collect())
+    let m = load(asr, &read(vad)?, None, 1)?;
+    Ok(m.langs().into_iter().map(str::to_owned).collect())
 }
 
 fn lid_slot() -> &'static Mutex<Option<Arc<Lid>>> {
@@ -379,7 +384,7 @@ impl Transcript {
     fn apply(&mut self, events: Vec<Event>) -> bool {
         let mut changed = false;
         for e in events {
-            changed = true;
+            changed |= !matches!(e, Event::Eou { .. });
             match e {
                 Event::Commit(w) => {
                     self.committed.extend(w);
@@ -392,7 +397,7 @@ impl Transcript {
                     self.tail = tail;
                 }
                 Event::Language(l) => self.lang = l,
-                Event::Eou { .. } => changed = false,
+                Event::Eou { .. } => {}
             }
         }
         changed
@@ -744,6 +749,14 @@ mod tests {
             requests,
             answers,
         );
+    }
+
+    #[test]
+    fn the_end_of_a_turn_does_not_hide_changes_before_it() {
+        let mut t = Transcript::default();
+        let eou = || Event::Eou { at: 1.0, p: 0.9 };
+        assert!(t.apply(vec![Event::Language("de".into()), eou()]));
+        assert!(!t.apply(vec![eou()]));
     }
 
     #[test]

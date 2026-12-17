@@ -15,6 +15,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
@@ -27,6 +28,7 @@ class VollaRecognitionService : RecognitionService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private lateinit var recognizer: Recognizer
     private var callback: Callback? = null
+    /** The running session: starting it, then reporting its level and text to its caller. */
     private var watch: Job? = null
 
     override fun onCreate() {
@@ -42,22 +44,30 @@ class VollaRecognitionService : RecognitionService() {
         }
         callback = listener
         val partial = intent.getBooleanExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
-        scope.launch {
+        watch?.cancel()
+        watch = scope.launch session@{
             val app = vollaApp
             val requested = intent.getStringExtra(RecognizerIntent.EXTRA_LANGUAGE)
             // a language that is not downloaded is reported as such, never swapped for another one
             val config = if (app.models.missingLanguage(requested) != null) null else app.models.engineConfig(app.settings.current(), requested)
             if (config == null) {
                 listener.error(if (Build.VERSION.SDK_INT >= 31) SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE else SpeechRecognizer.ERROR_CLIENT)
-                return@launch
+                return@session
             }
             if (!recognizer.start(config, Recognizer.Endpointing.Utterance) { scope.launch { finish() } }) {
-                listener.error(SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS)
-                return@launch
+                val permission = recognizer.state.value.error == Recognizer.PERMISSION
+                listener.error(if (permission) SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS else SpeechRecognizer.ERROR_AUDIO)
+                return@session
             }
             listener.readyForSpeech(Bundle())
+            launch {
+                recognizer.state.first { it.phase == Recognizer.Phase.Error }
+                callback = null
+                listener.error(SpeechRecognizer.ERROR_CLIENT)
+                this@session.cancel()
+            }
             var began = false
-            watch = launch {
+            launch {
                 recognizer.level.collect { level ->
                     // the platform's RMS scale is roughly -2..10 dB
                     listener.rmsChanged(-2f + 12f * level)

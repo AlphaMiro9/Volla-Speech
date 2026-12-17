@@ -297,38 +297,44 @@ private fun DeleteKey(actions: KeyboardActions, prominent: Boolean = false, size
                     var steps = 0
                     var repeats = 0
                     var nextRepeat = SystemClock.uptimeMillis() + REPEAT_DELAY_MS
-                    while (true) {
-                        val wait = if (selecting) Long.MAX_VALUE else (nextRepeat - SystemClock.uptimeMillis()).coerceAtLeast(1)
-                        val event = withTimeoutOrNull(wait) { awaitPointerEvent() }
-                        // by the clock, not the timeout: a resting finger still sends small moves
-                        if (!selecting && SystemClock.uptimeMillis() >= nextRepeat) {
-                            repeating = true
-                            a.deleteOne()
-                            haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
-                            repeats++
-                            nextRepeat = SystemClock.uptimeMillis() + (REPEAT_START_MS - repeats * 6).coerceAtLeast(REPEAT_MIN_MS)
-                        }
-                        if (event == null) continue
-                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                        if (!change.pressed) break
-                        val dx = change.position.x - down.position.x
-                        if (!repeating && !selecting && dx < -slop) selecting = true
-                        if (selecting) {
-                            change.consume()
-                            val s = ((-dx - slop) / stepPx).toInt().coerceAtLeast(0) + if (-dx > slop) 1 else 0
-                            if (s != steps) {
-                                steps = s
-                                a.select(s)
-                                haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    var lifted = false
+                    try {
+                        while (true) {
+                            val wait = if (selecting) Long.MAX_VALUE else (nextRepeat - SystemClock.uptimeMillis()).coerceAtLeast(1)
+                            val event = withTimeoutOrNull(wait) { awaitPointerEvent() }
+                            // by the clock, not the timeout: a resting finger still sends small moves
+                            if (!selecting && SystemClock.uptimeMillis() >= nextRepeat) {
+                                repeating = true
+                                a.deleteOne()
+                                haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+                                repeats++
+                                nextRepeat = SystemClock.uptimeMillis() + (REPEAT_START_MS - repeats * 6).coerceAtLeast(REPEAT_MIN_MS)
+                            }
+                            if (event == null) continue
+                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                            if (!change.pressed) break
+                            val dx = change.position.x - down.position.x
+                            if (!repeating && !selecting && dx < -slop) selecting = true
+                            if (selecting) {
+                                change.consume()
+                                val s = ((-dx - slop) / stepPx).toInt().coerceAtLeast(0) + if (-dx > slop) 1 else 0
+                                if (s != steps) {
+                                    steps = s
+                                    a.select(s)
+                                    haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                }
                             }
                         }
+                        lifted = true
+                    } finally {
+                        // not lifted: the key went away under the finger, which must not leave the gesture open
+                        when {
+                            selecting -> a.selectEnd(lifted && steps > 0)
+                            lifted && !repeating -> a.deleteOne()
+                        }
+                        a.editEnd()
+                        pressed = false
                     }
-                    when {
-                        selecting -> a.selectEnd(steps > 0)
-                        !repeating -> a.deleteOne()
-                    }
-                    a.editEnd()
-                    pressed = false
                 }
             },
     ) {

@@ -113,7 +113,7 @@ class Updater(
         val added = remote.mapNotNull { (path, f) -> Catalog.newPack(path, size = f.second, sha1 = f.first, commit = commit) }
         models.rememberLatest(newest, added)
 
-        val rejected = prefs.getStringSet(REJECTED, emptySet()).orEmpty()
+        var rejected = prefs.getStringSet(REJECTED, emptySet()).orEmpty()
         val pending = models.installedFiles().mapNotNull { f ->
             val (sha, size) = remote[f.path] ?: return@mapNotNull null
             if (sha == models.installedVersion(f) || sha in rejected) null else f.copy(sha1 = sha, size = size, commit = commit)
@@ -130,7 +130,8 @@ class Updater(
             } catch (e: IOException) {
                 // a file this app cannot load is not tried again; anything else is, next time
                 if (e.message?.startsWith("incompatible") == true) {
-                    prefs.edit().putStringSet(REJECTED, rejected + f.sha1).apply()
+                    rejected = rejected + f.sha1
+                    prefs.edit().putStringSet(REJECTED, rejected).apply()
                 } else {
                     throw e
                 }
