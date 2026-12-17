@@ -2,15 +2,11 @@ package app.vollaspeech.ui.voice
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.fadeIn
@@ -29,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
@@ -37,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -66,6 +64,8 @@ import androidx.graphics.shapes.toPath
 import app.vollaspeech.R
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.coroutines.coroutineContext
+import kotlin.math.abs
 
 enum class OrbPhase { Idle, Loading, Listening, Processing, Done }
 
@@ -75,6 +75,7 @@ const val HOLD_MS = 450L
 /**
  * The heart of the voice UI: a Material 3 Expressive shape that keeps morphing (cookie, burst, clover, flower...)
  * while you speak, breathes with your voice, rotates, and sends out rings. Its halo morphs in counter-rotation.
+ * At rest it stands still: the keyboard stays open long after the last word, and every frame drawn costs battery.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -153,12 +154,7 @@ fun VoiceOrb(
         label = "press",
     )
 
-    val infinite = rememberInfiniteTransition(label = "orb")
-    val spin by infinite.animateFloat(0f, 360f, infiniteRepeatable(tween(14_000, easing = LinearEasing)), label = "spin")
-    val ripple by infinite.animateFloat(0f, 1f, infiniteRepeatable(tween(2_400, easing = LinearEasing)), label = "ripple")
-    val breathe by infinite.animateFloat(
-        0f, 1f, infiniteRepeatable(tween(2_200), RepeatMode.Reverse), label = "breathe",
-    )
+    val clock = orbClock(running = active || phase == OrbPhase.Processing)
 
     val path = remember { android.graphics.Path() }
     val haloPath = remember { android.graphics.Path() }
@@ -204,6 +200,10 @@ fun VoiceOrb(
             val r = size.toPx() / 2f
             val c = center
             val loud = loudness.value
+            val time = clock()
+            val spin = time / 14f * 360f
+            val ripple = time / 2.4f % 1f
+            val breathe = FastOutSlowInEasing.transform(1f - abs(time / 2.2f % 2f - 1f))
             val glowColor = lerp(colors.primary, recPrimary, rec)
             val bodyColors = listOf(
                 glowColor, lerp(colors.tertiary, recTertiary, rec), lerp(colors.secondary, recSecondary, rec), glowColor,
@@ -306,6 +306,30 @@ fun VoiceOrb(
             }
         }
     }
+}
+
+/**
+ * Seconds the orb has been moving; read it only while drawing. It picks up speed when [running] starts and runs down
+ * when it ends, then no more frames are asked for.
+ */
+@Composable
+private fun orbClock(running: Boolean): () -> Float {
+    val time = remember { mutableFloatStateOf(0f) }
+    val speed = remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(running) {
+        val scale = coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f
+        if (scale == 0f) return@LaunchedEffect // animations are switched off in the system settings
+        var last = withInfiniteAnimationFrameNanos { it }
+        while (running || speed.floatValue > 0f) {
+            withInfiniteAnimationFrameNanos { now ->
+                val passed = (now - last) / 1e9f / scale
+                last = now
+                speed.floatValue = (speed.floatValue + if (running) passed / 0.3f else -passed / 0.9f).coerceIn(0f, 1f)
+                time.floatValue += passed * speed.floatValue
+            }
+        }
+    }
+    return { time.floatValue }
 }
 
 /** The same hue with strong chroma and mid-high brightness: reads clearly as "recording" in light and dark. */
