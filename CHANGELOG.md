@@ -6,6 +6,8 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Automatische Sprache:** Welche Sprache gesprochen wird, erkennt jetzt der Erkennungskern selbst. Das geht deutlich schneller als bisher und braucht eine Datei weniger beim ersten Download.
+
 ## [0.8.0] – 2026-12-15
 
 - Erkennung und Tastatur sind unverändert gegenüber 0.7.0. Die neue Nummer hält beide Schwester-Apps auf demselben Stand.

@@ -37,9 +37,11 @@ object Catalog {
     val vad = RemoteFile("models/silero_vad.onnx.gz", 1_936_861, "a7c248644718ed29544de783889463a292995045", "silero_vad.onnx")
     val para = RemoteFile("models/tinypar.tpar.gz", 714_848, "32979b5bb15f2d83da7d5de3a78cd2c402d41011", "tinypar.tpar")
     val lidModel = RemoteFile("models/tinylid.bin.gz", 3_873_157, "bd9fb15e1a00b41bc23e5e8994e2f63b3ab2c83a", "tinylid.bin")
-    val lidWasm = RemoteFile("web/tinylid.wasm", 94_406, "3369c1c634eb0c7731bdc7e7343a117d0bcd553c", "tinylid.wasm")
 
-    val core: List<RemoteFile> = listOf(vad, para, lidModel, lidWasm)
+    val core: List<RemoteFile> = listOf(vad, para, lidModel)
+
+    /** Installed by versions up to 0.8.0, which ran tinylid as WebAssembly; now it is part of the Rust core. */
+    val obsolete: List<String> = listOf("tinylid.wasm")
 
     private val builtIn: List<Pack> = listOf(
         model("fr-de", 32_274_593, "12ade73014b8d33d2b7b12fa23b8e8fd5e9180e0", "de", "fr"),

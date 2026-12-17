@@ -111,7 +111,7 @@ rustup target add aarch64-linux-android x86_64-linux-android
   - `engine/` Mikrofon-Thread und JNI-Brücke zum Rust-Kern
   - `models/` Sprachpaket-Katalog, Downloads/Installation, automatische Updates
   - `settings/` DataStore-Einstellungen, `ui/` Compose-Oberfläche (`voice/VoiceOrb`, `main/`, `theme/`)
-- `rust/volla-core/src/` `engine.rs` (Sessions, Modell-Cache), `lid.rs` (Spracherkennung via wasmi),
+- `rust/volla-core/src/` `engine.rs` (Sessions, Modell-Cache), `lid.rs` (welche Sprache gesprochen wird: tinylid aus tinyasr),
   `install.rs` (Hash-Prüfung, entpacken), `jni_api.rs` (JNI, JSON rein/raus), `audio.rs`, `text.rs`
 - tinyasr ist in `rust/volla-core/Cargo.toml` auf einen Commit festgelegt; Modelldateien werden per git-Blob-SHA-1
   gegen das tinyasr-Repo geprüft.

@@ -38,7 +38,7 @@ app/ (Kotlin, Jetpack Compose, Material 3 Expressive)
 └─ ui/voice/VoiceOrb          morphende MaterialShapes, reagiert auf die Stimme
 rust/volla-core (Rust)
 ├─ engine.rs   Sessions auf Worker-Thread, warmer Modell-Cache, Sprachwechsel mit Re-Dekodierung
-├─ lid.rs      tinylid (60 Sprachen) über wasmi, eigener Thread
+├─ lid.rs      Spracherkennung mit tinylid (Teil von tinyasr), eigener Thread
 ├─ install.rs  git-blob-SHA-1-Prüfung und gunzip, atomar
 └─ jni_api.rs  JNI-Oberfläche (JSON rein/raus, short[] PCM)
 ```

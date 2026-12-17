@@ -61,6 +61,7 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
     val installed: StateFlow<List<InstalledPack>> = _installed.asStateFlow()
 
     init {
+        Catalog.obsolete.forEach { File(modelDir, it).delete() }
         discover(latest)
         val packs = readManifest().filter { File(it.path).exists() }
         _installed.value = packs
@@ -351,12 +352,11 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
             settings.autoDetect -> settings.autoLanguages.filter { it in installedLangs }
             else -> listOfNotNull(matchLanguage(settings.fixedLanguage, installedLangs))
         }
-        val lid = file(Catalog.lidModel).takeIf { it.exists() && file(Catalog.lidWasm).exists() }
         return JSONObject().apply {
             put("packs", JSONArray(packs.map { JSONObject().put("path", it.path).put("langs", JSONArray(it.languages)) }))
             put("vad", file(Catalog.vad).absolutePath)
             file(Catalog.para).takeIf { it.exists() }?.let { put("para", it.absolutePath) }
-            lid?.let { put("lid", JSONObject().put("wasm", file(Catalog.lidWasm).absolutePath).put("model", it.absolutePath)) }
+            file(Catalog.lidModel).takeIf { it.exists() }?.let { put("lid", it.absolutePath) }
             put("candidates", JSONArray(candidates))
             put("start_lang", requested ?: startLanguage(settings, candidates.ifEmpty { installedLangs }))
             put("threads", Runtime.getRuntime().availableProcessors().coerceIn(1, 4))

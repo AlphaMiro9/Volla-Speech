@@ -33,13 +33,6 @@ pub struct Pack {
     pub langs: Vec<String>,
 }
 
-/// Language identification files (uncompressed).
-#[derive(Clone, Debug, Deserialize)]
-pub struct LidFiles {
-    pub wasm: String,
-    pub model: String,
-}
-
 /// What a session (or [`preload`]) needs, sent from Kotlin as JSON.
 #[derive(Clone, Debug, Deserialize)]
 pub struct Config {
@@ -47,8 +40,9 @@ pub struct Config {
     pub vad: String,
     #[serde(default)]
     pub para: Option<String>,
+    /// tinylid's weights (uncompressed), for automatic language.
     #[serde(default)]
-    pub lid: Option<LidFiles>,
+    pub lid: Option<String>,
     /// Allowed language codes (as the packs name them). One: fixed language. Several: chosen automatically.
     pub candidates: Vec<String>,
     /// Where to start (the last language used); falls back to the first candidate.
@@ -172,19 +166,21 @@ pub fn model_langs(asr: &str, vad: &str) -> Result<Vec<String>, String> {
     Ok(models(asr, vad, None, 1)?.langs().into_iter().map(str::to_owned).collect())
 }
 
-fn lid_slot() -> &'static Mutex<Option<Lid>> {
-    static LID: OnceLock<Mutex<Option<Lid>>> = OnceLock::new();
+fn lid_slot() -> &'static Mutex<Option<Arc<Lid>>> {
+    static LID: OnceLock<Mutex<Option<Arc<Lid>>>> = OnceLock::new();
     LID.get_or_init(|| Mutex::new(None))
 }
 
-fn ensure_lid(files: &LidFiles) -> Result<(), String> {
+/// tinylid, loaded once and kept until [`trim`].
+fn language_id(model: &str) -> Result<Arc<Lid>, String> {
     let mut slot = lid_slot().lock().unwrap();
-    if slot.is_none() {
-        let t = Instant::now();
-        *slot = Some(Lid::load(&read(&files.wasm)?, &read(&files.model)?).map_err(|e| e.to_string())?);
-        log::info!("tinylid ready in {:?}", t.elapsed());
+    if let Some(l) = &*slot {
+        return Ok(l.clone());
     }
-    Ok(())
+    let t = Instant::now();
+    let l = Arc::new(Lid::load(&read(model)?)?);
+    log::info!("tinylid ready in {:?}", t.elapsed());
+    Ok(slot.insert(l).clone())
 }
 
 /// Loads what a session with `cfg` will need first, so it starts warm.
@@ -193,8 +189,8 @@ pub fn preload(cfg: &Config) -> Result<(), String> {
     let lang = plan.start_lang(cfg);
     let pack = plan.pack_of(&lang).ok_or("no pack")?;
     models(&cfg.packs[pack].path, &cfg.vad, cfg.para.as_deref(), cfg.threads)?;
-    if let (Some(files), true) = (&cfg.lid, plan.auto) {
-        ensure_lid(files)?;
+    if let (Some(model), true) = (&cfg.lid, plan.auto) {
+        language_id(model)?;
     }
     Ok(())
 }
@@ -260,20 +256,30 @@ impl Plan {
         v
     }
 
-    /// The candidate for a language tinylid names (a base code), keeping the current variant when it matches.
-    fn candidate_for(&self, base: &str, current: &str) -> Option<String> {
-        if base_lang(current) == base {
-            return Some(current.to_owned());
-        }
-        self.langs.iter().find(|(l, _)| base_lang(l) == base).map(|(l, _)| l.clone())
+    /// The candidate for a language tinylid names: that very variant ("ku-Sorani"), else one with the same base, the
+    /// current one first ("uz" keeps "uz-Cyrl").
+    fn candidate_for<'a>(&'a self, lang: &str, current: &'a str) -> Option<&'a str> {
+        let candidates = || self.langs.iter().map(|(l, _)| l.as_str());
+        let base = base_lang(lang);
+        candidates()
+            .find(|l| lang.contains('-') && l.eq_ignore_ascii_case(lang))
+            .or_else(|| (base_lang(current) == base).then_some(current))
+            .or_else(|| candidates().find(|l| base_lang(l) == base))
     }
 
-    /// tinylid's guesses limited to the candidates' languages, renormalized: (base code, probability).
-    fn best_guess(&self, guesses: &[lid::Guess]) -> Option<(String, f32)> {
-        let allowed = |g: &&lid::Guess| self.langs.iter().any(|(l, _)| base_lang(l) == g.lang);
-        let total: f32 = guesses.iter().filter(allowed).map(|g| g.p).sum();
-        let top = guesses.iter().filter(allowed).max_by(|a, b| a.p.total_cmp(&b.p))?;
-        (total > 0.0).then(|| (top.lang.clone(), top.p / total))
+    /// The candidate tinylid's guesses favour, with its probability among the candidates.
+    fn best_guess(&self, guesses: &[lid::Guess], current: &str) -> Option<(String, f32)> {
+        let mut sums: Vec<(&str, f32)> = Vec::new();
+        for g in guesses {
+            let Some(c) = self.candidate_for(&g.lang, current) else { continue };
+            match sums.iter_mut().find(|(l, _)| *l == c) {
+                Some((_, p)) => *p += g.p,
+                None => sums.push((c, g.p)),
+            }
+        }
+        let total: f32 = sums.iter().map(|(_, p)| p).sum();
+        let &(lang, p) = sums.iter().max_by(|a, b| a.1.total_cmp(&b.1))?;
+        (total > 0.0).then(|| (lang.to_owned(), p / total))
     }
 }
 
@@ -439,7 +445,7 @@ impl Worker<'_> {
     fn run(cfg: Config, rx: Receiver<Input>, shared: &Mutex<Shared>) -> Result<(), String> {
         let plan = Plan::new(&cfg)?;
         let lid = match (&cfg.lid, plan.auto) {
-            (Some(files), true) => Some(LidThread::spawn(files.clone())),
+            (Some(model), true) => Some(LidThread::spawn(model.clone())),
             _ => None,
         };
         let mut lang = plan.start_lang(&cfg);
@@ -537,11 +543,9 @@ impl Worker<'_> {
         let lid = self.lid.as_ref()?;
         if let Some(guesses) = lid.result() {
             let (_, min_p) = lid::CHECKPOINTS[self.next_check.saturating_sub(1)];
-            if let Some((base, p)) = self.plan.best_guess(&guesses) {
-                log::info!("tinylid: {base} p={p:.2}");
-                if p >= min_p
-                    && let Some(l) = self.plan.candidate_for(&base, current)
-                {
+            if let Some((l, p)) = self.plan.best_guess(&guesses, current) {
+                log::info!("tinylid: {l} p={p:.2}");
+                if p >= min_p {
                     if l != current {
                         self.confirmations = 0;
                         return Some(l);
@@ -576,26 +580,23 @@ struct LidThread {
 }
 
 impl LidThread {
-    fn spawn(files: LidFiles) -> LidThread {
+    fn spawn(model: String) -> LidThread {
         let (tx, req) = mpsc::channel::<Vec<f32>>();
         let (res, rx) = mpsc::channel();
         let _ = thread::Builder::new().name("volla-lid".into()).spawn(move || {
-            if let Err(e) = ensure_lid(&files) {
-                log::warn!("language ID unavailable: {e}");
-                return;
-            }
+            let lid = match language_id(&model) {
+                Ok(l) => l,
+                Err(e) => {
+                    log::warn!("language ID unavailable: {e}");
+                    return;
+                }
+            };
             for x in req {
                 let t = Instant::now();
-                let g = lid_slot().lock().unwrap().as_mut().map(|l| l.predict(&x));
-                match g {
-                    Some(Ok(g)) => {
-                        log::info!("tinylid on {:.1} s in {:?}", x.len() as f32 / 16000.0, t.elapsed());
-                        if res.send(g).is_err() {
-                            return;
-                        }
-                    }
-                    Some(Err(e)) => log::warn!("{e}"),
-                    None => return,
+                let g = lid.predict(&x);
+                log::info!("tinylid on {:.1} s in {:?}", x.len() as f32 / 16000.0, t.elapsed());
+                if res.send(g).is_err() {
+                    return;
                 }
             }
         });
@@ -670,7 +671,7 @@ mod tests {
         assert_eq!(p.start_lang(&c), "es");
         assert_eq!(p.session_langs("es"), vec!["es", "en"]);
         assert_eq!(p.session_langs("de"), vec!["de"]);
-        assert_eq!(p.candidate_for("de", "es").as_deref(), Some("de"));
+        assert_eq!(p.candidate_for("de", "es"), Some("de"));
         assert_eq!(p.candidate_for("ko", "es"), None);
     }
 
@@ -679,9 +680,25 @@ mod tests {
         let c = cfg(vec![("fr-de", vec!["fr", "de"])], vec![], "");
         let p = Plan::new(&c).unwrap();
         let g = |l: &str, p: f32| lid::Guess { lang: l.into(), p };
-        let (l, prob) = p.best_guess(&[g("nl", 0.5), g("de", 0.4), g("fr", 0.1)]).unwrap();
+        let (l, prob) = p.best_guess(&[g("nl", 0.5), g("de", 0.4), g("fr", 0.1)], "fr").unwrap();
         assert_eq!(l, "de");
         assert!((prob - 0.8).abs() < 1e-6);
+    }
+
+    #[test]
+    fn guesses_find_the_variant() {
+        let c = cfg(vec![("ku", vec!["ku-Sorani", "ku-Kurmanji"]), ("uz", vec!["uz", "uz-Cyrl"])], vec![], "");
+        let p = Plan::new(&c).unwrap();
+        // tinylid tells the two Kurdish languages apart, but not the scripts of Uzbek: those keep the current one
+        assert_eq!(p.candidate_for("ku-Kurmanji", "ku-Sorani"), Some("ku-Kurmanji"));
+        assert_eq!(p.candidate_for("uz", "ku-Sorani"), Some("uz"));
+        assert_eq!(p.candidate_for("uz", "uz-Cyrl"), Some("uz-Cyrl"));
+        // only one Kurdish language selected: both count for it
+        let p = Plan::new(&cfg(vec![("uz", vec!["uz"]), ("ku", vec!["ku-Sorani"])], vec![], "")).unwrap();
+        let g = |l: &str, p: f32| lid::Guess { lang: l.into(), p };
+        let (l, prob) = p.best_guess(&[g("uz", 0.4), g("ku-Sorani", 0.3), g("ku-Kurmanji", 0.3)], "uz").unwrap();
+        assert_eq!(l, "ku-Sorani");
+        assert!((prob - 0.6).abs() < 1e-6);
     }
 
     #[test]

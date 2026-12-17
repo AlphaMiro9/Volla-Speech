@@ -2,7 +2,7 @@
 //!
 //! - [`engine`]: live recognition sessions on a worker thread (tinyasr streaming + full-context re-decodes), a warm
 //!   model cache so a session starts recording before its model is even loaded, and automatic language switching.
-//! - [`lid`]: spoken language identification (tinylid, run from its WebAssembly build through wasmi).
+//! - [`lid`]: spoken language identification (tinylid).
 //! - [`install`]: integrity check (git blob SHA-1, pinned to a tinyasr commit) and decompression of downloaded models.
 //! - [`text`]: turning recognized words into display text.
 //! - `jni_api`: the JNI surface used by `app.vollaspeech.engine.NativeEngine`.

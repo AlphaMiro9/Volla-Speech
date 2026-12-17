@@ -10,9 +10,8 @@ description = "Offline speech recognition core of Volla Speech: tinyasr sessions
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-tinyasr = { git = "https://github.com/dkaraush/tinyasr", rev = "e4faba513ab85def7327b09df39feb0edb06e3d6" }
+tinyasr = { git = "https://github.com/dkaraush/tinyasr", rev = "fcb04d3b46fde69a6f73461a75567f94d613f0f9" }
 jni = "0.22"
-wasmi = { version = "2", features = ["simd"] }
 sha1 = "0.11"
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 serde = { version = "1", features = ["derive"] }

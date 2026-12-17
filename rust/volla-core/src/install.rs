@@ -55,8 +55,7 @@ pub fn git_blob_sha1(path: &Path) -> io::Result<(String, u64)> {
 }
 
 /// Checks `gz` against `expected_sha1` / `expected_size` (when non-empty / non-zero), decompresses it into `out`
-/// and moves the result into place atomically. `gz` is left for the caller to delete. A file without the `.gz`
-/// extension is only verified and moved.
+/// and moves the result into place atomically. `gz` is left for the caller to delete.
 pub fn install(gz: &Path, out: &Path, expected_sha1: &str, expected_size: u64) -> Result<(), InstallError> {
     let (actual, size) = git_blob_sha1(gz)?;
     if expected_size != 0 && size != expected_size {
@@ -64,11 +63,6 @@ pub fn install(gz: &Path, out: &Path, expected_sha1: &str, expected_size: u64) -
     }
     if !expected_sha1.is_empty() && !actual.eq_ignore_ascii_case(expected_sha1) {
         return Err(InstallError::Hash { expected: expected_sha1.to_owned(), actual });
-    }
-    if gz.extension().is_none_or(|e| e != "gz") {
-        // stored uncompressed (tinylid.wasm): verified, just move it into place
-        fs::rename(gz, out)?;
-        return Ok(());
     }
     let tmp = out.with_extension("tmp");
     {
