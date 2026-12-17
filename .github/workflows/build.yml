@@ -75,15 +75,15 @@ jobs:
         with:
           name: ${{ inputs.voila && 'voila-speech-debug' || 'volla-speech-debug' }}
           path: app/build/outputs/apk/debug/*.apk
-      # as released (optimized, shrunk), but signed with the debug key: installs over the debug build for tests
-      - name: Build the release variant
+      # as released (optimized, shrunk), but an app of its own ("preview"): installs next to the real one for tests
+      - name: Build the preview
         if: github.event_name == 'pull_request' && !inputs.voila
-        run: ./gradlew :app:assembleRelease --console=plain
+        run: ./gradlew :app:assemblePreview --console=plain
       - uses: actions/upload-artifact@v7
         if: github.event_name == 'pull_request' && !inputs.voila
         with:
-          name: volla-speech-release-test
-          path: app/build/outputs/apk/release/*.apk
+          name: volla-speech-preview
+          path: app/build/outputs/apk/preview/*.apk
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

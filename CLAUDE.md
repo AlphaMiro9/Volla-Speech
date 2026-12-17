@@ -64,6 +64,8 @@ rustup target add aarch64-linux-android x86_64-linux-android
 ./gradlew :app:installDebug          # auf angeschlossenes Gerät (adb)
 ```
 
+- Zum Testen am Handy: Jeder PR baut das Artefakt `volla-speech-preview` (wie das Release optimiert, Paket
+  `app.vollaspeech.preview`, Name „Volla Speech Test“). Es installiert sich neben der echten App, ohne sie anzufassen.
 - `-Pvolla.skipRust=true` baut die App ohne Rust-Kern (nur für UI-Arbeit, Erkennung geht dann nicht).
 - `volla.abis` in `gradle.properties` steuert die ABIs (`arm64-v8a` fürs Telefon, `x86_64` für den Emulator).
 - Der Rust-Kern wird über `buildSrc/src/main/kotlin/CargoNdkBuild.kt` direkt mit dem NDK-clang gebaut

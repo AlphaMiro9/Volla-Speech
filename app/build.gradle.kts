@@ -67,6 +67,13 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName(if (releaseSigning != null) "release" else "debug")
         }
+        // as released (optimized, shrunk), but an app of its own: installs next to the real one for tests on a phone
+        create("preview") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".preview"
+            signingConfig = signingConfigs.getByName("debug")
+            isProfileable = true
+        }
     }
 
     compileOptions {

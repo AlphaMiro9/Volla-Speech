@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The build for tests: named so that it cannot be mistaken for the real app next to it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:label="Volla Speech Test"
+        tools:ignore="HardcodedText"
+        tools:replace="android:label">
+
+        <service
+            android:name=".assist.VollaAssistService"
+            android:label="Volla Speech Test"
+            tools:replace="android:label" />
+        <service
+            android:name=".tile.DictationTileService"
+            android:label="Volla Speech Test"
+            tools:replace="android:label" />
+        <service
+            android:name=".recognizer.VollaRecognitionService"
+            android:label="Volla Speech Test"
+            tools:replace="android:label" />
+        <service
+            android:name=".ime.VoiceImeService"
+            android:label="Volla Speech Test"
+            tools:replace="android:label" />
+    </application>
+</manifest>
