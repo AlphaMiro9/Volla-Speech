@@ -168,7 +168,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         if (!restarting && appLocales() != viewLocales) setInputView(onCreateInputView())
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
         viewStarted = true
-        if (!restarting) edit { startListening() } else if (takenAway()) startOver()
+        if (!restarting) edit { startListening() }
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
