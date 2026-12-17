@@ -6,6 +6,8 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+## [0.9.1] – 2026-12-17
+
 - **Text erscheint schneller:** Beim Diktieren hält die App nur noch das neueste Wort kurz zurück, bis das nächste folgt oder man eine Pause macht. In 0.9.0 wartete sie mit jedem Wort gut eine Sekunde.
 - **Verständliche Meldung:** Nimmt GitHub gerade keine Anfragen mehr an, steht beim Suchen nach Updates nicht mehr „HTTP 403“, sondern die Bitte, es später noch einmal zu versuchen.
 
@@ -129,7 +131,8 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
 - Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
 
-[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.1
 [0.9.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.0
 [0.8.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.8.0
 [0.7.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.7.0

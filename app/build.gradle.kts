@@ -33,8 +33,8 @@ android {
         applicationId = "app.vollaspeech"
         minSdk = appMinSdk
         targetSdk = 37
-        versionCode = 9
-        versionName = "0.9.0"
+        versionCode = 10
+        versionName = "0.9.1"
 
         ndk {
             abiFilters += providers.gradleProperty("volla.abis").get().split(',').map(String::trim)
