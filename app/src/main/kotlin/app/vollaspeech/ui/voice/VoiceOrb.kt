@@ -64,7 +64,6 @@ import androidx.graphics.shapes.toPath
 import app.vollaspeech.R
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.coroutines.coroutineContext
 import kotlin.math.abs
 
 enum class OrbPhase { Idle, Loading, Listening, Processing, Done }
