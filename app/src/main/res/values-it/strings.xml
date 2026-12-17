@@ -94,6 +94,7 @@
     <string name="update_done">Pacchetti lingua aggiornati: %1$d</string>
     <string name="update_waiting">Aggiornamenti trovati (%1$d), in attesa del Wi-Fi.</string>
     <string name="update_failed">Ricerca non riuscita: %1$s</string>
+    <string name="server_busy">Il server degli aggiornamenti è occupato in questo momento. Riprova più tardi.</string>
     <string name="update_never">Non ancora cercato</string>
     <string name="update_last">Ultima ricerca %1$s</string>
     <string name="app_update_available">Volla Speech %1$s è disponibile</string>

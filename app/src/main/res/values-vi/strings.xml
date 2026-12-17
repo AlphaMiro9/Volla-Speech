@@ -94,6 +94,7 @@
     <string name="update_done">Đã cập nhật gói ngôn ngữ: %1$d</string>
     <string name="update_waiting">Đã tìm thấy bản cập nhật (%1$d), đang chờ Wi-Fi.</string>
     <string name="update_failed">Kiểm tra không thành công: %1$s</string>
+    <string name="server_busy">Máy chủ cập nhật hiện đang bận. Vui lòng thử lại sau.</string>
     <string name="update_never">Chưa kiểm tra</string>
     <string name="update_last">Kiểm tra lần cuối %1$s</string>
     <string name="app_update_available">Đã có Volla Speech %1$s</string>

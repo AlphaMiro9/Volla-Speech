@@ -94,6 +94,7 @@
     <string name="update_done">Yenilənmiş dil paketləri: %1$d</string>
     <string name="update_waiting">Yeniləmələr tapıldı (%1$d), Wi-Fi gözlənilir.</string>
     <string name="update_failed">Yoxlama alınmadı: %1$s</string>
+    <string name="server_busy">Yeniləmə serveri hazırda məşğuldur. Lütfən, sonra yenidən cəhd edin.</string>
     <string name="update_never">Hələ yoxlanılmayıb</string>
     <string name="update_last">Son yoxlama %1$s</string>
     <string name="app_update_available">Volla Speech %1$s mövcuddur</string>

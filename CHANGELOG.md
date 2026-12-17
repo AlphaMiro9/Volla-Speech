@@ -6,6 +6,9 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Text erscheint schneller:** Beim Diktieren hält die App nur noch das neueste Wort kurz zurück, bis das nächste folgt oder man eine Pause macht. In 0.9.0 wartete sie mit jedem Wort gut eine Sekunde.
+- **Verständliche Meldung:** Nimmt GitHub gerade keine Anfragen mehr an, steht beim Suchen nach Updates nicht mehr „HTTP 403“, sondern die Bitte, es später noch einmal zu versuchen.
+
 ## [0.9.0] – 2026-12-17
 
 - **Ruhiger Text beim Diktieren:** Wörter erscheinen erst, wenn die Erkennung sich sicher ist. Bisher standen die neuesten Wörter sofort da und änderten sich noch mehrmals. Beim Beenden ist wie bisher sofort der ganze Text da.

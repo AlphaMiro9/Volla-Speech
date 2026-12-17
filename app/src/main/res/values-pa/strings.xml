@@ -102,6 +102,7 @@
     <string name="update_done">ਅੱਪਡੇਟ ਕੀਤੇ ਭਾਸ਼ਾ ਪੈਕ: %1$d</string>
     <string name="update_waiting">ਅੱਪਡੇਟ ਮਿਲੇ (%1$d), ਵਾਈ-ਫਾਈ ਦੀ ਉਡੀਕ ਹੈ।</string>
     <string name="update_failed">ਜਾਂਚ ਅਸਫਲ: %1$s</string>
+    <string name="server_busy">ਅੱਪਡੇਟ ਸਰਵਰ ਇਸ ਵੇਲੇ ਰੁੱਝਿਆ ਹੋਇਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="update_never">ਹਾਲੇ ਜਾਂਚ ਨਹੀਂ ਕੀਤੀ</string>
     <string name="update_last">ਪਿਛਲੀ ਜਾਂਚ %1$s</string>
     <string name="app_update_available">Volla Speech %1$s ਉਪਲਬਧ ਹੈ</string>

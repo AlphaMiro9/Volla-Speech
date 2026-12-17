@@ -102,6 +102,7 @@
     <string name="update_done">განახლებული ენის პაკეტები: %1$d</string>
     <string name="update_waiting">ნაპოვნია განახლებები (%1$d), ველოდებით Wi-Fi-ს.</string>
     <string name="update_failed">ძიება ვერ შესრულდა: %1$s</string>
+    <string name="server_busy">განახლების სერვერი ამჟამად დაკავებულია. გთხოვთ, სცადოთ მოგვიანებით.</string>
     <string name="update_never">ჯერ არ მოძებნილა</string>
     <string name="update_last">ბოლო ძიება: %1$s</string>
     <string name="app_update_available">ხელმისაწვდომია Volla Speech %1$s</string>

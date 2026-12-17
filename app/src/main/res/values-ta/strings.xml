@@ -102,6 +102,7 @@
     <string name="update_done">புதுப்பிக்கப்பட்ட மொழித் தொகுப்புகள்: %1$d</string>
     <string name="update_waiting">புதுப்பிப்புகள் உள்ளன (%1$d), வைஃபைக்காகக் காத்திருக்கிறது.</string>
     <string name="update_failed">தேடல் தோல்வி: %1$s</string>
+    <string name="server_busy">புதுப்பிப்பு சேவையகம் இப்போது பணிமிகுதியில் உள்ளது. பிறகு மீண்டும் முயற்சிக்கவும்.</string>
     <string name="update_never">இன்னும் தேடவில்லை</string>
     <string name="update_last">கடைசியாகத் தேடியது %1$s</string>
     <string name="app_update_available">Volla Speech %1$s கிடைக்கிறது</string>

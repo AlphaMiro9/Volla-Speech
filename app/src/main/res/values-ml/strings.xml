@@ -102,6 +102,7 @@
     <string name="update_done">അപ്‌ഡേറ്റ് ചെയ്ത ഭാഷാ പായ്ക്കുകൾ: %1$d</string>
     <string name="update_waiting">അപ്‌ഡേറ്റുകൾ കണ്ടെത്തി (%1$d), വൈഫൈക്കായി കാത്തിരിക്കുന്നു.</string>
     <string name="update_failed">പരിശോധന പരാജയപ്പെട്ടു: %1$s</string>
+    <string name="server_busy">അപ്ഡേറ്റ് സെർവർ ഇപ്പോൾ തിരക്കിലാണ്. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="update_never">ഇതുവരെ പരിശോധിച്ചിട്ടില്ല</string>
     <string name="update_last">അവസാനം പരിശോധിച്ചത് %1$s</string>
     <string name="app_update_available">Volla Speech %1$s ലഭ്യമാണ്</string>

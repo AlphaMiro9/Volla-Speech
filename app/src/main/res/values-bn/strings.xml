@@ -102,6 +102,7 @@
     <string name="update_done">আপডেট হওয়া ভাষা প্যাক: %1$d</string>
     <string name="update_waiting">আপডেট পাওয়া গেছে (%1$d), ওয়াই-ফাইয়ের জন্য অপেক্ষা করা হচ্ছে।</string>
     <string name="update_failed">খোঁজা ব্যর্থ হয়েছে: %1$s</string>
+    <string name="server_busy">আপডেট সার্ভার এখন ব্যস্ত। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</string>
     <string name="update_never">এখনও খোঁজা হয়নি</string>
     <string name="update_last">শেষবার খোঁজা হয়েছে %1$s</string>
     <string name="app_update_available">Volla Speech %1$s পাওয়া যাচ্ছে</string>

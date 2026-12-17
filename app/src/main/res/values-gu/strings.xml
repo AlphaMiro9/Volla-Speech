@@ -102,6 +102,7 @@
     <string name="update_done">અપડેટ થયેલાં ભાષા પૅક: %1$d</string>
     <string name="update_waiting">અપડેટ મળ્યાં (%1$d), વાઇ-ફાઇની રાહ જોઈ રહ્યાં છીએ.</string>
     <string name="update_failed">તપાસ નિષ્ફળ: %1$s</string>
+    <string name="server_busy">અપડેટ સર્વર અત્યારે વ્યસ્ત છે. કૃપા કરીને પછીથી ફરી પ્રયાસ કરો.</string>
     <string name="update_never">હજી તપાસ્યું નથી</string>
     <string name="update_last">છેલ્લે તપાસ્યું %1$s</string>
     <string name="app_update_available">Volla Speech %1$s ઉપલબ્ધ છે</string>

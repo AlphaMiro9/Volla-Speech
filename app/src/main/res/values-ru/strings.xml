@@ -94,6 +94,7 @@
     <string name="update_done">Обновлено языковых пакетов: %1$d</string>
     <string name="update_waiting">Найдены обновления (%1$d), ожидание Wi-Fi.</string>
     <string name="update_failed">Ошибка проверки: %1$s</string>
+    <string name="server_busy">Сервер обновлений сейчас перегружен. Попробуйте ещё раз позже.</string>
     <string name="update_never">Ещё не проверялось</string>
     <string name="update_last">Последняя проверка %1$s</string>
     <string name="app_update_available">Доступна версия Volla Speech %1$s</string>

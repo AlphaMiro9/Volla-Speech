@@ -102,6 +102,7 @@
     <string name="update_done">Paketa gjuhësore të përditësuara: %1$d</string>
     <string name="update_waiting">U gjetën përditësime (%1$d), në pritje të Wi-Fi.</string>
     <string name="update_failed">Kërkimi dështoi: %1$s</string>
+    <string name="server_busy">Serveri i përditësimeve është i zënë tani. Provoni përsëri më vonë.</string>
     <string name="update_never">Ende pa kërkuar</string>
     <string name="update_last">Kërkuar së fundi %1$s</string>
     <string name="app_update_available">Volla Speech %1$s është i disponueshëm</string>

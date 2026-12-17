@@ -102,6 +102,7 @@
     <string name="update_done">Uppfærðir tungumálapakkar: %1$d</string>
     <string name="update_waiting">Uppfærslur fundust (%1$d), bíð eftir Wi-Fi.</string>
     <string name="update_failed">Leit mistókst: %1$s</string>
+    <string name="server_busy">Uppfærsluþjónninn er upptekinn núna. Reyndu aftur síðar.</string>
     <string name="update_never">Ekki leitað enn</string>
     <string name="update_last">Síðast leitað %1$s</string>
     <string name="app_update_available">Volla Speech %1$s er í boði</string>

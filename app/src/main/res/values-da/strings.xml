@@ -102,6 +102,7 @@
     <string name="update_done">Opdaterede sprogpakker: %1$d</string>
     <string name="update_waiting">Opdateringer fundet (%1$d), venter på wi-fi.</string>
     <string name="update_failed">Søgningen mislykkedes: %1$s</string>
+    <string name="server_busy">Opdateringsserveren er optaget lige nu. Prøv igen senere.</string>
     <string name="update_never">Ikke søgt endnu</string>
     <string name="update_last">Sidst søgt %1$s</string>
     <string name="app_update_available">Volla Speech %1$s er tilgængelig</string>

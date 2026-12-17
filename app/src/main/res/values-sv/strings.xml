@@ -102,6 +102,7 @@
     <string name="update_done">Uppdaterade språkpaket: %1$d</string>
     <string name="update_waiting">Uppdateringar hittades (%1$d), väntar på wifi.</string>
     <string name="update_failed">Sökningen misslyckades: %1$s</string>
+    <string name="server_busy">Uppdateringsservern är upptagen just nu. Försök igen senare.</string>
     <string name="update_never">Inte sökt än</string>
     <string name="update_last">Senast sökt %1$s</string>
     <string name="app_update_available">Volla Speech %1$s är tillgänglig</string>

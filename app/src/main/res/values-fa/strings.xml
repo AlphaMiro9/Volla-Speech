@@ -94,6 +94,7 @@
     <string name="update_done">بسته‌های زبانی به‌روزشده: %1$d</string>
     <string name="update_waiting">به‌روزرسانی پیدا شد (%1$d)، در انتظار Wi-Fi.</string>
     <string name="update_failed">بررسی ناموفق بود: %1$s</string>
+    <string name="server_busy">سرور به‌روزرسانی اکنون شلوغ است. لطفاً بعداً دوباره امتحان کنید.</string>
     <string name="update_never">هنوز بررسی نشده</string>
     <string name="update_last">آخرین بررسی %1$s</string>
     <string name="app_update_available">Volla Speech %1$s در دسترس است</string>

@@ -102,6 +102,7 @@
     <string name="update_done">Taalpakkette opgedateer: %1$d</string>
     <string name="update_waiting">Opdaterings gevind (%1$d), wag vir wi-fi.</string>
     <string name="update_failed">Soektog het misluk: %1$s</string>
+    <string name="server_busy">Die opdateringsbediener is tans besig. Probeer asseblief later weer.</string>
     <string name="update_never">Nog nie gesoek nie</string>
     <string name="update_last">Laas gesoek %1$s</string>
     <string name="app_update_available">Volla Speech %1$s is beskikbaar</string>

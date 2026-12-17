@@ -1,21 +1,21 @@
-//! Which words of the open sentence are shown: only those that have settled.
+//! Which words of the open sentence are shown: all but the newest one, until it has settled.
 //!
-//! The recognizer decodes the open sentence again about twice a second, and its newest words are guesses: "the
-//! bright" becomes "the broad est" becomes "the broadest river". On screen that flickers while one is still speaking. So a word
-//! shows once several decodes in a row agreed on it, or once it stayed the same for a while, and a shown word is only
-//! replaced by one that has settled too.
+//! The recognizer decodes the open sentence again about twice a second, and its newest word is mostly a guess: "bright"
+//! becomes "broad est" becomes "broadest". On screen that flickers while one is still speaking. So a word shows once
+//! another one follows it, or once it stayed the same for a while.
+//!
+//! Measured on German and English recordings: shown words changed about 60 times a minute without waiting and about 20
+//! times like this, for 0.3 s of delay. Waiting until several decodes agree makes it fewer than 10, but takes more than
+//! a second: too slow to dictate with.
 
 use crate::audio;
 use crate::text::{same_word, without_marks};
 use tinyasr::Word;
 
-/// Decodes in a row that must agree on a word that others follow. Measured on German and English recordings: shown
-/// words changed about 60 times a minute without waiting and fewer than 10 times with three, for 1.1 s of delay.
-const AGREED: u32 = 3;
-/// A word that stayed the same this long has settled, whatever follows it (samples).
-const STEADY: usize = 12 * 1600;
+/// A word that stayed the same this long has settled, even if nothing follows it (samples).
+const STEADY: usize = 9 * 1600;
 /// The same once the speaker has paused: nothing more is coming that could change it.
-const STEADY_IN_PAUSE: usize = 5 * 1600;
+const STEADY_IN_PAUSE: usize = 2 * 1600;
 /// This much below the speaker's own [`audio::level`] (12 dB) is a pause, however softly they speak.
 const PAUSE_DROP: f32 = 0.25;
 /// The speaker's level is the loudest of late: it sinks by this much per sample (12 dB in 10 s).
@@ -25,8 +25,6 @@ struct Candidate {
     word: String,
     /// When it was first recognized like this, on the clock of [`Settled::now`].
     since: usize,
-    /// Decodes in a row that had it with another word after it.
-    agreed: u32,
 }
 
 /// The words of the open sentence that are shown. Time is counted in samples heard.
@@ -61,11 +59,11 @@ impl Settled {
     pub fn decoded(&mut self, words: &[Word]) {
         self.candidates.truncate(words.len());
         for (k, w) in words.iter().enumerate() {
-            let followed = u32::from(k + 1 < words.len());
+            let new = || Candidate { word: w.text.clone(), since: self.now };
             match self.candidates.get_mut(k) {
-                Some(c) if same_word(&c.word, &w.text) => c.agreed += followed,
-                Some(c) => *c = Candidate { word: w.text.clone(), since: self.now, agreed: followed },
-                None => self.candidates.push(Candidate { word: w.text.clone(), since: self.now, agreed: followed }),
+                Some(c) if same_word(&c.word, &w.text) => {}
+                Some(c) => *c = new(),
+                None => self.candidates.push(new()),
             }
         }
     }
@@ -84,9 +82,9 @@ impl Settled {
             .iter()
             .zip(&self.candidates)
             .enumerate()
-            .take_while(|(k, (w, c))| c.agreed >= AGREED || self.now - c.since >= wait || same(self.shown.get(*k), w))
+            .take_while(|&(k, (w, c))| k + 1 < words.len() || self.now - c.since >= wait || same(self.shown.get(k), w))
             .count();
-        // a correction waits until all of it has settled
+        // a shown word waits for its correction to settle
         if (settled >= self.shown.len() || settled == words.len()) && self.shown != words[..settled] {
             self.shown = words[..settled].to_vec();
             changed = true;
@@ -127,16 +125,25 @@ mod tests {
     }
 
     #[test]
-    fn guesses_are_not_shown() {
+    fn the_newest_word_waits() {
         let mut st = Settled::default();
-        assert_eq!(step(&mut st, "Der Amazonas", 300, 0.1), "");
-        assert_eq!(step(&mut st, "Der Amazonas ist", 300, 0.1), "");
-        assert_eq!(step(&mut st, "Der Amazonas ist der bereiteste Folge.", 300, 0.1), "Der");
-        assert_eq!(step(&mut st, "Der Amazonas ist der bereichteste Flussdich.", 300, 0.1), "Der Amazonas");
-        assert_eq!(step(&mut st, "Der Amazonas ist der breiteste Fluss der", 300, 0.1), "Der Amazonas ist der");
-        assert_eq!(step(&mut st, "Der Amazonas ist der breiteste Fluss der Erde.", 300, 0.1), "Der Amazonas ist der");
+        assert_eq!(step(&mut st, "Der Amazonas", 300, 0.1), "Der");
+        assert_eq!(step(&mut st, "Der Amazonas ist der bereiteste", 300, 0.1), "Der Amazonas ist der");
+        assert_eq!(step(&mut st, "Der Amazonas ist der breiteste", 300, 0.1), "Der Amazonas ist der");
         assert_eq!(
-            step(&mut st, "Der Amazonas ist der breiteste Fluss der Erde, teils", 300, 0.1),
+            step(&mut st, "Der Amazonas ist der breiteste Flussdich.", 300, 0.1),
+            "Der Amazonas ist der breiteste"
+        );
+        assert_eq!(step(&mut st, "Der Amazonas ist der breiteste Fluss.", 300, 0.1), "Der Amazonas ist der breiteste");
+        // the same for a while, though nothing follows
+        for _ in 0..2 {
+            assert_eq!(
+                step(&mut st, "Der Amazonas ist der breiteste Fluss.", 300, 0.1),
+                "Der Amazonas ist der breiteste"
+            );
+        }
+        assert_eq!(
+            step(&mut st, "Der Amazonas ist der breiteste Fluss.", 300, 0.1),
             "Der Amazonas ist der breiteste Fluss"
         );
     }
@@ -146,9 +153,9 @@ mod tests {
         let mut st = Settled::default();
         step(&mut st, "Bis morgen.", 300, 0.1);
         let w = words("Bis morgen.");
-        st.hear(&[0.0; 400 * 16]);
+        st.hear(&[0.0; 150 * 16]);
         assert!(!st.update(&w));
-        st.hear(&[0.0; 100 * 16]);
+        st.hear(&[0.0; 50 * 16]);
         assert!(st.update(&w));
         assert_eq!(st.shown().last().unwrap().text, "morgen");
     }
@@ -167,23 +174,17 @@ mod tests {
     #[test]
     fn a_shown_word_waits_for_its_correction() {
         let mut st = Settled::default();
-        for _ in 0..3 {
-            step(&mut st, "Wir sehen uns", 100, 0.1);
-        }
-        assert_eq!(step(&mut st, "Wir sehnen uns", 100, 0.1), "Wir sehen");
-        assert_eq!(step(&mut st, "Wir sehen uns", 100, 0.1), "Wir sehen");
-        for _ in 0..2 {
-            assert_eq!(step(&mut st, "Wir sahen uns", 100, 0.1), "Wir sehen");
-        }
+        step(&mut st, "Wir sehen", 100, 0.1);
+        assert_eq!(step(&mut st, "Wir sehen", 900, 0.1), "Wir sehen");
+        assert_eq!(step(&mut st, "Wir sehnen", 100, 0.1), "Wir sehen");
+        assert_eq!(step(&mut st, "Wir sahen", 100, 0.1), "Wir sehen");
         assert_eq!(step(&mut st, "Wir sahen uns", 100, 0.1), "Wir sahen");
     }
 
     #[test]
     fn committed_words_leave_the_open_sentence() {
         let mut st = Settled::default();
-        for _ in 0..3 {
-            step(&mut st, "Gut. Dann gehen wir", 100, 0.1);
-        }
+        step(&mut st, "Gut. Dann gehen wir", 100, 0.1);
         st.commit(1);
         assert_eq!(step(&mut st, "Dann gehen wir", 100, 0.1), "Dann gehen");
         // the rest came out differently: nothing is shown twice

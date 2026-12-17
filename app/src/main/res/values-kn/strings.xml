@@ -102,6 +102,7 @@
     <string name="update_done">ಅಪ್‌ಡೇಟ್ ಆದ ಭಾಷಾ ಪ್ಯಾಕ್‌ಗಳು: %1$d</string>
     <string name="update_waiting">ಅಪ್‌ಡೇಟ್‌ಗಳು ಸಿಕ್ಕಿವೆ (%1$d), Wi-Fi ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ.</string>
     <string name="update_failed">ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ: %1$s</string>
+    <string name="server_busy">ಅಪ್‌ಡೇಟ್ ಸರ್ವರ್ ಈಗ ಕಾರ್ಯನಿರತವಾಗಿದೆ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="update_never">ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ</string>
     <string name="update_last">ಕೊನೆಯ ಪರಿಶೀಲನೆ %1$s</string>
     <string name="app_update_available">Volla Speech %1$s ಲಭ್ಯವಿದೆ</string>

@@ -102,6 +102,7 @@
     <string name="update_done">Atjauninātas valodu pakotnes: %1$d</string>
     <string name="update_waiting">Atrasti atjauninājumi (%1$d), gaida Wi-Fi.</string>
     <string name="update_failed">Meklēšana neizdevās: %1$s</string>
+    <string name="server_busy">Atjauninājumu serveris pašlaik ir aizņemts. Lūdzu, vēlāk mēģiniet vēlreiz.</string>
     <string name="update_never">Vēl nav meklēts</string>
     <string name="update_last">Pēdējoreiz meklēts %1$s</string>
     <string name="app_update_available">Pieejama Volla Speech versija %1$s</string>

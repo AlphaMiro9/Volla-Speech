@@ -102,6 +102,7 @@
     <string name="update_done">Sprachpakete aktualisiert: %1$d</string>
     <string name="update_waiting">Updates gefunden (%1$d), warten auf WLAN.</string>
     <string name="update_failed">Suche fehlgeschlagen: %1$s</string>
+    <string name="server_busy">Der Update-Server ist gerade ausgelastet. Bitte versuche es später noch einmal.</string>
     <string name="update_never">Noch nicht gesucht</string>
     <string name="update_last">Zuletzt gesucht %1$s</string>
     <string name="app_update_available">Volla Speech %1$s ist verfügbar</string>

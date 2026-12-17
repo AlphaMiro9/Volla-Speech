@@ -94,6 +94,7 @@
     <string name="update_done">Yangilangan til paketlari: %1$d</string>
     <string name="update_waiting">Yangilanishlar topildi (%1$d), Wi-Fi kutilmoqda.</string>
     <string name="update_failed">Tekshirib bo‘lmadi: %1$s</string>
+    <string name="server_busy">Yangilanish serveri hozir band. Keyinroq qayta urinib ko‘ring.</string>
     <string name="update_never">Hali tekshirilmagan</string>
     <string name="update_last">Oxirgi tekshiruv %1$s</string>
     <string name="app_update_available">Volla Speech %1$s mavjud</string>

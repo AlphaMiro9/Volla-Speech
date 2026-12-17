@@ -94,6 +94,7 @@
     <string name="update_done">Zaktualizowane pakiety językowe: %1$d</string>
     <string name="update_waiting">Znaleziono aktualizacje (%1$d), czekam na Wi-Fi.</string>
     <string name="update_failed">Wyszukiwanie nie powiodło się: %1$s</string>
+    <string name="server_busy">Serwer aktualizacji jest teraz przeciążony. Spróbuj ponownie później.</string>
     <string name="update_never">Jeszcze nie sprawdzano</string>
     <string name="update_last">Ostatnio sprawdzono %1$s</string>
     <string name="app_update_available">Dostępna jest wersja Volla Speech %1$s</string>

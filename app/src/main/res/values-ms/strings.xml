@@ -94,6 +94,7 @@
     <string name="update_done">Pek bahasa dikemas kini: %1$d</string>
     <string name="update_waiting">Kemas kini ditemui (%1$d), menunggu Wi-Fi.</string>
     <string name="update_failed">Semakan gagal: %1$s</string>
+    <string name="server_busy">Pelayan kemas kini sedang sibuk. Sila cuba lagi nanti.</string>
     <string name="update_never">Belum disemak</string>
     <string name="update_last">Kali terakhir disemak %1$s</string>
     <string name="app_update_available">Volla Speech %1$s tersedia</string>

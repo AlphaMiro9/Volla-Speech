@@ -102,6 +102,7 @@
     <string name="update_done">Atnaujinta kalbų paketų: %1$d</string>
     <string name="update_waiting">Rasta naujinių (%1$d), laukiama „Wi-Fi“.</string>
     <string name="update_failed">Paieška nepavyko: %1$s</string>
+    <string name="server_busy">Naujinimų serveris šiuo metu užimtas. Bandykite dar kartą vėliau.</string>
     <string name="update_never">Dar neieškota</string>
     <string name="update_last">Paskutinį kartą ieškota %1$s</string>
     <string name="app_update_available">Galima „Volla Speech“ %1$s versija</string>

@@ -94,6 +94,7 @@
     <string name="update_done">Актуализирани езикови пакети: %1$d</string>
     <string name="update_waiting">Намерени актуализации (%1$d), изчаква се Wi-Fi.</string>
     <string name="update_failed">Неуспешна проверка: %1$s</string>
+    <string name="server_busy">Сървърът за актуализации е зает в момента. Опитайте отново по-късно.</string>
     <string name="update_never">Още не е проверявано</string>
     <string name="update_last">Последна проверка %1$s</string>
     <string name="app_update_available">Volla Speech %1$s е налично</string>

@@ -102,6 +102,7 @@
     <string name="update_done">అప్‌డేట్ అయిన భాషా ప్యాక్‌లు: %1$d</string>
     <string name="update_waiting">అప్‌డేట్‌లు దొరికాయి (%1$d), Wi-Fi కోసం వేచి ఉంది.</string>
     <string name="update_failed">తనిఖీ విఫలమైంది: %1$s</string>
+    <string name="server_busy">అప్‌డేట్ సర్వర్ ప్రస్తుతం బిజీగా ఉంది. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
     <string name="update_never">ఇంకా తనిఖీ చేయలేదు</string>
     <string name="update_last">చివరి తనిఖీ %1$s</string>
     <string name="app_update_available">Volla Speech %1$s అందుబాటులో ఉంది</string>

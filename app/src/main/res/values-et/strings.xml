@@ -102,6 +102,7 @@
     <string name="update_done">Värskendatud keelepakette: %1$d</string>
     <string name="update_waiting">Leiti värskendusi (%1$d), ootan WiFi-ühendust.</string>
     <string name="update_failed">Otsing nurjus: %1$s</string>
+    <string name="server_busy">Uuenduste server on praegu hõivatud. Proovi hiljem uuesti.</string>
     <string name="update_never">Pole veel otsitud</string>
     <string name="update_last">Viimati otsitud %1$s</string>
     <string name="app_update_available">Volla Speech %1$s on saadaval</string>

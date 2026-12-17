@@ -94,6 +94,7 @@
     <string name="update_done">اپ ڈیٹ شدہ زبان پیک: %1$d</string>
     <string name="update_waiting">اپ ڈیٹس ملیں (%1$d)، وائی فائی کا انتظار ہے۔</string>
     <string name="update_failed">چیک ناکام: %1$s</string>
+    <string name="server_busy">اپ ڈیٹ سرور اس وقت مصروف ہے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔</string>
     <string name="update_never">ابھی تک چیک نہیں کیا گیا</string>
     <string name="update_last">آخری چیک %1$s</string>
     <string name="app_update_available">Volla Speech %1$s دستیاب ہے</string>

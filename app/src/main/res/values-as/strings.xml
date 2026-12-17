@@ -102,6 +102,7 @@
     <string name="update_done">আপডে’ট হোৱা ভাষাৰ পেক: %1$d</string>
     <string name="update_waiting">আপডে’ট পোৱা গৈছে (%1$d), ৱাই-ফাইৰ বাবে অপেক্ষা কৰি থকা হৈছে।</string>
     <string name="update_failed">পৰীক্ষা বিফল হ’ল: %1$s</string>
+    <string name="server_busy">আপডেট ছাৰ্ভাৰ এতিয়া ব্যস্ত আছে। অনুগ্ৰহ কৰি পাছত আকৌ চেষ্টা কৰক।</string>
     <string name="update_never">এতিয়াও পৰীক্ষা কৰা হোৱা নাই</string>
     <string name="update_last">শেহতীয়া পৰীক্ষা %1$s</string>
     <string name="app_update_available">Volla Speech %1$s উপলব্ধ</string>

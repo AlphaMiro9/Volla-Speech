@@ -102,6 +102,7 @@
     <string name="update_done">已更新語言套件：%1$d</string>
     <string name="update_waiting">搵到更新（%1$d），等緊 Wi-Fi。</string>
     <string name="update_failed">檢查失敗：%1$s</string>
+    <string name="server_busy">更新伺服器而家好忙，請遲啲再試。</string>
     <string name="update_never">仲未檢查過</string>
     <string name="update_last">上次檢查：%1$s</string>
     <string name="app_update_available">Volla Speech %1$s 可供下載</string>

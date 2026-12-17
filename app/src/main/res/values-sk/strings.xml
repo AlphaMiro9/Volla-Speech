@@ -94,6 +94,7 @@
     <string name="update_done">Aktualizované jazykové balíky: %1$d</string>
     <string name="update_waiting">Našli sa aktualizácie (%1$d), čaká sa na Wi-Fi.</string>
     <string name="update_failed">Hľadanie zlyhalo: %1$s</string>
+    <string name="server_busy">Aktualizačný server je práve vyťažený. Skúste to neskôr.</string>
     <string name="update_never">Zatiaľ nekontrolované</string>
     <string name="update_last">Naposledy kontrolované %1$s</string>
     <string name="app_update_available">Je dostupná verzia Volla Speech %1$s</string>

@@ -94,6 +94,7 @@
     <string name="update_done">Güncellenen dil paketleri: %1$d</string>
     <string name="update_waiting">Güncelleme bulundu (%1$d), Wi-Fi bekleniyor.</string>
     <string name="update_failed">Denetim başarısız: %1$s</string>
+    <string name="server_busy">Güncelleme sunucusu şu anda yoğun. Lütfen daha sonra tekrar deneyin.</string>
     <string name="update_never">Henüz denetlenmedi</string>
     <string name="update_last">Son denetim %1$s</string>
     <string name="app_update_available">Volla Speech %1$s kullanılabilir</string>

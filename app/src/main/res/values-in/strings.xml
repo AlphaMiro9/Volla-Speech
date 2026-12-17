@@ -94,6 +94,7 @@
     <string name="update_done">Paket bahasa diperbarui: %1$d</string>
     <string name="update_waiting">Pembaruan ditemukan (%1$d), menunggu Wi-Fi.</string>
     <string name="update_failed">Pemeriksaan gagal: %1$s</string>
+    <string name="server_busy">Server pembaruan sedang sibuk. Silakan coba lagi nanti.</string>
     <string name="update_never">Belum diperiksa</string>
     <string name="update_last">Terakhir diperiksa %1$s</string>
     <string name="app_update_available">Volla Speech %1$s tersedia</string>

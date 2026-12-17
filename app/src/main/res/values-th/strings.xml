@@ -102,6 +102,7 @@
     <string name="update_done">อัปเดตชุดภาษาแล้ว: %1$d</string>
     <string name="update_waiting">พบอัปเดต (%1$d) กำลังรอ Wi-Fi</string>
     <string name="update_failed">ตรวจหาไม่สำเร็จ: %1$s</string>
+    <string name="server_busy">เซิร์ฟเวอร์อัปเดตไม่ว่างในขณะนี้ โปรดลองอีกครั้งภายหลัง</string>
     <string name="update_never">ยังไม่ได้ตรวจหา</string>
     <string name="update_last">ตรวจหาล่าสุด %1$s</string>
     <string name="app_update_available">Volla Speech %1$s พร้อมให้ใช้งาน</string>

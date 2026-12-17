@@ -55,6 +55,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.vollaspeech.R
 import app.vollaspeech.models.PackState
+import app.vollaspeech.ui.failureText
 import app.vollaspeech.ui.voice.languageName
 
 /** What the guided steps can ask the screen to do. */
@@ -168,7 +169,7 @@ private fun LanguageStep(state: HomeState, actions: SetupActions) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     if (download is PackState.Failed) {
                         Text(
-                            stringResource(R.string.failed, download.reason),
+                            failureText(R.string.failed, download.reason),
                             color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodyMedium,
                             textAlign = TextAlign.Center,

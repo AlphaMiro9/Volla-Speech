@@ -102,6 +102,7 @@
     <string name="update_done">Päivitettyjä kielipaketteja: %1$d</string>
     <string name="update_waiting">Päivityksiä löytyi (%1$d), odotetaan Wi-Fiä.</string>
     <string name="update_failed">Haku epäonnistui: %1$s</string>
+    <string name="server_busy">Päivityspalvelin on juuri nyt ruuhkautunut. Yritä myöhemmin uudelleen.</string>
     <string name="update_never">Ei vielä haettu</string>
     <string name="update_last">Viimeksi haettu %1$s</string>
     <string name="app_update_available">Volla Speech %1$s on saatavilla</string>

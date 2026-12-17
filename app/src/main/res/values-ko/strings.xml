@@ -94,6 +94,7 @@
     <string name="update_done">업데이트된 언어 팩: %1$d</string>
     <string name="update_waiting">업데이트 발견(%1$d), Wi-Fi 대기 중.</string>
     <string name="update_failed">확인 실패: %1$s</string>
+    <string name="server_busy">지금 업데이트 서버가 혼잡합니다. 나중에 다시 시도해 주세요.</string>
     <string name="update_never">아직 확인하지 않음</string>
     <string name="update_last">마지막 확인 %1$s</string>
     <string name="app_update_available">Volla Speech %1$s 사용 가능</string>

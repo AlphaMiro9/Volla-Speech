@@ -102,6 +102,7 @@
     <string name="update_done">ອັບເດດຊຸດພາສາແລ້ວ: %1$d</string>
     <string name="update_waiting">ພົບອັບເດດ (%1$d), ກຳລັງລໍຖ້າ Wi-Fi.</string>
     <string name="update_failed">ກວດຫາບໍ່ສຳເລັດ: %1$s</string>
+    <string name="server_busy">ເຊີບເວີອັບເດດກຳລັງຫຍຸ້ງຢູ່ໃນຕອນນີ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
     <string name="update_never">ຍັງບໍ່ໄດ້ກວດຫາ</string>
     <string name="update_last">ກວດຫາຫຼ້າສຸດ %1$s</string>
     <string name="app_update_available">Volla Speech %1$s ພ້ອມໃຫ້ໃຊ້ແລ້ວ</string>

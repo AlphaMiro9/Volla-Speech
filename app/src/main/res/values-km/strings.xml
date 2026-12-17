@@ -94,6 +94,7 @@
     <string name="update_done">កញ្ចប់ភាសាដែលបានធ្វើបច្ចុប្បន្នភាព៖ %1$d</string>
     <string name="update_waiting">បានរកឃើញបច្ចុប្បន្នភាព (%1$d) កំពុងរង់ចាំ Wi-Fi។</string>
     <string name="update_failed">ការពិនិត្យបរាជ័យ៖ %1$s</string>
+    <string name="server_busy">ម៉ាស៊ីនមេអាប់ដេតកំពុងរវល់នៅពេលនេះ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។</string>
     <string name="update_never">មិនទាន់បានពិនិត្យ</string>
     <string name="update_last">ពិនិត្យចុងក្រោយ %1$s</string>
     <string name="app_update_available">Volla Speech %1$s អាចប្រើបានហើយ</string>

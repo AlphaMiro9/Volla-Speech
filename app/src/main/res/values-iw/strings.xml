@@ -102,6 +102,7 @@
     <string name="update_done">חבילות שפה שעודכנו: %1$d</string>
     <string name="update_waiting">נמצאו עדכונים (%1$d), בהמתנה ל‑Wi‑Fi.</string>
     <string name="update_failed">החיפוש נכשל: %1$s</string>
+    <string name="server_busy">שרת העדכונים עמוס כרגע. כדאי לנסות שוב מאוחר יותר.</string>
     <string name="update_never">עדיין לא בוצע חיפוש</string>
     <string name="update_last">חיפוש אחרון: %1$s</string>
     <string name="app_update_available">גרסה %1$s של Volla Speech זמינה</string>

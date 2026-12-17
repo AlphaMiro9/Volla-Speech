@@ -94,6 +94,7 @@
     <string name="update_done">حزم اللغات المحدّثة: %1$d</string>
     <string name="update_waiting">تم العثور على تحديثات (%1$d)، بانتظار Wi-Fi.</string>
     <string name="update_failed">تعذّر البحث: %1$s</string>
+    <string name="server_busy">خادم التحديثات مشغول حاليًا. يُرجى المحاولة لاحقًا.</string>
     <string name="update_never">لم يتم البحث بعد</string>
     <string name="update_last">آخر بحث %1$s</string>
     <string name="app_update_available">يتوفر Volla Speech %1$s</string>

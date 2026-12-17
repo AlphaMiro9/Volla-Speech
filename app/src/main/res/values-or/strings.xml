@@ -102,6 +102,7 @@
     <string name="update_done">ଅପଡେଟ୍ ହୋଇଥିବା ଭାଷା ପ୍ୟାକ୍: %1$d</string>
     <string name="update_waiting">ଅପଡେଟ୍ ମିଳିଛି (%1$d), ୱାଇ-ଫାଇ ପାଇଁ ଅପେକ୍ଷା କରାଯାଉଛି।</string>
     <string name="update_failed">ଯାଞ୍ଚ ବିଫଳ ହେଲା: %1$s</string>
+    <string name="server_busy">ଅପଡେଟ୍ ସର୍ଭର ବର୍ତ୍ତମାନ ବ୍ୟସ୍ତ ଅଛି। ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="update_never">ଏପର୍ଯ୍ୟନ୍ତ ଯାଞ୍ଚ ହୋଇନାହିଁ</string>
     <string name="update_last">ଶେଷ ଯାଞ୍ଚ %1$s</string>
     <string name="app_update_available">Volla Speech %1$s ଉପଲବ୍ଧ</string>

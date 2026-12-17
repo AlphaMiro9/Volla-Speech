@@ -102,6 +102,7 @@
     <string name="update_done">Жаңартылған тіл жинақтары: %1$d</string>
     <string name="update_waiting">Жаңартулар табылды (%1$d), Wi-Fi күтілуде.</string>
     <string name="update_failed">Іздеу сәтсіз аяқталды: %1$s</string>
+    <string name="server_busy">Жаңарту сервері қазір бос емес. Кейінірек қайталап көріңіз.</string>
     <string name="update_never">Әлі ізделмеген</string>
     <string name="update_last">Соңғы іздеу: %1$s</string>
     <string name="app_update_available">Volla Speech %1$s қолжетімді</string>

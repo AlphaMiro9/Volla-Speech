@@ -65,6 +65,7 @@ import app.vollaspeech.models.PackState
 import app.vollaspeech.models.Updater
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.OutlinedTextField
+import app.vollaspeech.ui.failureText
 import app.vollaspeech.ui.voice.languageName
 import java.util.Locale
 
@@ -220,7 +221,7 @@ private fun LanguageItem(
         row.installed -> stringResource(R.string.downloaded)
         row.state is PackState.Downloading -> stringResource(R.string.downloading, (row.state.progress * 100).toInt())
         row.state == PackState.Installing -> stringResource(R.string.installing)
-        row.state is PackState.Failed -> stringResource(R.string.failed, row.state.reason)
+        row.state is PackState.Failed -> failureText(R.string.failed, row.state.reason)
         others.isNotEmpty() -> stringResource(R.string.with_others, size, others)
         else -> size
     }

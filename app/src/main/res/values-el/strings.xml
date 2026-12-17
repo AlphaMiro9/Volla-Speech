@@ -102,6 +102,7 @@
     <string name="update_done">Πακέτα γλώσσας που ενημερώθηκαν: %1$d</string>
     <string name="update_waiting">Βρέθηκαν ενημερώσεις (%1$d), αναμονή για Wi-Fi.</string>
     <string name="update_failed">Η αναζήτηση απέτυχε: %1$s</string>
+    <string name="server_busy">Ο διακομιστής ενημερώσεων είναι απασχολημένος αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
     <string name="update_never">Δεν έγινε αναζήτηση ακόμη</string>
     <string name="update_last">Τελευταία αναζήτηση %1$s</string>
     <string name="app_update_available">Το Volla Speech %1$s είναι διαθέσιμο</string>

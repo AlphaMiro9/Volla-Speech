@@ -103,6 +103,7 @@
     <string name="update_done">Language packs updated: %1$d</string>
     <string name="update_waiting">Updates found (%1$d), waiting for Wi-Fi.</string>
     <string name="update_failed">Check failed: %1$s</string>
+    <string name="server_busy">The update server is busy right now. Please try again later.</string>
     <string name="update_never">Not checked yet</string>
     <string name="update_last">Last checked %1$s</string>
     <string name="app_update_available">Volla Speech %1$s is available</string>

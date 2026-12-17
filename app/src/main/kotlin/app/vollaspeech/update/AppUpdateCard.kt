@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.withStateAtLeast
 import app.vollaspeech.R
+import app.vollaspeech.ui.failureText
 import app.vollaspeech.update.AppUpdater.State
 
 /** A newer version is there: to the store that installed the app, or download and install it right here. */
@@ -94,7 +95,7 @@ private fun GitHubUpdate(state: State, context: Context) {
             LinearProgressIndicator(Modifier.fillMaxWidth(), trackColor = MaterialTheme.colorScheme.surfaceContainerLow)
         }
         is State.Failed -> {
-            Text(stringResource(R.string.failed, state.reason))
+            Text(failureText(R.string.failed, state.reason))
             Button(onClick = { AppUpdater.start(context) }) { Text(stringResource(R.string.retry)) }
         }
     }

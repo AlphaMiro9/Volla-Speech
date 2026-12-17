@@ -102,6 +102,7 @@
     <string name="update_done">යාවත්කාලීන කළ භාෂා ඇසුරුම්: %1$d</string>
     <string name="update_waiting">යාවත්කාලීන හමු විය (%1$d), Wi-Fi එනතෙක් රැඳී සිටී.</string>
     <string name="update_failed">පරීක්ෂාව අසාර්ථකයි: %1$s</string>
+    <string name="server_busy">යාවත්කාලීන සේවාදායකය මේ මොහොතේ කාර්යබහුලයි. කරුණාකර පසුව නැවත උත්සාහ කරන්න.</string>
     <string name="update_never">තවම පරීක්ෂා කර නැත</string>
     <string name="update_last">අවසන් වරට පරීක්ෂා කළේ %1$s</string>
     <string name="app_update_available">Volla Speech %1$s ලබාගත හැක</string>

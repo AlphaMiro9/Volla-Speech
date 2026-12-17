@@ -102,6 +102,7 @@
     <string name="update_done">Bijgewerkte taalpakketten: %1$d</string>
     <string name="update_waiting">Updates gevonden (%1$d), wachten op wifi.</string>
     <string name="update_failed">Zoeken mislukt: %1$s</string>
+    <string name="server_busy">De updateserver is op dit moment druk. Probeer het later opnieuw.</string>
     <string name="update_never">Nog niet gezocht</string>
     <string name="update_last">Laatst gezocht %1$s</string>
     <string name="app_update_available">Volla Speech %1$s is beschikbaar</string>

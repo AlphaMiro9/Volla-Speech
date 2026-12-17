@@ -102,6 +102,7 @@
     <string name="update_done">Frissített nyelvi csomagok: %1$d</string>
     <string name="update_waiting">Vannak frissítések (%1$d), várakozás Wi-Fire.</string>
     <string name="update_failed">A keresés sikertelen: %1$s</string>
+    <string name="server_busy">A frissítési kiszolgáló most túlterhelt. Próbáld újra később.</string>
     <string name="update_never">Még nem volt keresés</string>
     <string name="update_last">Utolsó keresés: %1$s</string>
     <string name="app_update_available">Elérhető a Volla Speech %1$s</string>

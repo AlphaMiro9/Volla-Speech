@@ -102,6 +102,7 @@
     <string name="update_done">အပ်ဒိတ်လုပ်ပြီးသော ဘာသာစကားအတွဲများ- %1$d</string>
     <string name="update_waiting">အပ်ဒိတ်များ တွေ့သည် (%1$d)၊ Wi-Fi ကို စောင့်နေသည်။</string>
     <string name="update_failed">စစ်ဆေးမှု မအောင်မြင်ပါ- %1$s</string>
+    <string name="server_busy">အပ်ဒိတ်ဆာဗာသည် ယခု အလုပ်များနေသည်။ နောက်မှ ထပ်ကြိုးစားကြည့်ပါ။</string>
     <string name="update_never">မစစ်ဆေးရသေးပါ</string>
     <string name="update_last">နောက်ဆုံး စစ်ဆေးချိန် %1$s</string>
     <string name="app_update_available">Volla Speech %1$s ရနိုင်ပါပြီ</string>

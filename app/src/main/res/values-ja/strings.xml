@@ -102,6 +102,7 @@
     <string name="update_done">更新した言語パック: %1$d</string>
     <string name="update_waiting">アップデートがあります（%1$d）。Wi-Fi を待っています。</string>
     <string name="update_failed">確認できませんでした: %1$s</string>
+    <string name="server_busy">更新サーバーが混み合っています。しばらくしてからもう一度お試しください。</string>
     <string name="update_never">まだ確認していません</string>
     <string name="update_last">最終確認: %1$s</string>
     <string name="app_update_available">Volla Speech %1$s を利用できます</string>

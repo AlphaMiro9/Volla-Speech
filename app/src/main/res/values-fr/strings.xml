@@ -94,6 +94,7 @@
     <string name="update_done">Packs de langue mis à jour : %1$d</string>
     <string name="update_waiting">Mises à jour trouvées (%1$d), en attente du Wi-Fi.</string>
     <string name="update_failed">Échec de la recherche : %1$s</string>
+    <string name="server_busy">Le serveur de mises à jour est actuellement très sollicité. Réessayez plus tard.</string>
     <string name="update_never">Pas encore recherché</string>
     <string name="update_last">Dernière recherche %1$s</string>
     <string name="app_update_available">Volla Speech %1$s est disponible</string>

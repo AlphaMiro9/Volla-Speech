@@ -102,6 +102,7 @@
     <string name="update_done">Թարմացված լեզվի փաթեթներ՝ %1$d</string>
     <string name="update_waiting">Գտնվել են թարմացումներ (%1$d), սպասում ենք Wi-Fi-ի։</string>
     <string name="update_failed">Որոնումը չհաջողվեց՝ %1$s</string>
+    <string name="server_busy">Թարմացումների սերվերն այժմ զբաղված է։ Խնդրում ենք փորձել ավելի ուշ։</string>
     <string name="update_never">Դեռ չի որոնվել</string>
     <string name="update_last">Վերջին որոնումը՝ %1$s</string>
     <string name="app_update_available">Հասանելի է Volla Speech %1$s</string>

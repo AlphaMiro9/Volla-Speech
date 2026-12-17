@@ -94,6 +94,7 @@
     <string name="update_done">अपडेट किए गए भाषा पैक: %1$d</string>
     <string name="update_waiting">अपडेट मिले (%1$d), वाई-फ़ाई का इंतज़ार है।</string>
     <string name="update_failed">जाँच विफल: %1$s</string>
+    <string name="server_busy">अपडेट सर्वर अभी व्यस्त है। कृपया बाद में फिर से कोशिश करें।</string>
     <string name="update_never">अभी तक जाँचा नहीं गया</string>
     <string name="update_last">पिछली जाँच %1$s</string>
     <string name="app_update_available">Volla Speech %1$s उपलब्ध है</string>

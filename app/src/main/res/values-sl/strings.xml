@@ -94,6 +94,7 @@
     <string name="update_done">Posodobljeni jezikovni paketi: %1$d</string>
     <string name="update_waiting">Najdene posodobitve (%1$d), čakanje na Wi-Fi.</string>
     <string name="update_failed">Iskanje ni uspelo: %1$s</string>
+    <string name="server_busy">Strežnik za posodobitve je trenutno zaseden. Poskusite znova pozneje.</string>
     <string name="update_never">Še ni preverjeno</string>
     <string name="update_last">Zadnje preverjanje %1$s</string>
     <string name="app_update_available">Volla Speech %1$s je na voljo</string>

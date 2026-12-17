@@ -702,8 +702,8 @@ mod tests {
         assert_eq!(t.snapshot(true, true).committed, "Ja");
         t.apply(vec![Event::Partial { open: vec![word("Ich")], tail: vec![word("komme")] }]);
         let s = t.snapshot(true, false);
-        assert_eq!((s.committed.as_str(), s.open.as_str(), s.pending.as_str()), ("Ja", "", " Ich komme"));
-        // shown once it has settled, and then the full stop before it too
+        assert_eq!((s.committed.as_str(), s.open.as_str(), s.pending.as_str()), ("Ja.", " Ich", " Ich komme"));
+        // the newest word shows once it has settled
         t.settled.hear(&[0.0; 20_000]);
         assert!(t.apply(vec![]));
         let s = t.snapshot(true, false);
