@@ -174,8 +174,16 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         // keep what is already in the field; drop the rest of the session
         session?.cancel()
         if (recognizer.isActive) {
+            // no time left for the newest words to settle: as they were heard last
+            val text = recognizer.state.value.transcript.latest
             recognizer.cancel()
-            currentInputConnection?.finishComposingText()
+            currentInputConnection?.run {
+                // not if the app took the text away meanwhile, such as a message that was sent
+                val end = shown.takeLast(50)
+                val untouched = getSelectedText(0).isNullOrEmpty() && getTextBeforeCursor(end.length, 0)?.toString() == end
+                if (untouched && text.isNotEmpty() && text != shown) setComposingText(prefix + text, 1)
+                finishComposingText()
+            }
         }
         recognizer.reset()
         resumeAfterEdit = false

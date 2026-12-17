@@ -53,7 +53,7 @@ fn main() {
                 snap.lang,
                 snap.committed,
                 snap.open,
-                snap.tail
+                snap.pending
             );
         }
     }

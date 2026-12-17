@@ -24,6 +24,7 @@ use tinyasr::{Event, Files, Models, Options, Session, Word};
 
 use crate::audio;
 use crate::lid::{self, Lid};
+use crate::settle::Settled;
 use crate::text::{append_words, base_lang, join_words, without_lone_full_stop};
 
 /// One installed language pack (a `.tzf` recognizer) and the codes it recognizes.
@@ -70,10 +71,10 @@ pub struct Snapshot {
     /// Final text; never changes except for one formatting pass at the end, and the full stop after the first word,
     /// which shows only once more words follow.
     pub committed: String,
-    /// Re-decoded part of the open sentence (likely right).
+    /// The words of the open sentence that have settled (see [`crate::settle`]).
     pub open: String,
-    /// Newest streaming words (least sure).
-    pub tail: String,
+    /// All of the open sentence as recognized so far, newest guesses included; empty if `open` shows it all.
+    pub pending: String,
     /// Language currently recognized (pack code).
     pub lang: String,
     /// The model is loaded and audio is being decoded.
@@ -84,9 +85,9 @@ pub struct Snapshot {
 }
 
 impl Snapshot {
-    /// Everything recognized so far as one string (the parts carry their own separating spaces).
+    /// The text shown as one string (the parts carry their own separating spaces).
     pub fn full_text(&self) -> String {
-        [self.committed.as_str(), &self.open, &self.tail].concat()
+        [self.committed.as_str(), &self.open].concat()
     }
 }
 
@@ -375,8 +376,9 @@ impl Drop for LiveSession {
 #[derive(Default)]
 struct Transcript {
     committed: Vec<Word>,
+    /// Everything after that, newest guesses included.
     open: Vec<Word>,
-    tail: Vec<Word>,
+    settled: Settled,
     lang: String,
 }
 
@@ -387,36 +389,46 @@ impl Transcript {
             changed |= !matches!(e, Event::Eou { .. });
             match e {
                 Event::Commit(w) => {
+                    self.settled.commit(w.len());
                     self.committed.extend(w);
                     self.open.clear();
-                    self.tail.clear();
                 }
                 Event::Replace(w) => self.committed = w,
                 Event::Partial { open, tail } => {
                     self.open = open;
-                    self.tail = tail;
+                    self.open.extend(tail);
+                    self.settled.decoded(&self.open);
                 }
                 Event::Language(l) => self.lang = l,
                 Event::Eou { .. } => {}
             }
         }
-        changed
+        changed | self.settled.update(&self.open)
+    }
+
+    /// The session ended: nothing is open any more.
+    fn close(&mut self) {
+        self.open.clear();
+        self.settled = Settled::default();
     }
 
     fn snapshot(&self, ready: bool, done: bool) -> Snapshot {
         // one running string, so each part carries its own leading space (none before joined words): the UI shows
-        // committed + open + tail side by side
-        let mut all = join_words(&self.committed);
-        let c = all.len();
-        append_words(&mut all, &self.open);
-        let o = all.len();
-        append_words(&mut all, &self.tail);
-        all.truncate(without_lone_full_stop(&all).len());
-        let (c, o) = (c.min(all.len()), o.min(all.len()));
+        // committed + open side by side
+        let committed = join_words(&self.committed);
+        let with = |open: &[Word]| {
+            let mut all = committed.clone();
+            append_words(&mut all, open);
+            all.truncate(without_lone_full_stop(&all).len());
+            let open = all.split_off(committed.len().min(all.len()));
+            (all, open)
+        };
+        let (committed, open) = with(&self.settled.shown());
+        let (_, pending) = with(&self.open);
         Snapshot {
-            committed: all[..c].to_owned(),
-            open: all[c..o].to_owned(),
-            tail: all[o..].to_owned(),
+            committed,
+            pending: if pending == open { String::new() } else { pending },
+            open,
             lang: self.lang.clone(),
             ready,
             done,
@@ -499,6 +511,7 @@ impl Worker<'_> {
         let mut s = Session::new(&models, &lang_refs, opts);
         if !self.audio.is_empty() {
             t.apply(s.push(&self.audio));
+            t.settled.show_all(&t.open);
         }
         if self.lid.is_none() {
             self.settle(); // not needed for another restart
@@ -528,14 +541,14 @@ impl Worker<'_> {
                 if self.lid.is_some() {
                     self.audio.extend_from_slice(&chunk);
                 }
+                t.settled.hear(&chunk);
                 if t.apply(s.push(&chunk)) {
                     self.publish(&t, true, false);
                 }
             }
             if let Some(Step::Finished) = end {
                 t.apply(s.finish());
-                t.open.clear();
-                t.tail.clear();
+                t.close();
                 if t.lang.is_empty() {
                     t.lang = s.lang().to_owned();
                 }
@@ -679,7 +692,12 @@ mod tests {
         assert_eq!(t.snapshot(true, true).committed, "Ja");
         t.apply(vec![Event::Partial { open: vec![word("Ich")], tail: vec![word("komme")] }]);
         let s = t.snapshot(true, false);
-        assert_eq!((s.committed.as_str(), s.open.as_str(), s.tail.as_str()), ("Ja.", " Ich", " komme"));
+        assert_eq!((s.committed.as_str(), s.open.as_str(), s.pending.as_str()), ("Ja", "", " Ich komme"));
+        // shown once it has settled, and then the full stop before it too
+        t.settled.hear(&[0.0; 20_000]);
+        assert!(t.apply(vec![]));
+        let s = t.snapshot(true, false);
+        assert_eq!((s.committed.as_str(), s.open.as_str(), s.pending.as_str()), ("Ja.", " Ich komme", ""));
     }
 
     #[test]

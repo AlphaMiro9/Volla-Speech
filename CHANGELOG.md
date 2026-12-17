@@ -6,6 +6,7 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Ruhiger Text beim Diktieren:** Wörter erscheinen erst, wenn die Erkennung sich sicher ist. Bisher standen die neuesten Wörter sofort da und änderten sich noch mehrmals. Beim Beenden ist wie bisher sofort der ganze Text da.
 - **Automatische Sprache:** Welche Sprache gesprochen wird, erkennt jetzt der Erkennungskern selbst. Das geht deutlich schneller als bisher und braucht eine Datei weniger beim ersten Download.
 - **Weniger Akkuverbrauch:** Der Mikrofonknopf bewegt sich nur noch, während die App zuhört oder den Text fertigstellt. Bisher lief seine Animation, solange die Tastatur offen war.
 - **Lange Diktate:** Sobald die Sprache feststeht, behält die App die Aufnahme nicht mehr im Arbeitsspeicher.

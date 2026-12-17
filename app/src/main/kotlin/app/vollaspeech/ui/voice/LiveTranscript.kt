@@ -30,11 +30,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import app.vollaspeech.engine.Transcript
 
-private enum class Tier { Committed, Open, Tail }
+private enum class Tier { Committed, Open }
 
 /**
- * The transcript as it forms: each new word springs up into place, and words settle in color as they firm up
- * (streaming guess -> re-decoded -> final). Scrolls along with the speaker.
+ * The transcript as it forms: each new word springs up into place, and words settle in color once their sentence is
+ * final. Scrolls along with the speaker.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -49,7 +49,6 @@ fun LiveTranscript(
             fun add(s: String, t: Tier) = s.split(' ').filter { it.isNotBlank() }.forEach { add(it to t) }
             add(transcript.committed, Tier.Committed)
             add(transcript.open, Tier.Open)
-            add(transcript.tail, Tier.Tail)
         }
     }
     val scroll = rememberScrollState()
@@ -105,7 +104,6 @@ private fun Word(text: String, tier: Tier, style: TextStyle) {
         targetValue = when (tier) {
             Tier.Committed -> scheme.onSurface
             Tier.Open -> scheme.onSurface.copy(alpha = 0.82f)
-            Tier.Tail -> scheme.primary.copy(alpha = 0.7f)
         },
         animationSpec = tween(320),
         label = "wordColor",

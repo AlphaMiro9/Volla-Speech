@@ -123,7 +123,7 @@ class Recognizer(private val context: Context) {
         if (endpointFired) return
         val t = _state.value.transcript
         val silence = now - lastVoiceAt
-        val sentenceDone = t.committed.isNotEmpty() && t.open.isEmpty() && t.tail.isEmpty()
+        val sentenceDone = t.committed.isNotEmpty() && t.open.isEmpty() && t.pending.isEmpty()
         val end = (speechSeen && sentenceDone && silence >= e.afterSentenceMs) ||
             (speechSeen && silence >= e.afterSpeechMs) ||
             (!speechSeen && now - startedAt >= e.noSpeechMs)

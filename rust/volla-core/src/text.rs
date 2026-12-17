@@ -41,6 +41,19 @@ pub fn without_lone_full_stop(text: &str) -> &str {
     word
 }
 
+/// `word` without the punctuation after it.
+pub fn without_marks(word: &str) -> &str {
+    word.trim_end_matches([
+        '.', ',', '?', '!', '…', ':', ';', '。', '，', '？', '！', '、', '।', '۔', '؟', '،', '؛', '։', '።', '፣', '។',
+        '၊', '။',
+    ])
+}
+
+/// Whether two texts are the same word, capitals and the punctuation after it aside.
+pub fn same_word(a: &str, b: &str) -> bool {
+    a == b || without_marks(a).to_lowercase() == without_marks(b).to_lowercase()
+}
+
 /// Scripts without spaces between words: Thai, Lao, Burmese, Khmer, Japanese, Chinese.
 fn unspaced(c: char) -> bool {
     matches!(c, '\u{0E00}'..='\u{0EFF}' | '\u{1000}'..='\u{109F}' | '\u{1780}'..='\u{17FF}')
