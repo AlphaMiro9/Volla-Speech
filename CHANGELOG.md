@@ -6,6 +6,15 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Hautton wählen:** Langes Drücken auf ein Emoji mit Hauttönen öffnet eine Leiste mit allen Tönen. Finger hinschieben
+  und loslassen oder antippen; der gewählte Ton steht danach gleich im Emoji-Raster.
+- **Emojis gleiten herein:** Die Emoji-Tastatur springt beim Öffnen nicht mehr hoch, sie gleitet von unten herein.
+- **Weiter am Ende nach einer Korrektur:** Wechselt man zum Verbessern eines Wortes kurz zur normalen Tastatur und
+  zurück, geht das Diktat am Ende des Textes weiter statt an der verbesserten Stelle.
+- **Cursor bleibt, wo man tippt:** Tippt man beim Diktieren in den Text, springt der Cursor nicht mehr ans Ende zurück;
+  das Diktat hält an und geht nach dem nächsten Antippen an dieser Stelle weiter.
+- **Kein Zusammenkleben:** Diktiert man mitten in einen Text, kommt nach dem letzten Wort ein Leerzeichen.
+
 ## [0.9.1] – 2026-12-17
 
 - **Text erscheint schneller:** Beim Diktieren hält die App nur noch das neueste Wort kurz zurück, bis das nächste folgt oder man eine Pause macht. In 0.9.0 wartete sie mit jedem Wort gut eine Sekunde.
