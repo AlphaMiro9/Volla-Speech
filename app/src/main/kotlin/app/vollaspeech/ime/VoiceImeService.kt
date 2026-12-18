@@ -76,6 +76,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var shown = ""
     /** The field has [shown], as far as it tells: some never say what they hold. */
     private var inField = false
+    /** Something was dictated into the field since the input view opened. */
+    private var dictatedHere = false
     private var needsSetup by mutableStateOf(false)
 
     /** Every action on the text field, in order: finishing a session takes a moment and must not be overtaken. */
@@ -97,8 +99,6 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var inputView: View? = null
     /** When listening began (uptime). */
     private var listeningSince = 0L
-    /** Something was dictated into the field since the input view opened. */
-    private var dictatedHere = false
 
     override fun onCreate() {
         super.onCreate()
