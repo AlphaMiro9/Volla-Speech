@@ -97,11 +97,6 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var listeningSince = 0L
     /** Something was dictated into the field since the input view opened. */
     private var dictatedHere = false
-    /** The field as dictation left it, with the cursor at its end; see [goOnAtEnd]. */
-    private var leftOff: LeftOff? = null
-
-    /** A field's text when this keyboard closed, the cursor at its end. */
-    private class LeftOff(val field: String, val text: String)
 
     override fun onCreate() {
         super.onCreate()
@@ -342,6 +337,9 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         return before + after to before.length
     }
 
+    /** A field's text when this keyboard closed, the cursor at its end. */
+    private class LeftOff(val field: String, val text: String)
+
     /** Which field this is: the same one again after a switch to another keyboard and back. */
     private fun fieldKey(): String = currentInputEditorInfo?.let { "${it.packageName}/${it.fieldId}/${it.inputType}" }.orEmpty()
 
@@ -545,6 +543,12 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         private const val SELECT_LOOKBACK = 2_000
         private const val SELECT_GRACE_MS = 500L
         private const val FIELD_MAX = 10_000
+
+        /**
+         * The field as dictation left it, with the cursor at its end; see [goOnAtEnd]. Kept here: switching to another
+         * keyboard ends this service, the process lives on.
+         */
+        private var leftOff: LeftOff? = null
         /** The most characters a fix with another keyboard changes. */
         private const val FIX_MAX = 200
 
