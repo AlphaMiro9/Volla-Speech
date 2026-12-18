@@ -78,6 +78,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var inField = false
     /** Something was dictated into the field since the input view opened. */
     private var dictatedHere = false
+    /** The field's text before the words of this session, as [noteLeftOff] last saw it. */
+    private var noteBase: String? = null
     private var needsSetup by mutableStateOf(false)
 
     /** Every action on the text field, in order: finishing a session takes a moment and must not be overtaken. */
@@ -208,9 +210,12 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
                 if (wanted && getSelectedText(0).isNullOrEmpty()) setComposingText(prefix + text, 1)
                 finishComposingText()
             }
+            // the field as it is left now, even if it can no longer be read
+            noteBase?.let { if (text.isNotEmpty()) leftOff = LeftOff(fieldKey(), it + prefix + text) }
         }
         inField = false
-        leftOff = if (dictatedHere) leftOffHere() else null
+        // switching to another keyboard ends the service after the field is gone: then what was noted while dictating
+        if (dictatedHere) noteLeftOff()
         dictatedHere = false
         recognizer.reset()
         resumeAfterEdit = false
@@ -283,6 +288,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         if (needsSetup || config == null) return
         currentInputConnection?.finishComposingText() // words of a session that broke off stay
         goOnAtEnd()
+        noteBase = null
         prefix = separatorBeforeCursor()
         shown = ""
         inField = false
@@ -310,6 +316,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         dictatedHere = true
         ic.setComposingText(prefix + text, 1)
         inField = !ic.getTextBeforeCursor(1, 0).isNullOrEmpty()
+        if (SystemClock.uptimeMillis() - leftOffAt >= LEFT_OFF_EVERY_MS) noteLeftOff()
     }
 
     /**
@@ -341,11 +348,15 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         ic.setSelection(text.length, text.length)
     }
 
-    /** The field as it is now, if it is open with the cursor at the end of the text. */
-    private fun leftOffHere(): LeftOff? {
-        val ic = currentInputConnection ?: return null
-        val (text, cursor) = fieldText(ic) ?: return null
-        return if (text.isNotEmpty() && cursor == text.length) LeftOff(fieldKey(), text) else null
+    /** Notes the field as it is now for [goOnAtEnd], if the cursor is at the end of its text; keeps the last note if not. */
+    private fun noteLeftOff() {
+        leftOffAt = SystemClock.uptimeMillis()
+        val ic = currentInputConnection ?: return
+        val (text, cursor) = fieldText(ic) ?: return
+        if (text.isEmpty() || cursor != text.length) return
+        leftOff = LeftOff(fieldKey(), text)
+        val words = prefix + shown
+        if (recognizer.isActive && shown.isNotEmpty() && text.endsWith(words)) noteBase = text.dropLast(words.length)
     }
 
     /** The field's whole text and where the cursor is in it; null for fields that do not tell, or very long ones. */
@@ -389,6 +400,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         if (t.text.isNotEmpty() && !sent) {
             dictatedHere = true
             ic.commitText(prefix + t.text + separatorAfterCursor(), 1)
+            noteLeftOff()
             vollaApp.settings.rememberLanguage(t.lang)
         } else {
             ic.finishComposingText()
@@ -568,6 +580,9 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
          * keyboard ends this service, the process lives on.
          */
         private var leftOff: LeftOff? = null
+        private var leftOffAt = 0L
+        /** How often [leftOff] is noted while words come in: it reads the whole field. */
+        private const val LEFT_OFF_EVERY_MS = 1_000L
         /** The most characters a fix with another keyboard changes. */
         private const val FIX_MAX = 200
 
