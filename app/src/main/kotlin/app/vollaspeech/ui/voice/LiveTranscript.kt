@@ -28,15 +28,13 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import app.vollaspeech.engine.Recognizer
-import app.vollaspeech.engine.TextPace
 import app.vollaspeech.engine.Transcript
 
 private enum class Tier { Committed, Open, Draft }
 
 /**
- * The transcript as it forms: each new word springs up into place, and words settle in color once their sentence is
- * final. Scrolls along with the speaker.
+ * The transcript as it forms: each new word springs up into place, faded until it has settled, and words settle in
+ * color once their sentence is final. Scrolls along with the speaker.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -50,15 +48,11 @@ fun LiveTranscript(
         buildList {
             fun add(s: String, t: Tier) = s.split(' ').filter { it.isNotBlank() }.forEach { add(it to t) }
             add(transcript.committed, Tier.Committed)
-            if (Recognizer.pace == TextPace.Draft) {
-                // the words that have not settled yet stay faded
-                val sure = (transcript.sure ?: transcript.open).split(' ').filter { it.isNotBlank() }
-                val open = transcript.open.split(' ').filter { it.isNotBlank() }
-                val n = open.zip(sure).takeWhile { (a, b) -> a == b }.count()
-                open.forEachIndexed { i, w -> add(w to if (i < n) Tier.Open else Tier.Draft) }
-            } else {
-                add(transcript.open, Tier.Open)
-            }
+            // every word at once; the ones that have not settled yet stay faded until they do
+            val settled = transcript.open.split(' ').filter { it.isNotBlank() }
+            val all = transcript.pending.ifEmpty { transcript.open }.split(' ').filter { it.isNotBlank() }
+            val n = all.zip(settled).takeWhile { (w, s) -> w == s || w.trimEnd(*MARKS) == s }.count()
+            all.forEachIndexed { i, w -> add(w to if (i < n) Tier.Open else Tier.Draft) }
         }
     }
     val scroll = rememberScrollState()
@@ -84,7 +78,7 @@ fun LiveTranscript(
             Text(placeholder, style = style, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f))
         } else if (words.any { (w, _) -> w.any(::unspaced) }) {
             // unspaced scripts (Chinese, Khmer): one flowing text instead of words
-            Text(transcript.text, style = style, color = MaterialTheme.colorScheme.onSurface)
+            Text(transcript.latest, style = style, color = MaterialTheme.colorScheme.onSurface)
         } else {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
@@ -97,6 +91,9 @@ fun LiveTranscript(
         }
     }
 }
+
+/** Marks after a word: the last one shows before the word has settled ([Transcript.open] leaves it out). */
+private val MARKS = ".,!?;:…。、！？".toCharArray()
 
 /** Of a script written without spaces between words. */
 private fun unspaced(c: Char): Boolean = when (Character.UnicodeScript.of(c.code)) {

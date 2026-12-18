@@ -2,7 +2,6 @@ package app.vollaspeech.settings
 
 import android.content.Context
 import androidx.datastore.core.DataStore
-import app.vollaspeech.engine.TextPace
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -30,8 +29,6 @@ data class Settings(
     val haptics: Boolean = true,
     /** An extra emoji key on the voice keyboard; holding Enter opens the picker either way. */
     val emojiKey: Boolean = false,
-    /** Temporary, for comparing: when the newest words show. */
-    val textPace: TextPace = TextPace.Settled,
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -50,7 +47,6 @@ class SettingsRepository(context: Context) {
         val emojiKey = booleanPreferencesKey("emoji_key")
         val recentEmoji = stringPreferencesKey("recent_emoji")
         val emojiTones = stringPreferencesKey("emoji_tones")
-        val textPace = intPreferencesKey("text_pace")
     }
 
     val settings: Flow<Settings> = store.data.map { p ->
@@ -63,7 +59,6 @@ class SettingsRepository(context: Context) {
             updateOnMobile = p[Keys.updateOnMobile] ?: false,
             haptics = p[Keys.haptics] ?: true,
             emojiKey = p[Keys.emojiKey] ?: false,
-            textPace = TextPace.entries.getOrElse(p[Keys.textPace] ?: 0) { TextPace.Settled },
         )
     }.distinctUntilChanged()
 
@@ -85,7 +80,6 @@ class SettingsRepository(context: Context) {
     suspend fun setUpdateOnMobile(v: Boolean) = store.edit { it[Keys.updateOnMobile] = v }
     suspend fun setHaptics(v: Boolean) = store.edit { it[Keys.haptics] = v }
     suspend fun setEmojiKey(v: Boolean) = store.edit { it[Keys.emojiKey] = v }
-    suspend fun setTextPace(v: TextPace) = store.edit { it[Keys.textPace] = v.ordinal }
 
     /** The emoji used last, newest first. */
     suspend fun recentEmoji(): List<String> = store.data.first()[Keys.recentEmoji].toEmojiList()

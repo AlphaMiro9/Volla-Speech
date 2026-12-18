@@ -85,12 +85,6 @@
     <string name="settings_setup">Setup</string>
     <string name="settings_keyboard">Keyboard</string>
     <string name="emoji_key">Emoji key</string>
-    <!-- temporary test switch, not translated -->
-    <string name="text_pace" translatable="false">Test: Wann Wörter erscheinen</string>
-    <string name="text_pace_body" translatable="false">Warten: erst wenn sie sicher sind (wie bisher). Sofort: so schnell das Modell sie liefert. Blass: sofort, aber noch unsichere Wörter blass, bis sie feststehen.</string>
-    <string name="text_pace_settled" translatable="false">Warten</string>
-    <string name="text_pace_instant" translatable="false">Sofort</string>
-    <string name="text_pace_draft" translatable="false">Blass</string>
     <string name="emoji_key_body">By default, holding Enter opens the emoji picker. Turn this on to also show an extra key above the keyboard key.</string>
     <string name="settings_updates">Updates</string>
     <string name="update_models">Update language packs</string>

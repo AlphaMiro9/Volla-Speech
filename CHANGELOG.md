@@ -6,6 +6,9 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Wörter sofort, unsichere blass:** Beim Diktieren steht jedes Wort sofort da. Was die Erkennung noch ändern könnte,
+  erscheint blass und wird voll, sobald es feststeht; so ist der Text schnell und trotzdem ruhig zu lesen. In
+  Webseiten zeigen manche Browser die blassen Wörter normal an.
 - **Hautton wählen:** Langes Drücken auf ein Emoji mit Hauttönen öffnet eine Leiste mit allen Tönen. Finger hinschieben
   und loslassen oder antippen; der gewählte Ton steht danach gleich im Emoji-Raster.
 - **Emojis gleiten herein:** Die Emoji-Tastatur springt beim Öffnen nicht mehr hoch, sie gleitet von unten herein.

@@ -5,7 +5,6 @@ import android.content.ComponentCallbacks2
 import android.content.Context
 import android.util.Log
 import app.vollaspeech.engine.NativeEngine
-import app.vollaspeech.engine.Recognizer
 import app.vollaspeech.models.ModelRepository
 import app.vollaspeech.models.Updater
 import app.vollaspeech.settings.SettingsRepository
@@ -25,7 +24,6 @@ class VollaApp : Application() {
         super.onCreate()
         // keep the periodic update check in step with its settings
         appScope.launch { settings.settings.collect { Updater.schedule(this@VollaApp, it) } }
-        appScope.launch { settings.settings.collect { Recognizer.pace = it.textPace } }
     }
 
     /**

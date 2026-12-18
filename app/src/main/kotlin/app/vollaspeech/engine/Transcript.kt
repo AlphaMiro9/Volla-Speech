@@ -9,13 +9,11 @@ import org.json.JSONObject
  * @property committed final words; they only change once, when the session ends (punctuation and casing pass).
  * @property open the words of the open sentence that have settled; the newest ones are still guesses and not in it.
  * @property pending all of the open sentence, guesses included; empty if [open] has it all.
- * @property sure in [TextPace.Draft], the start of [open] that has settled; the rest is drawn faded.
  */
 data class Transcript(
     val committed: String = "",
     val open: String = "",
     val pending: String = "",
-    val sure: String? = null,
     val lang: String = "",
     val ready: Boolean = false,
     val done: Boolean = false,
@@ -25,11 +23,8 @@ data class Transcript(
     /** [text] with the words that have not settled yet, for when there is no time left to wait for them. */
     val latest: String get() = committed + pending.ifEmpty { open }
 
-    /** How many characters at the end of [text] have not settled yet ([TextPace.Draft]). */
-    val unsure: Int get() = sure?.let { open.length - open.commonPrefixWith(it).length } ?: 0
-
-    /** The same with the words that have not settled yet shown as well; [sure] marks where they start. */
-    fun unsettled(): Transcript = if (pending.isEmpty()) this else copy(open = pending, pending = "", sure = open)
+    /** How many characters at the end of [latest] have not settled yet: they show at once, but faded. */
+    val unsure: Int get() = latest.length - latest.commonPrefixWith(text).length
 
     companion object {
         val Empty = Transcript()

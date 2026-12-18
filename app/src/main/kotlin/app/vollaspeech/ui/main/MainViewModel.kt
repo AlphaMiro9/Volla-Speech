@@ -11,7 +11,6 @@ import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.vollaspeech.engine.Recognizer
-import app.vollaspeech.engine.TextPace
 import app.vollaspeech.models.Catalog
 import app.vollaspeech.models.InstalledPack
 import app.vollaspeech.models.ModelRepository
@@ -209,7 +208,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun checkUpdatesIfDue() = viewModelScope.launch { app.updater.checkIfDue() }
     fun setUpdateInterval(days: Int) = viewModelScope.launch { app.settings.setUpdateInterval(days) }
     fun setEmojiKey(v: Boolean) = viewModelScope.launch { app.settings.setEmojiKey(v) }
-    fun setTextPace(v: TextPace) = viewModelScope.launch { app.settings.setTextPace(v) }
     fun setUpdateOnMobile(v: Boolean) = viewModelScope.launch { app.settings.setUpdateOnMobile(v) }
 
     /** A new language was picked while trying it out: go on in that language. */

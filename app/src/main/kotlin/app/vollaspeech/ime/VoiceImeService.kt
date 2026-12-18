@@ -42,7 +42,6 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import app.vollaspeech.engine.Recognizer
-import app.vollaspeech.engine.TextPace
 import app.vollaspeech.engine.Transcript
 import app.vollaspeech.models.Catalog
 import app.vollaspeech.settings.Settings
@@ -78,7 +77,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var prefix = ""
     /** The dictated text in the field so far (without [prefix]). */
     private var shown = ""
-    /** Characters at the end of [shown] drawn faded ([TextPace.Draft]). */
+    /** Characters at the end of [shown] drawn faded: they have not settled yet. */
     private var shownUnsure = 0
     /** The field has [shown], as far as it tells: some never say what they hold. */
     private var inField = false
@@ -314,8 +313,9 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     }
 
     private fun showComposing(t: Transcript) {
-        val text = t.text
-        val unsure = if (Recognizer.pace == TextPace.Draft) t.unsure else 0
+        // every word at once, the ones that have not settled yet faded
+        val text = t.latest
+        val unsure = t.unsure
         // only what is new: setting the text again would undo a selection and put the cursor back at the end
         if (text.isEmpty() || (text == shown && unsure == shownUnsure)) return
         val ic = currentInputConnection ?: return

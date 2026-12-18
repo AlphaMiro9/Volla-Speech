@@ -25,9 +25,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -102,29 +99,6 @@ fun SettingsScreen(
                             Switch(checked = state.settings.emojiKey, onCheckedChange = { vm.setEmojiKey(it) })
                         },
                     ) { Text(stringResource(R.string.emoji_key)) }
-                    // temporary, for comparing how fast text shows
-                    ListItem(
-                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                        supportingContent = {
-                            Column {
-                                Text(stringResource(R.string.text_pace_body))
-                                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                                    val labels = listOf(
-                                        R.string.text_pace_settled,
-                                        R.string.text_pace_instant,
-                                        R.string.text_pace_draft,
-                                    )
-                                    app.vollaspeech.engine.TextPace.entries.forEachIndexed { i, pace ->
-                                        SegmentedButton(
-                                            selected = state.settings.textPace == pace,
-                                            onClick = { vm.setTextPace(pace) },
-                                            shape = SegmentedButtonDefaults.itemShape(i, app.vollaspeech.engine.TextPace.entries.size),
-                                        ) { Text(stringResource(labels[i])) }
-                                    }
-                                }
-                            }
-                        },
-                    ) { Text(stringResource(R.string.text_pace)) }
                 }
             }
             item(key = "updates") {
