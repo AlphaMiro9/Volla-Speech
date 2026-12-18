@@ -45,7 +45,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
-import app.vollaspeech.engine.TextPace
 import app.vollaspeech.models.Updater
 import app.vollaspeech.ui.failureText
 import app.vollaspeech.update.AppUpdateCard
@@ -115,11 +114,11 @@ fun SettingsScreen(
                                         R.string.text_pace_instant,
                                         R.string.text_pace_draft,
                                     )
-                                    TextPace.entries.forEachIndexed { i, pace ->
+                                    app.vollaspeech.engine.TextPace.entries.forEachIndexed { i, pace ->
                                         SegmentedButton(
                                             selected = state.settings.textPace == pace,
                                             onClick = { vm.setTextPace(pace) },
-                                            shape = SegmentedButtonDefaults.itemShape(i, TextPace.entries.size),
+                                            shape = SegmentedButtonDefaults.itemShape(i, app.vollaspeech.engine.TextPace.entries.size),
                                         ) { Text(stringResource(labels[i])) }
                                     }
                                 }
