@@ -8,6 +8,6 @@ enum class TextPace {
     /** At once, as the model gives them. */
     Instant,
 
-    /** At once, faded until the full-context pass confirms them. */
+    /** At once, the words [Settled] would still hold back drawn faded. */
     Draft,
 }

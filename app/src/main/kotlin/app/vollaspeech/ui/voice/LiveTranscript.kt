@@ -51,8 +51,8 @@ fun LiveTranscript(
             fun add(s: String, t: Tier) = s.split(' ').filter { it.isNotBlank() }.forEach { add(it to t) }
             add(transcript.committed, Tier.Committed)
             if (Recognizer.pace == TextPace.Draft) {
-                // the words the full-context pass has not confirmed yet stay faded
-                val sure = transcript.sure.split(' ').filter { it.isNotBlank() }
+                // the words that have not settled yet stay faded
+                val sure = (transcript.sure ?: transcript.open).split(' ').filter { it.isNotBlank() }
                 val open = transcript.open.split(' ').filter { it.isNotBlank() }
                 val n = open.zip(sure).takeWhile { (a, b) -> a == b }.count()
                 open.forEachIndexed { i, w -> add(w to if (i < n) Tier.Open else Tier.Draft) }
