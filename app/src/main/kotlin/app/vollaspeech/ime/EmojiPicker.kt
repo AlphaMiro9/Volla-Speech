@@ -517,7 +517,8 @@ private fun EmojiCell(
                                     val p = change.position
                                     if (p.x < 0 || p.y < 0 || p.x >= at.size.width || p.y >= at.size.height) left = true
                                     if (!change.pressed) break
-                                    tones.drag(at, p)
+                                    // until the finger leaves the emoji, the tone chosen last stays marked
+                                    if (left) tones.drag(at, p)
                                 }
                             } finally {
                                 tones.release(left)
