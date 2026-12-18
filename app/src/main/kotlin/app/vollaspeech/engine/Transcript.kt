@@ -23,6 +23,9 @@ data class Transcript(
     /** [text] with the words that have not settled yet, for when there is no time left to wait for them. */
     val latest: String get() = committed + pending.ifEmpty { open }
 
+    /** The same with the words that have not settled yet shown as well. */
+    fun unsettled(): Transcript = if (pending.isEmpty()) this else copy(open = pending, pending = "")
+
     companion object {
         val Empty = Transcript()
 

@@ -99,6 +99,14 @@ fun SettingsScreen(
                             Switch(checked = state.settings.emojiKey, onCheckedChange = { vm.setEmojiKey(it) })
                         },
                     ) { Text(stringResource(R.string.emoji_key)) }
+                    // temporary, for comparing how fast text shows
+                    ListItem(
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                        supportingContent = { Text(stringResource(R.string.instant_text_body)) },
+                        trailingContent = {
+                            Switch(checked = state.settings.instantText, onCheckedChange = { vm.setInstantText(it) })
+                        },
+                    ) { Text(stringResource(R.string.instant_text)) }
                 }
             }
             item(key = "updates") {

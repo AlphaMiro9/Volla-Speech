@@ -110,7 +110,7 @@ class Recognizer(private val context: Context) {
             speechSeen = true
         }
         if (json.isNotEmpty()) {
-            val t = Transcript.parse(json)
+            val t = Transcript.parse(json).let { if (instantText) it.unsettled() else it }
             if (t.error != null) return fail(t.error)
             _state.update { it.copy(transcript = t) }
         }
@@ -177,6 +177,9 @@ class Recognizer(private val context: Context) {
 
     companion object {
         const val PERMISSION = "permission"
+
+        /** Temporary, for comparing: show words before they settle ([app.vollaspeech.settings.Settings.instantText]). */
+        @Volatile var instantText = false
         private const val VOICE_LEVEL = 0.32f
     }
 }

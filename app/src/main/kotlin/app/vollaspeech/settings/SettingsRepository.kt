@@ -29,6 +29,8 @@ data class Settings(
     val haptics: Boolean = true,
     /** An extra emoji key on the voice keyboard; holding Enter opens the picker either way. */
     val emojiKey: Boolean = false,
+    /** Temporary, for comparing: show the newest words at once instead of waiting until they settle. */
+    val instantText: Boolean = false,
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -47,6 +49,7 @@ class SettingsRepository(context: Context) {
         val emojiKey = booleanPreferencesKey("emoji_key")
         val recentEmoji = stringPreferencesKey("recent_emoji")
         val emojiTones = stringPreferencesKey("emoji_tones")
+        val instantText = booleanPreferencesKey("instant_text")
     }
 
     val settings: Flow<Settings> = store.data.map { p ->
@@ -59,6 +62,7 @@ class SettingsRepository(context: Context) {
             updateOnMobile = p[Keys.updateOnMobile] ?: false,
             haptics = p[Keys.haptics] ?: true,
             emojiKey = p[Keys.emojiKey] ?: false,
+            instantText = p[Keys.instantText] ?: false,
         )
     }.distinctUntilChanged()
 
@@ -80,6 +84,7 @@ class SettingsRepository(context: Context) {
     suspend fun setUpdateOnMobile(v: Boolean) = store.edit { it[Keys.updateOnMobile] = v }
     suspend fun setHaptics(v: Boolean) = store.edit { it[Keys.haptics] = v }
     suspend fun setEmojiKey(v: Boolean) = store.edit { it[Keys.emojiKey] = v }
+    suspend fun setInstantText(v: Boolean) = store.edit { it[Keys.instantText] = v }
 
     /** The emoji used last, newest first. */
     suspend fun recentEmoji(): List<String> = store.data.first()[Keys.recentEmoji].toEmojiList()
