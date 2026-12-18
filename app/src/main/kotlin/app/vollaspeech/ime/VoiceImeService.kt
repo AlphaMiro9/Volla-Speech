@@ -13,6 +13,7 @@ import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.View
+import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
@@ -165,6 +166,16 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     }
 
     override fun onEvaluateFullscreenMode(): Boolean = false
+
+    /**
+     * The window reaches to the top of the screen, with the keyboard at its bottom: when the emoji picker makes it
+     * taller, nothing has to wait for the window to grow (which lags behind by a moment, so the keys jumped). Above the
+     * keyboard the window is see-through and passes touches on: the insets still end at the keyboard's top.
+     */
+    override fun updateFullscreenMode() {
+        super.updateFullscreenMode() // sets the window back to the keyboard's height
+        window.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
+    }
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
