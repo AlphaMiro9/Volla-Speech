@@ -216,10 +216,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
                 if (wanted && getSelectedText(0).isNullOrEmpty()) setComposingText(prefix + text, 1)
                 finishComposingText()
             }
-            // the field as it is left now, even if it can no longer be read: with the newest words if they still got
-            // there, else with the words shown last
-            val base = noteBase
-            if (base != null && text.isNotEmpty()) leftOff = LeftOff(fieldKey(), base + prefix + text, base + prefix + shown)
+            noteLeaving(text)
         }
         inField = false
         // switching to another keyboard ends the service after the field is gone: then what was noted while dictating
@@ -272,6 +269,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     }
 
     override fun onDestroy() {
+        // another keyboard took over while dictating: the field is gone, and the session ends before the input view
+        if (recognizer.isActive) noteLeaving(recognizer.state.value.transcript.latest)
         recognizer.cancel()
         edits.close()
         // super finishes the input view first (see onFinishInputView), only then is the lifecycle over
@@ -374,6 +373,15 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         val kept = text.commonPrefixWith(last.text).length + text.commonSuffixWith(last.text).length
         if (kept < last.text.length - FIX_MAX || abs(text.length - last.text.length) > FIX_MAX) return
         ic.setSelection(text.length, text.length)
+    }
+
+    /**
+     * Notes the field as dictation leaves it, even if it can no longer be read: with the newest words [latest] if they
+     * still got there, else with the words shown last.
+     */
+    private fun noteLeaving(latest: String) {
+        val base = noteBase ?: return
+        if (latest.isNotEmpty()) leftOff = LeftOff(fieldKey(), base + prefix + latest, base + prefix + shown)
     }
 
     /** Notes the field as it is now for [goOnAtEnd], if the cursor is at the end of its text; else keeps the last note. */
