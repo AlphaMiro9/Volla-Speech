@@ -216,8 +216,10 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
                 if (wanted && getSelectedText(0).isNullOrEmpty()) setComposingText(prefix + text, 1)
                 finishComposingText()
             }
-            // the field as it is left now, even if it can no longer be read
-            noteBase?.let { if (text.isNotEmpty()) leftOff = LeftOff(fieldKey(), it + prefix + text) }
+            // the field as it is left now, even if it can no longer be read: with the newest words if they still got
+            // there, else with the words shown last
+            val base = noteBase
+            if (base != null && text.isNotEmpty()) leftOff = LeftOff(fieldKey(), base + prefix + text, base + prefix + shown)
         }
         inField = false
         // switching to another keyboard ends the service after the field is gone: then what was noted while dictating
@@ -367,13 +369,14 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         val ic = currentInputConnection ?: return
         if (last.field != fieldKey()) return
         val (text, cursor) = fieldText(ic) ?: return
-        if (cursor == text.length || text == last.text || ic.getSelectedText(0)?.isNotEmpty() == true) return
+        if (cursor == text.length || text == last.text || text == last.or) return
+        if (ic.getSelectedText(0)?.isNotEmpty() == true) return
         val kept = text.commonPrefixWith(last.text).length + text.commonSuffixWith(last.text).length
         if (kept < last.text.length - FIX_MAX || abs(text.length - last.text.length) > FIX_MAX) return
         ic.setSelection(text.length, text.length)
     }
 
-    /** Notes the field as it is now for [goOnAtEnd], if the cursor is at the end of its text; keeps the last note if not. */
+    /** Notes the field as it is now for [goOnAtEnd], if the cursor is at the end of its text; else keeps the last note. */
     private fun noteLeftOff() {
         leftOffAt = SystemClock.uptimeMillis()
         val ic = currentInputConnection ?: return
@@ -392,11 +395,12 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         return before + after to before.length
     }
 
-    /** A field's text when this keyboard closed, the cursor at its end. */
-    private class LeftOff(val field: String, val text: String)
+    /** A field's text when this keyboard closed, the cursor at its end; [or]: what it may hold instead. */
+    private class LeftOff(val field: String, val text: String, val or: String = text)
 
     /** Which field this is: the same one again after a switch to another keyboard and back. */
-    private fun fieldKey(): String = currentInputEditorInfo?.let { "${it.packageName}/${it.fieldId}/${it.inputType}" }.orEmpty()
+    private fun fieldKey(): String =
+        currentInputEditorInfo?.let { "${it.packageName}/${it.fieldId}/${it.inputType}" }.orEmpty()
 
     /** The app emptied the field while dictating: the message was sent. Its text must not come back. */
     private fun takenAway(): Boolean {
