@@ -25,7 +25,7 @@ class VollaApp : Application() {
         super.onCreate()
         // keep the periodic update check in step with its settings
         appScope.launch { settings.settings.collect { Updater.schedule(this@VollaApp, it) } }
-        appScope.launch { settings.settings.collect { Recognizer.instantText = it.instantText } }
+        appScope.launch { settings.settings.collect { Recognizer.pace = it.textPace } }
     }
 
     /**

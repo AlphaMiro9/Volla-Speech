@@ -25,6 +25,9 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -42,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
+import app.vollaspeech.engine.TextPace
 import app.vollaspeech.models.Updater
 import app.vollaspeech.ui.failureText
 import app.vollaspeech.update.AppUpdateCard
@@ -102,11 +106,26 @@ fun SettingsScreen(
                     // temporary, for comparing how fast text shows
                     ListItem(
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                        supportingContent = { Text(stringResource(R.string.instant_text_body)) },
-                        trailingContent = {
-                            Switch(checked = state.settings.instantText, onCheckedChange = { vm.setInstantText(it) })
+                        supportingContent = {
+                            Column {
+                                Text(stringResource(R.string.text_pace_body))
+                                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                                    val labels = listOf(
+                                        R.string.text_pace_settled,
+                                        R.string.text_pace_instant,
+                                        R.string.text_pace_draft,
+                                    )
+                                    TextPace.entries.forEachIndexed { i, pace ->
+                                        SegmentedButton(
+                                            selected = state.settings.textPace == pace,
+                                            onClick = { vm.setTextPace(pace) },
+                                            shape = SegmentedButtonDefaults.itemShape(i, TextPace.entries.size),
+                                        ) { Text(stringResource(labels[i])) }
+                                    }
+                                }
+                            }
                         },
-                    ) { Text(stringResource(R.string.instant_text)) }
+                    ) { Text(stringResource(R.string.text_pace)) }
                 }
             }
             item(key = "updates") {

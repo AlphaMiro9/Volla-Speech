@@ -75,6 +75,8 @@ pub struct Snapshot {
     pub open: String,
     /// All of the open sentence as recognized so far, newest guesses included; empty if `open` shows it all.
     pub pending: String,
+    /// The start of the open sentence that the full-context pass has confirmed; the rest may still change.
+    pub sure: String,
     /// Language currently recognized (pack code).
     pub lang: String,
     /// The model is loaded and audio is being decoded.
@@ -388,6 +390,8 @@ struct Transcript {
     committed: Vec<Word>,
     /// Everything after that, newest guesses included.
     open: Vec<Word>,
+    /// How many of `open` the full-context pass gave; the others are the streaming pass's guesses.
+    sure: usize,
     settled: Settled,
     lang: String,
 }
@@ -402,9 +406,11 @@ impl Transcript {
                     self.settled.commit(w.len());
                     self.committed.extend(w);
                     self.open.clear();
+                    self.sure = 0;
                 }
                 Event::Replace(w) => self.committed = w,
                 Event::Partial { open, tail } => {
+                    self.sure = open.len();
                     self.open = open;
                     self.open.extend(tail);
                     self.settled.decoded(&self.open);
@@ -419,6 +425,7 @@ impl Transcript {
     /// The session ended: nothing is open any more.
     fn close(&mut self) {
         self.open.clear();
+        self.sure = 0;
         self.settled = Settled::default();
     }
 
@@ -435,10 +442,12 @@ impl Transcript {
         };
         let (committed, open) = with(&self.settled.shown());
         let (_, pending) = with(&self.open);
+        let (_, sure) = with(&self.open[..self.sure.min(self.open.len())]);
         Snapshot {
             committed,
             pending: if pending == open { String::new() } else { pending },
             open,
+            sure,
             lang: self.lang.clone(),
             ready,
             done,
@@ -703,6 +712,7 @@ mod tests {
         t.apply(vec![Event::Partial { open: vec![word("Ich")], tail: vec![word("komme")] }]);
         let s = t.snapshot(true, false);
         assert_eq!((s.committed.as_str(), s.open.as_str(), s.pending.as_str()), ("Ja.", " Ich", " Ich komme"));
+        assert_eq!(s.sure, " Ich");
         // the newest word shows once it has settled
         t.settled.hear(&[0.0; 20_000]);
         assert!(t.apply(vec![]));

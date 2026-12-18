@@ -10,6 +10,9 @@ import android.inputmethodservice.InputMethodService
 import android.os.Build
 import android.os.LocaleList
 import android.os.SystemClock
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.View
@@ -39,6 +42,7 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import app.vollaspeech.engine.Recognizer
+import app.vollaspeech.engine.TextPace
 import app.vollaspeech.engine.Transcript
 import app.vollaspeech.models.Catalog
 import app.vollaspeech.settings.Settings
@@ -74,6 +78,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private var prefix = ""
     /** The dictated text in the field so far (without [prefix]). */
     private var shown = ""
+    /** Characters at the end of [shown] drawn faded ([TextPace.Draft]). */
+    private var shownUnsure = 0
     /** The field has [shown], as far as it tells: some never say what they hold. */
     private var inField = false
     /** Something was dictated into the field since the input view opened. */
@@ -291,6 +297,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         noteBase = null
         prefix = separatorBeforeCursor()
         shown = ""
+        shownUnsure = 0
         inField = false
         if (!recognizer.start(config, Recognizer.Endpointing.Dictation) { edit { finishAndCommit() } }) {
             needsSetup = recognizer.state.value.error == Recognizer.PERMISSION
@@ -307,16 +314,34 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
 
     private fun showComposing(t: Transcript) {
         val text = t.text
+        val unsure = if (Recognizer.pace == TextPace.Draft) t.unsure else 0
         // only what is new: setting the text again would undo a selection and put the cursor back at the end
-        if (text.isEmpty() || text == shown) return
+        if (text.isEmpty() || (text == shown && unsure == shownUnsure)) return
         val ic = currentInputConnection ?: return
         if (takenAway()) return startOver()
         if (shown.isNotEmpty() && !ic.getSelectedText(0).isNullOrEmpty()) return pauseForSelection()
         shown = text
+        shownUnsure = unsure
         dictatedHere = true
-        ic.setComposingText(prefix + text, 1)
+        ic.setComposingText(draft(prefix + text, unsure), 1)
         inField = !ic.getTextBeforeCursor(1, 0).isNullOrEmpty()
         if (SystemClock.uptimeMillis() - leftOffAt >= LEFT_OFF_EVERY_MS) noteLeftOff()
+    }
+
+    /**
+     * [text] with its last [unsure] characters faded. The mark is a composing span: the field drops it with the
+     * composing text, so it never stays in the text.
+     */
+    private fun draft(text: String, unsure: Int): CharSequence {
+        if (unsure <= 0 || unsure > text.length) return text
+        return SpannableString(text).apply {
+            setSpan(
+                ForegroundColorSpan(DRAFT_COLOR),
+                text.length - unsure,
+                text.length,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE or Spanned.SPAN_COMPOSING,
+            )
+        }
     }
 
     /**
@@ -574,6 +599,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         private const val SELECT_LOOKBACK = 2_000
         private const val SELECT_GRACE_MS = 500L
         private const val FIELD_MAX = 10_000
+        /** Half-transparent grey: faded on light and dark fields alike. */
+        private const val DRAFT_COLOR = 0x99808080.toInt()
 
         /**
          * The field as dictation left it, with the cursor at its end; see [goOnAtEnd]. Kept here: switching to another

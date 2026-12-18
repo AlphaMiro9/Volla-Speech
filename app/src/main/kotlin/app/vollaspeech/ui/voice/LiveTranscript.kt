@@ -28,9 +28,11 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import app.vollaspeech.engine.Recognizer
+import app.vollaspeech.engine.TextPace
 import app.vollaspeech.engine.Transcript
 
-private enum class Tier { Committed, Open }
+private enum class Tier { Committed, Open, Draft }
 
 /**
  * The transcript as it forms: each new word springs up into place, and words settle in color once their sentence is
@@ -48,7 +50,15 @@ fun LiveTranscript(
         buildList {
             fun add(s: String, t: Tier) = s.split(' ').filter { it.isNotBlank() }.forEach { add(it to t) }
             add(transcript.committed, Tier.Committed)
-            add(transcript.open, Tier.Open)
+            if (Recognizer.pace == TextPace.Draft) {
+                // the words the full-context pass has not confirmed yet stay faded
+                val sure = transcript.sure.split(' ').filter { it.isNotBlank() }
+                val open = transcript.open.split(' ').filter { it.isNotBlank() }
+                val n = open.zip(sure).takeWhile { (a, b) -> a == b }.count()
+                open.forEachIndexed { i, w -> add(w to if (i < n) Tier.Open else Tier.Draft) }
+            } else {
+                add(transcript.open, Tier.Open)
+            }
         }
     }
     val scroll = rememberScrollState()
@@ -104,6 +114,7 @@ private fun Word(text: String, tier: Tier, style: TextStyle) {
         targetValue = when (tier) {
             Tier.Committed -> scheme.onSurface
             Tier.Open -> scheme.onSurface.copy(alpha = 0.82f)
+            Tier.Draft -> scheme.onSurface.copy(alpha = 0.45f)
         },
         animationSpec = tween(320),
         label = "wordColor",
