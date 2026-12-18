@@ -46,6 +46,7 @@ class SettingsRepository(context: Context) {
         val haptics = booleanPreferencesKey("haptics")
         val emojiKey = booleanPreferencesKey("emoji_key")
         val recentEmoji = stringPreferencesKey("recent_emoji")
+        val emojiTones = stringPreferencesKey("emoji_tones")
     }
 
     val settings: Flow<Settings> = store.data.map { p ->
@@ -86,6 +87,16 @@ class SettingsRepository(context: Context) {
     suspend fun rememberEmoji(emoji: String) = store.edit {
         val next = listOf(emoji) + (it[Keys.recentEmoji].toEmojiList() - emoji)
         it[Keys.recentEmoji] = next.take(RECENT_EMOJI).joinToString(" ")
+    }
+
+    /** The skin tone picked last for each emoji that has them: emoji -> the variant to show. */
+    suspend fun emojiTones(): Map<String, String> = store.data.first()[Keys.emojiTones].toEmojiList()
+        .mapNotNull { pair -> pair.split('=').takeIf { it.size == 2 }?.let { it[0] to it[1] } }
+        .toMap()
+
+    suspend fun rememberTone(emoji: String, variant: String) = store.edit {
+        val pairs = it[Keys.emojiTones].toEmojiList().filterNot { p -> p.startsWith("$emoji=") }
+        it[Keys.emojiTones] = (pairs + "$emoji=$variant").joinToString(" ")
     }
 
     private fun String?.toEmojiList(): List<String> = orEmpty().split(' ').filter(String::isNotEmpty)

@@ -7,10 +7,13 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -65,6 +68,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
@@ -144,11 +148,24 @@ fun VoiceKeyboard(
                     else -> Panel.Voice
                 },
                 transitionSpec = {
-                    (scaleIn(spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow), initialScale = 0.92f) + fadeIn())
-                        .togetherWith(scaleOut(targetScale = 0.92f) + fadeOut())
-                        // the new height at once: every step of it would make the app behind lay out again
-                        .using(SizeTransform(clip = false) { _, _ -> snap() })
+                    val motion = spring<IntOffset>(dampingRatio = 0.86f, stiffness = Spring.StiffnessMediumLow)
+                    val enter = if (targetState == Panel.Emoji) {
+                        // the picker rises from the bottom bar, like a sheet
+                        slideInVertically(motion) { it / 3 } + fadeIn(tween(160))
+                    } else {
+                        scaleIn(spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow), initialScale = 0.92f) + fadeIn()
+                    }
+                    val exit = if (initialState == Panel.Emoji) {
+                        slideOutVertically(motion) { it / 3 } + fadeOut(tween(120))
+                    } else {
+                        scaleOut(targetScale = 0.92f) + fadeOut(tween(120))
+                    }
+                    // the new height at once: every step of it would make the app behind lay out again
+                    enter.togetherWith(exit).using(SizeTransform(clip = false) { _, _ -> snap() })
                 },
+                // the window takes a frame or two to follow a new height: until then the panels stay on its bottom
+                // edge, so nothing jumps when it does
+                contentAlignment = Alignment.BottomCenter,
                 label = "panel",
             ) { panel ->
                 when (panel) {

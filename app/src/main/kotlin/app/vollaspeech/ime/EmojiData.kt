@@ -9,9 +9,46 @@ class EmojiGroup(val title: Int, val icon: String, val emoji: List<String>)
 /** Every emoji of the picker by category, in the usual (Unicode) order. */
 object EmojiData {
     /** Only what the phone's emoji font can draw. Slow the first time: read it off the main thread. */
-    val groups: List<EmojiGroup> by lazy {
+    val groups: List<EmojiGroup> by lazy { loaded.first }
+
+    /** The skin tone choices of an emoji that has them: the emoji itself first, then light to dark. Read [groups] first. */
+    val tones: Map<String, List<String>> by lazy { loaded.second }
+
+    /** The emoji a toned variant belongs to, for one picked earlier. */
+    fun baseOf(emoji: String): String = toned[emoji] ?: emoji
+
+    private val toned: Map<String, String> by lazy { tones.flatMap { (base, all) -> all.map { it to base } }.toMap() }
+
+    private val loaded by lazy {
         val paint = Paint()
-        all.map { g -> EmojiGroup(g.title, g.icon, g.emoji.filter(paint::hasGlyph)) }.filter { it.emoji.isNotEmpty() }
+        val groups = all.map { g -> EmojiGroup(g.title, g.icon, g.emoji.filter(paint::hasGlyph)) }.filter { it.emoji.isNotEmpty() }
+        val tones = groups.flatMap { it.emoji }.mapNotNull { e -> withTones(e, paint)?.let { e to it } }.toMap()
+        groups to tones
+    }
+
+    private const val ZWJ = "\u200D"
+    private const val VS16 = "\uFE0F"
+    private val TONES = (0x1F3FB..0x1F3FF).map { String(Character.toChars(it)) }
+
+    /** The people a tone goes on in a group of them, such as two holding hands. */
+    private val PEOPLE_PARTS = setOf("🧑", "👨", "👩", "🧒", "👦", "👧")
+
+    /**
+     * [emoji] in the five skin tones, if the font draws them as one glyph each: the tone follows the person, in a
+     * sequence each one. Emoji without tones (or tones the font lacks) give null.
+     */
+    private fun withTones(emoji: String, paint: Paint): List<String>? {
+        val parts = emoji.split(ZWJ)
+        fun toned(tone: String, all: Boolean): String = parts.mapIndexed { i, part ->
+            val first = part.substring(0, Character.charCount(part.codePointAt(0)))
+            if (i == 0 || (all && first in PEOPLE_PARTS)) first + tone + part.substring(first.length).removePrefix(VS16) else part
+        }.joinToString(ZWJ)
+        for (all in listOf(false, true)) {
+            if (all && parts.count { p -> PEOPLE_PARTS.any(p::startsWith) } < 2) break
+            val variants = TONES.map { toned(it, all) }
+            if (variants.all(paint::hasGlyph)) return listOf(emoji) + variants
+        }
+        return null
     }
 
     private val all: List<EmojiGroup>

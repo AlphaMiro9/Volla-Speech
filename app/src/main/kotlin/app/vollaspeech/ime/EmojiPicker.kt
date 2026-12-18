@@ -5,6 +5,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -39,6 +41,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -70,9 +73,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -87,6 +92,30 @@ import kotlinx.coroutines.withContext
 
 /** An emoji held down: shown enlarged above the finger. [x] is its center, [y] its top, both in the picker. */
 private data class Preview(val emoji: String, val x: Float, val y: Float)
+
+/**
+ * The skin tones of an emoji held down, in a row above it. [x] is the emoji's center, [y] its top and [bottom] its
+ * bottom, all in the picker. While the finger is down, [highlighted] follows it; let go on the emoji itself and the row
+ * stays ([sticky]) to tap one.
+ */
+@Stable
+private class ToneMenu(val emoji: String, val options: List<String>, val x: Float, val y: Float, val bottom: Float) {
+    var highlighted by mutableIntStateOf(-1)
+    var sticky by mutableStateOf(false)
+}
+
+/** What a cell needs for the skin tone menu; positions are in the cell's own coordinates. */
+private interface Tones {
+    /** The tones of [emoji], itself first, or null if it has none. */
+    fun of(emoji: String): List<String>?
+
+    fun open(emoji: String, options: List<String>, cell: LayoutCoordinates, sticky: Boolean = false)
+
+    fun drag(cell: LayoutCoordinates, position: Offset)
+
+    /** [left]: the finger left the emoji before it let go; if not, the menu stays open. */
+    fun release(left: Boolean)
+}
 
 /**
  * The emoji picker in place of the voice panel: one scrolling grid with the recent emoji on top, and a single bar below
@@ -104,19 +133,77 @@ fun EmojiPicker(
     end: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
+    val settings = context.vollaApp.settings
+    val scope = rememberCoroutineScope()
+    val haptics = LocalHapticFeedback.current
+    val density = LocalDensity.current
+    // the skin tone picked last for each emoji, shown in its place
+    var chosen by remember { mutableStateOf(emptyMap<String, String>()) }
     // read once per opening: the recent ones do not move around while picking
     val groups by produceState<List<EmojiGroup>?>(null) {
-        val recent = context.vollaApp.settings.recentEmoji()
-        val all = withContext(Dispatchers.Default) { EmojiData.groups }
+        val recent = settings.recentEmoji()
+        chosen = settings.emojiTones()
+        val all = withContext(Dispatchers.Default) { EmojiData.groups.also { EmojiData.tones } }
         value = if (recent.isEmpty()) all else listOf(EmojiGroup(R.string.emoji_recent, "🕒", recent)) + all
     }
     var preview by remember { mutableStateOf<Preview?>(null) }
+    var menu by remember { mutableStateOf<ToneMenu?>(null) }
     var root by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val pick by rememberUpdatedState(onPick)
+
+    fun choose(m: ToneMenu, variant: String) {
+        menu = null
+        pick(variant)
+        chosen = chosen + (m.emoji to variant)
+        scope.launch { settings.rememberTone(m.emoji, variant) }
+    }
+
+    val tones = remember(density) {
+        object : Tones {
+            override fun of(emoji: String) = EmojiData.tones[EmojiData.baseOf(emoji)]
+
+            override fun open(emoji: String, options: List<String>, cell: LayoutCoordinates, sticky: Boolean) {
+                val r = root?.takeIf { it.isAttached } ?: return
+                val top = r.localPositionOf(cell, Offset(cell.size.width / 2f, 0f))
+                val base = EmojiData.baseOf(emoji)
+                menu = ToneMenu(base, options, top.x, top.y, top.y + cell.size.height).also {
+                    it.highlighted = options.indexOf(chosen[base] ?: base).coerceAtLeast(0)
+                    it.sticky = sticky
+                }
+            }
+
+            override fun drag(cell: LayoutCoordinates, position: Offset) {
+                val m = menu ?: return
+                val r = root?.takeIf { it.isAttached && cell.isAttached } ?: return
+                val at = r.localPositionOf(cell, position)
+                val box = with(density) { toneBox(m, r.size.width) }
+                // far below the emoji: none, to let go without picking
+                val next = if (at.y > m.bottom + with(density) { 48.dp.toPx() }) -1 else box.option(at.x)
+                if (next != m.highlighted) {
+                    m.highlighted = next
+                    if (next >= 0) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                }
+            }
+
+            override fun release(left: Boolean) {
+                val m = menu ?: return
+                if (!left) {
+                    m.sticky = true
+                } else if (m.highlighted >= 0) {
+                    choose(m, m.options[m.highlighted])
+                } else {
+                    menu = null
+                }
+            }
+        }
+    }
 
     Box(modifier.fillMaxWidth().onGloballyPositioned { root = it }) {
         EmojiGrid(
             groups = groups.orEmpty(),
             onPick = onPick,
+            shown = { chosen[it] ?: it },
+            tones = tones,
             onPreview = { emoji, cell ->
                 val r = root
                 preview = if (emoji == null || cell == null || r == null || !cell.isAttached || !r.isAttached) {
@@ -142,6 +229,72 @@ fun EmojiPicker(
             }
         }
         preview?.let { p -> PreviewBubble(p, width = root?.size?.width ?: 0) }
+        menu?.let { m ->
+            if (m.sticky) {
+                // a tap beside the row closes it
+                Box(Modifier.matchParentSize().pointerInput(m) { detectTapGestures { menu = null } })
+            }
+            ToneRow(m, width = root?.size?.width ?: 0, onChoose = { choose(m, it) })
+        }
+    }
+}
+
+/** Where a [ToneMenu]'s row sits in a picker [width] pixels wide, in pixels. */
+private class ToneBox(val left: Float, val top: Float, val option: Float, val pad: Float, val count: Int) {
+    /** The option at [x], the nearest at either end. */
+    fun option(x: Float): Int = ((x - left - pad) / option).toInt().coerceIn(0, count - 1)
+}
+
+private fun Density.toneBox(menu: ToneMenu, width: Int): ToneBox {
+    val option = TONE.toPx()
+    val pad = 6.dp.toPx()
+    val w = option * menu.options.size + 2 * pad
+    val h = option + 2 * pad
+    return ToneBox(
+        left = (menu.x - w / 2).coerceIn(0f, (width - w).coerceAtLeast(0f)),
+        top = (menu.y - h - 8.dp.toPx()).coerceAtLeast(0f),
+        option = option,
+        pad = pad,
+        count = menu.options.size,
+    )
+}
+
+/** The skin tones in a row above the emoji, growing out of it; the one under the finger or picked before is marked. */
+@Composable
+private fun ToneRow(menu: ToneMenu, width: Int, onChoose: (String) -> Unit) {
+    val density = LocalDensity.current
+    val box = with(density) { toneBox(menu, width) }
+    val scale = remember(menu) { Animatable(0.6f) }
+    LaunchedEffect(menu) { scale.animateTo(1f, spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium)) }
+    Surface(
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        shadowElevation = 6.dp,
+        modifier = Modifier
+            .offset { IntOffset(box.left.roundToInt(), box.top.roundToInt()) }
+            .graphicsLayer {
+                scaleX = scale.value
+                scaleY = scale.value
+                alpha = ((scale.value - 0.6f) / 0.4f).coerceIn(0f, 1f)
+                val w = box.option * menu.options.size + 2 * box.pad
+                transformOrigin = TransformOrigin(((menu.x - box.left) / w).coerceIn(0f, 1f), 1f)
+            },
+    ) {
+        Row(Modifier.padding(6.dp)) {
+            menu.options.forEachIndexed { i, option ->
+                val marked = i == menu.highlighted
+                Box(
+                    Modifier
+                        .size(TONE)
+                        .clip(MaterialTheme.shapes.large)
+                        .background(if (marked) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
+                        .clickable(enabled = menu.sticky) { onChoose(option) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Emoji(option, 30.dp)
+                }
+            }
+        }
     }
 }
 
@@ -149,6 +302,9 @@ fun EmojiPicker(
 private fun EmojiGrid(
     groups: List<EmojiGroup>,
     onPick: (String) -> Unit,
+    /** The emoji to show for one: in the skin tone picked last. */
+    shown: (String) -> String,
+    tones: Tones,
     /** The emoji under the holding finger and its cell; null when there is none. */
     onPreview: (String?, LayoutCoordinates?) -> Unit,
     /** The bar below the grid, around the tabs. */
@@ -201,7 +357,7 @@ private fun EmojiGrid(
                         modifier = Modifier.padding(start = 8.dp, top = 12.dp, bottom = 4.dp).semantics { heading() },
                     )
                 }
-                items(g.emoji, contentType = { "emoji" }) { EmojiCell(it, cells, onPick, onHold) }
+                items(g.emoji, contentType = { "emoji" }) { EmojiCell(shown(it), cells, tones, onPick, onHold) }
             }
         }
         bar {
@@ -305,7 +461,13 @@ private class EmojiCells {
 }
 
 @Composable
-private fun EmojiCell(emoji: String, cells: EmojiCells, onPick: (String) -> Unit, onHold: (EmojiCells.Cell?) -> Unit) {
+private fun EmojiCell(
+    emoji: String,
+    cells: EmojiCells,
+    tones: Tones,
+    onPick: (String) -> Unit,
+    onHold: (EmojiCells.Cell?) -> Unit,
+) {
     val haptics = LocalHapticFeedback.current
     val pick by rememberUpdatedState(onPick)
     val hold by rememberUpdatedState(onHold)
@@ -325,6 +487,9 @@ private fun EmojiCell(emoji: String, cells: EmojiCells, onPick: (String) -> Unit
             .semantics(mergeDescendants = true) {
                 role = Role.Button
                 onClick { pick(emoji); true }
+                tones.of(emoji)?.let { options ->
+                    onLongClick { cell.at?.let { tones.open(emoji, options, it, sticky = true) }; true }
+                }
             }
             .pointerInput(cells, cell) {
                 awaitEachGesture {
@@ -339,6 +504,26 @@ private fun EmojiCell(emoji: String, cells: EmojiCells, onPick: (String) -> Unit
                         if (tapped != null) return@awaitEachGesture
                         pressed = false // from here on the held cell is marked
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        val options = tones.of(emoji)
+                        val at = cell.at
+                        if (options != null && at != null && at.isAttached) {
+                            // the skin tones instead of the enlarged emoji; the finger picks one
+                            tones.open(emoji, options, at)
+                            var left = false
+                            try {
+                                while (true) {
+                                    val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                                    change.consume()
+                                    val p = change.position
+                                    if (p.x < 0 || p.y < 0 || p.x >= at.size.width || p.y >= at.size.height) left = true
+                                    if (!change.pressed) break
+                                    tones.drag(at, p)
+                                }
+                            } finally {
+                                tones.release(left)
+                            }
+                            return@awaitEachGesture
+                        }
                         hold(cell)
                         while (true) {
                             val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
@@ -412,3 +597,4 @@ private val GRID_HEIGHT = 264.dp
 private val TAB = 46.dp
 private val CELL = 44.dp
 private val BUBBLE = 104.dp
+private val TONE = 48.dp
