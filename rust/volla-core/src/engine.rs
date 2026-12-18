@@ -390,6 +390,65 @@ struct Transcript {
     open: Vec<Word>,
     settled: Settled,
     lang: String,
+    /// The stream's words after the re-decoded ones in the last `Partial`.
+    tail: usize,
+    stats: PassStats,
+}
+
+/// How the two recognition passes went in a session, logged at its end: the streaming pass's words show until a
+/// re-decode of the open sentence replaces them, and tinyasr spaces re-decodes by how long they take.
+#[derive(Default)]
+struct PassStats {
+    heard: usize,
+    pushes: u32,
+    push_secs: f64,
+    max_push_secs: f64,
+    /// Partials whose re-decoded words changed: about one per re-decode.
+    redecodes: u32,
+    last_open: Vec<String>,
+    /// Audio heard while words of the streaming pass alone were shown.
+    with_tail: usize,
+    partials: u32,
+    tail_words: usize,
+}
+
+impl PassStats {
+    fn pushed(&mut self, samples: usize, secs: f64, tail: usize) {
+        self.heard += samples;
+        self.pushes += 1;
+        self.push_secs += secs;
+        self.max_push_secs = self.max_push_secs.max(secs);
+        if tail > 0 {
+            self.with_tail += samples;
+        }
+    }
+
+    fn partial(&mut self, open: &[Word], tail: usize) {
+        self.partials += 1;
+        self.tail_words += tail;
+        if open.len() != self.last_open.len() || open.iter().zip(&self.last_open).any(|(w, l)| w.text != *l) {
+            self.redecodes += 1;
+            self.last_open = open.iter().map(|w| w.text.clone()).collect();
+        }
+    }
+
+    fn log(&self) {
+        if self.pushes == 0 {
+            return;
+        }
+        let heard = self.heard as f64 / 16000.0;
+        log::info!(
+            "passes: {heard:.1} s heard, {} pushes ({:.0} ms on average, {:.0} ms at most), open sentence re-decoded \
+             {} times (every {:.2} s), stream words alone shown {:.0} % of the time, {:.1} of them on average",
+            self.pushes,
+            self.push_secs * 1000.0 / self.pushes as f64,
+            self.max_push_secs * 1000.0,
+            self.redecodes,
+            heard / self.redecodes.max(1) as f64,
+            self.with_tail as f64 * 100.0 / self.heard.max(1) as f64,
+            self.tail_words as f64 / self.partials.max(1) as f64,
+        );
+    }
 }
 
 impl Transcript {
@@ -405,6 +464,8 @@ impl Transcript {
                 }
                 Event::Replace(w) => self.committed = w,
                 Event::Partial { open, tail } => {
+                    self.stats.partial(&open, tail.len());
+                    self.tail = tail.len();
                     self.open = open;
                     self.open.extend(tail);
                     self.settled.decoded(&self.open);
@@ -544,7 +605,10 @@ impl Worker<'_> {
                         end = Some(Step::Finished);
                         break;
                     }
-                    Input::Cancel => return Ok(Step::Cancelled),
+                    Input::Cancel => {
+                        t.stats.log();
+                        return Ok(Step::Cancelled);
+                    }
                 }
             }
             if !chunk.is_empty() {
@@ -552,11 +616,15 @@ impl Worker<'_> {
                     self.audio.extend_from_slice(&chunk);
                 }
                 t.settled.hear(&chunk);
-                if t.apply(s.push(&chunk)) {
+                let pushed = Instant::now();
+                let events = s.push(&chunk);
+                t.stats.pushed(chunk.len(), pushed.elapsed().as_secs_f64(), t.tail);
+                if t.apply(events) {
                     self.publish(&t, true, false);
                 }
             }
             if let Some(Step::Finished) = end {
+                t.stats.log();
                 t.apply(s.finish());
                 t.close();
                 if t.lang.is_empty() {
