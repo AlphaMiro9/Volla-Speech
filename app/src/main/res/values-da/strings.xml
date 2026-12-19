@@ -81,6 +81,7 @@
     <string name="share_text">Del tekst</string>
     <string name="play">Afspil</string>
     <string name="pause">Pause</string>
+    <string name="fullscreen">Fuld skærm</string>
 
     <string name="captions">Live-undertekster</string>
     <string name="captions_body">Viser i et lille vindue, hvad der siges i videoer og andre apps.</string>

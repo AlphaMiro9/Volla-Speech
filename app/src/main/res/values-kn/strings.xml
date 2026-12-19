@@ -81,6 +81,7 @@
     <string name="share_text">ಪಠ್ಯ ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="play">ಪ್ಲೇ ಮಾಡಿ</string>
     <string name="pause">ವಿರಾಮಗೊಳಿಸಿ</string>
+    <string name="fullscreen">ಪೂರ್ಣ ಪರದೆ</string>
 
     <string name="captions">ಲೈವ್ ಉಪಶೀರ್ಷಿಕೆಗಳು</string>
     <string name="captions_body">ವೀಡಿಯೊಗಳು ಮತ್ತು ಇತರ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಹೇಳುವುದನ್ನು ಚಿಕ್ಕ ವಿಂಡೋದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ.</string>

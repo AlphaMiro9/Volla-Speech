@@ -81,6 +81,7 @@
     <string name="share_text">ടെക്സ്റ്റ് പങ്കിടുക</string>
     <string name="play">പ്ലേ ചെയ്യുക</string>
     <string name="pause">താൽക്കാലികമായി നിർത്തുക</string>
+    <string name="fullscreen">പൂർണ്ണ സ്ക്രീൻ</string>
 
     <string name="captions">തത്സമയ സബ്ടൈറ്റിലുകൾ</string>
     <string name="captions_body">വീഡിയോകളിലും മറ്റ് ആപ്പുകളിലും പറയുന്നത് ഒരു ചെറിയ വിൻഡോയിൽ കാണിക്കുന്നു.</string>

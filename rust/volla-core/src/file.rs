@@ -13,9 +13,10 @@ use std::thread;
 use std::time::Duration;
 
 use serde::Serialize;
-use tinyasr::{Transcription, Word};
+use tinyasr::{Transcription, Vad, Word};
 
-use crate::engine::{Config, Plan, language_id, models};
+use crate::engine::{Config, Plan, language_id, models, read};
+use crate::gaps::Gaps;
 use crate::resample::Resampler;
 use crate::subtitles::{Cue, cues};
 use crate::text::append_with_breaks;
@@ -119,25 +120,29 @@ fn run(cfg: &Config, audio: &Receiver<Vec<f32>>, stop: &AtomicBool, out: &dyn Fn
         t.set_context_phrases(&words, tinyasr::DEFAULT_CONTEXT_SCORE);
     }
 
+    let vad = Vad::from_onnx(&read(&cfg.vad)?).map_err(|e| format!("vad: {e}"))?;
+    let mut gaps = Gaps::new(&m, vad, &lang, cfg.beam);
+
     let mut empty = true;
-    let mut recognize = |t: &mut Transcription| {
+    let mut recognize = |t: &mut Transcription, gaps: &mut Gaps| {
         while !stop.load(Ordering::Relaxed) {
             let Some(words) = t.next() else { return };
-            out(piece(&words, &lang, Transcription::position(t), &mut empty));
+            out(piece(&gaps.fill(words), &lang, Transcription::position(t), &mut empty));
         }
     };
-    t.push(&heard);
-    drop(heard);
-    recognize(&mut t);
-    for x in audio {
+    for x in std::iter::once(heard).chain(audio) {
         if stop.load(Ordering::Relaxed) {
             return Ok(());
         }
+        gaps.push(&x);
         t.push(&x);
-        recognize(&mut t);
+        recognize(&mut t, &mut gaps);
     }
     t.finish();
-    recognize(&mut t);
+    recognize(&mut t, &mut gaps);
+    if !stop.load(Ordering::Relaxed) {
+        out(piece(&gaps.finish(), &lang, t.duration(), &mut empty));
+    }
     Ok(())
 }
 

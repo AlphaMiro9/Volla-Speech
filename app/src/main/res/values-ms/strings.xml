@@ -74,6 +74,7 @@
     <string name="share_text">Kongsi teks</string>
     <string name="play">Main</string>
     <string name="pause">Jeda</string>
+    <string name="fullscreen">Skrin penuh</string>
 
     <string name="captions">Sari kata langsung</string>
     <string name="captions_body">Memaparkan pertuturan dalam video dan apl lain dalam tetingkap kecil.</string>

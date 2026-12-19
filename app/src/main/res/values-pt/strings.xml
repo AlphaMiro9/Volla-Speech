@@ -74,6 +74,7 @@
     <string name="share_text">Compartilhar texto</string>
     <string name="play">Reproduzir</string>
     <string name="pause">Pausar</string>
+    <string name="fullscreen">Tela cheia</string>
 
     <string name="captions">Legendas ao vivo</string>
     <string name="captions_body">Mostra em uma janela pequena o que é dito em vídeos e outros apps.</string>

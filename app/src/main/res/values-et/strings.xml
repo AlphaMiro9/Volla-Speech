@@ -81,6 +81,7 @@
     <string name="share_text">Jaga teksti</string>
     <string name="play">Esita</string>
     <string name="pause">Peata</string>
+    <string name="fullscreen">Täisekraan</string>
 
     <string name="captions">Reaalajas subtiitrid</string>
     <string name="captions_body">Näitab väikeses aknas, mida videotes ja teistes rakendustes räägitakse.</string>

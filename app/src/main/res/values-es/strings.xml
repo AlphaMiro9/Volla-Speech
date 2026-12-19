@@ -74,6 +74,7 @@
     <string name="share_text">Compartir texto</string>
     <string name="play">Reproducir</string>
     <string name="pause">Pausar</string>
+    <string name="fullscreen">Pantalla completa</string>
 
     <string name="captions">Subtítulos en directo</string>
     <string name="captions_body">Muestra en una ventana pequeña lo que se dice en vídeos y otras apps.</string>

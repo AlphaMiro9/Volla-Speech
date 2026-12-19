@@ -74,6 +74,7 @@
     <string name="share_text">टेक्स्ट शेयर करें</string>
     <string name="play">चलाएँ</string>
     <string name="pause">रोकें</string>
+    <string name="fullscreen">फ़ुल स्क्रीन</string>
 
     <string name="captions">लाइव सबटाइटल</string>
     <string name="captions_body">वीडियो और दूसरे ऐप में जो बोला जाता है, उसे छोटी विंडो में दिखाता है।</string>

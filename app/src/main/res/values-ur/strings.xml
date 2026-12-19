@@ -74,6 +74,7 @@
     <string name="share_text">متن شیئر کریں</string>
     <string name="play">چلائیں</string>
     <string name="pause">روکیں</string>
+    <string name="fullscreen">پوری اسکرین</string>
 
     <string name="captions">لائیو سب ٹائٹلز</string>
     <string name="captions_body">ویڈیوز اور دیگر ایپس میں کہی گئی بات چھوٹی ونڈو میں دکھاتا ہے۔</string>

@@ -81,6 +81,7 @@
     <string name="share_text">Jaa teksti</string>
     <string name="play">Toista</string>
     <string name="pause">Keskeytä</string>
+    <string name="fullscreen">Koko näyttö</string>
 
     <string name="captions">Live-tekstitys</string>
     <string name="captions_body">Näyttää pienessä ikkunassa, mitä videoissa ja muissa sovelluksissa puhutaan.</string>

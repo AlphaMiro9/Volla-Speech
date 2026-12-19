@@ -81,6 +81,7 @@
     <string name="share_text">Tekst delen</string>
     <string name="play">Afspelen</string>
     <string name="pause">Pauzeren</string>
+    <string name="fullscreen">Volledig scherm</string>
 
     <string name="captions">Live ondertiteling</string>
     <string name="captions_body">Toont in een klein venster wat er in video’s en andere apps wordt gezegd.</string>

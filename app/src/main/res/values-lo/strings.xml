@@ -81,6 +81,7 @@
     <string name="share_text">ແບ່ງປັນຂໍ້ຄວາມ</string>
     <string name="play">ຫຼິ້ນ</string>
     <string name="pause">ຢຸດຊົ່ວຄາວ</string>
+    <string name="fullscreen">ເຕັມຈໍ</string>
 
     <string name="captions">ຄຳບັນຍາຍສົດ</string>
     <string name="captions_body">ສະແດງສິ່ງທີ່ເວົ້າໃນວິດີໂອ ແລະ ແອັບອື່ນ ໃນໜ້າຕ່າງນ້ອຍ.</string>

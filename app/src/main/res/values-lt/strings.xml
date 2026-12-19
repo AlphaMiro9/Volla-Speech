@@ -81,6 +81,7 @@
     <string name="share_text">Bendrinti tekstą</string>
     <string name="play">Leisti</string>
     <string name="pause">Pristabdyti</string>
+    <string name="fullscreen">Visas ekranas</string>
 
     <string name="captions">Tiesioginiai subtitrai</string>
     <string name="captions_body">Mažame lange rodo, kas sakoma vaizdo įrašuose ir kitose programėlėse.</string>

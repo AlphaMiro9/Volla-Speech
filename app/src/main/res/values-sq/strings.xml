@@ -81,6 +81,7 @@
     <string name="share_text">Ndaj tekstin</string>
     <string name="play">Luaj</string>
     <string name="pause">Pauzë</string>
+    <string name="fullscreen">Ekran i plotë</string>
 
     <string name="captions">Titra të drejtpërdrejtë</string>
     <string name="captions_body">Tregon në një dritare të vogël çfarë thuhet në video dhe aplikacione të tjera.</string>

@@ -74,6 +74,7 @@
     <string name="share_text">Deli besedilo</string>
     <string name="play">Predvajaj</string>
     <string name="pause">Začasno ustavi</string>
+    <string name="fullscreen">Celoten zaslon</string>
 
     <string name="captions">Podnapisi v živo</string>
     <string name="captions_body">V majhnem oknu prikazuje, kaj se govori v videih in drugih aplikacijah.</string>

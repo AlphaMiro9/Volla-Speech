@@ -81,6 +81,7 @@
     <string name="share_text">Dela text</string>
     <string name="play">Spela upp</string>
     <string name="pause">Pausa</string>
+    <string name="fullscreen">Helskärm</string>
 
     <string name="captions">Undertexter i realtid</string>
     <string name="captions_body">Visar i ett litet fönster vad som sägs i videor och andra appar.</string>

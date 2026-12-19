@@ -81,6 +81,7 @@
     <string name="share_text">Κοινοποίηση κειμένου</string>
     <string name="play">Αναπαραγωγή</string>
     <string name="pause">Παύση</string>
+    <string name="fullscreen">Πλήρης οθόνη</string>
 
     <string name="captions">Ζωντανοί υπότιτλοι</string>
     <string name="captions_body">Δείχνει σε μικρό παράθυρο όσα λέγονται σε βίντεο και άλλες εφαρμογές.</string>

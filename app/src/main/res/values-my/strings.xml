@@ -81,6 +81,7 @@
     <string name="share_text">စာသား မျှဝေရန်</string>
     <string name="play">ဖွင့်ရန်</string>
     <string name="pause">ခဏရပ်ရန်</string>
+    <string name="fullscreen">မျက်နှာပြင်အပြည့်</string>
 
     <string name="captions">တိုက်ရိုက် စာတန်းထိုး</string>
     <string name="captions_body">ဗီဒီယိုများနှင့် အခြားအက်ပ်များတွင် ပြောသည်များကို ဝင်းဒိုးငယ်တစ်ခုတွင် ပြသည်။</string>

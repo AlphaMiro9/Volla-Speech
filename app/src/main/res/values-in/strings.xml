@@ -74,6 +74,7 @@
     <string name="share_text">Bagikan teks</string>
     <string name="play">Putar</string>
     <string name="pause">Jeda</string>
+    <string name="fullscreen">Layar penuh</string>
 
     <string name="captions">Subtitel langsung</string>
     <string name="captions_body">Menampilkan ucapan di video dan aplikasi lain dalam jendela kecil.</string>

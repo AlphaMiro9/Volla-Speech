@@ -74,6 +74,7 @@
     <string name="share_text">Matnni ulashish</string>
     <string name="play">Ijro etish</string>
     <string name="pause">Pauza</string>
+    <string name="fullscreen">Toʻliq ekran</string>
 
     <string name="captions">Jonli subtitrlar</string>
     <string name="captions_body">Videolar va boshqa ilovalarda aytilganlarni kichik oynada koʻrsatadi.</string>

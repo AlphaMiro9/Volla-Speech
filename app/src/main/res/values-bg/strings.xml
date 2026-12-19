@@ -74,6 +74,7 @@
     <string name="share_text">Споделяне на текста</string>
     <string name="play">Пускане</string>
     <string name="pause">Пауза</string>
+    <string name="fullscreen">Цял екран</string>
 
     <string name="captions">Субтитри на живо</string>
     <string name="captions_body">Показва в малък прозорец какво се говори във видеа и други приложения.</string>

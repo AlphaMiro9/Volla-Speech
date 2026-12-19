@@ -74,6 +74,7 @@
     <string name="share_text">Mətni paylaş</string>
     <string name="play">Oxut</string>
     <string name="pause">Fasilə</string>
+    <string name="fullscreen">Tam ekran</string>
 
     <string name="captions">Canlı altyazılar</string>
     <string name="captions_body">Videolarda və digər tətbiqlərdə deyilənləri kiçik pəncərədə göstərir.</string>

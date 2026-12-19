@@ -81,6 +81,7 @@
     <string name="share_text">পাঠ শ্বেয়াৰ কৰক</string>
     <string name="play">প্লে’ কৰক</string>
     <string name="pause">পজ কৰক</string>
+    <string name="fullscreen">পূৰ্ণ স্ক্ৰীন</string>
 
     <string name="captions">লাইভ ছাবটাইটেল</string>
     <string name="captions_body">ভিডিঅ’ আৰু আন এপত কোৱা কথা এখন সৰু উইণ্ড’ত দেখুৱায়।</string>

@@ -81,6 +81,7 @@
     <string name="share_text">Kopīgot tekstu</string>
     <string name="play">Atskaņot</string>
     <string name="pause">Pauzēt</string>
+    <string name="fullscreen">Pilnekrāns</string>
 
     <string name="captions">Tiešraides subtitri</string>
     <string name="captions_body">Mazā logā rāda, kas tiek teikts video un citās lietotnēs.</string>

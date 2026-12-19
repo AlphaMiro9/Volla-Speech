@@ -81,6 +81,7 @@
     <string name="share_text">લખાણ શેર કરો</string>
     <string name="play">ચલાવો</string>
     <string name="pause">થોભાવો</string>
+    <string name="fullscreen">પૂર્ણ સ્ક્રીન</string>
 
     <string name="captions">લાઇવ સબટાઇટલ</string>
     <string name="captions_body">વીડિયો અને અન્ય ઍપમાં જે બોલાય છે તે નાની વિન્ડોમાં બતાવે છે.</string>

@@ -81,6 +81,7 @@
     <string name="share_text">ტექსტის გაზიარება</string>
     <string name="play">დაკვრა</string>
     <string name="pause">პაუზა</string>
+    <string name="fullscreen">სრული ეკრანი</string>
 
     <string name="captions">ცოცხალი სუბტიტრები</string>
     <string name="captions_body">პატარა ფანჯარაში აჩვენებს, რა ითქმის ვიდეოებსა და სხვა აპებში.</string>

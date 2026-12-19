@@ -81,6 +81,7 @@
     <string name="share_text">Szöveg megosztása</string>
     <string name="play">Lejátszás</string>
     <string name="pause">Szünet</string>
+    <string name="fullscreen">Teljes képernyő</string>
 
     <string name="captions">Élő felirat</string>
     <string name="captions_body">Kis ablakban mutatja, mi hangzik el a videókban és más alkalmazásokban.</string>

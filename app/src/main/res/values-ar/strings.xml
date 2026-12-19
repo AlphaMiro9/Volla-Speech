@@ -74,6 +74,7 @@
     <string name="share_text">مشاركة النص</string>
     <string name="play">تشغيل</string>
     <string name="pause">إيقاف مؤقت</string>
+    <string name="fullscreen">ملء الشاشة</string>
 
     <string name="captions">ترجمة مكتوبة مباشرة</string>
     <string name="captions_body">تعرض ما يقال في الفيديوهات والتطبيقات الأخرى في نافذة صغيرة.</string>

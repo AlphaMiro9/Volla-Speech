@@ -81,6 +81,7 @@
     <string name="share_text">שיתוף הטקסט</string>
     <string name="play">הפעלה</string>
     <string name="pause">השהיה</string>
+    <string name="fullscreen">מסך מלא</string>
 
     <string name="captions">כתוביות בזמן אמת</string>
     <string name="captions_body">מציג בחלון קטן מה נאמר בסרטונים ובאפליקציות אחרות.</string>

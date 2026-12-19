@@ -74,6 +74,7 @@
     <string name="share_text">Zdieľať text</string>
     <string name="play">Prehrať</string>
     <string name="pause">Pozastaviť</string>
+    <string name="fullscreen">Celá obrazovka</string>
 
     <string name="captions">Živé titulky</string>
     <string name="captions_body">V malom okne ukazuje, čo sa hovorí vo videách a iných aplikáciách.</string>

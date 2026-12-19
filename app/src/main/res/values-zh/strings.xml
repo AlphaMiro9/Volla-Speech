@@ -74,6 +74,7 @@
     <string name="share_text">分享文字</string>
     <string name="play">播放</string>
     <string name="pause">暂停</string>
+    <string name="fullscreen">全屏</string>
 
     <string name="captions">实时字幕</string>
     <string name="captions_body">在小窗口中显示视频和其他应用里说的话。</string>

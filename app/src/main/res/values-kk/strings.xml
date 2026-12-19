@@ -81,6 +81,7 @@
     <string name="share_text">Мәтінді бөлісу</string>
     <string name="play">Ойнату</string>
     <string name="pause">Кідірту</string>
+    <string name="fullscreen">Толық экран</string>
 
     <string name="captions">Тікелей субтитрлер</string>
     <string name="captions_body">Видеолар мен басқа қолданбаларда айтылғанды шағын терезеде көрсетеді.</string>

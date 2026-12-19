@@ -74,6 +74,7 @@
     <string name="share_text">Condividi testo</string>
     <string name="play">Riproduci</string>
     <string name="pause">Pausa</string>
+    <string name="fullscreen">Schermo intero</string>
 
     <string name="captions">Sottotitoli in tempo reale</string>
     <string name="captions_body">Mostra in una piccola finestra ciò che viene detto nei video e nelle altre app.</string>

@@ -74,6 +74,7 @@
     <string name="share_text">هم‌رسانی متن</string>
     <string name="play">پخش</string>
     <string name="pause">مکث</string>
+    <string name="fullscreen">تمام‌صفحه</string>
 
     <string name="captions">زیرنویس زنده</string>
     <string name="captions_body">آنچه را در ویدیوها و برنامه‌های دیگر گفته می‌شود در پنجره‌ای کوچک نشان می‌دهد.</string>

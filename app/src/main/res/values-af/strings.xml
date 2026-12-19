@@ -81,6 +81,7 @@
     <string name="share_text">Deel teks</string>
     <string name="play">Speel</string>
     <string name="pause">Onderbreek</string>
+    <string name="fullscreen">Volskerm</string>
 
     <string name="captions">Regstreekse onderskrifte</string>
     <string name="captions_body">Wys in ’n klein venster wat in video’s en ander apps gesê word.</string>

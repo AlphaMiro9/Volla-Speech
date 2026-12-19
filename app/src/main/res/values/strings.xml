@@ -82,6 +82,7 @@
     <string name="share_text">Share text</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
+    <string name="fullscreen">Full screen</string>
 
     <string name="captions">Live subtitles</string>
     <string name="captions_body">Shows what videos and other apps say, in a small window.</string>

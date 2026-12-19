@@ -74,6 +74,7 @@
     <string name="share_text">Udostępnij tekst</string>
     <string name="play">Odtwórz</string>
     <string name="pause">Wstrzymaj</string>
+    <string name="fullscreen">Pełny ekran</string>
 
     <string name="captions">Napisy na żywo</string>
     <string name="captions_body">Pokazuje w małym oknie, co mówi się w filmach i innych aplikacjach.</string>

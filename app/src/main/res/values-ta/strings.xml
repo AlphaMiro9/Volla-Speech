@@ -81,6 +81,7 @@
     <string name="share_text">உரையைப் பகிர்</string>
     <string name="play">இயக்கு</string>
     <string name="pause">இடைநிறுத்து</string>
+    <string name="fullscreen">முழுத்திரை</string>
 
     <string name="captions">நேரடி வசனங்கள்</string>
     <string name="captions_body">வீடியோக்களிலும் பிற ஆப்ஸிலும் பேசப்படுவதைச் சிறிய சாளரத்தில் காட்டும்.</string>

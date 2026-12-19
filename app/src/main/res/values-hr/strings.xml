@@ -74,6 +74,7 @@
     <string name="share_text">Podijeli tekst</string>
     <string name="play">Reproduciraj</string>
     <string name="pause">Pauziraj</string>
+    <string name="fullscreen">Cijeli zaslon</string>
 
     <string name="captions">Titlovi uživo</string>
     <string name="captions_body">U malom prozoru prikazuje što se govori u videozapisima i drugim aplikacijama.</string>

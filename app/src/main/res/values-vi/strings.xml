@@ -74,6 +74,7 @@
     <string name="share_text">Chia sẻ văn bản</string>
     <string name="play">Phát</string>
     <string name="pause">Tạm dừng</string>
+    <string name="fullscreen">Toàn màn hình</string>
 
     <string name="captions">Phụ đề trực tiếp</string>
     <string name="captions_body">Hiển thị lời nói trong video và ứng dụng khác trong một cửa sổ nhỏ.</string>

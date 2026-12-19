@@ -81,6 +81,7 @@
     <string name="share_text">แชร์ข้อความ</string>
     <string name="play">เล่น</string>
     <string name="pause">หยุดชั่วคราว</string>
+    <string name="fullscreen">เต็มหน้าจอ</string>
 
     <string name="captions">คำบรรยายสด</string>
     <string name="captions_body">แสดงคำพูดในวิดีโอและแอปอื่นในหน้าต่างเล็ก</string>

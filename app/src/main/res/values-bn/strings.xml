@@ -81,6 +81,7 @@
     <string name="share_text">লেখা শেয়ার করুন</string>
     <string name="play">চালান</string>
     <string name="pause">বিরতি দিন</string>
+    <string name="fullscreen">পূর্ণ স্ক্রিন</string>
 
     <string name="captions">লাইভ সাবটাইটেল</string>
     <string name="captions_body">ভিডিও ও অন্য অ্যাপে যা বলা হয় তা একটি ছোট উইন্ডোতে দেখায়।</string>

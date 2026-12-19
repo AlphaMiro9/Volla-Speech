@@ -81,6 +81,7 @@
     <string name="share_text">Distribuie textul</string>
     <string name="play">Redă</string>
     <string name="pause">Pauză</string>
+    <string name="fullscreen">Ecran complet</string>
 
     <string name="captions">Subtitrări live</string>
     <string name="captions_body">Arată într-o fereastră mică ce se spune în videoclipuri și în alte aplicații.</string>

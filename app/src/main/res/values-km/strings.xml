@@ -74,6 +74,7 @@
     <string name="share_text">ចែករំលែកអត្ថបទ</string>
     <string name="play">ចាក់</string>
     <string name="pause">ផ្អាក</string>
+    <string name="fullscreen">ពេញអេក្រង់</string>
 
     <string name="captions">អក្សររត់ផ្ទាល់</string>
     <string name="captions_body">បង្ហាញអ្វីដែលនិយាយក្នុងវីដេអូ និងកម្មវិធីផ្សេង ក្នុងផ្ទាំងតូចមួយ។</string>
