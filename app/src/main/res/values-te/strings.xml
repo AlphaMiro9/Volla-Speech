@@ -82,10 +82,13 @@
     <string name="play">ప్లే చేయండి</string>
     <string name="pause">పాజ్ చేయండి</string>
     <string name="fullscreen">ఫుల్ స్క్రీన్</string>
+<<<<<<< HEAD
 
     <string name="captions">లైవ్ సబ్‌టైటిల్స్</string>
     <string name="captions_body">వీడియోలలో, ఇతర యాప్‌లలో మాట్లాడేది చిన్న విండోలో చూపిస్తుంది.</string>
     <string name="captions_waiting">మాటల కోసం వేచి ఉంది…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">దశ %1$d / %2$d</string>
     <string name="onb_mic_title">మైక్రోఫోన్‌ను అనుమతించండి</string>

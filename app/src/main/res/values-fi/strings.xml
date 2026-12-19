@@ -82,10 +82,13 @@
     <string name="play">Toista</string>
     <string name="pause">Keskeytä</string>
     <string name="fullscreen">Koko näyttö</string>
+<<<<<<< HEAD
 
     <string name="captions">Live-tekstitys</string>
     <string name="captions_body">Näyttää pienessä ikkunassa, mitä videoissa ja muissa sovelluksissa puhutaan.</string>
     <string name="captions_waiting">Odotetaan puhetta…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">Vaihe %1$d/%2$d</string>
     <string name="onb_mic_title">Salli mikrofoni</string>

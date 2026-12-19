@@ -75,10 +75,13 @@
     <string name="play">播放</string>
     <string name="pause">暂停</string>
     <string name="fullscreen">全屏</string>
+<<<<<<< HEAD
 
     <string name="captions">实时字幕</string>
     <string name="captions_body">在小窗口中显示视频和其他应用里说的话。</string>
     <string name="captions_waiting">正在等待语音…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">第 %1$d 步，共 %2$d 步</string>
     <string name="onb_mic_title">允许使用麦克风</string>

@@ -75,10 +75,13 @@
     <string name="play">प्ले करा</string>
     <string name="pause">थांबवा</string>
     <string name="fullscreen">फुल स्क्रीन</string>
+<<<<<<< HEAD
 
     <string name="captions">लाइव्ह सबटायटल</string>
     <string name="captions_body">व्हिडिओ आणि इतर ॲपमध्ये जे बोलले जाते ते लहान विंडोमध्ये दाखवते.</string>
     <string name="captions_waiting">बोलण्याची वाट पाहत आहे…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">पायरी %1$d / %2$d</string>
     <string name="onb_mic_title">मायक्रोफोनला परवानगी द्या</string>

@@ -75,10 +75,13 @@
     <string name="play">ចាក់</string>
     <string name="pause">ផ្អាក</string>
     <string name="fullscreen">ពេញអេក្រង់</string>
+<<<<<<< HEAD
 
     <string name="captions">អក្សររត់ផ្ទាល់</string>
     <string name="captions_body">បង្ហាញអ្វីដែលនិយាយក្នុងវីដេអូ និងកម្មវិធីផ្សេង ក្នុងផ្ទាំងតូចមួយ។</string>
     <string name="captions_waiting">កំពុងរង់ចាំការនិយាយ…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">ជំហាន %1$d នៃ %2$d</string>
     <string name="onb_mic_title">អនុញ្ញាតមីក្រូហ្វូន</string>

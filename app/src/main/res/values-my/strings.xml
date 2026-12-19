@@ -82,10 +82,13 @@
     <string name="play">ဖွင့်ရန်</string>
     <string name="pause">ခဏရပ်ရန်</string>
     <string name="fullscreen">မျက်နှာပြင်အပြည့်</string>
+<<<<<<< HEAD
 
     <string name="captions">တိုက်ရိုက် စာတန်းထိုး</string>
     <string name="captions_body">ဗီဒီယိုများနှင့် အခြားအက်ပ်များတွင် ပြောသည်များကို ဝင်းဒိုးငယ်တစ်ခုတွင် ပြသည်။</string>
     <string name="captions_waiting">စကားသံကို စောင့်နေသည်…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">အဆင့် %1$d / %2$d</string>
     <string name="onb_mic_title">မိုက်ခရိုဖုန်းကို ခွင့်ပြုပါ</string>

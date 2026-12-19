@@ -75,10 +75,13 @@
     <string name="play">Відтворити</string>
     <string name="pause">Пауза</string>
     <string name="fullscreen">На весь екран</string>
+<<<<<<< HEAD
 
     <string name="captions">Живі субтитри</string>
     <string name="captions_body">Показує в маленькому вікні, що говорять у відео та інших застосунках.</string>
     <string name="captions_waiting">Очікування мовлення…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">Крок %1$d з %2$d</string>
     <string name="onb_mic_title">Дозвольте мікрофон</string>

@@ -82,10 +82,13 @@
     <string name="play">播放</string>
     <string name="pause">暫停</string>
     <string name="fullscreen">全螢幕</string>
+<<<<<<< HEAD
 
     <string name="captions">即時字幕</string>
     <string name="captions_body">喺細視窗顯示影片同其他應用程式講緊嘅嘢。</string>
     <string name="captions_waiting">等緊有人講嘢…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">第 %1$d 步，共 %2$d 步</string>
     <string name="onb_mic_title">允許使用咪高峰</string>

@@ -75,10 +75,13 @@
     <string name="play">Predvajaj</string>
     <string name="pause">Začasno ustavi</string>
     <string name="fullscreen">Celoten zaslon</string>
+<<<<<<< HEAD
 
     <string name="captions">Podnapisi v živo</string>
     <string name="captions_body">V majhnem oknu prikazuje, kaj se govori v videih in drugih aplikacijah.</string>
     <string name="captions_waiting">Čakanje na govor…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">Korak %1$d od %2$d</string>
     <string name="onb_mic_title">Dovolite mikrofon</string>

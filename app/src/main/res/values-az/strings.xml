@@ -75,10 +75,13 @@
     <string name="play">Oxut</string>
     <string name="pause">Fasilə</string>
     <string name="fullscreen">Tam ekran</string>
+<<<<<<< HEAD
 
     <string name="captions">Canlı altyazılar</string>
     <string name="captions_body">Videolarda və digər tətbiqlərdə deyilənləri kiçik pəncərədə göstərir.</string>
     <string name="captions_waiting">Nitq gözlənilir…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">Addım %1$d / %2$d</string>
     <string name="onb_mic_title">Mikrofona icazə verin</string>

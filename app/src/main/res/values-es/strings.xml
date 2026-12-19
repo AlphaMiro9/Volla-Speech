@@ -75,10 +75,13 @@
     <string name="play">Reproducir</string>
     <string name="pause">Pausar</string>
     <string name="fullscreen">Pantalla completa</string>
+<<<<<<< HEAD
 
     <string name="captions">Subtítulos en directo</string>
     <string name="captions_body">Muestra en una ventana pequeña lo que se dice en vídeos y otras apps.</string>
     <string name="captions_waiting">Esperando voz…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">Paso %1$d de %2$d</string>
     <string name="onb_mic_title">Permitir el micrófono</string>

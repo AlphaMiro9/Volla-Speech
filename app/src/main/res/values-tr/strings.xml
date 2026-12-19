@@ -75,10 +75,13 @@
     <string name="play">Oynat</string>
     <string name="pause">Duraklat</string>
     <string name="fullscreen">Tam ekran</string>
+<<<<<<< HEAD
 
     <string name="captions">Canlı altyazı</string>
     <string name="captions_body">Videolarda ve diğer uygulamalarda söylenenleri küçük bir pencerede gösterir.</string>
     <string name="captions_waiting">Konuşma bekleniyor…</string>
+=======
+>>>>>>> claude/file-to-text
 
     <string name="onb_step">Adım %1$d / %2$d</string>
     <string name="onb_mic_title">Mikrofona izin verin</string>
