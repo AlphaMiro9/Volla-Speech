@@ -185,15 +185,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             defaultRecognizer = recognizerSetting.startsWith(ctx.packageName + "/"),
             tileAdded = QuickTile.Dictation.isAdded(ctx),
             captionsTileAdded = QuickTile.Captions.isAdded(ctx),
-            dismissed = prefs.getStringSet("dismissed", null).orEmpty().toSet(),
+            dismissed = DismissedHints.all(ctx),
         )
     }
 
     /** Hides a setup hint for good (an extra, or the keyboard step when skipped). */
     fun dismiss(key: String) {
-        val next = setup.value.dismissed + key
-        prefs.edit { putStringSet("dismissed", next) }
-        setup.value = setup.value.copy(dismissed = next)
+        setup.value = setup.value.copy(dismissed = DismissedHints.add(getApplication(), key))
     }
 
     /** The device language first, then by name. */

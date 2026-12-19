@@ -3,16 +3,21 @@ package app.vollaspeech.transcribe
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -22,6 +27,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -39,13 +45,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
-import app.vollaspeech.ui.main.Extra
-import app.vollaspeech.ui.main.ExtraRow
+import app.vollaspeech.captions.CaptionsService
 import app.vollaspeech.ui.voice.CopyButton
 import app.vollaspeech.ui.voice.LanguageChoice
 import app.vollaspeech.ui.voice.LanguagePicker
@@ -61,8 +70,12 @@ fun TranscribeScreen(
     onShare: (String) -> Unit,
     onSaveSubtitles: (name: String) -> Unit,
     onOpenApp: () -> Unit,
-    /** Adds the tile for live subtitles; null once it is there, or where Android cannot ask for it. */
-    onAddCaptions: (() -> Unit)?,
+    /** Switches the live subtitles over other apps, as their Quick Settings tile does. */
+    onCaptions: (Boolean) -> Unit,
+    /** Whether to point to that tile. */
+    offerTile: Boolean,
+    onAddTile: () -> Unit,
+    onDismissTile: () -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val installed by vm.installed.collectAsStateWithLifecycle()
@@ -91,12 +104,9 @@ fun TranscribeScreen(
     ) { padding ->
         Column(if (full) Modifier.fillMaxSize() else Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (s == null) {
-                ChooseFile(onPickAudio, onPickVideo)
-                AnimatedVisibility(onAddCaptions != null) {
-                    Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                        Box(Modifier.padding(vertical = 8.dp)) {
-                            ExtraRow(Extra.Captions, done = false, onAction = { onAddCaptions?.invoke() }, onDismiss = null)
-                        }
+                Start(onPickAudio, onPickVideo, onCaptions) {
+                    AnimatedVisibility(offerTile) {
+                        TileHint(onAddTile, onDismissTile)
                     }
                 }
                 return@Column
@@ -141,16 +151,80 @@ fun TranscribeScreen(
     }
 }
 
+/** The page before a file is chosen: the picture takes what is left above, so the buttons lie near the thumb. */
 @Composable
-private fun ChooseFile(onPickAudio: () -> Unit, onPickVideo: () -> Unit) {
-    Text(
-        stringResource(R.string.transcribe_body),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
-    )
-    FileKind(R.drawable.ic_audio, stringResource(R.string.transcribe_audio), onPickAudio)
-    FileKind(R.drawable.ic_video, stringResource(R.string.transcribe_video), onPickVideo)
+private fun Start(onPickAudio: () -> Unit, onPickVideo: () -> Unit, onCaptions: (Boolean) -> Unit, hint: @Composable () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(top = 8.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                stringResource(R.string.transcribe_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SoundToText(Modifier.fillMaxWidth().weight(1f))
+            // not at the bottom: the small window opens there and would cover the switch
+            CaptionsSwitch(onCaptions)
+            hint()
+            FileKind(R.drawable.ic_audio, stringResource(R.string.transcribe_audio), onPickAudio)
+            FileKind(R.drawable.ic_video, stringResource(R.string.transcribe_video), onPickVideo)
+        }
+    }
+}
+
+@Composable
+private fun CaptionsSwitch(onChange: (Boolean) -> Unit) {
+    val captions by CaptionsService.state.collectAsStateWithLifecycle()
+    val on = captions != null
+    Surface(
+        checked = on,
+        onCheckedChange = onChange,
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth().semantics { role = Role.Switch },
+    ) {
+        Row(
+            Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(painterResource(R.drawable.ic_captions), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.captions), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.captions_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(checked = on, onCheckedChange = null)
+        }
+    }
+}
+
+/** One line only: the switch above says what it is about. */
+@Composable
+private fun TileHint(onAdd: () -> Unit, onDismiss: () -> Unit) {
+    Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(R.string.setup_tile),
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 1,
+                // a single long word in some languages
+                autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
+                modifier = Modifier.weight(1f),
+            )
+            FilledTonalButton(onClick = onAdd) { Text(stringResource(R.string.add)) }
+            IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dismiss)) }
+        }
+    }
 }
 
 @Composable
