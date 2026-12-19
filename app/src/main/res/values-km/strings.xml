@@ -91,7 +91,7 @@
     <string name="onb_lang_other">ភាសាផ្សេង</string>
     <string name="onb_kb_title">ធ្វើឱ្យ Volla Speech ជាក្ដារចុចរបស់អ្នក</string>
     <string name="onb_kb_body">ដំបូងបើក “ការបញ្ចូលសំឡេង Volla Speech” ក្នុងបញ្ជី រួចត្រឡប់មកវិញ។</string>
-    <string name="onb_kb_button">បើកការកំណត់ក្ដារចុច</string>
+    <string name="onb_kb_enable">បើកក្ដារចុច</string>
     <string name="onb_kb_choose_body">ឥឡូវជ្រើសរើស “ការបញ្ចូលសំឡេង Volla Speech” ជាក្ដារចុច។</string>
     <string name="onb_kb_choose">ជ្រើសរើសក្ដារចុច</string>
     <string name="more_title">ទទួលបានច្រើនទៀតពី Volla Speech</string>

@@ -91,7 +91,7 @@
     <string name="onb_lang_other">Другой язык</string>
     <string name="onb_kb_title">Сделайте Volla Speech клавиатурой</string>
     <string name="onb_kb_body">Сначала включите «Голосовой ввод Volla Speech» в списке и вернитесь.</string>
-    <string name="onb_kb_button">Открыть настройки клавиатуры</string>
+    <string name="onb_kb_enable">Включить клавиатуру</string>
     <string name="onb_kb_choose_body">Теперь выберите «Голосовой ввод Volla Speech» в качестве клавиатуры.</string>
     <string name="onb_kb_choose">Выбрать клавиатуру</string>
     <string name="more_title">Больше возможностей Volla Speech</string>

@@ -98,7 +98,7 @@
     <string name="onb_lang_other">બીજી ભાષા</string>
     <string name="onb_kb_title">Volla Speech ને તમારું કીબોર્ડ બનાવો</string>
     <string name="onb_kb_body">પહેલાં સૂચિમાં “Volla Speech વૉઇસ ઇનપુટ” ચાલુ કરો, પછી પાછા આવો.</string>
-    <string name="onb_kb_button">કીબોર્ડ સેટિંગ ખોલો</string>
+    <string name="onb_kb_enable">કીબોર્ડ ચાલુ કરો</string>
     <string name="onb_kb_choose_body">હવે વાપરવાના કીબોર્ડ તરીકે “Volla Speech વૉઇસ ઇનપુટ” પસંદ કરો.</string>
     <string name="onb_kb_choose">કીબોર્ડ પસંદ કરો</string>
     <string name="more_title">Volla Speech માંથી વધુ મેળવો</string>

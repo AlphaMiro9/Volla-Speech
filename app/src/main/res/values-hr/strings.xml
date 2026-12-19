@@ -91,7 +91,7 @@
     <string name="onb_lang_other">Drugi jezik</string>
     <string name="onb_kb_title">Neka Volla Speech bude vaša tipkovnica</string>
     <string name="onb_kb_body">Najprije uključite „Glasovni unos Volla Speech” na popisu, a zatim se vratite.</string>
-    <string name="onb_kb_button">Otvori postavke tipkovnice</string>
+    <string name="onb_kb_enable">Uključi tipkovnicu</string>
     <string name="onb_kb_choose_body">Sada odaberite „Glasovni unos Volla Speech” kao tipkovnicu.</string>
     <string name="onb_kb_choose">Odaberi tipkovnicu</string>
     <string name="more_title">Iskoristite Volla Speech više</string>

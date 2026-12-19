@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Másik nyelv</string>
     <string name="onb_kb_title">Legyen a Volla Speech a billentyűzeted</string>
     <string name="onb_kb_body">Először kapcsold be a listában: „Volla Speech hangbevitel”, majd gyere vissza.</string>
-    <string name="onb_kb_button">Billentyűzetbeállítások megnyitása</string>
+    <string name="onb_kb_enable">Billentyűzet bekapcsolása</string>
     <string name="onb_kb_choose_body">Most válaszd ki billentyűzetnek: „Volla Speech hangbevitel”.</string>
     <string name="onb_kb_choose">Billentyűzet kiválasztása</string>
     <string name="more_title">Hozz ki többet a Volla Speech appból</string>

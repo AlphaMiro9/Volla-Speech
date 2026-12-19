@@ -91,7 +91,7 @@
     <string name="onb_lang_other">Başqa dil</string>
     <string name="onb_kb_title">Volla Speech-i klaviaturanız edin</string>
     <string name="onb_kb_body">Əvvəlcə siyahıda “Volla Speech səsli daxiletmə”ni aktiv edin, sonra geri qayıdın.</string>
-    <string name="onb_kb_button">Klaviatura ayarlarını aç</string>
+    <string name="onb_kb_enable">Klaviaturanı aktiv et</string>
     <string name="onb_kb_choose_body">İndi “Volla Speech səsli daxiletmə”ni klaviatura kimi seçin.</string>
     <string name="onb_kb_choose">Klaviatura seç</string>
     <string name="more_title">Volla Speech-dən daha çox</string>

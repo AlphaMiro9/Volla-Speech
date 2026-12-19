@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Gjuhë tjetër</string>
     <string name="onb_kb_title">Bëje Volla Speech tastierën tënde</string>
     <string name="onb_kb_body">Së pari aktivizo “Futja me zë Volla Speech” në listë, pastaj kthehu.</string>
-    <string name="onb_kb_button">Hap cilësimet e tastierës</string>
+    <string name="onb_kb_enable">Aktivizo tastierën</string>
     <string name="onb_kb_choose_body">Tani zgjidh “Futja me zë Volla Speech” si tastierë.</string>
     <string name="onb_kb_choose">Zgjidh tastierën</string>
     <string name="more_title">Përfito më shumë nga Volla Speech</string>

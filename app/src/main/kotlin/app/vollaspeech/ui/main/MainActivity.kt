@@ -4,7 +4,10 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.database.ContentObserver
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
@@ -75,6 +78,18 @@ private fun PageTransitions(pages: SeekableTransitionState<Page>, page: Page, on
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
 
+    private val keyboardSwitched = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) {
+            vm.refreshSetup()
+            if (!vm.keyboardEnabled) return
+            contentResolver.unregisterContentObserver(this)
+            startActivity(
+                Intent(this@MainActivity, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            )
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -105,7 +120,7 @@ class MainActivity : ComponentActivity() {
                             onOpenLanguages = { page = Page.Languages },
                             onOpenDictionary = { page = Page.Dictionary },
                             onOpenTranscribe = { startActivity(Intent(this@MainActivity, TranscribeActivity::class.java)) },
-                            onOpenKeyboardSettings = { open(Settings.ACTION_INPUT_METHOD_SETTINGS) },
+                            onOpenKeyboardSettings = ::openKeyboardSettings,
                             onOpenVoiceSettings = ::openVoiceSettings,
                             onAddTile = if (Build.VERSION.SDK_INT >= 33) {
                                 { addTile(it) }
@@ -126,8 +141,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onDestroy() {
+        contentResolver.unregisterContentObserver(keyboardSwitched)
+        super.onDestroy()
+    }
+
     override fun onResume() {
         super.onResume()
+        contentResolver.unregisterContentObserver(keyboardSwitched)
         vm.refreshSetup()
         vm.checkUpdatesIfDue()
     }
@@ -141,11 +162,18 @@ class MainActivity : ComponentActivity() {
     /** Sets up one optional feature from the settings page. */
     private fun setUp(extra: Extra) {
         when (extra) {
-            Extra.Keyboard -> if (vm.state.value.setup.keyboardEnabled) chooseKeyboard() else open(Settings.ACTION_INPUT_METHOD_SETTINGS)
+            Extra.Keyboard -> if (vm.state.value.setup.keyboardEnabled) chooseKeyboard() else openKeyboardSettings()
             Extra.Recognizer -> openVoiceSettings()
             Extra.Tile -> if (Build.VERSION.SDK_INT >= 33) addTile(QuickTile.Dictation)
             Extra.Captions -> if (Build.VERSION.SDK_INT >= 33) addTile(QuickTile.Captions)
         }
+    }
+
+    /** Opens the system's list of keyboards, and comes back by itself once Volla Speech is switched on there. */
+    private fun openKeyboardSettings() {
+        if (!open(Settings.ACTION_INPUT_METHOD_SETTINGS)) return
+        contentResolver.unregisterContentObserver(keyboardSwitched)
+        contentResolver.registerContentObserver(Settings.Secure.getUriFor(Settings.Secure.ENABLED_INPUT_METHODS), false, keyboardSwitched)
     }
 
     private fun chooseKeyboard() {

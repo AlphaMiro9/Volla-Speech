@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Басқа тіл</string>
     <string name="onb_kb_title">Volla Speech қолданбасын пернетақтаңыз етіңіз</string>
     <string name="onb_kb_body">Алдымен тізімнен «Volla Speech дауыспен енгізу» дегенді қосып, кейін оралыңыз.</string>
-    <string name="onb_kb_button">Пернетақта параметрлерін ашу</string>
+    <string name="onb_kb_enable">Пернетақтаны қосу</string>
     <string name="onb_kb_choose_body">Енді пернетақта ретінде «Volla Speech дауыспен енгізу» таңдаңыз.</string>
     <string name="onb_kb_choose">Пернетақтаны таңдау</string>
     <string name="more_title">Volla Speech мүмкіндіктерін толығырақ пайдаланыңыз</string>

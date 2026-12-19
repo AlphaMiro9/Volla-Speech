@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Ander taal</string>
     <string name="onb_kb_title">Maak Volla Speech jou sleutelbord</string>
     <string name="onb_kb_body">Skakel eers “Volla Speech-steminvoer” in die lys aan en kom dan terug.</string>
-    <string name="onb_kb_button">Maak sleutelbordinstellings oop</string>
+    <string name="onb_kb_enable">Skakel sleutelbord aan</string>
     <string name="onb_kb_choose_body">Kies nou “Volla Speech-steminvoer” as die sleutelbord.</string>
     <string name="onb_kb_choose">Kies sleutelbord</string>
     <string name="more_title">Kry meer uit Volla Speech</string>

@@ -91,7 +91,7 @@
     <string name="onb_lang_other">Otro idioma</string>
     <string name="onb_kb_title">Haz de Volla Speech tu teclado</string>
     <string name="onb_kb_body">Primero activa «Entrada de voz de Volla Speech» en la lista y luego vuelve.</string>
-    <string name="onb_kb_button">Abrir ajustes del teclado</string>
+    <string name="onb_kb_enable">Activar teclado</string>
     <string name="onb_kb_choose_body">Ahora elige «Entrada de voz de Volla Speech» como teclado.</string>
     <string name="onb_kb_choose">Elegir teclado</string>
     <string name="more_title">Saca más partido a Volla Speech</string>

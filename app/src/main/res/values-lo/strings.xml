@@ -98,7 +98,7 @@
     <string name="onb_lang_other">ພາສາອື່ນ</string>
     <string name="onb_kb_title">ຕັ້ງ Volla Speech ເປັນແປ້ນພິມຂອງທ່ານ</string>
     <string name="onb_kb_body">ກ່ອນອື່ນໃຫ້ເປີດ “ການປ້ອນດ້ວຍສຽງ Volla Speech” ໃນລາຍການ ແລ້ວກັບມາ.</string>
-    <string name="onb_kb_button">ເປີດການຕັ້ງຄ່າແປ້ນພິມ</string>
+    <string name="onb_kb_enable">ເປີດໃຊ້ແປ້ນພິມ</string>
     <string name="onb_kb_choose_body">ຕອນນີ້ເລືອກ “ການປ້ອນດ້ວຍສຽງ Volla Speech” ເປັນແປ້ນພິມທີ່ໃຊ້.</string>
     <string name="onb_kb_choose">ເລືອກແປ້ນພິມ</string>
     <string name="more_title">ໃຊ້ Volla Speech ໃຫ້ຄຸ້ມກວ່າເກົ່າ</string>

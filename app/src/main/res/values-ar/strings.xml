@@ -91,7 +91,7 @@
     <string name="onb_lang_other">لغة أخرى</string>
     <string name="onb_kb_title">اجعل Volla Speech لوحة مفاتيحك</string>
     <string name="onb_kb_body">فعّل أولًا «الإدخال الصوتي Volla Speech» في القائمة، ثم عُد.</string>
-    <string name="onb_kb_button">فتح إعدادات لوحة المفاتيح</string>
+    <string name="onb_kb_enable">تفعيل لوحة المفاتيح</string>
     <string name="onb_kb_choose_body">اختر الآن «الإدخال الصوتي Volla Speech» كلوحة مفاتيح.</string>
     <string name="onb_kb_choose">اختيار لوحة المفاتيح</string>
     <string name="more_title">استفد أكثر من Volla Speech</string>

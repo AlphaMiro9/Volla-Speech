@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Andere taal</string>
     <string name="onb_kb_title">Maak van Volla Speech je toetsenbord</string>
     <string name="onb_kb_body">Zet eerst ‘Volla Speech spraakinvoer’ aan in de lijst en kom dan terug.</string>
-    <string name="onb_kb_button">Toetsenbordinstellingen openen</string>
+    <string name="onb_kb_enable">Toetsenbord aanzetten</string>
     <string name="onb_kb_choose_body">Kies nu ‘Volla Speech spraakinvoer’ als toetsenbord.</string>
     <string name="onb_kb_choose">Toetsenbord kiezen</string>
     <string name="more_title">Haal meer uit Volla Speech</string>

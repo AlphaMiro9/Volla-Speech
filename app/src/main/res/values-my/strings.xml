@@ -98,7 +98,7 @@
     <string name="onb_lang_other">အခြားဘာသာစကား</string>
     <string name="onb_kb_title">Volla Speech ကို သင့်ကီးဘုတ်အဖြစ် သတ်မှတ်ပါ</string>
     <string name="onb_kb_body">စာရင်းထဲတွင် “Volla Speech အသံဖြင့် ထည့်သွင်းခြင်း” ကို အရင်ဖွင့်ပြီး ပြန်လာပါ။</string>
-    <string name="onb_kb_button">ကီးဘုတ်ဆက်တင် ဖွင့်ရန်</string>
+    <string name="onb_kb_enable">ကီးဘုတ် ဖွင့်ရန်</string>
     <string name="onb_kb_choose_body">ယခု အသုံးပြုမည့် ကီးဘုတ်အဖြစ် “Volla Speech အသံဖြင့် ထည့်သွင်းခြင်း” ကို ရွေးပါ။</string>
     <string name="onb_kb_choose">ကီးဘုတ် ရွေးရန်</string>
     <string name="more_title">Volla Speech ကို ပိုမို အသုံးချပါ</string>

@@ -98,7 +98,7 @@
     <string name="onb_lang_other">வேறு மொழி</string>
     <string name="onb_kb_title">Volla Speech ஐ உங்கள் கீபோர்டாக்குங்கள்</string>
     <string name="onb_kb_body">முதலில் பட்டியலில் “Volla Speech குரல் உள்ளீடு” ஐ இயக்கி, பிறகு திரும்பி வாருங்கள்.</string>
-    <string name="onb_kb_button">கீபோர்டு அமைப்புகளைத் திற</string>
+    <string name="onb_kb_enable">கீபோர்டை இயக்கு</string>
     <string name="onb_kb_choose_body">இப்போது “Volla Speech குரல் உள்ளீடு” ஐ கீபோர்டாகத் தேர்வுசெய்யவும்.</string>
     <string name="onb_kb_choose">கீபோர்டைத் தேர்வுசெய்</string>
     <string name="more_title">Volla Speech இலிருந்து மேலும் பெறுங்கள்</string>

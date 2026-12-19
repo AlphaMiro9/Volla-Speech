@@ -91,7 +91,7 @@
     <string name="onb_lang_other">Ngôn ngữ khác</string>
     <string name="onb_kb_title">Đặt Volla Speech làm bàn phím</string>
     <string name="onb_kb_body">Trước tiên hãy bật “Nhập bằng giọng nói Volla Speech” trong danh sách, rồi quay lại.</string>
-    <string name="onb_kb_button">Mở cài đặt bàn phím</string>
+    <string name="onb_kb_enable">Bật bàn phím</string>
     <string name="onb_kb_choose_body">Bây giờ hãy chọn “Nhập bằng giọng nói Volla Speech” làm bàn phím.</string>
     <string name="onb_kb_choose">Chọn bàn phím</string>
     <string name="more_title">Tận dụng thêm Volla Speech</string>

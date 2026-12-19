@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Muu kieli</string>
     <string name="onb_kb_title">Ota Volla Speech näppäimistöksi</string>
     <string name="onb_kb_body">Laita ensin ”Volla Speech ‑puhesyöttö” päälle luettelosta ja palaa sitten takaisin.</string>
-    <string name="onb_kb_button">Avaa näppäimistöasetukset</string>
+    <string name="onb_kb_enable">Ota näppäimistö käyttöön</string>
     <string name="onb_kb_choose_body">Valitse nyt ”Volla Speech ‑puhesyöttö” käytettäväksi näppäimistöksi.</string>
     <string name="onb_kb_choose">Valitse näppäimistö</string>
     <string name="more_title">Ota Volla Speech ‑sovelluksesta enemmän irti</string>

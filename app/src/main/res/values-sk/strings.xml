@@ -91,7 +91,7 @@
     <string name="onb_lang_other">Iný jazyk</string>
     <string name="onb_kb_title">Nastavte Volla Speech ako klávesnicu</string>
     <string name="onb_kb_body">Najprv v zozname zapnite „Hlasové zadávanie Volla Speech“ a potom sa vráťte.</string>
-    <string name="onb_kb_button">Otvoriť nastavenia klávesnice</string>
+    <string name="onb_kb_enable">Zapnúť klávesnicu</string>
     <string name="onb_kb_choose_body">Teraz vyberte „Hlasové zadávanie Volla Speech“ ako klávesnicu.</string>
     <string name="onb_kb_choose">Vybrať klávesnicu</string>
     <string name="more_title">Využite Volla Speech naplno</string>

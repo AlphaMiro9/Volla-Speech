@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Այլ լեզու</string>
     <string name="onb_kb_title">Դարձրեք Volla Speech-ը ձեր ստեղնաշարը</string>
     <string name="onb_kb_body">Նախ ցանկում միացրեք «Volla Speech ձայնային ներածում»-ը, ապա վերադարձեք։</string>
-    <string name="onb_kb_button">Բացել ստեղնաշարի կարգավորումները</string>
+    <string name="onb_kb_enable">Միացնել ստեղնաշարը</string>
     <string name="onb_kb_choose_body">Այժմ ընտրեք «Volla Speech ձայնային ներածում»-ը որպես ստեղնաշար։</string>
     <string name="onb_kb_choose">Ընտրել ստեղնաշար</string>
     <string name="more_title">Ավելին Volla Speech-ից</string>

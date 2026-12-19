@@ -91,7 +91,7 @@
     <string name="onb_lang_other">दुसरी भाषा</string>
     <string name="onb_kb_title">Volla Speech ला तुमचा कीबोर्ड बनवा</string>
     <string name="onb_kb_body">आधी सूचीमध्ये “Volla Speech व्हॉइस इनपुट” सुरू करा, मग परत या.</string>
-    <string name="onb_kb_button">कीबोर्ड सेटिंग्ज उघडा</string>
+    <string name="onb_kb_enable">कीबोर्ड सुरू करा</string>
     <string name="onb_kb_choose_body">आता “Volla Speech व्हॉइस इनपुट” कीबोर्ड म्हणून निवडा.</string>
     <string name="onb_kb_choose">कीबोर्ड निवडा</string>
     <string name="more_title">Volla Speech चा अधिक वापर करा</string>

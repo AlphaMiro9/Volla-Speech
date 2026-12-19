@@ -91,7 +91,7 @@
     <string name="onb_lang_other">Autre langue</string>
     <string name="onb_kb_title">Faire de Volla Speech votre clavier</string>
     <string name="onb_kb_body">Activez d\'abord « Saisie vocale Volla Speech » dans la liste, puis revenez.</string>
-    <string name="onb_kb_button">Ouvrir les paramètres du clavier</string>
+    <string name="onb_kb_enable">Activer le clavier</string>
     <string name="onb_kb_choose_body">Choisissez maintenant « Saisie vocale Volla Speech » comme clavier.</string>
     <string name="onb_kb_choose">Choisir le clavier</string>
     <string name="more_title">Tirez plus de Volla Speech</string>

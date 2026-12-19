@@ -98,7 +98,7 @@
     <string name="onb_lang_other">আন ভাষা</string>
     <string name="onb_kb_title">Volla Speech-ক আপোনাৰ কীব’ৰ্ড কৰি লওক</string>
     <string name="onb_kb_body">প্ৰথমে তালিকাত “Volla Speech ভইচ ইনপুট” অন কৰক, তাৰ পাছত উভতি আহক।</string>
-    <string name="onb_kb_button">কীব’ৰ্ডৰ ছেটিং খোলক</string>
+    <string name="onb_kb_enable">কীব’ৰ্ড অন কৰক</string>
     <string name="onb_kb_choose_body">এতিয়া ব্যৱহাৰৰ কীব’ৰ্ড হিচাপে “Volla Speech ভইচ ইনপুট” বাছনি কৰক।</string>
     <string name="onb_kb_choose">কীব’ৰ্ড বাছনি কৰক</string>
     <string name="more_title">Volla Speech-ৰ পৰা অধিক লাভ কৰক</string>

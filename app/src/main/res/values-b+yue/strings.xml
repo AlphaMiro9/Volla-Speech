@@ -98,7 +98,7 @@
     <string name="onb_lang_other">其他語言</string>
     <string name="onb_kb_title">將 Volla Speech 設為你嘅鍵盤</string>
     <string name="onb_kb_body">首先喺清單開啟「Volla Speech 語音輸入」，然後返嚟呢度。</string>
-    <string name="onb_kb_button">開啟鍵盤設定</string>
+    <string name="onb_kb_enable">開啟鍵盤</string>
     <string name="onb_kb_choose_body">而家揀「Volla Speech 語音輸入」做使用中嘅鍵盤。</string>
     <string name="onb_kb_choose">揀鍵盤</string>
     <string name="more_title">發掘 Volla Speech 更多功能</string>

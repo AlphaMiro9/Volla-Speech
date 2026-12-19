@@ -18,6 +18,9 @@ automatisch zu den Release-Notes auf GitHub.
 - **Live-Untertitel:** Eine neue Schnelleinstellungs-Kachel zeigt in einem kleinen, verschiebbaren Fenster mit, was in
   Videos und anderen Apps gesprochen wird. Android fragt bei jedem Einschalten nach; verwendet wird nur der Ton, und er
   bleibt auf dem Gerät. Apps, die das Mitschneiden verbieten, bleiben ohne Untertitel.
+- **Einrichtung klarer:** Das Festlegen als Tastatur hat zwei Knöpfe, „Tastatur aktivieren“ und „Tastatur auswählen“.
+  Nach dem Aktivieren geht es von selbst zurück in die App. Der Fortschritt steht als ruhige Leiste oben statt als
+  bewegte Welle.
 - **Schneller und sparsamer:** Die automatische Spracherkennung entscheidet rund dreimal so schnell, welche Sprache
   gesprochen wird, und das Laden eines Sprachmodells braucht gut ein Drittel weniger Arbeitsspeicher.
 

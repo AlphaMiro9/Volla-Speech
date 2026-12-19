@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Annað tungumál</string>
     <string name="onb_kb_title">Gerðu Volla Speech að lyklaborðinu þínu</string>
     <string name="onb_kb_body">Kveiktu fyrst á „Volla Speech raddinnsláttur“ á listanum og komdu svo til baka.</string>
-    <string name="onb_kb_button">Opna lyklaborðsstillingar</string>
+    <string name="onb_kb_enable">Kveikja á lyklaborði</string>
     <string name="onb_kb_choose_body">Veldu nú „Volla Speech raddinnsláttur“ sem lyklaborð.</string>
     <string name="onb_kb_choose">Velja lyklaborð</string>
     <string name="more_title">Fáðu meira út úr Volla Speech</string>

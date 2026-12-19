@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Annet språk</string>
     <string name="onb_kb_title">Gjør Volla Speech til tastaturet ditt</string>
     <string name="onb_kb_body">Slå først på «Volla Speech taleinntasting» i listen, og kom så tilbake.</string>
-    <string name="onb_kb_button">Åpne tastaturinnstillingene</string>
+    <string name="onb_kb_enable">Slå på tastatur</string>
     <string name="onb_kb_choose_body">Velg nå «Volla Speech taleinntasting» som tastatur.</string>
     <string name="onb_kb_choose">Velg tastatur</string>
     <string name="more_title">Få mer ut av Volla Speech</string>

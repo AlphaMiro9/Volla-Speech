@@ -91,7 +91,7 @@
     <string name="onb_lang_other">Drugi jezik</string>
     <string name="onb_kb_title">Neka Volla Speech bude vaša tastatura</string>
     <string name="onb_kb_body">Prvo uključite „Glasovni unos Volla Speech” na listi, a zatim se vratite.</string>
-    <string name="onb_kb_button">Otvori postavke tastature</string>
+    <string name="onb_kb_enable">Uključi tastaturu</string>
     <string name="onb_kb_choose_body">Sada odaberite „Glasovni unos Volla Speech” kao tastaturu.</string>
     <string name="onb_kb_choose">Odaberi tastaturu</string>
     <string name="more_title">Iskoristite Volla Speech više</string>

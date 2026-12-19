@@ -158,6 +158,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         app.prewarm()
     }
 
+    /** As last read from the system, without waiting for [state]. */
+    val keyboardEnabled: Boolean get() = setup.value.keyboardEnabled
+
     /** The guided keyboard step was on screen: the next start goes straight to the home page. */
     fun keyboardStepShown() = prefs.edit { putBoolean(KEYBOARD_STEP_SHOWN, true) }
 

@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Muu keel</string>
     <string name="onb_kb_title">Määra Volla Speech oma klaviatuuriks</string>
     <string name="onb_kb_body">Lülita loendis esmalt sisse „Volla Speech kõnesisestus“ ja tule siis tagasi.</string>
-    <string name="onb_kb_button">Ava klaviatuuri seaded</string>
+    <string name="onb_kb_enable">Lülita klaviatuur sisse</string>
     <string name="onb_kb_choose_body">Vali nüüd klaviatuuriks „Volla Speech kõnesisestus“.</string>
     <string name="onb_kb_choose">Vali klaviatuur</string>
     <string name="more_title">Võta rakendusest Volla Speech rohkem</string>

@@ -91,7 +91,7 @@
     <string name="onb_lang_other">다른 언어</string>
     <string name="onb_kb_title">Volla Speech를 키보드로 설정</string>
     <string name="onb_kb_body">먼저 목록에서 ‘Volla Speech 음성 입력’을 켠 다음 돌아오세요.</string>
-    <string name="onb_kb_button">키보드 설정 열기</string>
+    <string name="onb_kb_enable">키보드 켜기</string>
     <string name="onb_kb_choose_body">이제 ‘Volla Speech 음성 입력’을 키보드로 선택하세요.</string>
     <string name="onb_kb_choose">키보드 선택</string>
     <string name="more_title">Volla Speech 더 활용하기</string>

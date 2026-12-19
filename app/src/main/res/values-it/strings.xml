@@ -91,7 +91,7 @@
     <string name="onb_lang_other">Altra lingua</string>
     <string name="onb_kb_title">Usa Volla Speech come tastiera</string>
     <string name="onb_kb_body">Prima attiva «Input vocale Volla Speech» nell\'elenco, poi torna qui.</string>
-    <string name="onb_kb_button">Apri impostazioni tastiera</string>
+    <string name="onb_kb_enable">Attiva tastiera</string>
     <string name="onb_kb_choose_body">Ora scegli «Input vocale Volla Speech» come tastiera in uso.</string>
     <string name="onb_kb_choose">Scegli tastiera</string>
     <string name="more_title">Ottieni di più da Volla Speech</string>

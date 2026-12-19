@@ -5,7 +5,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
@@ -28,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -79,11 +79,6 @@ class SetupActions(
 fun GuidedSetup(state: HomeState, step: SetupStep, micBlocked: Boolean, actions: SetupActions) {
     val total = SetupStep.entries.size
     val number = step.ordinal + 1
-    val progress by animateFloatAsState(
-        targetValue = step.ordinal / total.toFloat() + 0.5f / total,
-        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessLow),
-        label = "setupProgress",
-    )
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -96,7 +91,7 @@ fun GuidedSetup(state: HomeState, step: SetupStep, micBlocked: Boolean, actions:
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(Modifier.height(8.dp))
-            LinearWavyProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
+            StepBar(number, total)
             Spacer(Modifier.height(24.dp))
             AnimatedContent(
                 targetState = step,
@@ -113,25 +108,38 @@ fun GuidedSetup(state: HomeState, step: SetupStep, micBlocked: Boolean, actions:
                         title = stringResource(R.string.onb_mic_title),
                         body = stringResource(R.string.onb_mic_body),
                     ) {
-                        PrimaryButton(stringResource(if (micBlocked) R.string.onb_mic_settings else R.string.allow), actions.requestMic)
+                        PrimaryButton(stringResource(if (micBlocked) R.string.onb_mic_settings else R.string.allow), onClick = actions.requestMic)
                     }
                     SetupStep.Language -> LanguageStep(state, actions)
                     SetupStep.Keyboard -> StepContent(
                         icon = R.drawable.ic_keyboard,
                         shapeIndex = 2,
                         title = stringResource(R.string.onb_kb_title),
-                        // two parts: switch it on in the system list, then pick it as the keyboard in use
+                        // Android wants it switched on in one place and chosen in another: both buttons stay in view
                         body = stringResource(if (state.setup.keyboardEnabled) R.string.onb_kb_choose_body else R.string.onb_kb_body),
                     ) {
-                        if (state.setup.keyboardEnabled) {
-                            PrimaryButton(stringResource(R.string.onb_kb_choose), actions.chooseKeyboard)
-                        } else {
-                            PrimaryButton(stringResource(R.string.onb_kb_button), actions.openKeyboardSettings)
-                        }
+                        val enabled = state.setup.keyboardEnabled
+                        PrimaryButton(stringResource(R.string.onb_kb_enable), enabled = !enabled, done = enabled, onClick = actions.openKeyboardSettings)
+                        Spacer(Modifier.height(8.dp))
+                        PrimaryButton(stringResource(R.string.onb_kb_choose), enabled = enabled, onClick = actions.chooseKeyboard)
                         TextButton(onClick = actions.skipKeyboard) { Text(stringResource(R.string.later)) }
                     }
                 }
             }
+        }
+    }
+}
+
+/** One piece per step, filled up to the current one. It stands still: anything moving would look like work in progress. */
+@Composable
+private fun StepBar(number: Int, total: Int) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+        repeat(total) { i ->
+            Surface(
+                shape = CircleShape,
+                color = if (i < number) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
+                modifier = Modifier.weight(1f).height(6.dp),
+            ) {}
         }
     }
 }
@@ -223,12 +231,16 @@ private fun StepContent(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun PrimaryButton(text: String, onClick: () -> Unit) {
+private fun PrimaryButton(text: String, enabled: Boolean = true, done: Boolean = false, onClick: () -> Unit) {
     Button(
         onClick = onClick,
+        enabled = enabled,
         shapes = ButtonDefaults.shapes(),
         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-    ) { Text(text, style = MaterialTheme.typography.titleMedium) }
+    ) {
+        if (done) Icon(painterResource(R.drawable.ic_check), stringResource(R.string.done), Modifier.padding(end = 8.dp))
+        Text(text, style = MaterialTheme.typography.titleMedium)
+    }
 }
 
 /**

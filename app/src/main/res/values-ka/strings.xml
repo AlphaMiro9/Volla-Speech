@@ -98,7 +98,7 @@
     <string name="onb_lang_other">სხვა ენა</string>
     <string name="onb_kb_title">გახადეთ Volla Speech თქვენი კლავიატურა</string>
     <string name="onb_kb_body">ჯერ სიაში ჩართეთ „Volla Speech ხმოვანი შეყვანა“, შემდეგ დაბრუნდით.</string>
-    <string name="onb_kb_button">კლავიატურის პარამეტრების გახსნა</string>
+    <string name="onb_kb_enable">კლავიატურის ჩართვა</string>
     <string name="onb_kb_choose_body">ახლა აირჩიეთ „Volla Speech ხმოვანი შეყვანა“ კლავიატურად.</string>
     <string name="onb_kb_choose">კლავიატურის არჩევა</string>
     <string name="more_title">მიიღეთ მეტი Volla Speech-ისგან</string>

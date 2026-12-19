@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Annat språk</string>
     <string name="onb_kb_title">Gör Volla Speech till ditt tangentbord</string>
     <string name="onb_kb_body">Slå först på ”Volla Speech röstinmatning” i listan och kom sedan tillbaka.</string>
-    <string name="onb_kb_button">Öppna tangentbordsinställningarna</string>
+    <string name="onb_kb_enable">Slå på tangentbord</string>
     <string name="onb_kb_choose_body">Välj nu ”Volla Speech röstinmatning” som tangentbord.</string>
     <string name="onb_kb_choose">Välj tangentbord</string>
     <string name="more_title">Få ut mer av Volla Speech</string>

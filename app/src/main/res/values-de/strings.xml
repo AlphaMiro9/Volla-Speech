@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Andere Sprache</string>
     <string name="onb_kb_title">Volla Speech als Tastatur festlegen</string>
     <string name="onb_kb_body">Schalte zuerst „Volla Speech Spracheingabe“ in der Liste ein und komm dann zurück.</string>
-    <string name="onb_kb_button">Zu den Tastatur-Einstellungen</string>
+    <string name="onb_kb_enable">Tastatur aktivieren</string>
     <string name="onb_kb_choose_body">Wähle jetzt „Volla Speech Spracheingabe“ als Tastatur aus.</string>
     <string name="onb_kb_choose">Tastatur auswählen</string>
     <string name="more_title">Mehr aus Volla Speech</string>

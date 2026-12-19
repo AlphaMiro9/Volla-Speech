@@ -98,7 +98,7 @@
     <string name="onb_lang_other">ಬೇರೆ ಭಾಷೆ</string>
     <string name="onb_kb_title">Volla Speech ಅನ್ನು ನಿಮ್ಮ ಕೀಬೋರ್ಡ್ ಮಾಡಿಕೊಳ್ಳಿ</string>
     <string name="onb_kb_body">ಮೊದಲು ಪಟ್ಟಿಯಲ್ಲಿ “Volla Speech ಧ್ವನಿ ಇನ್‌ಪುಟ್” ಆನ್ ಮಾಡಿ, ನಂತರ ಹಿಂತಿರುಗಿ.</string>
-    <string name="onb_kb_button">ಕೀಬೋರ್ಡ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="onb_kb_enable">ಕೀಬೋರ್ಡ್ ಆನ್ ಮಾಡಿ</string>
     <string name="onb_kb_choose_body">ಈಗ “Volla Speech ಧ್ವನಿ ಇನ್‌ಪುಟ್” ಅನ್ನು ಬಳಕೆಯ ಕೀಬೋರ್ಡ್ ಆಗಿ ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="onb_kb_choose">ಕೀಬೋರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="more_title">Volla Speech ನಿಂದ ಇನ್ನಷ್ಟು ಪಡೆಯಿರಿ</string>

@@ -98,7 +98,7 @@
     <string name="onb_lang_other">ภาษาอื่น</string>
     <string name="onb_kb_title">ตั้ง Volla Speech เป็นแป้นพิมพ์ของคุณ</string>
     <string name="onb_kb_body">เปิด “การป้อนข้อมูลด้วยเสียง Volla Speech” ในรายการก่อน แล้วกลับมาที่นี่</string>
-    <string name="onb_kb_button">เปิดการตั้งค่าแป้นพิมพ์</string>
+    <string name="onb_kb_enable">เปิดใช้แป้นพิมพ์</string>
     <string name="onb_kb_choose_body">ตอนนี้เลือก “การป้อนข้อมูลด้วยเสียง Volla Speech” เป็นแป้นพิมพ์ที่ใช้</string>
     <string name="onb_kb_choose">เลือกแป้นพิมพ์</string>
     <string name="more_title">ใช้ Volla Speech ให้คุ้มยิ่งขึ้น</string>

@@ -98,7 +98,7 @@
     <string name="onb_lang_other">שפה אחרת</string>
     <string name="onb_kb_title">הגדרת Volla Speech כמקלדת שלך</string>
     <string name="onb_kb_body">קודם מפעילים את „הקלדה קולית של Volla Speech” ברשימה, ואז חוזרים לכאן.</string>
-    <string name="onb_kb_button">פתיחת הגדרות המקלדת</string>
+    <string name="onb_kb_enable">הפעלת המקלדת</string>
     <string name="onb_kb_choose_body">עכשיו בוחרים ב„הקלדה קולית של Volla Speech” כמקלדת.</string>
     <string name="onb_kb_choose">בחירת מקלדת</string>
     <string name="more_title">להפיק יותר מ‑Volla Speech</string>

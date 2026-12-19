@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Andet sprog</string>
     <string name="onb_kb_title">Gør Volla Speech til dit tastatur</string>
     <string name="onb_kb_body">Slå først “Volla Speech taleinput” til på listen, og kom så tilbage.</string>
-    <string name="onb_kb_button">Åbn tastaturindstillinger</string>
+    <string name="onb_kb_enable">Slå tastatur til</string>
     <string name="onb_kb_choose_body">Vælg nu “Volla Speech taleinput” som tastatur.</string>
     <string name="onb_kb_choose">Vælg tastatur</string>
     <string name="more_title">Få mere ud af Volla Speech</string>

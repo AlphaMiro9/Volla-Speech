@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Άλλη γλώσσα</string>
     <string name="onb_kb_title">Κάνε το Volla Speech πληκτρολόγιό σου</string>
     <string name="onb_kb_body">Ενεργοποίησε πρώτα το «Φωνητική εισαγωγή Volla Speech» στη λίστα και μετά γύρνα πίσω.</string>
-    <string name="onb_kb_button">Άνοιγμα ρυθμίσεων πληκτρολογίου</string>
+    <string name="onb_kb_enable">Ενεργοποίηση πληκτρολογίου</string>
     <string name="onb_kb_choose_body">Τώρα επίλεξε το «Φωνητική εισαγωγή Volla Speech» ως πληκτρολόγιο.</string>
     <string name="onb_kb_choose">Επιλογή πληκτρολογίου</string>
     <string name="more_title">Αξιοποίησε περισσότερο το Volla Speech</string>

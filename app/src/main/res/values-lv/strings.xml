@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Cita valoda</string>
     <string name="onb_kb_title">Iestatiet Volla Speech kā savu tastatūru</string>
     <string name="onb_kb_body">Vispirms sarakstā ieslēdziet “Volla Speech balss ievade” un tad atgriezieties.</string>
-    <string name="onb_kb_button">Atvērt tastatūras iestatījumus</string>
+    <string name="onb_kb_enable">Ieslēgt tastatūru</string>
     <string name="onb_kb_choose_body">Tagad izvēlieties “Volla Speech balss ievade” kā tastatūru.</string>
     <string name="onb_kb_choose">Izvēlēties tastatūru</string>
     <string name="more_title">Izmantojiet Volla Speech pilnvērtīgāk</string>

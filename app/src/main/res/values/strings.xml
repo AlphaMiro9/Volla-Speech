@@ -99,7 +99,7 @@
     <string name="onb_lang_other">Other language</string>
     <string name="onb_kb_title">Make Volla Speech your keyboard</string>
     <string name="onb_kb_body">First turn on “Volla Speech voice input” in the list, then come back.</string>
-    <string name="onb_kb_button">Open keyboard settings</string>
+    <string name="onb_kb_enable">Turn on keyboard</string>
     <string name="onb_kb_choose_body">Now choose “Volla Speech voice input” as the keyboard in use.</string>
     <string name="onb_kb_choose">Choose keyboard</string>
     <string name="more_title">Get more out of Volla Speech</string>

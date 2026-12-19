@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Kita kalba</string>
     <string name="onb_kb_title">Naudokite „Volla Speech“ kaip klaviatūrą</string>
     <string name="onb_kb_body">Pirmiausia sąraše įjunkite „Volla Speech įvestis balsu“, tada grįžkite.</string>
-    <string name="onb_kb_button">Atidaryti klaviatūros nustatymus</string>
+    <string name="onb_kb_enable">Įjungti klaviatūrą</string>
     <string name="onb_kb_choose_body">Dabar pasirinkite „Volla Speech įvestis balsu“ kaip klaviatūrą.</string>
     <string name="onb_kb_choose">Pasirinkti klaviatūrą</string>
     <string name="more_title">Išnaudokite „Volla Speech“ geriau</string>

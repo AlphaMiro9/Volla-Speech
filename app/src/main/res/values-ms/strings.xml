@@ -91,7 +91,7 @@
     <string name="onb_lang_other">Bahasa lain</string>
     <string name="onb_kb_title">Jadikan Volla Speech papan kekunci anda</string>
     <string name="onb_kb_body">Hidupkan dahulu “Input suara Volla Speech” dalam senarai, kemudian kembali.</string>
-    <string name="onb_kb_button">Buka tetapan papan kekunci</string>
+    <string name="onb_kb_enable">Hidupkan papan kekunci</string>
     <string name="onb_kb_choose_body">Sekarang pilih “Input suara Volla Speech” sebagai papan kekunci.</string>
     <string name="onb_kb_choose">Pilih papan kekunci</string>
     <string name="more_title">Manfaatkan Volla Speech sepenuhnya</string>

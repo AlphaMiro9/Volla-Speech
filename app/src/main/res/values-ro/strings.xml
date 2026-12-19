@@ -98,7 +98,7 @@
     <string name="onb_lang_other">Altă limbă</string>
     <string name="onb_kb_title">Setează Volla Speech ca tastatură</string>
     <string name="onb_kb_body">Mai întâi activează „Introducere vocală Volla Speech” în listă, apoi revino.</string>
-    <string name="onb_kb_button">Deschide setările tastaturii</string>
+    <string name="onb_kb_enable">Activează tastatura</string>
     <string name="onb_kb_choose_body">Acum alege „Introducere vocală Volla Speech” ca tastatură.</string>
     <string name="onb_kb_choose">Alege tastatura</string>
     <string name="more_title">Obține mai mult de la Volla Speech</string>
