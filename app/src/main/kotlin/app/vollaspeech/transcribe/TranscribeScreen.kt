@@ -157,7 +157,7 @@ fun TranscribeScreen(
 private fun Start(onPickAudio: () -> Unit, onPickVideo: () -> Unit, onCaptions: (Boolean) -> Unit, hint: @Composable () -> Unit) {
     val captions by CaptionsService.state.collectAsStateWithLifecycle()
     // their small window opens at the bottom: the switch moves up, or it would lie underneath
-    val bottom by animateDpAsState(if (captions != null) 160.dp else 24.dp, label = "bottom")
+    val bottom by animateDpAsState(if (captions != null) 168.dp else 72.dp, label = "bottom")
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Column(
             Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(top = 8.dp, bottom = bottom),
