@@ -72,10 +72,10 @@ class CaptionsService : Service() {
     private fun listen(projection: MediaProjection, config: String) {
         val captions = CaptionListener(config) { lines, lang -> _state.update { it?.copy(lines = lines, lang = lang) } }
         listener = captions
-        val audio = MicRecorder(captions::onAudio, { e ->
+        val audio = MicRecorder(captions::onAudio, source = { playback(projection) }) { e ->
             Log.w(TAG, "captions failed", e)
             _state.update { it?.copy(failed = true) }
-        }, { playback(projection) })
+        }
         recorder = audio
         if (!audio.start(this)) _state.update { it?.copy(failed = true) }
     }

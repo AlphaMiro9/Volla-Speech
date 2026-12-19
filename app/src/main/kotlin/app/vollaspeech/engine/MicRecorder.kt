@@ -19,8 +19,8 @@ import androidx.core.content.ContextCompat
  */
 internal class MicRecorder(
     private val onChunk: (ShortArray, Int) -> Unit,
-    private val onError: (Throwable) -> Unit,
     private val source: () -> AudioRecord = ::microphone,
+    private val onError: (Throwable) -> Unit,
 ) {
 
     @Volatile private var running = false
