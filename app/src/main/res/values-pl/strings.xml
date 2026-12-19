@@ -74,6 +74,7 @@
     <string name="share_text">Udostępnij tekst</string>
     <string name="play">Odtwórz</string>
     <string name="pause">Wstrzymaj</string>
+    <string name="fullscreen">Pełny ekran</string>
 
     <string name="onb_step">Krok %1$d z %2$d</string>
     <string name="onb_mic_title">Zezwól na mikrofon</string>

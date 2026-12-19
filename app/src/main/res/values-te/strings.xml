@@ -81,6 +81,7 @@
     <string name="share_text">టెక్స్ట్ షేర్ చేయండి</string>
     <string name="play">ప్లే చేయండి</string>
     <string name="pause">పాజ్ చేయండి</string>
+    <string name="fullscreen">ఫుల్ స్క్రీన్</string>
 
     <string name="onb_step">దశ %1$d / %2$d</string>
     <string name="onb_mic_title">మైక్రోఫోన్‌ను అనుమతించండి</string>

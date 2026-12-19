@@ -13,7 +13,8 @@ automatisch zu den Release-Notes auf GitHub.
 - **Aufnahme in Text:** Sprachnachrichten, andere Aufnahmen und Videos lassen sich in Text umwandeln: aus einer anderen
   App heraus teilen oder auf der Startseite auswählen. Alles bleibt auf dem Gerät.
 - **Videos mit Untertiteln:** Ein Video spielt gleich mit seinen Untertiteln ab; ein Tippen auf einen Satz springt an
-  die Stelle. Die Untertitel lassen sich als SRT-Datei speichern.
+  die Stelle. Nach oben wischen zeigt es im Vollbild, nach unten wischen schließt es. Die Untertitel lassen sich als
+  SRT-Datei speichern.
 - **Schneller und sparsamer:** Die automatische Spracherkennung entscheidet rund dreimal so schnell, welche Sprache
   gesprochen wird, und das Laden eines Sprachmodells braucht gut ein Drittel weniger Arbeitsspeicher.
 

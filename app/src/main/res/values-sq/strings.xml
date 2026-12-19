@@ -81,6 +81,7 @@
     <string name="share_text">Ndaj tekstin</string>
     <string name="play">Luaj</string>
     <string name="pause">Pauzë</string>
+    <string name="fullscreen">Ekran i plotë</string>
 
     <string name="onb_step">Hapi %1$d nga %2$d</string>
     <string name="onb_mic_title">Lejo mikrofonin</string>

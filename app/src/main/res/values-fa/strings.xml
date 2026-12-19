@@ -74,6 +74,7 @@
     <string name="share_text">هم‌رسانی متن</string>
     <string name="play">پخش</string>
     <string name="pause">مکث</string>
+    <string name="fullscreen">تمام‌صفحه</string>
 
     <string name="onb_step">مرحلهٔ %1$d از %2$d</string>
     <string name="onb_mic_title">اجازهٔ میکروفون بدهید</string>

@@ -74,6 +74,7 @@
     <string name="share_text">Поделиться текстом</string>
     <string name="play">Воспроизвести</string>
     <string name="pause">Пауза</string>
+    <string name="fullscreen">Полный экран</string>
 
     <string name="onb_step">Шаг %1$d из %2$d</string>
     <string name="onb_mic_title">Разрешите микрофон</string>

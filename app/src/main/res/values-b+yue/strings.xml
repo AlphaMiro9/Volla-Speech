@@ -81,6 +81,7 @@
     <string name="share_text">分享文字</string>
     <string name="play">播放</string>
     <string name="pause">暫停</string>
+    <string name="fullscreen">全螢幕</string>
 
     <string name="onb_step">第 %1$d 步，共 %2$d 步</string>
     <string name="onb_mic_title">允許使用咪高峰</string>

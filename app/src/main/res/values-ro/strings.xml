@@ -81,6 +81,7 @@
     <string name="share_text">Distribuie textul</string>
     <string name="play">Redă</string>
     <string name="pause">Pauză</string>
+    <string name="fullscreen">Ecran complet</string>
 
     <string name="onb_step">Pasul %1$d din %2$d</string>
     <string name="onb_mic_title">Permite microfonul</string>

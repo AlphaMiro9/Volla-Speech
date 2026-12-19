@@ -81,6 +81,7 @@
     <string name="share_text">ტექსტის გაზიარება</string>
     <string name="play">დაკვრა</string>
     <string name="pause">პაუზა</string>
+    <string name="fullscreen">სრული ეკრანი</string>
 
     <string name="onb_step">ნაბიჯი %1$d / %2$d</string>
     <string name="onb_mic_title">დაუშვით მიკროფონი</string>

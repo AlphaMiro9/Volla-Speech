@@ -81,6 +81,7 @@
     <string name="share_text">Tekst delen</string>
     <string name="play">Afspelen</string>
     <string name="pause">Pauzeren</string>
+    <string name="fullscreen">Volledig scherm</string>
 
     <string name="onb_step">Stap %1$d van %2$d</string>
     <string name="onb_mic_title">Microfoon toestaan</string>

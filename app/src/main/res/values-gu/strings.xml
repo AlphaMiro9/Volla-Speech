@@ -81,6 +81,7 @@
     <string name="share_text">લખાણ શેર કરો</string>
     <string name="play">ચલાવો</string>
     <string name="pause">થોભાવો</string>
+    <string name="fullscreen">પૂર્ણ સ્ક્રીન</string>
 
     <string name="onb_step">પગલું %1$d / %2$d</string>
     <string name="onb_mic_title">માઇક્રોફોનની મંજૂરી આપો</string>

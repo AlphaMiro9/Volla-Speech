@@ -81,6 +81,7 @@
     <string name="share_text">שיתוף הטקסט</string>
     <string name="play">הפעלה</string>
     <string name="pause">השהיה</string>
+    <string name="fullscreen">מסך מלא</string>
 
     <string name="onb_step">שלב %1$d מתוך %2$d</string>
     <string name="onb_mic_title">אישור המיקרופון</string>

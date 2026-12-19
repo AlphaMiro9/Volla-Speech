@@ -81,6 +81,7 @@
     <string name="share_text">Мәтінді бөлісу</string>
     <string name="play">Ойнату</string>
     <string name="pause">Кідірту</string>
+    <string name="fullscreen">Толық экран</string>
 
     <string name="onb_step">%1$d-қадам, барлығы %2$d</string>
     <string name="onb_mic_title">Микрофонға рұқсат беріңіз</string>

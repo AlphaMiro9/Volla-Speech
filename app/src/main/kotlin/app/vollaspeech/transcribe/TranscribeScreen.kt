@@ -29,8 +29,11 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
@@ -60,9 +63,11 @@ fun TranscribeScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val installed by vm.installed.collectAsStateWithLifecycle()
     val s = state
+    // saved: Android may stop the app while the video fills the screen
+    var full by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         topBar = {
-            TopAppBar(
+            if (!full) TopAppBar(
                 title = {
                     Text(s?.name.orEmpty().ifEmpty { stringResource(R.string.transcribe) }, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 },
@@ -80,7 +85,7 @@ fun TranscribeScreen(
             )
         },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(if (full) Modifier.fillMaxSize() else Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (s == null) {
                 ChooseFile(onPickAudio, onPickVideo)
                 return@Column
@@ -93,7 +98,8 @@ fun TranscribeScreen(
             }
             KeepScreenOn(s.phase == TranscribeState.Phase.Working)
             val player = rememberVideoPlayer(s.uri, s.isVideo)
-            if (player != null) VideoPlayer(player, s.result.cues)
+            if (player != null) VideoPlayer(player, s.result.cues, full, onFull = { full = it })
+            if (full) return@Column
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 LanguagePicker(
                     heard = s.result.lang,

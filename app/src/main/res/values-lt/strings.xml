@@ -81,6 +81,7 @@
     <string name="share_text">Bendrinti tekstą</string>
     <string name="play">Leisti</string>
     <string name="pause">Pristabdyti</string>
+    <string name="fullscreen">Visas ekranas</string>
 
     <string name="onb_step">%1$d veiksmas iš %2$d</string>
     <string name="onb_mic_title">Leiskite mikrofoną</string>

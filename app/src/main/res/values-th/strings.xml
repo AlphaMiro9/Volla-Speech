@@ -81,6 +81,7 @@
     <string name="share_text">แชร์ข้อความ</string>
     <string name="play">เล่น</string>
     <string name="pause">หยุดชั่วคราว</string>
+    <string name="fullscreen">เต็มหน้าจอ</string>
 
     <string name="onb_step">ขั้นตอนที่ %1$d จาก %2$d</string>
     <string name="onb_mic_title">อนุญาตไมโครโฟน</string>

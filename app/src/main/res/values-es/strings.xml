@@ -74,6 +74,7 @@
     <string name="share_text">Compartir texto</string>
     <string name="play">Reproducir</string>
     <string name="pause">Pausar</string>
+    <string name="fullscreen">Pantalla completa</string>
 
     <string name="onb_step">Paso %1$d de %2$d</string>
     <string name="onb_mic_title">Permitir el micrófono</string>

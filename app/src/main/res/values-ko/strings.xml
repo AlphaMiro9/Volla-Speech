@@ -74,6 +74,7 @@
     <string name="share_text">텍스트 공유</string>
     <string name="play">재생</string>
     <string name="pause">일시중지</string>
+    <string name="fullscreen">전체 화면</string>
 
     <string name="onb_step">%2$d단계 중 %1$d단계</string>
     <string name="onb_mic_title">마이크 허용</string>

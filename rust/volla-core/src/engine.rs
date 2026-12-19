@@ -125,7 +125,7 @@ fn cache() -> &'static Mutex<ModelCache> {
     CACHE.get_or_init(|| Mutex::new(ModelCache { entries: Vec::new() }))
 }
 
-fn read(path: &str) -> Result<Vec<u8>, String> {
+pub(crate) fn read(path: &str) -> Result<Vec<u8>, String> {
     std::fs::read(path).map_err(|e| format!("{path}: {e}"))
 }
 

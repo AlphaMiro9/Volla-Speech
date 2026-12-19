@@ -81,6 +81,7 @@
     <string name="share_text">Szöveg megosztása</string>
     <string name="play">Lejátszás</string>
     <string name="pause">Szünet</string>
+    <string name="fullscreen">Teljes képernyő</string>
 
     <string name="onb_step">%1$d. lépés, összesen %2$d</string>
     <string name="onb_mic_title">Mikrofon engedélyezése</string>

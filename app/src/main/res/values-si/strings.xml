@@ -81,6 +81,7 @@
     <string name="share_text">පෙළ බෙදා ගන්න</string>
     <string name="play">වාදනය කරන්න</string>
     <string name="pause">විරාම කරන්න</string>
+    <string name="fullscreen">පූර්ණ තිරය</string>
 
     <string name="onb_step">පියවර %1$d / %2$d</string>
     <string name="onb_mic_title">මයික්‍රෆෝනයට අවසර දෙන්න</string>

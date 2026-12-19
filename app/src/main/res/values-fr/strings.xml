@@ -74,6 +74,7 @@
     <string name="share_text">Partager le texte</string>
     <string name="play">Lire</string>
     <string name="pause">Pause</string>
+    <string name="fullscreen">Plein écran</string>
 
     <string name="onb_step">Étape %1$d sur %2$d</string>
     <string name="onb_mic_title">Autoriser le micro</string>

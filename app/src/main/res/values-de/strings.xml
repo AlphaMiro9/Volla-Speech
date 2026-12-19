@@ -81,6 +81,7 @@
     <string name="share_text">Text teilen</string>
     <string name="play">Abspielen</string>
     <string name="pause">Pause</string>
+    <string name="fullscreen">Vollbild</string>
 
     <string name="onb_step">Schritt %1$d von %2$d</string>
     <string name="onb_mic_title">Mikrofon erlauben</string>

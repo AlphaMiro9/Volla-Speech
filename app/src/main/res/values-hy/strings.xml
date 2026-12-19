@@ -81,6 +81,7 @@
     <string name="share_text">Կիսվել տեքստով</string>
     <string name="play">Նվագարկել</string>
     <string name="pause">Դադար</string>
+    <string name="fullscreen">Լիաէկրան</string>
 
     <string name="onb_step">Քայլ %1$d՝ %2$d-ից</string>
     <string name="onb_mic_title">Թույլատրեք խոսափողը</string>

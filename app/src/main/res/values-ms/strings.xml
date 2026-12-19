@@ -74,6 +74,7 @@
     <string name="share_text">Kongsi teks</string>
     <string name="play">Main</string>
     <string name="pause">Jeda</string>
+    <string name="fullscreen">Skrin penuh</string>
 
     <string name="onb_step">Langkah %1$d daripada %2$d</string>
     <string name="onb_mic_title">Benarkan mikrofon</string>

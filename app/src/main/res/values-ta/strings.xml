@@ -81,6 +81,7 @@
     <string name="share_text">உரையைப் பகிர்</string>
     <string name="play">இயக்கு</string>
     <string name="pause">இடைநிறுத்து</string>
+    <string name="fullscreen">முழுத்திரை</string>
 
     <string name="onb_step">படி %1$d / %2$d</string>
     <string name="onb_mic_title">மைக்ரோஃபோனை அனுமதிக்கவும்</string>

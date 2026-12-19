@@ -81,6 +81,7 @@
     <string name="share_text">Dela text</string>
     <string name="play">Spela upp</string>
     <string name="pause">Pausa</string>
+    <string name="fullscreen">Helskärm</string>
 
     <string name="onb_step">Steg %1$d av %2$d</string>
     <string name="onb_mic_title">Tillåt mikrofonen</string>

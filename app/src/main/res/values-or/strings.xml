@@ -81,6 +81,7 @@
     <string name="share_text">ଲେଖା ସେୟାର କରନ୍ତୁ</string>
     <string name="play">ଚଲାନ୍ତୁ</string>
     <string name="pause">ବିରତି</string>
+    <string name="fullscreen">ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ</string>
 
     <string name="onb_step">ପଦକ୍ଷେପ %1$d / %2$d</string>
     <string name="onb_mic_title">ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦିଅନ୍ତୁ</string>

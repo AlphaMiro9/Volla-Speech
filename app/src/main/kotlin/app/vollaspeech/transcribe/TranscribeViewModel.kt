@@ -8,7 +8,6 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.vollaspeech.engine.NativeEngine
 import app.vollaspeech.models.InstalledPack
-import app.vollaspeech.models.ModelRepository
 import app.vollaspeech.vollaApp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -48,13 +47,12 @@ class TranscribeViewModel(application: Application) : AndroidViewModel(applicati
 
     val installed: StateFlow<List<InstalledPack>> = app.models.installed
 
-    /** Starts with a file, in the language set for dictation. */
+    /**
+     * Starts with a file. Its language is always detected: the one set for dictation says nothing about what other
+     * people speak.
+     */
     fun open(uri: Uri) {
-        restart {
-            val settings = app.settings.current()
-            val language = if (settings.autoDetect) null else ModelRepository.matchLanguage(settings.fixedLanguage, app.models.installedLanguages())
-            _state.value = TranscribeState(uri, name = nameOf(uri), language = language)
-        }
+        restart { _state.value = TranscribeState(uri, name = nameOf(uri)) }
     }
 
     /** Once more from the start, in another language; null detects it. */

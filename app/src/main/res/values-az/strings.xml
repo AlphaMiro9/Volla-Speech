@@ -74,6 +74,7 @@
     <string name="share_text">Mətni paylaş</string>
     <string name="play">Oxut</string>
     <string name="pause">Fasilə</string>
+    <string name="fullscreen">Tam ekran</string>
 
     <string name="onb_step">Addım %1$d / %2$d</string>
     <string name="onb_mic_title">Mikrofona icazə verin</string>

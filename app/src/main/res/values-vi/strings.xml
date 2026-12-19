@@ -74,6 +74,7 @@
     <string name="share_text">Chia sẻ văn bản</string>
     <string name="play">Phát</string>
     <string name="pause">Tạm dừng</string>
+    <string name="fullscreen">Toàn màn hình</string>
 
     <string name="onb_step">Bước %1$d / %2$d</string>
     <string name="onb_mic_title">Cho phép micrô</string>

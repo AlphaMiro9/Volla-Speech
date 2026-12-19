@@ -52,6 +52,7 @@
         <!-- Recordings and videos to text: shared from another app, or chosen here. -->
         <activity
             android:name=".transcribe.TranscribeActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:exported="true"
             android:label="@string/transcribe">
             <intent-filter>

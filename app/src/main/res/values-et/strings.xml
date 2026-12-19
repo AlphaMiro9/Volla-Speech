@@ -81,6 +81,7 @@
     <string name="share_text">Jaga teksti</string>
     <string name="play">Esita</string>
     <string name="pause">Peata</string>
+    <string name="fullscreen">Täisekraan</string>
 
     <string name="onb_step">%1$d. samm %2$d-st</string>
     <string name="onb_mic_title">Luba mikrofon</string>

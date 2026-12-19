@@ -74,6 +74,7 @@
     <string name="share_text">ចែករំលែកអត្ថបទ</string>
     <string name="play">ចាក់</string>
     <string name="pause">ផ្អាក</string>
+    <string name="fullscreen">ពេញអេក្រង់</string>
 
     <string name="onb_step">ជំហាន %1$d នៃ %2$d</string>
     <string name="onb_mic_title">អនុញ្ញាតមីក្រូហ្វូន</string>

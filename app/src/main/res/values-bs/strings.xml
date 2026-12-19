@@ -74,6 +74,7 @@
     <string name="share_text">Podijeli tekst</string>
     <string name="play">Reproduciraj</string>
     <string name="pause">Pauza</string>
+    <string name="fullscreen">Cijeli ekran</string>
 
     <string name="onb_step">Korak %1$d od %2$d</string>
     <string name="onb_mic_title">Dozvolite mikrofon</string>

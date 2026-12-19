@@ -74,6 +74,7 @@
     <string name="share_text">Matnni ulashish</string>
     <string name="play">Ijro etish</string>
     <string name="pause">Pauza</string>
+    <string name="fullscreen">Toʻliq ekran</string>
 
     <string name="onb_step">%1$d-qadam, jami %2$d</string>
     <string name="onb_mic_title">Mikrofonga ruxsat bering</string>

@@ -74,6 +74,7 @@
     <string name="share_text">मजकूर शेअर करा</string>
     <string name="play">प्ले करा</string>
     <string name="pause">थांबवा</string>
+    <string name="fullscreen">फुल स्क्रीन</string>
 
     <string name="onb_step">पायरी %1$d / %2$d</string>
     <string name="onb_mic_title">मायक्रोफोनला परवानगी द्या</string>

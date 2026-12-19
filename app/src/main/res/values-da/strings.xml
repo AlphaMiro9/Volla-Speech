@@ -81,6 +81,7 @@
     <string name="share_text">Del tekst</string>
     <string name="play">Afspil</string>
     <string name="pause">Pause</string>
+    <string name="fullscreen">Fuld skærm</string>
 
     <string name="onb_step">Trin %1$d af %2$d</string>
     <string name="onb_mic_title">Tillad mikrofonen</string>
