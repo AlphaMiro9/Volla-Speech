@@ -24,14 +24,14 @@ data class CaptionLines(val previous: String = "", val current: String = "") {
             var width = 0
             var ended = false
             for (word in words(text)) {
-                val w = width(word)
-                if (line.isNotEmpty() && (ended || width + w > WIDTH)) {
+                // without its space, which the newest word does not have yet
+                if (line.isNotEmpty() && (ended || width + width(word.trimEnd()) > WIDTH)) {
                     previous = line.trim().toString()
                     line.clear()
                     width = 0
                 }
                 line.append(word)
-                width += w
+                width += width(word)
                 ended = word.trimEnd().lastOrNull() in ENDS
             }
             return CaptionLines(previous, line.trim().toString())
