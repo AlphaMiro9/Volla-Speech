@@ -214,7 +214,7 @@ private fun TileHint(onAdd: () -> Unit, onDismiss: () -> Unit) {
             }
             Column(Modifier.weight(1f)) {
                 Box(Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) {
-                    Text(stringResource(R.string.setup_tile), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.setup_tile), style = MaterialTheme.typography.bodyLarge)
                 }
                 FilledTonalButton(onClick = onAdd) { Text(stringResource(R.string.add)) }
             }
