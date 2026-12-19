@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,8 +25,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -204,23 +203,22 @@ private fun CaptionsSwitch(on: Boolean, onChange: (Boolean) -> Unit) {
     }
 }
 
-/** Looks like the hints on the home page, without their explanation: the switch above says what it is about. */
+/** Looks like the hints on the home page, in line with the buttons above; the switch there says what it is about. */
 @Composable
 private fun TileHint(onAdd: () -> Unit, onDismiss: () -> Unit) {
-    val color = MaterialTheme.colorScheme.surfaceContainerLow
-    Surface(shape = MaterialTheme.shapes.extraLarge, color = color, modifier = Modifier.fillMaxWidth()) {
-        ListItem(
-            colors = ListItemDefaults.colors(containerColor = color),
-            leadingContent = { Icon(painterResource(R.drawable.ic_captions), null) },
-            trailingContent = {
-                IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dismiss)) }
-            },
-            supportingContent = {
-                FilledTonalButton(onClick = onAdd, modifier = Modifier.padding(top = 8.dp)) { Text(stringResource(R.string.add)) }
-            },
-            modifier = Modifier.padding(vertical = 8.dp),
-        ) {
-            Text(stringResource(R.string.setup_tile))
+    Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            // as high as the close button, so that icon, title and button share one line
+            Box(Modifier.height(48.dp), contentAlignment = Alignment.Center) {
+                Icon(painterResource(R.drawable.ic_captions), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Column(Modifier.weight(1f)) {
+                Box(Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) {
+                    Text(stringResource(R.string.setup_tile), style = MaterialTheme.typography.titleMedium)
+                }
+                FilledTonalButton(onClick = onAdd) { Text(stringResource(R.string.add)) }
+            }
+            IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dismiss)) }
         }
     }
 }
