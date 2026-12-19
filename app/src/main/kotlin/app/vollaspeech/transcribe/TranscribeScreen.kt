@@ -1,6 +1,7 @@
 package app.vollaspeech.transcribe
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -154,10 +155,13 @@ fun TranscribeScreen(
 /** The page before a file is chosen: the picture takes what is left above, so the buttons lie near the thumb. */
 @Composable
 private fun Start(onPickAudio: () -> Unit, onPickVideo: () -> Unit, onCaptions: (Boolean) -> Unit, hint: @Composable () -> Unit) {
+    val captions by CaptionsService.state.collectAsStateWithLifecycle()
+    // their small window opens at the bottom: the switch moves up, or it would lie underneath
+    val bottom by animateDpAsState(if (captions != null) 160.dp else 24.dp, label = "bottom")
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Column(
-            Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(top = 8.dp, bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(top = 8.dp, bottom = bottom),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
                 stringResource(R.string.transcribe_body),
@@ -165,38 +169,34 @@ private fun Start(onPickAudio: () -> Unit, onPickVideo: () -> Unit, onCaptions: 
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             SoundToText(Modifier.fillMaxWidth().weight(1f))
-            // not at the bottom: the small window opens there and would cover the switch
-            CaptionsSwitch(onCaptions)
-            hint()
             FileKind(R.drawable.ic_audio, stringResource(R.string.transcribe_audio), onPickAudio)
             FileKind(R.drawable.ic_video, stringResource(R.string.transcribe_video), onPickVideo)
+            CaptionsSwitch(captions != null, onCaptions)
+            hint()
         }
     }
 }
 
 @Composable
-private fun CaptionsSwitch(onChange: (Boolean) -> Unit) {
-    val captions by CaptionsService.state.collectAsStateWithLifecycle()
-    val on = captions != null
+private fun CaptionsSwitch(on: Boolean, onChange: (Boolean) -> Unit) {
     Surface(
         checked = on,
         onCheckedChange = onChange,
         shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = MaterialTheme.colorScheme.secondaryContainer,
         modifier = Modifier.fillMaxWidth().semantics { role = Role.Switch },
     ) {
         Row(
-            Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+            Modifier.padding(horizontal = 20.dp, vertical = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(painterResource(R.drawable.ic_captions), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(painterResource(R.drawable.ic_captions), null)
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.captions), style = MaterialTheme.typography.titleMedium)
                 Text(
                     stringResource(R.string.captions_body),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Switch(checked = on, onCheckedChange = null)
@@ -236,7 +236,7 @@ private fun FileKind(icon: Int, title: String, onClick: () -> Unit) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
-            Modifier.padding(horizontal = 20.dp, vertical = 22.dp),
+            Modifier.padding(horizontal = 20.dp, vertical = 26.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
