@@ -12,7 +12,6 @@
 //! Automatic language: tinylid listens on its own thread after 1, 2 and 4 s of speech; when it is sure of another
 //! installed language the session restarts in it and re-decodes everything heard so far (a fraction of real time).
 
-use std::collections::HashMap;
 use std::path::Path;
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender, TryRecvError};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
@@ -20,7 +19,7 @@ use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
-use tinyasr::{Event, Files, Models, Options, Session, Word};
+use tinyasr::{Event, Models, Options, Session, Word};
 
 use crate::audio;
 use crate::lid::{self, Lid};
@@ -33,6 +32,10 @@ pub struct Pack {
     pub path: String,
     pub langs: Vec<String>,
 }
+
+/// How strongly the user's own words are preferred, per token. While dictating, tinyasr's default (1.3) was too weak to
+/// put a misheard word right; from 2.5 on, words that only sound alike turn up in the text.
+const WORD_SCORE: f32 = 2.0;
 
 /// What a session (or [`preload`]) needs, sent from Kotlin as JSON.
 #[derive(Clone, Debug, Deserialize)]
@@ -55,6 +58,9 @@ pub struct Config {
     pub beam: usize,
     #[serde(default)]
     pub low_cpu: bool,
+    /// The user's own words (names, technical terms): preferred where the audio sounds like them.
+    #[serde(default)]
+    pub words: Vec<String>,
 }
 
 fn default_threads() -> usize {
@@ -110,14 +116,13 @@ fn load_once<T>(slot: &Mutex<Option<Arc<T>>>, load: impl FnOnce() -> Result<T, S
 /// Loaded models, most recently used first. Each pack is ~50 MB in memory, so only two stay loaded.
 struct ModelCache {
     entries: Vec<(String, Slot<Models>)>,
-    vad: HashMap<String, Arc<Vec<u8>>>,
 }
 
 const CACHE_SIZE: usize = 2;
 
 fn cache() -> &'static Mutex<ModelCache> {
     static CACHE: OnceLock<Mutex<ModelCache>> = OnceLock::new();
-    CACHE.get_or_init(|| Mutex::new(ModelCache { entries: Vec::new(), vad: HashMap::new() }))
+    CACHE.get_or_init(|| Mutex::new(ModelCache { entries: Vec::new() }))
 }
 
 fn read(path: &str) -> Result<Vec<u8>, String> {
@@ -138,18 +143,7 @@ pub fn models(asr: &str, vad: &str, para: Option<&str>, threads: usize) -> Resul
         c.entries.truncate(CACHE_SIZE);
         slot
     };
-    let loaded = load_once(&slot, || {
-        let cached = cache().lock().unwrap().vad.get(vad).cloned();
-        let vad_bytes = match cached {
-            Some(v) => v,
-            None => {
-                let v = Arc::new(read(vad)?);
-                cache().lock().unwrap().vad.insert(vad.to_owned(), v.clone());
-                v
-            }
-        };
-        load(asr, &vad_bytes, para, threads)
-    });
+    let loaded = load_once(&slot, || load(asr, vad, para, threads));
     if loaded.is_err() {
         // a pack that cannot be loaded takes no place in the cache
         cache().lock().unwrap().entries.retain(|(_, s)| !Arc::ptr_eq(s, &slot));
@@ -157,11 +151,10 @@ pub fn models(asr: &str, vad: &str, para: Option<&str>, threads: usize) -> Resul
     loaded
 }
 
-fn load(asr: &str, vad: &[u8], para: Option<&str>, threads: usize) -> Result<Models, String> {
+fn load(asr: &str, vad: &str, para: Option<&str>, threads: usize) -> Result<Models, String> {
     let t = Instant::now();
-    let asr_bytes = read(asr)?;
-    let mut m = Models::load(Files { asr: &asr_bytes, vad }).map_err(|e| format!("{asr}: {e}"))?;
-    drop(asr_bytes);
+    // from the file, not from memory: the packed model and the whole file never take up memory together
+    let mut m = Models::load_file(asr, vad).map_err(|e| format!("{asr}: {e}"))?;
     if let Some(p) = para.filter(|p| Path::new(p).exists()) {
         m.set_para(Some(&read(p)?)).map_err(|e| format!("{p}: {e}"))?;
     }
@@ -174,13 +167,12 @@ fn load(asr: &str, vad: &[u8], para: Option<&str>, threads: usize) -> Result<Mod
 pub fn trim() {
     let mut c = cache().lock().unwrap();
     c.entries.clear();
-    c.vad.clear();
     *lid_slot().lock().unwrap() = None;
 }
 
 /// The recognizer's own language codes. Not cached: sessions need it with their own settings.
 pub fn model_langs(asr: &str, vad: &str) -> Result<Vec<String>, String> {
-    let m = load(asr, &read(vad)?, None, 1)?;
+    let m = load(asr, vad, None, 1)?;
     Ok(m.langs().into_iter().map(str::to_owned).collect())
 }
 
@@ -580,6 +572,10 @@ impl Worker<'_> {
             ..Default::default()
         };
         let mut s = Session::new(&models, &lang_refs, opts);
+        if !self.cfg.words.is_empty() {
+            let words: Vec<&str> = self.cfg.words.iter().map(String::as_str).collect();
+            s.set_context_phrases(&words, WORD_SCORE);
+        }
         if !self.audio.is_empty() {
             t.apply(s.push(&self.audio));
             t.settled.show_all(&t.open);
@@ -759,6 +755,7 @@ mod tests {
             threads: 1,
             beam: 1,
             low_cpu: false,
+            words: Vec::new(),
         }
     }
 

@@ -95,6 +95,8 @@ fun VoicePanel(
     showTranscript: Boolean = true,
     /** The language picker on the chip; without it the chip only shows the language heard. */
     languageChoice: LanguageChoice? = null,
+    /** In place of the copy button while there is one. */
+    wordOffer: WordOffer? = null,
 ) {
     val phase = state.orbPhase()
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -110,16 +112,16 @@ fun VoicePanel(
             Box(Modifier.weight(1f))
             // the orb itself shows the state; only problems are spelled out
             AnimatedContent(
-                targetState = errorText(state),
+                targetState = errorText(state) ?: wordOffer,
                 transitionSpec = {
                     (slideInVertically { it / 2 } + fadeIn()).togetherWith(slideOutVertically { -it / 2 } + fadeOut())
                 },
                 label = "status",
             ) { e ->
-                if (e != null) {
-                    Text(e, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.error)
-                } else {
-                    CopyButton(state.transcript.text)
+                when (e) {
+                    is String -> Text(e, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.error)
+                    is WordOffer -> WordOfferChip(e, Modifier.padding(start = 8.dp))
+                    else -> CopyButton(state.transcript.text)
                 }
             }
         }

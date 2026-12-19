@@ -63,6 +63,12 @@
     <string name="lang_missing_body">האפליקציה ביקשה %1$s. אפשר להוריד את חבילת השפה כדי להכתיב בה, או לבחור שפה אחרת.</string>
     <string name="lang_unsupported_body">האפליקציה ביקשה %1$s, אבל Volla Speech עדיין לא יכולה לזהות את השפה. יש לבחור שפה אחרת.</string>
 
+    <string name="dictionary">מילון</string>
+    <string name="dictionary_empty">הוספת שמות ומונחים מקצועיים</string>
+    <string name="dictionary_body">שמות ומונחים מקצועיים שההכתבה מעדיפה כשהיא שומעת משהו דומה. הם נשארים במכשיר שלך.</string>
+    <string name="dictionary_add">הוספת מילה</string>
+    <string name="dictionary_remember">לזכור את ”%1$s“</string>
+
     <string name="onb_step">שלב %1$d מתוך %2$d</string>
     <string name="onb_mic_title">אישור המיקרופון</string>
     <string name="onb_mic_body">האזנה של Volla Speech מתבצעת רק בזמן הכתבה. הכול נשאר במכשיר שלך.</string>

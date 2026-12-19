@@ -63,6 +63,12 @@
     <string name="lang_missing_body">ଆପ୍ %1$s ମାଗିଛି। ସେହି ଭାଷାରେ କହି ଲେଖିବାକୁ ଭାଷା ପ୍ୟାକ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ କିମ୍ବା ଅନ୍ୟ ଭାଷା ବାଛନ୍ତୁ।</string>
     <string name="lang_unsupported_body">ଆପ୍ %1$s ମାଗିଛି, ଯାହାକୁ Volla Speech ଏପର୍ଯ୍ୟନ୍ତ ଚିହ୍ନିପାରେ ନାହିଁ। ଅନ୍ୟ ଭାଷା ବାଛନ୍ତୁ।</string>
 
+    <string name="dictionary">ଅଭିଧାନ</string>
+    <string name="dictionary_empty">ନାମ ଓ ବୈଷୟିକ ଶବ୍ଦ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="dictionary_body">ନାମ ଓ ବୈଷୟିକ ଶବ୍ଦ, ଯାହାକୁ ସମାନ କିଛି ଶୁଣିଲେ ଡିକ୍ଟେସନ୍ ପ୍ରାଥମିକତା ଦିଏ। ସେଗୁଡ଼ିକ ଆପଣଙ୍କ ଡିଭାଇସରେ ହିଁ ରହେ।</string>
+    <string name="dictionary_add">ଶବ୍ଦ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="dictionary_remember">“%1$s” ମନେ ରଖନ୍ତୁ</string>
+
     <string name="onb_step">ପଦକ୍ଷେପ %1$d / %2$d</string>
     <string name="onb_mic_title">ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦିଅନ୍ତୁ</string>
     <string name="onb_mic_body">ଆପଣ କହି ଲେଖୁଥିବା ବେଳେ ହିଁ Volla Speech ଶୁଣେ। ସବୁକିଛି ଆପଣଙ୍କ ଡିଭାଇସରେ ରହେ।</string>

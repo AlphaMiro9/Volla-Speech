@@ -36,7 +36,7 @@ import app.vollaspeech.ui.theme.VollaTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-private enum class Page { Home, Languages, Settings }
+private enum class Page { Home, Languages, Dictionary, Settings }
 
 /** How far a page goes along with the back gesture before the finger lets go. */
 private const val BACK_PREVIEW = 0.35f
@@ -97,10 +97,12 @@ class MainActivity : ComponentActivity() {
                 ) { p ->
                     when (p) {
                         Page.Languages -> LanguagesScreen(vm, onBack = { page = Page.Home })
+                        Page.Dictionary -> DictionaryScreen(vm, onBack = { page = Page.Home })
                         Page.Settings -> SettingsScreen(vm, onBack = { page = Page.Home }, onAction = ::setUp)
                         Page.Home -> HomeScreen(
                             vm = vm,
                             onOpenLanguages = { page = Page.Languages },
+                            onOpenDictionary = { page = Page.Dictionary },
                             onOpenKeyboardSettings = { open(Settings.ACTION_INPUT_METHOD_SETTINGS) },
                             onOpenVoiceSettings = ::openVoiceSettings,
                             onAddTile = if (Build.VERSION.SDK_INT >= 33) {

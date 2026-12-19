@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s belum dimuat turun</string>
     <string name="lang_missing_body">Apl meminta %1$s. Muat turun pek bahasa untuk mengimlak dalam bahasa itu, atau pilih bahasa lain.</string>
     <string name="lang_unsupported_body">Apl meminta %1$s, yang belum dapat dikenali oleh Volla Speech. Pilih bahasa lain.</string>
+    <string name="dictionary">Kamus</string>
+    <string name="dictionary_empty">Tambah nama dan istilah teknikal</string>
+    <string name="dictionary_body">Nama dan istilah teknikal yang diutamakan oleh imlak apabila mendengar sesuatu yang serupa. Semuanya kekal pada peranti anda.</string>
+    <string name="dictionary_add">Tambah perkataan</string>
+    <string name="dictionary_remember">Ingat “%1$s”</string>
+
     <string name="onb_step">Langkah %1$d daripada %2$d</string>
     <string name="onb_mic_title">Benarkan mikrofon</string>
     <string name="onb_mic_body">Volla Speech hanya mendengar semasa anda mengimlak. Semuanya kekal pada peranti anda.</string>

@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s yuklab olinmagan</string>
     <string name="lang_missing_body">Ilova %1$s tilini so‘radi. Unda aytib yozish uchun til paketini yuklab oling yoki boshqa til tanlang.</string>
     <string name="lang_unsupported_body">Ilova %1$s tilini so‘radi, lekin Volla Speech uni hali taniy olmaydi. Boshqa til tanlang.</string>
+    <string name="dictionary">Lugʻat</string>
+    <string name="dictionary_empty">Ism va atamalarni qoʻshing</string>
+    <string name="dictionary_body">Diktant oʻxshash narsani eshitganda afzal koʻradigan ism va atamalar. Ular qurilmangizda qoladi.</string>
+    <string name="dictionary_add">Soʻz qoʻshish</string>
+    <string name="dictionary_remember">“%1$s” soʻzini eslab qolish</string>
+
     <string name="onb_step">%1$d-qadam, jami %2$d</string>
     <string name="onb_mic_title">Mikrofonga ruxsat bering</string>
     <string name="onb_mic_body">Volla Speech faqat siz aytib yozayotganda tinglaydi. Hammasi qurilmangizda qoladi.</string>

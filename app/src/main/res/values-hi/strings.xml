@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s डाउनलोड नहीं है</string>
     <string name="lang_missing_body">ऐप ने %1$s माँगी है। उसमें बोलकर लिखने के लिए भाषा पैक डाउनलोड करें या कोई दूसरी भाषा चुनें।</string>
     <string name="lang_unsupported_body">ऐप ने %1$s माँगी है, जिसे Volla Speech अभी नहीं पहचान सकता। कोई दूसरी भाषा चुनें।</string>
+    <string name="dictionary">शब्दकोश</string>
+    <string name="dictionary_empty">नाम और तकनीकी शब्द जोड़ें</string>
+    <string name="dictionary_body">नाम और तकनीकी शब्द, जिन्हें मिलता-जुलता कुछ सुनने पर डिक्टेशन प्राथमिकता देता है। ये आपके डिवाइस पर ही रहते हैं।</string>
+    <string name="dictionary_add">शब्द जोड़ें</string>
+    <string name="dictionary_remember">“%1$s” याद रखें</string>
+
     <string name="onb_step">चरण %1$d / %2$d</string>
     <string name="onb_mic_title">माइक्रोफ़ोन की अनुमति दें</string>
     <string name="onb_mic_body">Volla Speech सिर्फ़ तब सुनता है जब आप बोलकर लिखते हैं। सब कुछ आपके डिवाइस पर ही रहता है।</string>

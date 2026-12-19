@@ -208,6 +208,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun checkUpdatesIfDue() = viewModelScope.launch { app.updater.checkIfDue() }
     fun setUpdateInterval(days: Int) = viewModelScope.launch { app.settings.setUpdateInterval(days) }
     fun setEmojiKey(v: Boolean) = viewModelScope.launch { app.settings.setEmojiKey(v) }
+    fun addWord(word: String) = viewModelScope.launch { app.settings.addWord(word) }
+    fun removeWord(word: String) = viewModelScope.launch { app.settings.removeWord(word) }
     fun setUpdateOnMobile(v: Boolean) = viewModelScope.launch { app.settings.setUpdateOnMobile(v) }
 
     /** A new language was picked while trying it out: go on in that language. */

@@ -29,6 +29,8 @@ data class Settings(
     val haptics: Boolean = true,
     /** An extra emoji key on the voice keyboard; holding Enter opens the picker either way. */
     val emojiKey: Boolean = false,
+    /** The user's own words, newest first; see [Dictionary]. */
+    val words: List<String> = emptyList(),
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -47,6 +49,7 @@ class SettingsRepository(context: Context) {
         val emojiKey = booleanPreferencesKey("emoji_key")
         val recentEmoji = stringPreferencesKey("recent_emoji")
         val emojiTones = stringPreferencesKey("emoji_tones")
+        val words = stringPreferencesKey("words")
     }
 
     val settings: Flow<Settings> = store.data.map { p ->
@@ -59,6 +62,7 @@ class SettingsRepository(context: Context) {
             updateOnMobile = p[Keys.updateOnMobile] ?: false,
             haptics = p[Keys.haptics] ?: true,
             emojiKey = p[Keys.emojiKey] ?: false,
+            words = p[Keys.words].toWordList(),
         )
     }.distinctUntilChanged()
 
@@ -80,6 +84,17 @@ class SettingsRepository(context: Context) {
     suspend fun setUpdateOnMobile(v: Boolean) = store.edit { it[Keys.updateOnMobile] = v }
     suspend fun setHaptics(v: Boolean) = store.edit { it[Keys.haptics] = v }
     suspend fun setEmojiKey(v: Boolean) = store.edit { it[Keys.emojiKey] = v }
+
+    suspend fun addWord(word: String) = store.edit {
+        it[Keys.words] = Dictionary.add(it[Keys.words].toWordList(), word).joinToString("\n")
+    }
+
+    suspend fun removeWord(word: String) = store.edit {
+        it[Keys.words] = (it[Keys.words].toWordList() - word).joinToString("\n")
+    }
+
+    /** One per line: words have no line breaks, see [Dictionary.clean]. */
+    private fun String?.toWordList(): List<String> = orEmpty().split('\n').filter(String::isNotEmpty)
 
     /** The emoji used last, newest first. */
     suspend fun recentEmoji(): List<String> = store.data.first()[Keys.recentEmoji].toEmojiList()

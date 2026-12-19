@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Aplikacioni kërkoi gjuhën: %1$s. Shkarko paketën gjuhësore për të diktuar në të ose zgjidh një gjuhë tjetër.</string>
     <string name="lang_unsupported_body">Aplikacioni kërkoi gjuhën: %1$s, të cilën Volla Speech ende nuk mund ta njohë. Zgjidh një gjuhë tjetër.</string>
 
+    <string name="dictionary">Fjalori</string>
+    <string name="dictionary_empty">Shtoni emra dhe terma teknikë</string>
+    <string name="dictionary_body">Emra dhe terma teknikë që diktimi i parapëlqen kur dëgjon diçka të ngjashme. Ata mbeten në pajisjen tuaj.</string>
+    <string name="dictionary_add">Shto një fjalë</string>
+    <string name="dictionary_remember">Mbaj mend “%1$s”</string>
+
     <string name="onb_step">Hapi %1$d nga %2$d</string>
     <string name="onb_mic_title">Lejo mikrofonin</string>
     <string name="onb_mic_body">Volla Speech dëgjon vetëm ndërsa dikton. Gjithçka mbetet në pajisjen tënde.</string>

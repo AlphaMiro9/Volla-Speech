@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s endirilməyib</string>
     <string name="lang_missing_body">Tətbiq %1$s istədi. Bu dildə diktə etmək üçün dil paketini endirin və ya başqa dil seçin.</string>
     <string name="lang_unsupported_body">Tətbiq %1$s istədi, lakin Volla Speech onu hələ tanıya bilmir. Başqa dil seçin.</string>
+    <string name="dictionary">Lüğət</string>
+    <string name="dictionary_empty">Adlar və terminlər əlavə edin</string>
+    <string name="dictionary_body">Diktə oxşar bir şey eşidəndə üstünlük verdiyi adlar və terminlər. Onlar cihazınızda qalır.</string>
+    <string name="dictionary_add">Söz əlavə edin</string>
+    <string name="dictionary_remember">“%1$s” sözünü yadda saxla</string>
+
     <string name="onb_step">Addım %1$d / %2$d</string>
     <string name="onb_mic_title">Mikrofona icazə verin</string>
     <string name="onb_mic_body">Volla Speech yalnız siz diktə edərkən dinləyir. Hər şey cihazınızda qalır.</string>

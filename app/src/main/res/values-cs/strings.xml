@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s není stažena</string>
     <string name="lang_missing_body">Aplikace požaduje %1$s. Stáhněte jazykový balíček, abyste v něm mohli diktovat, nebo zvolte jiný jazyk.</string>
     <string name="lang_unsupported_body">Aplikace požaduje %1$s, kterou Volla Speech zatím neumí rozpoznat. Zvolte jiný jazyk.</string>
+    <string name="dictionary">Slovník</string>
+    <string name="dictionary_empty">Přidejte jména a odborné výrazy</string>
+    <string name="dictionary_body">Jména a odborné výrazy, kterým diktování dá přednost, když uslyší něco podobného. Zůstávají ve vašem zařízení.</string>
+    <string name="dictionary_add">Přidat slovo</string>
+    <string name="dictionary_remember">Zapamatovat „%1$s“</string>
+
     <string name="onb_step">Krok %1$d z %2$d</string>
     <string name="onb_mic_title">Povolte mikrofon</string>
     <string name="onb_mic_body">Volla Speech poslouchá jen během diktování. Vše zůstává ve vašem zařízení.</string>

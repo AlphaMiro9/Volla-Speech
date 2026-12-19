@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s ڈاؤن لوڈ نہیں ہے</string>
     <string name="lang_missing_body">ایپ نے %1$s مانگی ہے۔ اس میں بول کر لکھنے کے لیے زبان پیک ڈاؤن لوڈ کریں یا کوئی دوسری زبان منتخب کریں۔</string>
     <string name="lang_unsupported_body">ایپ نے %1$s مانگی ہے، جسے Volla Speech ابھی نہیں پہچان سکتا۔ کوئی دوسری زبان منتخب کریں۔</string>
+    <string name="dictionary">لغت</string>
+    <string name="dictionary_empty">نام اور تکنیکی اصطلاحات شامل کریں</string>
+    <string name="dictionary_body">نام اور تکنیکی اصطلاحات جنہیں ملتی جلتی آواز سننے پر املا ترجیح دیتا ہے۔ یہ آپ کے آلے پر ہی رہتے ہیں۔</string>
+    <string name="dictionary_add">لفظ شامل کریں</string>
+    <string name="dictionary_remember">”%1$s“ یاد رکھیں</string>
+
     <string name="onb_step">مرحلہ %1$d از %2$d</string>
     <string name="onb_mic_title">مائیکروفون کی اجازت دیں</string>
     <string name="onb_mic_body">Volla Speech صرف اسی وقت سنتا ہے جب آپ بول کر لکھتے ہیں۔ سب کچھ آپ کے آلے پر ہی رہتا ہے۔</string>

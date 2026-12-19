@@ -63,6 +63,12 @@
     <string name="lang_missing_body">အက်ပ်က %1$s ကို တောင်းဆိုထားသည်။ ထိုဘာသာစကားဖြင့် နှုတ်တိုက်ရေးရန် ဘာသာစကားအတွဲကို ဒေါင်းလုဒ်လုပ်ပါ သို့မဟုတ် အခြားဘာသာစကား ရွေးပါ။</string>
     <string name="lang_unsupported_body">အက်ပ်က %1$s ကို တောင်းဆိုထားသော်လည်း Volla Speech က မသိရှိနိုင်သေးပါ။ အခြားဘာသာစကား ရွေးပါ။</string>
 
+    <string name="dictionary">အဘိဓာန်</string>
+    <string name="dictionary_empty">အမည်များနှင့် နည်းပညာဝေါဟာရများ ထည့်ပါ</string>
+    <string name="dictionary_body">ဆင်တူသည့်အသံ ကြားသောအခါ အသံဖြင့်စာရိုက်ခြင်းက ဦးစားပေးသည့် အမည်များနှင့် နည်းပညာဝေါဟာရများ။ ၎င်းတို့သည် သင့်စက်ထဲတွင်သာ ရှိနေပါသည်။</string>
+    <string name="dictionary_add">စကားလုံး ထည့်ရန်</string>
+    <string name="dictionary_remember">“%1$s” ကို မှတ်ထားရန်</string>
+
     <string name="onb_step">အဆင့် %1$d / %2$d</string>
     <string name="onb_mic_title">မိုက်ခရိုဖုန်းကို ခွင့်ပြုပါ</string>
     <string name="onb_mic_body">သင် နှုတ်တိုက်ရေးနေချိန်တွင်သာ Volla Speech က နားထောင်ပါသည်။ အားလုံးသည် သင့်စက်ထဲတွင်သာ ရှိပါသည်။</string>

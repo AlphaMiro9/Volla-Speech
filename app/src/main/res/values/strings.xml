@@ -64,6 +64,12 @@
     <string name="lang_missing_body">The app asked for %1$s. Download the language pack to dictate in it, or pick another language.</string>
     <string name="lang_unsupported_body">The app asked for %1$s, which Volla Speech cannot recognize yet. Pick another language.</string>
 
+    <string name="dictionary">Dictionary</string>
+    <string name="dictionary_empty">Add names and technical terms</string>
+    <string name="dictionary_body">Names and technical terms that dictation prefers when it hears something like them. They stay on your device.</string>
+    <string name="dictionary_add">Add a word</string>
+    <string name="dictionary_remember">Remember “%1$s”</string>
+
     <string name="onb_step">Step %1$d of %2$d</string>
     <string name="onb_mic_title">Allow the microphone</string>
     <string name="onb_mic_body">Volla Speech only listens while you dictate. Everything stays on your device.</string>

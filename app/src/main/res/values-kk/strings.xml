@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Қолданба мына тілді сұрады: %1$s. Осы тілде айтып жазу үшін тіл жинағын жүктеп алыңыз немесе басқа тілді таңдаңыз.</string>
     <string name="lang_unsupported_body">Қолданба мына тілді сұрады: %1$s, бірақ Volla Speech оны әзірге танымайды. Басқа тілді таңдаңыз.</string>
 
+    <string name="dictionary">Сөздік</string>
+    <string name="dictionary_empty">Есімдер мен терминдерді қосыңыз</string>
+    <string name="dictionary_body">Ұқсас нәрсе естігенде диктант артық көретін есімдер мен терминдер. Олар құрылғыңызда қалады.</string>
+    <string name="dictionary_add">Сөз қосу</string>
+    <string name="dictionary_remember">«%1$s» сөзін есте сақтау</string>
+
     <string name="onb_step">%1$d-қадам, барлығы %2$d</string>
     <string name="onb_mic_title">Микрофонға рұқсат беріңіз</string>
     <string name="onb_mic_body">Volla Speech тек айтып жазған кезде ғана тыңдайды. Бәрі құрылғыңызда қалады.</string>

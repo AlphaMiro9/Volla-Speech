@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Die App möchte %1$s. Lade das Sprachpaket herunter, um darin zu diktieren, oder wähle eine andere Sprache.</string>
     <string name="lang_unsupported_body">Die App möchte %1$s, das Volla Speech noch nicht erkennen kann. Wähle eine andere Sprache.</string>
 
+    <string name="dictionary">Wörterbuch</string>
+    <string name="dictionary_empty">Namen und Fachwörter ergänzen</string>
+    <string name="dictionary_body">Namen und Fachwörter, die beim Diktieren bevorzugt werden, wenn etwas ähnlich klingt. Sie bleiben auf deinem Gerät.</string>
+    <string name="dictionary_add">Wort hinzufügen</string>
+    <string name="dictionary_remember">„%1$s“ merken</string>
+
     <string name="onb_step">Schritt %1$d von %2$d</string>
     <string name="onb_mic_title">Mikrofon erlauben</string>
     <string name="onb_mic_body">Volla Speech hört nur zu, während du diktierst. Alles bleibt auf deinem Gerät.</string>

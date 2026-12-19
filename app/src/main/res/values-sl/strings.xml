@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s ni prenesena</string>
     <string name="lang_missing_body">Aplikacija je zahtevala %1$s. Prenesite jezikovni paket, da boste lahko narekovali v njem, ali izberite drug jezik.</string>
     <string name="lang_unsupported_body">Aplikacija je zahtevala %1$s, ki je Volla Speech še ne zna prepoznati. Izberite drug jezik.</string>
+    <string name="dictionary">Slovar</string>
+    <string name="dictionary_empty">Dodajte imena in strokovne izraze</string>
+    <string name="dictionary_body">Imena in strokovni izrazi, ki jim narekovanje da prednost, ko sliši nekaj podobnega. Ostanejo v vaši napravi.</string>
+    <string name="dictionary_add">Dodaj besedo</string>
+    <string name="dictionary_remember">Zapomni si »%1$s«</string>
+
     <string name="onb_step">Korak %1$d od %2$d</string>
     <string name="onb_mic_title">Dovolite mikrofon</string>
     <string name="onb_mic_body">Volla Speech posluša samo med narekovanjem. Vse ostane v vaši napravi.</string>

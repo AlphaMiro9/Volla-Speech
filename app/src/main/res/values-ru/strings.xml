@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s не скачан</string>
     <string name="lang_missing_body">Приложение запросило %1$s. Скачайте языковой пакет, чтобы диктовать на нём, или выберите другой язык.</string>
     <string name="lang_unsupported_body">Приложение запросило %1$s, но Volla Speech пока не умеет его распознавать. Выберите другой язык.</string>
+    <string name="dictionary">Словарь</string>
+    <string name="dictionary_empty">Добавьте имена и термины</string>
+    <string name="dictionary_body">Имена и термины, которые диктовка предпочитает, когда слышит что-то похожее. Они остаются на вашем устройстве.</string>
+    <string name="dictionary_add">Добавить слово</string>
+    <string name="dictionary_remember">Запомнить «%1$s»</string>
+
     <string name="onb_step">Шаг %1$d из %2$d</string>
     <string name="onb_mic_title">Разрешите микрофон</string>
     <string name="onb_mic_body">Volla Speech слушает только во время диктовки. Всё остаётся на вашем устройстве.</string>

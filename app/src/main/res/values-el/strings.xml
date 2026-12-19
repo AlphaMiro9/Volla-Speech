@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Η εφαρμογή ζήτησε: %1$s. Κατέβασε το πακέτο γλώσσας για να υπαγορεύσεις σε αυτήν ή επίλεξε άλλη γλώσσα.</string>
     <string name="lang_unsupported_body">Η εφαρμογή ζήτησε: %1$s, γλώσσα που το Volla Speech δεν αναγνωρίζει ακόμη. Επίλεξε άλλη γλώσσα.</string>
 
+    <string name="dictionary">Λεξικό</string>
+    <string name="dictionary_empty">Προσθέστε ονόματα και ειδικούς όρους</string>
+    <string name="dictionary_body">Ονόματα και ειδικοί όροι που προτιμά η υπαγόρευση όταν ακούει κάτι παρόμοιο. Παραμένουν στη συσκευή σας.</string>
+    <string name="dictionary_add">Προσθήκη λέξης</string>
+    <string name="dictionary_remember">Απομνημόνευση «%1$s»</string>
+
     <string name="onb_step">Βήμα %1$d από %2$d</string>
     <string name="onb_mic_title">Επίτρεψε το μικρόφωνο</string>
     <string name="onb_mic_body">Το Volla Speech ακούει μόνο όσο υπαγορεύεις. Όλα μένουν στη συσκευή σου.</string>

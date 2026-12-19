@@ -63,6 +63,12 @@
     <string name="lang_missing_body">應用程式要求使用%1$s。請下載語言套件嚟口述，或者揀另一種語言。</string>
     <string name="lang_unsupported_body">應用程式要求使用%1$s，但 Volla Speech 仲未識辨認。請揀另一種語言。</string>
 
+    <string name="dictionary">詞典</string>
+    <string name="dictionary_empty">加入人名同專業用語</string>
+    <string name="dictionary_body">聽到相似嘅發音時，聽寫會優先選用呢啲人名同專業用語。佢哋只會留喺你部裝置。</string>
+    <string name="dictionary_add">加入詞語</string>
+    <string name="dictionary_remember">記住「%1$s」</string>
+
     <string name="onb_step">第 %1$d 步，共 %2$d 步</string>
     <string name="onb_mic_title">允許使用咪高峰</string>
     <string name="onb_mic_body">Volla Speech 只會喺你口述嗰陣聆聽。所有內容都留喺你部機入面。</string>

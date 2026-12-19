@@ -63,6 +63,12 @@
     <string name="lang_missing_body">యాప్ %1$s కోసం అడిగింది. ఆ భాషలో డిక్టేట్ చేయడానికి భాషా ప్యాక్‌ను డౌన్‌లోడ్ చేయండి లేదా మరో భాషను ఎంచుకోండి.</string>
     <string name="lang_unsupported_body">యాప్ %1$s కోసం అడిగింది, దాన్ని Volla Speech ఇంకా గుర్తించలేదు. మరో భాషను ఎంచుకోండి.</string>
 
+    <string name="dictionary">నిఘంటువు</string>
+    <string name="dictionary_empty">పేర్లు, సాంకేతిక పదాలు జోడించండి</string>
+    <string name="dictionary_body">ఇలాంటిదేదైనా వినిపించినప్పుడు డిక్టేషన్ ప్రాధాన్యత ఇచ్చే పేర్లు, సాంకేతిక పదాలు. అవి మీ పరికరంలోనే ఉంటాయి.</string>
+    <string name="dictionary_add">పదాన్ని జోడించండి</string>
+    <string name="dictionary_remember">“%1$s” గుర్తుంచుకోండి</string>
+
     <string name="onb_step">దశ %1$d / %2$d</string>
     <string name="onb_mic_title">మైక్రోఫోన్‌ను అనుమతించండి</string>
     <string name="onb_mic_body">మీరు డిక్టేట్ చేస్తున్నప్పుడు మాత్రమే Volla Speech వింటుంది. అంతా మీ పరికరంలోనే ఉంటుంది.</string>

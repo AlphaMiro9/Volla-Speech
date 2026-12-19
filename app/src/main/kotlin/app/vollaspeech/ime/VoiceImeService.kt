@@ -10,6 +10,7 @@ import android.inputmethodservice.InputMethodService
 import android.os.Build
 import android.os.LocaleList
 import android.os.SystemClock
+import android.text.InputType
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
@@ -44,9 +45,11 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import app.vollaspeech.engine.Recognizer
 import app.vollaspeech.engine.Transcript
 import app.vollaspeech.models.Catalog
+import app.vollaspeech.settings.Dictionary
 import app.vollaspeech.settings.Settings
 import app.vollaspeech.ui.main.MainActivity
 import app.vollaspeech.ui.theme.VollaTheme
+import app.vollaspeech.ui.voice.WordOffer
 import app.vollaspeech.ui.voice.rememberLanguageChoice
 import app.vollaspeech.vollaApp
 import java.text.BreakIterator
@@ -86,6 +89,8 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     /** The field's text before the words of this session, as [noteLeftOff] last saw it. */
     private var noteBase: String? = null
     private var needsSetup by mutableStateOf(false)
+    /** A word put right with another keyboard, offered for the dictionary. */
+    private var wordOffer by mutableStateOf<WordOffer?>(null)
 
     /** Every action on the text field, in order: finishing a session takes a moment and must not be overtaken. */
     private val edits = Channel<suspend () -> Unit>(Channel.UNLIMITED)
@@ -141,6 +146,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
                         emojiOpen = emojiOpen,
                         emojiKey = settings.emojiKey,
                         languageChoice = rememberLanguageChoice(onChanged = ::restartIfListening),
+                        wordOffer = wordOffer,
                         actions = KeyboardActions(
                             orb = { haptic(this); edit { if (recognizer.isActive) finishAndCommit() else startListening() } },
                             keyboard = { haptic(this); edit { finishAndCommit(); switchBack() } },
@@ -221,6 +227,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         // switching to another keyboard ends the service after the field is gone: then what was noted while dictating
         if (dictatedHere) noteLeftOff()
         dictatedHere = false
+        wordOffer = null
         recognizer.reset()
         resumeAfterEdit = false
         selectAnchor = -1
@@ -287,13 +294,14 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private suspend fun startListening() {
         if (recognizer.isActive) return
         val app = vollaApp
-        val config = app.models.engineConfig(app.settings.current())
+        val settings = app.settings.current()
+        val config = app.models.engineConfig(settings)
         if (!viewStarted) return // closed again before its turn came
         val granted = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         needsSetup = config == null || !granted
         if (needsSetup || config == null) return
         currentInputConnection?.finishComposingText() // words of a session that broke off stay
-        goOnAtEnd()
+        goOnAtEnd(settings.words)
         noteBase = null
         prefix = separatorBeforeCursor()
         shown = ""
@@ -360,19 +368,56 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     /**
      * Back from fixing a word with another keyboard: dictation goes on at the end, where it stopped, not at the fix.
      * Only if the text changed a little since (a fix, not another field); a cursor moved on purpose without changing
-     * anything stays where it is.
+     * anything stays where it is. The word put right is offered for the dictionary, unless it is among [words].
      */
-    private fun goOnAtEnd() {
+    private fun goOnAtEnd(words: List<String>) {
         val last = leftOff ?: return
         leftOff = null
         val ic = currentInputConnection ?: return
         if (last.field != fieldKey()) return
         val (text, cursor) = fieldText(ic) ?: return
-        if (cursor == text.length || text == last.text || text == last.or) return
+        if (text == last.text || text == last.or) return
+        offerWord(last, text, words)
+        if (cursor == text.length) return
         if (ic.getSelectedText(0)?.isNotEmpty() == true) return
         val kept = text.commonPrefixWith(last.text).length + text.commonSuffixWith(last.text).length
         if (kept < last.text.length - FIX_MAX || abs(text.length - last.text.length) > FIX_MAX) return
         ic.setSelection(text.length, text.length)
+    }
+
+    /** Nothing is kept unless it is tapped; fields that hold secrets, or ask not to learn from them, get no offer. */
+    private fun offerWord(last: LeftOff, text: String, words: List<String>) {
+        val info = currentInputEditorInfo ?: return
+        if (info.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0 || isPassword(info.inputType)) return
+        val word = Dictionary.corrected(last.text, text) ?: Dictionary.corrected(last.or, text) ?: return
+        if (words.size >= Dictionary.MAX_WORDS || words.any { it.equals(word, ignoreCase = true) }) return
+        wordOffer = WordOffer(
+            word,
+            onRemember = {
+                edit {
+                    vollaApp.settings.addWord(word)
+                    // it counts from the next session on: at once, if nothing was said yet
+                    if (recognizer.isActive && shown.isEmpty()) {
+                        session?.cancel()
+                        recognizer.cancel()
+                        startListening()
+                    }
+                }
+            },
+            onDismiss = { wordOffer = null },
+        )
+    }
+
+    private fun isPassword(inputType: Int): Boolean {
+        val variation = inputType and InputType.TYPE_MASK_VARIATION
+        return when (inputType and InputType.TYPE_MASK_CLASS) {
+            InputType.TYPE_CLASS_TEXT ->
+                variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
+                    variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD ||
+                    variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
+            InputType.TYPE_CLASS_NUMBER -> variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD
+            else -> false
+        }
     }
 
     /**

@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s nije preuzet</string>
     <string name="lang_missing_body">Aplikacija je zatražila %1$s. Preuzmite jezični paket da biste diktirali na njemu ili odaberite drugi jezik.</string>
     <string name="lang_unsupported_body">Aplikacija je zatražila %1$s, koji Volla Speech još ne prepoznaje. Odaberite drugi jezik.</string>
+    <string name="dictionary">Rječnik</string>
+    <string name="dictionary_empty">Dodajte imena i stručne izraze</string>
+    <string name="dictionary_body">Imena i stručni izrazi kojima diktiranje daje prednost kada čuje nešto slično. Ostaju na vašem uređaju.</string>
+    <string name="dictionary_add">Dodaj riječ</string>
+    <string name="dictionary_remember">Zapamti „%1$s”</string>
+
     <string name="onb_step">Korak %1$d od %2$d</string>
     <string name="onb_mic_title">Dopustite mikrofon</string>
     <string name="onb_mic_body">Volla Speech sluša samo dok diktirate. Sve ostaje na vašem uređaju.</string>

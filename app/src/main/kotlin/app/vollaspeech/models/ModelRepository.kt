@@ -365,6 +365,7 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
             // always the best result: full beam search, no shortcuts
             put("beam", 4)
             put("low_cpu", false)
+            put("words", JSONArray(settings.words))
         }.toString()
     }
 

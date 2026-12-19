@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s بارگیری نشده است</string>
     <string name="lang_missing_body">برنامه %1$s را درخواست کرد. بستهٔ زبانی را برای دیکته به این زبان بارگیری کنید یا زبان دیگری انتخاب کنید.</string>
     <string name="lang_unsupported_body">برنامه %1$s را درخواست کرد که Volla Speech هنوز نمی‌تواند تشخیص دهد. زبان دیگری انتخاب کنید.</string>
+    <string name="dictionary">واژه‌نامه</string>
+    <string name="dictionary_empty">نام‌ها و اصطلاحات تخصصی را اضافه کنید</string>
+    <string name="dictionary_body">نام‌ها و اصطلاحات تخصصی که هنگام شنیدن چیزی مشابه در دیکته ترجیح داده می‌شوند. آن‌ها در دستگاه شما می‌مانند.</string>
+    <string name="dictionary_add">افزودن واژه</string>
+    <string name="dictionary_remember">به خاطر سپردن «%1$s»</string>
+
     <string name="onb_step">مرحلهٔ %1$d از %2$d</string>
     <string name="onb_mic_title">اجازهٔ میکروفون بدهید</string>
     <string name="onb_mic_body">Volla Speech فقط هنگام دیکته گوش می‌دهد. همه‌چیز روی دستگاه شما می‌ماند.</string>

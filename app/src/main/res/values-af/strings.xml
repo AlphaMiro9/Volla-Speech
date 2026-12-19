@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Die app het vir %1$s gevra. Laai die taalpakket af om daarin te dikteer, of kies ’n ander taal.</string>
     <string name="lang_unsupported_body">Die app het vir %1$s gevra, wat Volla Speech nog nie kan herken nie. Kies ’n ander taal.</string>
 
+    <string name="dictionary">Woordeboek</string>
+    <string name="dictionary_empty">Voeg name en vakterme by</string>
+    <string name="dictionary_body">Name en vakterme wat diktering verkies wanneer dit iets soortgelyks hoor. Hulle bly op jou toestel.</string>
+    <string name="dictionary_add">Voeg ’n woord by</string>
+    <string name="dictionary_remember">Onthou “%1$s”</string>
+
     <string name="onb_step">Stap %1$d van %2$d</string>
     <string name="onb_mic_title">Laat die mikrofoon toe</string>
     <string name="onb_mic_body">Volla Speech luister net terwyl jy dikteer. Alles bly op jou toestel.</string>

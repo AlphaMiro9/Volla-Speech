@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s n\'est pas téléchargé</string>
     <string name="lang_missing_body">L\'application demande %1$s. Téléchargez le pack de langue pour dicter dans cette langue, ou choisissez-en une autre.</string>
     <string name="lang_unsupported_body">L\'application demande %1$s, que Volla Speech ne sait pas encore reconnaître. Choisissez une autre langue.</string>
+    <string name="dictionary">Dictionnaire</string>
+    <string name="dictionary_empty">Ajoutez des noms et des termes techniques</string>
+    <string name="dictionary_body">Noms et termes techniques que la dictée privilégie quand elle entend quelque chose de semblable. Ils restent sur votre appareil.</string>
+    <string name="dictionary_add">Ajouter un mot</string>
+    <string name="dictionary_remember">Retenir « %1$s »</string>
+
     <string name="onb_step">Étape %1$d sur %2$d</string>
     <string name="onb_mic_title">Autoriser le micro</string>
     <string name="onb_mic_body">Volla Speech n\'écoute que pendant la dictée. Tout reste sur votre appareil.</string>

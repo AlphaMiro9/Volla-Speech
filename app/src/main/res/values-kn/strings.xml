@@ -63,6 +63,12 @@
     <string name="lang_missing_body">ಆ್ಯಪ್ %1$s ಕೇಳಿದೆ. ಆ ಭಾಷೆಯಲ್ಲಿ ಡಿಕ್ಟೇಟ್ ಮಾಡಲು ಭಾಷಾ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಬೇರೆ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="lang_unsupported_body">ಆ್ಯಪ್ %1$s ಕೇಳಿದೆ, ಅದನ್ನು Volla Speech ಇನ್ನೂ ಗುರುತಿಸಲಾರದು. ಬೇರೆ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
 
+    <string name="dictionary">ನಿಘಂಟು</string>
+    <string name="dictionary_empty">ಹೆಸರುಗಳು ಮತ್ತು ತಾಂತ್ರಿಕ ಪದಗಳನ್ನು ಸೇರಿಸಿ</string>
+    <string name="dictionary_body">ಹೋಲುವ ಏನನ್ನಾದರೂ ಕೇಳಿದಾಗ ಡಿಕ್ಟೇಶನ್ ಆದ್ಯತೆ ನೀಡುವ ಹೆಸರುಗಳು ಮತ್ತು ತಾಂತ್ರಿಕ ಪದಗಳು. ಅವು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ.</string>
+    <string name="dictionary_add">ಪದ ಸೇರಿಸಿ</string>
+    <string name="dictionary_remember">“%1$s” ನೆನಪಿಡಿ</string>
+
     <string name="onb_step">ಹಂತ %1$d / %2$d</string>
     <string name="onb_mic_title">ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ</string>
     <string name="onb_mic_body">ನೀವು ಡಿಕ್ಟೇಟ್ ಮಾಡುವಾಗ ಮಾತ್ರ Volla Speech ಆಲಿಸುತ್ತದೆ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.</string>

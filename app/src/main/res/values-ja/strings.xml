@@ -63,6 +63,12 @@
     <string name="lang_missing_body">アプリが%1$sを要求しました。この言語で音声入力するには言語パックをダウンロードするか、別の言語を選んでください。</string>
     <string name="lang_unsupported_body">アプリが%1$sを要求しましたが、Volla Speech はまだこの言語を認識できません。別の言語を選んでください。</string>
 
+    <string name="dictionary">辞書</string>
+    <string name="dictionary_empty">名前や専門用語を追加</string>
+    <string name="dictionary_body">似た音が聞こえたときに、音声入力で優先される名前や専門用語です。お使いのデバイスにのみ保存されます。</string>
+    <string name="dictionary_add">単語を追加</string>
+    <string name="dictionary_remember">「%1$s」を覚える</string>
+
     <string name="onb_step">ステップ %1$d/%2$d</string>
     <string name="onb_mic_title">マイクを許可</string>
     <string name="onb_mic_body">Volla Speech が聞き取るのは音声入力中だけです。データはすべて端末内に残ります。</string>

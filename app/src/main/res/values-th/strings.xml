@@ -63,6 +63,12 @@
     <string name="lang_missing_body">แอปขอใช้%1$s ดาวน์โหลดชุดภาษาเพื่อป้อนตามคำบอกในภาษานี้ หรือเลือกภาษาอื่น</string>
     <string name="lang_unsupported_body">แอปขอใช้%1$s ซึ่ง Volla Speech ยังไม่รู้จัก โปรดเลือกภาษาอื่น</string>
 
+    <string name="dictionary">พจนานุกรม</string>
+    <string name="dictionary_empty">เพิ่มชื่อและศัพท์เฉพาะ</string>
+    <string name="dictionary_body">ชื่อและศัพท์เฉพาะที่การป้อนตามคำบอกจะเลือกก่อนเมื่อได้ยินเสียงที่คล้ายกัน ข้อมูลจะอยู่ในอุปกรณ์ของคุณเท่านั้น</string>
+    <string name="dictionary_add">เพิ่มคำ</string>
+    <string name="dictionary_remember">จำ “%1$s”</string>
+
     <string name="onb_step">ขั้นตอนที่ %1$d จาก %2$d</string>
     <string name="onb_mic_title">อนุญาตไมโครโฟน</string>
     <string name="onb_mic_body">Volla Speech จะฟังเฉพาะขณะที่คุณป้อนตามคำบอก ทุกอย่างอยู่ในอุปกรณ์ของคุณ</string>

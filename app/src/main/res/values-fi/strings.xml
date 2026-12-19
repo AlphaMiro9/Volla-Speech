@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Sovellus pyysi kieltä %1$s. Lataa kielipaketti, jos haluat sanella sillä, tai valitse toinen kieli.</string>
     <string name="lang_unsupported_body">Sovellus pyysi kieltä %1$s, jota Volla Speech ei vielä tunnista. Valitse toinen kieli.</string>
 
+    <string name="dictionary">Sanakirja</string>
+    <string name="dictionary_empty">Lisää nimiä ja ammattitermejä</string>
+    <string name="dictionary_body">Nimet ja ammattitermit, joita sanelu suosii kuullessaan jotain samankaltaista. Ne pysyvät laitteellasi.</string>
+    <string name="dictionary_add">Lisää sana</string>
+    <string name="dictionary_remember">Muista ”%1$s”</string>
+
     <string name="onb_step">Vaihe %1$d/%2$d</string>
     <string name="onb_mic_title">Salli mikrofoni</string>
     <string name="onb_mic_body">Volla Speech kuuntelee vain sanelun aikana. Kaikki pysyy laitteellasi.</string>

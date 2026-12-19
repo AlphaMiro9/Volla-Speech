@@ -6,6 +6,13 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Wörterbuch:** Auf der Startseite lassen sich eigene Wörter eintragen, etwa Namen und Fachwörter. Die Erkennung
+  bevorzugt sie, wenn etwas ähnlich klingt. Sie bleiben auf dem Gerät.
+- **Verbessertes Wort merken:** Wer ein falsch verstandenes Wort mit der normalen Tastatur verbessert und zurückkommt,
+  kann es in der Sprach-Tastatur mit einem Tippen ins Wörterbuch übernehmen.
+- **Schneller und sparsamer:** Die automatische Spracherkennung entscheidet rund dreimal so schnell, welche Sprache
+  gesprochen wird, und das Laden eines Sprachmodells braucht gut ein Drittel weniger Arbeitsspeicher.
+
 ## [0.9.2] – 2026-12-18
 
 - **Wörter sofort, unsichere blass:** Beim Diktieren steht jedes Wort sofort da. Was die Erkennung noch ändern könnte,

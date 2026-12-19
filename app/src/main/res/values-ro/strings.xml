@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Aplicația a cerut %1$s. Descarcă pachetul lingvistic ca să dictezi în această limbă sau alege alta.</string>
     <string name="lang_unsupported_body">Aplicația a cerut %1$s, limbă pe care Volla Speech nu o poate recunoaște încă. Alege altă limbă.</string>
 
+    <string name="dictionary">Dicționar</string>
+    <string name="dictionary_empty">Adaugă nume și termeni tehnici</string>
+    <string name="dictionary_body">Nume și termeni tehnici preferați la dictare când se aude ceva asemănător. Rămân pe dispozitivul tău.</string>
+    <string name="dictionary_add">Adaugă un cuvânt</string>
+    <string name="dictionary_remember">Reține „%1$s”</string>
+
     <string name="onb_step">Pasul %1$d din %2$d</string>
     <string name="onb_mic_title">Permite microfonul</string>
     <string name="onb_mic_body">Volla Speech ascultă doar cât timp dictezi. Totul rămâne pe dispozitivul tău.</string>

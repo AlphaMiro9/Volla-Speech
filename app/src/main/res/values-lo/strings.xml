@@ -63,6 +63,12 @@
     <string name="lang_missing_body">ແອັບຂໍໃຊ້ %1$s. ດາວໂຫຼດຊຸດພາສາເພື່ອບອກໃຫ້ພິມໃນພາສານີ້ ຫຼື ເລືອກພາສາອື່ນ.</string>
     <string name="lang_unsupported_body">ແອັບຂໍໃຊ້ %1$s ເຊິ່ງ Volla Speech ຍັງບໍ່ຮູ້ຈັກ. ເລືອກພາສາອື່ນ.</string>
 
+    <string name="dictionary">ວັດຈະນານຸກົມ</string>
+    <string name="dictionary_empty">ເພີ່ມຊື່ ແລະ ຄຳສັບສະເພາະ</string>
+    <string name="dictionary_body">ຊື່ ແລະ ຄຳສັບສະເພາະທີ່ການບອກໃຫ້ຂຽນຈະເລືອກກ່ອນ ເມື່ອໄດ້ຍິນສິ່ງທີ່ຄ້າຍຄືກັນ. ພວກມັນຢູ່ໃນອຸປະກອນຂອງທ່ານເທົ່ານັ້ນ.</string>
+    <string name="dictionary_add">ເພີ່ມຄຳ</string>
+    <string name="dictionary_remember">ຈື່ “%1$s”</string>
+
     <string name="onb_step">ຂັ້ນຕອນ %1$d ຈາກ %2$d</string>
     <string name="onb_mic_title">ອະນຸຍາດໄມໂຄຣໂຟນ</string>
     <string name="onb_mic_body">Volla Speech ຟັງສະເພາະຕອນທີ່ທ່ານບອກໃຫ້ພິມ. ທຸກຢ່າງຢູ່ໃນອຸປະກອນຂອງທ່ານ.</string>

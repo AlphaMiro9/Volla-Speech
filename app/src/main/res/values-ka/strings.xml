@@ -63,6 +63,12 @@
     <string name="lang_missing_body">აპმა მოითხოვა ენა: %1$s. ჩამოტვირთეთ ენის პაკეტი ამ ენაზე საკარნახოდ ან აირჩიეთ სხვა ენა.</string>
     <string name="lang_unsupported_body">აპმა მოითხოვა ენა: %1$s, რომელსაც Volla Speech ჯერ ვერ ამოიცნობს. აირჩიეთ სხვა ენა.</string>
 
+    <string name="dictionary">ლექსიკონი</string>
+    <string name="dictionary_empty">დაამატეთ სახელები და ტერმინები</string>
+    <string name="dictionary_body">სახელები და ტერმინები, რომლებსაც კარნახი უპირატესობას ანიჭებს, როცა მსგავს რამეს ისმენს. ისინი თქვენს მოწყობილობაზე რჩება.</string>
+    <string name="dictionary_add">სიტყვის დამატება</string>
+    <string name="dictionary_remember">„%1$s“ – დამახსოვრება</string>
+
     <string name="onb_step">ნაბიჯი %1$d / %2$d</string>
     <string name="onb_mic_title">დაუშვით მიკროფონი</string>
     <string name="onb_mic_body">Volla Speech უსმენს მხოლოდ კარნახის დროს. ყველაფერი თქვენს მოწყობილობაზე რჩება.</string>

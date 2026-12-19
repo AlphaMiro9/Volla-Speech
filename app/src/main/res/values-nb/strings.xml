@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Appen ba om %1$s. Last ned språkpakken for å diktere på språket, eller velg et annet språk.</string>
     <string name="lang_unsupported_body">Appen ba om %1$s, som Volla Speech ikke kan gjenkjenne ennå. Velg et annet språk.</string>
 
+    <string name="dictionary">Ordbok</string>
+    <string name="dictionary_empty">Legg til navn og faguttrykk</string>
+    <string name="dictionary_body">Navn og faguttrykk som diktering foretrekker når den hører noe lignende. De blir på enheten din.</string>
+    <string name="dictionary_add">Legg til et ord</string>
+    <string name="dictionary_remember">Husk «%1$s»</string>
+
     <string name="onb_step">Trinn %1$d av %2$d</string>
     <string name="onb_mic_title">Tillat mikrofonen</string>
     <string name="onb_mic_body">Volla Speech lytter bare mens du dikterer. Alt blir på enheten din.</string>

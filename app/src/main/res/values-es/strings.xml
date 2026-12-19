@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s no está descargado</string>
     <string name="lang_missing_body">La app pidió %1$s. Descarga el paquete de idioma para dictar en él o elige otro idioma.</string>
     <string name="lang_unsupported_body">La app pidió %1$s, que Volla Speech aún no puede reconocer. Elige otro idioma.</string>
+    <string name="dictionary">Diccionario</string>
+    <string name="dictionary_empty">Añade nombres y términos técnicos</string>
+    <string name="dictionary_body">Nombres y términos técnicos que el dictado prefiere cuando oye algo parecido. Se quedan en tu dispositivo.</string>
+    <string name="dictionary_add">Añadir una palabra</string>
+    <string name="dictionary_remember">Recordar «%1$s»</string>
+
     <string name="onb_step">Paso %1$d de %2$d</string>
     <string name="onb_mic_title">Permitir el micrófono</string>
     <string name="onb_mic_body">Volla Speech solo escucha mientras dictas. Todo se queda en tu dispositivo.</string>

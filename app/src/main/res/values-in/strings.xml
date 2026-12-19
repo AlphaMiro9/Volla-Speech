@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s belum diunduh</string>
     <string name="lang_missing_body">Aplikasi meminta %1$s. Unduh paket bahasanya untuk mendikte dalam bahasa itu, atau pilih bahasa lain.</string>
     <string name="lang_unsupported_body">Aplikasi meminta %1$s, yang belum bisa dikenali Volla Speech. Pilih bahasa lain.</string>
+    <string name="dictionary">Kamus</string>
+    <string name="dictionary_empty">Tambahkan nama dan istilah teknis</string>
+    <string name="dictionary_body">Nama dan istilah teknis yang diutamakan dikte saat mendengar sesuatu yang mirip. Semuanya tetap di perangkat Anda.</string>
+    <string name="dictionary_add">Tambahkan kata</string>
+    <string name="dictionary_remember">Ingat “%1$s”</string>
+
     <string name="onb_step">Langkah %1$d dari %2$d</string>
     <string name="onb_mic_title">Izinkan mikrofon</string>
     <string name="onb_mic_body">Volla Speech hanya mendengarkan saat Anda mendikte. Semuanya tetap di perangkat Anda.</string>

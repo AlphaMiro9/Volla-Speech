@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Հավելվածը պահանջել է այս լեզուն՝ %1$s։ Ներբեռնեք լեզվի փաթեթը՝ այդ լեզվով թելադրելու համար, կամ ընտրեք այլ լեզու։</string>
     <string name="lang_unsupported_body">Հավելվածը պահանջել է այս լեզուն՝ %1$s, որը Volla Speech-ը դեռ չի ճանաչում։ Ընտրեք այլ լեզու։</string>
 
+    <string name="dictionary">Բառարան</string>
+    <string name="dictionary_empty">Ավելացրեք անուններ և մասնագիտական բառեր</string>
+    <string name="dictionary_body">Անուններ և մասնագիտական բառեր, որոնց թելադրումը նախապատվություն է տալիս, երբ նման բան է լսում։ Դրանք մնում են ձեր սարքում։</string>
+    <string name="dictionary_add">Ավելացնել բառ</string>
+    <string name="dictionary_remember">Հիշել «%1$s»</string>
+
     <string name="onb_step">Քայլ %1$d՝ %2$d-ից</string>
     <string name="onb_mic_title">Թույլատրեք խոսափողը</string>
     <string name="onb_mic_body">Volla Speech-ը լսում է միայն թելադրելու ընթացքում։ Ամեն ինչ մնում է ձեր սարքում։</string>

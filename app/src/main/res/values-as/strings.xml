@@ -63,6 +63,12 @@
     <string name="lang_missing_body">এপ্‌টোৱে %1$s বিচাৰিছে। সেই ভাষাত কৈ লিখিবলৈ ভাষাৰ পেকটো ডাউনল’ড কৰক বা আন ভাষা বাছনি কৰক।</string>
     <string name="lang_unsupported_body">এপ্‌টোৱে %1$s বিচাৰিছে, যিটো Volla Speech-এ এতিয়াও চিনাক্ত কৰিব নোৱাৰে। আন ভাষা বাছনি কৰক।</string>
 
+    <string name="dictionary">অভিধান</string>
+    <string name="dictionary_empty">নাম আৰু কাৰিকৰী শব্দ যোগ কৰক</string>
+    <string name="dictionary_body">নাম আৰু কাৰিকৰী শব্দ, যিবোৰ একেধৰণৰ কিবা শুনিলে শ্ৰুতলিখনে অগ্ৰাধিকাৰ দিয়ে। সেইবোৰ আপোনাৰ ডিভাইচতে থাকে।</string>
+    <string name="dictionary_add">এটা শব্দ যোগ কৰক</string>
+    <string name="dictionary_remember">“%1$s” মনত ৰাখক</string>
+
     <string name="onb_step">পদক্ষেপ %1$d / %2$d</string>
     <string name="onb_mic_title">মাইক্ৰ’ফ’নৰ অনুমতি দিয়ক</string>
     <string name="onb_mic_body">আপুনি কৈ লিখাৰ সময়তহে Volla Speech-এ শুনে। সকলো আপোনাৰ ডিভাইচতে থাকে।</string>

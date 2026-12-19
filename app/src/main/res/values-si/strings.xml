@@ -63,6 +63,12 @@
     <string name="lang_missing_body">යෙදුම %1$s ඉල්ලා ඇත. එම භාෂාවෙන් කියා ලිවීමට භාෂා ඇසුරුම බාගන්න, නැතහොත් වෙනත් භාෂාවක් තෝරන්න.</string>
     <string name="lang_unsupported_body">යෙදුම %1$s ඉල්ලා ඇත, නමුත් Volla Speech හට එය තවම හඳුනාගත නොහැක. වෙනත් භාෂාවක් තෝරන්න.</string>
 
+    <string name="dictionary">ශබ්දකෝෂය</string>
+    <string name="dictionary_empty">නම් සහ තාක්ෂණික වචන එක් කරන්න</string>
+    <string name="dictionary_body">සමාන දෙයක් ඇසුණු විට හඬින් ලිවීම ප්‍රමුඛත්වය දෙන නම් සහ තාක්ෂණික වචන. ඒවා ඔබේ උපාංගයේම පවතී.</string>
+    <string name="dictionary_add">වචනයක් එක් කරන්න</string>
+    <string name="dictionary_remember">“%1$s” මතක තබා ගන්න</string>
+
     <string name="onb_step">පියවර %1$d / %2$d</string>
     <string name="onb_mic_title">මයික්‍රෆෝනයට අවසර දෙන්න</string>
     <string name="onb_mic_body">Volla Speech සවන් දෙන්නේ ඔබ කියා ලියන විට පමණි. සියල්ල ඔබේ උපාංගයේම පවතී.</string>

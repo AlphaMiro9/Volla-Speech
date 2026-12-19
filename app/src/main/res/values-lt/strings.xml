@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Programa prašo kalbos: %1$s. Atsisiųskite kalbos paketą, kad diktuotumėte šia kalba, arba pasirinkite kitą.</string>
     <string name="lang_unsupported_body">Programa prašo kalbos: %1$s, kurios „Volla Speech“ dar neatpažįsta. Pasirinkite kitą kalbą.</string>
 
+    <string name="dictionary">Žodynas</string>
+    <string name="dictionary_empty">Pridėkite vardų ir terminų</string>
+    <string name="dictionary_body">Vardai ir terminai, kuriems diktuojant teikiama pirmenybė, kai išgirstama kažkas panašaus. Jie lieka jūsų įrenginyje.</string>
+    <string name="dictionary_add">Pridėti žodį</string>
+    <string name="dictionary_remember">Įsiminti „%1$s“</string>
+
     <string name="onb_step">%1$d veiksmas iš %2$d</string>
     <string name="onb_mic_title">Leiskite mikrofoną</string>
     <string name="onb_mic_body">„Volla Speech“ klausosi tik jums diktuojant. Viskas lieka jūsų įrenginyje.</string>

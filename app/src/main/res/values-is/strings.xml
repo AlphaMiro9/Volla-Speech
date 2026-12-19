@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Forritið bað um %1$s. Sæktu tungumálapakkann til að lesa inn á málinu eða veldu annað tungumál.</string>
     <string name="lang_unsupported_body">Forritið bað um %1$s, sem Volla Speech getur ekki greint enn. Veldu annað tungumál.</string>
 
+    <string name="dictionary">Orðabók</string>
+    <string name="dictionary_empty">Bættu við nöfnum og fagorðum</string>
+    <string name="dictionary_body">Nöfn og fagorð sem upplestur tekur fram yfir önnur þegar eitthvað svipað heyrist. Þau eru áfram í tækinu þínu.</string>
+    <string name="dictionary_add">Bæta við orði</string>
+    <string name="dictionary_remember">Muna „%1$s“</string>
+
     <string name="onb_step">Skref %1$d af %2$d</string>
     <string name="onb_mic_title">Leyfðu hljóðnemann</string>
     <string name="onb_mic_body">Volla Speech hlustar aðeins á meðan þú lest inn. Allt er áfram í tækinu þínu.</string>

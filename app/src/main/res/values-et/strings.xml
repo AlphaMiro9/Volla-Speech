@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Rakendus soovis keelt %1$s. Laadi alla keelepakett, et selles keeles dikteerida, või vali teine keel.</string>
     <string name="lang_unsupported_body">Rakendus soovis keelt %1$s, mida Volla Speech veel ei tuvasta. Vali teine keel.</string>
 
+    <string name="dictionary">Sõnastik</string>
+    <string name="dictionary_empty">Lisa nimesid ja oskussõnu</string>
+    <string name="dictionary_body">Nimed ja oskussõnad, mida dikteerimine eelistab, kui kuuleb midagi sarnast. Need jäävad sinu seadmesse.</string>
+    <string name="dictionary_add">Lisa sõna</string>
+    <string name="dictionary_remember">Jäta meelde „%1$s“</string>
+
     <string name="onb_step">%1$d. samm %2$d-st</string>
     <string name="onb_mic_title">Luba mikrofon</string>
     <string name="onb_mic_body">Volla Speech kuulab ainult dikteerimise ajal. Kõik jääb sinu seadmesse.</string>

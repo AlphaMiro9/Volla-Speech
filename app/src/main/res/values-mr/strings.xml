@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s डाउनलोड केलेली नाही</string>
     <string name="lang_missing_body">ॲपने %1$s मागितली आहे. त्या भाषेत बोलून लिहिण्यासाठी भाषा पॅक डाउनलोड करा किंवा दुसरी भाषा निवडा.</string>
     <string name="lang_unsupported_body">ॲपने %1$s मागितली आहे, जी Volla Speech अजून ओळखू शकत नाही. दुसरी भाषा निवडा.</string>
+    <string name="dictionary">शब्दकोश</string>
+    <string name="dictionary_empty">नावे आणि तांत्रिक शब्द जोडा</string>
+    <string name="dictionary_body">मिळतेजुळते काही ऐकल्यावर डिक्टेशन प्राधान्य देते ती नावे आणि तांत्रिक शब्द. ते तुमच्या डिव्हाइसवरच राहतात.</string>
+    <string name="dictionary_add">शब्द जोडा</string>
+    <string name="dictionary_remember">“%1$s” लक्षात ठेवा</string>
+
     <string name="onb_step">पायरी %1$d / %2$d</string>
     <string name="onb_mic_title">मायक्रोफोनला परवानगी द्या</string>
     <string name="onb_mic_body">तुम्ही बोलून लिहिताना फक्त Volla Speech ऐकते. सर्व काही तुमच्या डिव्हाइसवरच राहते.</string>

@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s не завантажено</string>
     <string name="lang_missing_body">Застосунок запитав %1$s. Завантажте мовний пакет, щоб диктувати цією мовою, або виберіть іншу.</string>
     <string name="lang_unsupported_body">Застосунок запитав %1$s, але Volla Speech поки не вміє її розпізнавати. Виберіть іншу мову.</string>
+    <string name="dictionary">Словник</string>
+    <string name="dictionary_empty">Додайте імена й терміни</string>
+    <string name="dictionary_body">Імена й терміни, яким диктування надає перевагу, коли чує щось схоже. Вони залишаються на вашому пристрої.</string>
+    <string name="dictionary_add">Додати слово</string>
+    <string name="dictionary_remember">Запам’ятати «%1$s»</string>
+
     <string name="onb_step">Крок %1$d з %2$d</string>
     <string name="onb_mic_title">Дозвольте мікрофон</string>
     <string name="onb_mic_body">Volla Speech слухає лише під час диктування. Усе залишається на вашому пристрої.</string>

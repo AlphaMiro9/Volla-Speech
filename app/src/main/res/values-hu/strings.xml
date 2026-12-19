@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Az app ezt a nyelvet kérte: %1$s. Töltsd le a nyelvi csomagot, ha ezen a nyelven diktálnál, vagy válassz másikat.</string>
     <string name="lang_unsupported_body">Az app ezt a nyelvet kérte: %1$s, ezt azonban a Volla Speech még nem ismeri fel. Válassz másik nyelvet.</string>
 
+    <string name="dictionary">Szótár</string>
+    <string name="dictionary_empty">Nevek és szakszavak hozzáadása</string>
+    <string name="dictionary_body">Nevek és szakszavak, amelyeket a diktálás előnyben részesít, ha hasonlót hall. Az eszközödön maradnak.</string>
+    <string name="dictionary_add">Szó hozzáadása</string>
+    <string name="dictionary_remember">„%1$s” megjegyzése</string>
+
     <string name="onb_step">%1$d. lépés, összesen %2$d</string>
     <string name="onb_mic_title">Mikrofon engedélyezése</string>
     <string name="onb_mic_body">A Volla Speech csak diktálás közben figyel. Minden az eszközödön marad.</string>

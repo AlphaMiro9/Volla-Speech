@@ -36,6 +36,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.painterResource
@@ -56,6 +57,7 @@ import app.vollaspeech.update.AppUpdateCard
 fun HomeScreen(
     vm: MainViewModel,
     onOpenLanguages: () -> Unit,
+    onOpenDictionary: () -> Unit,
     onOpenKeyboardSettings: () -> Unit,
     onOpenVoiceSettings: () -> Unit,
     onAddTile: (() -> Unit)?,
@@ -161,6 +163,7 @@ fun HomeScreen(
                 if (state.installed.isNotEmpty()) {
                     item(key = "languages") { LanguagesEntry(state, onOpenLanguages) }
                 }
+                item(key = "dictionary") { DictionaryEntry(state.settings.words, onOpenDictionary) }
                 // optional extras: only what is still open
                 item(key = "extras") {
                     ExtrasCard(
@@ -228,11 +231,40 @@ private fun LanguagesEntry(state: HomeState, onClick: () -> Unit) {
         fixed != null -> languageName(fixed, locale)
         else -> stringResource(R.string.languages_summary_auto, names)
     }
+    Entry(
+        icon = R.drawable.ic_translate,
+        title = stringResource(R.string.languages),
+        summary = summary,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        onClick = onClick,
+    )
+}
+
+/** The user's own words: the newest ones, or what they are for. */
+@Composable
+private fun DictionaryEntry(words: List<String>, onClick: () -> Unit) {
+    Entry(
+        icon = R.drawable.ic_book,
+        title = stringResource(R.string.dictionary),
+        summary = when {
+            words.isEmpty() -> stringResource(R.string.dictionary_empty)
+            else -> words.take(3).joinToString(", ") + if (words.size > 3) " +${words.size - 3}" else ""
+        },
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        onClick = onClick,
+    )
+}
+
+/** Leads to a page of its own. */
+@Composable
+private fun Entry(icon: Int, title: String, summary: String, color: Color, contentColor: Color, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        color = color,
+        contentColor = contentColor,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -240,9 +272,9 @@ private fun LanguagesEntry(state: HomeState, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(painterResource(R.drawable.ic_translate), null)
+            Icon(painterResource(icon), null)
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.languages), style = MaterialTheme.typography.titleMedium)
+                Text(title, style = MaterialTheme.typography.titleMedium)
                 Text(summary, style = MaterialTheme.typography.bodyMedium)
             }
             Icon(painterResource(R.drawable.ic_chevron_right), null)

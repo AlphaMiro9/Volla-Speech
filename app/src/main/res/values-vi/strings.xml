@@ -56,6 +56,12 @@
     <string name="lang_missing_title">Chưa tải xuống %1$s</string>
     <string name="lang_missing_body">Ứng dụng yêu cầu %1$s. Hãy tải gói ngôn ngữ để đọc chính tả bằng ngôn ngữ đó hoặc chọn ngôn ngữ khác.</string>
     <string name="lang_unsupported_body">Ứng dụng yêu cầu %1$s, ngôn ngữ mà Volla Speech chưa nhận diện được. Hãy chọn ngôn ngữ khác.</string>
+    <string name="dictionary">Từ điển</string>
+    <string name="dictionary_empty">Thêm tên riêng và thuật ngữ</string>
+    <string name="dictionary_body">Tên riêng và thuật ngữ được ưu tiên khi đọc chính tả nghe thấy từ tương tự. Chúng chỉ nằm trên thiết bị của bạn.</string>
+    <string name="dictionary_add">Thêm từ</string>
+    <string name="dictionary_remember">Ghi nhớ “%1$s”</string>
+
     <string name="onb_step">Bước %1$d / %2$d</string>
     <string name="onb_mic_title">Cho phép micrô</string>
     <string name="onb_mic_body">Volla Speech chỉ nghe khi bạn đọc chính tả. Mọi thứ đều ở trên thiết bị của bạn.</string>

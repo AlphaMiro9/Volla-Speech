@@ -63,6 +63,12 @@
     <string name="lang_missing_body">ആപ്പ് %1$s ആവശ്യപ്പെട്ടു. ആ ഭാഷയിൽ പറഞ്ഞെഴുതാൻ ഭാഷാ പായ്ക്ക് ഡൗൺലോഡ് ചെയ്യുക, അല്ലെങ്കിൽ മറ്റൊരു ഭാഷ തിരഞ്ഞെടുക്കുക.</string>
     <string name="lang_unsupported_body">ആപ്പ് %1$s ആവശ്യപ്പെട്ടു, Volla Speech-ന് അത് ഇതുവരെ തിരിച്ചറിയാനാകില്ല. മറ്റൊരു ഭാഷ തിരഞ്ഞെടുക്കുക.</string>
 
+    <string name="dictionary">നിഘണ്ടു</string>
+    <string name="dictionary_empty">പേരുകളും സാങ്കേതിക പദങ്ങളും ചേർക്കുക</string>
+    <string name="dictionary_body">സമാനമായ എന്തെങ്കിലും കേൾക്കുമ്പോൾ ഡിക്റ്റേഷൻ മുൻഗണന നൽകുന്ന പേരുകളും സാങ്കേതിക പദങ്ങളും. അവ നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ നിലനിൽക്കും.</string>
+    <string name="dictionary_add">വാക്ക് ചേർക്കുക</string>
+    <string name="dictionary_remember">“%1$s” ഓർത്തുവയ്ക്കുക</string>
+
     <string name="onb_step">ഘട്ടം %1$d / %2$d</string>
     <string name="onb_mic_title">മൈക്രോഫോൺ അനുവദിക്കുക</string>
     <string name="onb_mic_body">നിങ്ങൾ പറഞ്ഞെഴുതുമ്പോൾ മാത്രമേ Volla Speech കേൾക്കൂ. എല്ലാം നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ നിൽക്കും.</string>

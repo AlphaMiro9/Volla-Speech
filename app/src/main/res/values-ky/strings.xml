@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Колдонмо бул тилди сурады: %1$s. Ал тилде айтып жаздыруу үчүн тил топтомун жүктөп алыңыз же башка тил тандаңыз.</string>
     <string name="lang_unsupported_body">Колдонмо бул тилди сурады: %1$s, бирок Volla Speech аны азырынча тааный албайт. Башка тил тандаңыз.</string>
 
+    <string name="dictionary">Сөздүк</string>
+    <string name="dictionary_empty">Ысымдарды жана терминдерди кошуңуз</string>
+    <string name="dictionary_body">Окшош нерсе укканда диктант артык көргөн ысымдар жана терминдер. Алар түзмөгүңүздө калат.</string>
+    <string name="dictionary_add">Сөз кошуу</string>
+    <string name="dictionary_remember">«%1$s» сөзүн эстеп калуу</string>
+
     <string name="onb_step">%1$d-кадам, баары %2$d</string>
     <string name="onb_mic_title">Микрофонго уруксат бериңиз</string>
     <string name="onb_mic_body">Volla Speech сиз айтып жаздырып жатканда гана угат. Баары түзмөгүңүздө калат.</string>

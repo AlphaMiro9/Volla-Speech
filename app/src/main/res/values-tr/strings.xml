@@ -56,6 +56,12 @@
     <string name="lang_missing_title">%1$s indirilmedi</string>
     <string name="lang_missing_body">Uygulama %1$s istedi. Bu dilde dikte etmek için dil paketini indirin veya başka bir dil seçin.</string>
     <string name="lang_unsupported_body">Uygulama %1$s istedi, ancak Volla Speech bu dili henüz tanıyamıyor. Başka bir dil seçin.</string>
+    <string name="dictionary">Sözlük</string>
+    <string name="dictionary_empty">Adlar ve teknik terimler ekleyin</string>
+    <string name="dictionary_body">Dikte, benzer bir şey duyduğunda bu adları ve teknik terimleri tercih eder. Cihazınızda kalırlar.</string>
+    <string name="dictionary_add">Sözcük ekle</string>
+    <string name="dictionary_remember">“%1$s” sözcüğünü hatırla</string>
+
     <string name="onb_step">Adım %1$d / %2$d</string>
     <string name="onb_mic_title">Mikrofona izin verin</string>
     <string name="onb_mic_body">Volla Speech yalnızca siz dikte ederken dinler. Her şey cihazınızda kalır.</string>

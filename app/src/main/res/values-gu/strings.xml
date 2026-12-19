@@ -63,6 +63,12 @@
     <string name="lang_missing_body">ઍપે %1$s માગી છે. તે ભાષામાં બોલીને લખવા માટે ભાષા પૅક ડાઉનલોડ કરો અથવા બીજી ભાષા પસંદ કરો.</string>
     <string name="lang_unsupported_body">ઍપે %1$s માગી છે, જેને Volla Speech હજી ઓળખી શકતું નથી. બીજી ભાષા પસંદ કરો.</string>
 
+    <string name="dictionary">શબ્દકોશ</string>
+    <string name="dictionary_empty">નામો અને તકનીકી શબ્દો ઉમેરો</string>
+    <string name="dictionary_body">નામો અને તકનીકી શબ્દો, જેને કંઈક મળતું આવતું સાંભળે ત્યારે શ્રુતલેખન પ્રાધાન્ય આપે છે. તે તમારા ઉપકરણ પર જ રહે છે.</string>
+    <string name="dictionary_add">શબ્દ ઉમેરો</string>
+    <string name="dictionary_remember">“%1$s” યાદ રાખો</string>
+
     <string name="onb_step">પગલું %1$d / %2$d</string>
     <string name="onb_mic_title">માઇક્રોફોનની મંજૂરી આપો</string>
     <string name="onb_mic_body">Volla Speech ફક્ત તમે બોલીને લખો ત્યારે જ સાંભળે છે. બધું તમારા ડિવાઇસ પર જ રહે છે.</string>

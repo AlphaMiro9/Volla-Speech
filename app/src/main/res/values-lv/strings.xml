@@ -63,6 +63,12 @@
     <string name="lang_missing_body">Lietotne pieprasīja valodu: %1$s. Lejupielādējiet valodas pakotni, lai tajā diktētu, vai izvēlieties citu valodu.</string>
     <string name="lang_unsupported_body">Lietotne pieprasīja valodu: %1$s, ko Volla Speech vēl nevar atpazīt. Izvēlieties citu valodu.</string>
 
+    <string name="dictionary">Vārdnīca</string>
+    <string name="dictionary_empty">Pievienojiet vārdus un terminus</string>
+    <string name="dictionary_body">Personvārdi un termini, kam diktēšana dod priekšroku, kad dzird ko līdzīgu. Tie paliek jūsu ierīcē.</string>
+    <string name="dictionary_add">Pievienot vārdu</string>
+    <string name="dictionary_remember">Atcerēties “%1$s”</string>
+
     <string name="onb_step">%1$d. darbība no %2$d</string>
     <string name="onb_mic_title">Atļaujiet mikrofonu</string>
     <string name="onb_mic_body">Volla Speech klausās tikai diktēšanas laikā. Viss paliek jūsu ierīcē.</string>
