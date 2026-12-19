@@ -44,6 +44,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
+import app.vollaspeech.ui.main.Extra
+import app.vollaspeech.ui.main.ExtraRow
 import app.vollaspeech.ui.voice.CopyButton
 import app.vollaspeech.ui.voice.LanguageChoice
 import app.vollaspeech.ui.voice.LanguagePicker
@@ -59,6 +61,8 @@ fun TranscribeScreen(
     onShare: (String) -> Unit,
     onSaveSubtitles: (name: String) -> Unit,
     onOpenApp: () -> Unit,
+    /** Adds the tile for live subtitles; null once it is there, or where Android cannot ask for it. */
+    onAddCaptions: (() -> Unit)?,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val installed by vm.installed.collectAsStateWithLifecycle()
@@ -88,6 +92,13 @@ fun TranscribeScreen(
         Column(if (full) Modifier.fillMaxSize() else Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (s == null) {
                 ChooseFile(onPickAudio, onPickVideo)
+                AnimatedVisibility(onAddCaptions != null) {
+                    Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                        Box(Modifier.padding(vertical = 8.dp)) {
+                            ExtraRow(Extra.Captions, done = false, onAction = { onAddCaptions?.invoke() }, onDismiss = null)
+                        }
+                    }
+                }
                 return@Column
             }
             if (s.phase == TranscribeState.Phase.NoLanguage) {

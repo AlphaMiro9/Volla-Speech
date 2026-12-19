@@ -89,12 +89,11 @@ data class HomeState(
         else -> null
     }
 
-    /** Extras still open: done or hidden ones drop out. */
+    /** Extras still open: done or hidden ones drop out. Live subtitles are offered on the recordings page instead. */
     val extras: List<Extra> get() = buildList {
         if (!keyboardReady) add(Extra.Keyboard)
         if (!setup.defaultRecognizer) add(Extra.Recognizer)
         if (tileSupported && !setup.tileAdded) add(Extra.Tile)
-        if (tileSupported && !setup.captionsTileAdded) add(Extra.Captions)
     }.filter { it.name !in setup.dismissed }
 
     companion object {
