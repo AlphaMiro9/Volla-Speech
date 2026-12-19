@@ -98,7 +98,8 @@ class CaptionsActivity : ComponentActivity() {
     private fun askToRecord() {
         val manager = getSystemService(MediaProjectionManager::class.java)
         record.launch(
-            // without the choice of a single app: the sound always comes from all of them
+            // without the choice of a single app: the sound always comes from all of them. Android 17 has a builder that
+            // takes a reason to show, but offers the single app again and leaves the reason out
             if (Build.VERSION.SDK_INT >= 34) manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
             else manager.createScreenCaptureIntent(),
         )
@@ -160,7 +161,7 @@ private fun Captions(state: CaptionsService.State, small: Boolean, onClose: () -
             style = TextStyle(color = Color.White, textAlign = TextAlign.Center, fontWeight = FontWeight.Medium, lineHeight = 1.25.em),
             // as large as the window allows
             autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = if (small) 18.sp else 30.sp, stepSize = 0.5.sp),
-            modifier = Modifier.fillMaxSize().then(if (small) Modifier.padding(8.dp) else Modifier.safeDrawingPadding().padding(24.dp, 72.dp)),
+            modifier = if (small) Modifier.padding(8.dp) else Modifier.safeDrawingPadding().padding(24.dp, 72.dp),
         )
         if (!small) {
             IconButton(onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).safeDrawingPadding().padding(8.dp)) {

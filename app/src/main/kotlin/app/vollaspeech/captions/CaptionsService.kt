@@ -63,7 +63,9 @@ class CaptionsService : Service() {
         }, Handler(Looper.getMainLooper()))
         _state.value = State()
         scope.launch {
-            val config = vollaApp.models.engineConfig(vollaApp.settings.current()) ?: return@launch stopSelf()
+            // whatever language is set for dictation: videos speak their own
+            val settings = vollaApp.settings.current().copy(autoDetect = true)
+            val config = vollaApp.models.engineConfig(settings) ?: return@launch stopSelf()
             listen(p, config)
         }
         return START_NOT_STICKY
