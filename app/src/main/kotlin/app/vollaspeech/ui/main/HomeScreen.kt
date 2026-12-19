@@ -173,6 +173,7 @@ fun HomeScreen(
                         summary = stringResource(R.string.transcribe_summary),
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
                         contentColor = MaterialTheme.colorScheme.onSurface,
+                        iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         onClick = onOpenTranscribe,
                     )
                 }
@@ -266,13 +267,14 @@ private fun DictionaryEntry(words: List<String>, onClick: () -> Unit) {
         },
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         contentColor = MaterialTheme.colorScheme.onSurface,
+        iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
         onClick = onClick,
     )
 }
 
 /** Leads to a page of its own. */
 @Composable
-private fun Entry(icon: Int, title: String, summary: String, color: Color, contentColor: Color, onClick: () -> Unit) {
+private fun Entry(icon: Int, title: String, summary: String, color: Color, contentColor: Color, onClick: () -> Unit, iconColor: Color = contentColor) {
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.extraLarge,
@@ -285,12 +287,12 @@ private fun Entry(icon: Int, title: String, summary: String, color: Color, conte
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(painterResource(icon), null)
+            Icon(painterResource(icon), null, tint = iconColor)
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleMedium)
                 Text(summary, style = MaterialTheme.typography.bodyMedium)
             }
-            Icon(painterResource(R.drawable.ic_chevron_right), null)
+            Icon(painterResource(R.drawable.ic_chevron_right), null, tint = iconColor)
         }
     }
 }
