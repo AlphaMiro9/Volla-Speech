@@ -6,6 +6,8 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+## [0.9.3] – 2026-12-19
+
 - **Wörterbuch:** Auf der Startseite lassen sich eigene Wörter eintragen, etwa Namen und Fachwörter. Die Erkennung
   bevorzugt sie, wenn etwas ähnlich klingt. Sie bleiben auf dem Gerät.
 - **Verbessertes Wort merken:** Wer ein falsch verstandenes Wort mit der normalen Tastatur verbessert und zurückkommt,
@@ -163,7 +165,8 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
 - Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
 
-[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.9.2...HEAD
+[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.9.3...HEAD
+[0.9.3]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.3
 [0.9.2]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.2
 [0.9.1]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.1
 [0.9.0]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.0
