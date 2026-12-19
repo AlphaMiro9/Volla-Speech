@@ -283,6 +283,8 @@ fun ExtraRow(extra: Extra, done: Boolean, onAction: () -> Unit, onDismiss: (() -
     ListItem(
         colors = ListItemDefaults.colors(containerColor = container),
         leadingContent = { Icon(painterResource(icon), null) },
+        // the dictation tile has it as its title
+        overlineContent = if (extra == Extra.Captions) { { Text(stringResource(R.string.setup_tile)) } } else null,
         trailingContent = when {
             done -> { { Icon(painterResource(R.drawable.ic_check), stringResource(R.string.done), tint = MaterialTheme.colorScheme.primary) } }
             onDismiss != null -> { { IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dismiss)) } } }
