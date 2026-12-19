@@ -70,6 +70,19 @@
     <string name="dictionary_add">Add a word</string>
     <string name="dictionary_remember">Remember “%1$s”</string>
 
+    <string name="transcribe">Recording to text</string>
+    <string name="transcribe_summary">Audio and video files, with subtitles</string>
+    <string name="transcribe_body">Choose a file or share one here from another app. Everything stays on your device.</string>
+    <string name="transcribe_audio">Audio file</string>
+    <string name="transcribe_video">Video</string>
+    <string name="transcribe_working">Converting to text… %1$d%%</string>
+    <string name="transcribe_no_audio">This file has no sound that can be read.</string>
+    <string name="transcribe_no_speech">No speech found.</string>
+    <string name="subtitles_save">Save subtitles (SRT)</string>
+    <string name="share_text">Share text</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+
     <string name="onb_step">Step %1$d of %2$d</string>
     <string name="onb_mic_title">Allow the microphone</string>
     <string name="onb_mic_body">Volla Speech only listens while you dictate. Everything stays on your device.</string>

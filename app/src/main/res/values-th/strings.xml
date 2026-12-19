@@ -69,6 +69,19 @@
     <string name="dictionary_add">เพิ่มคำ</string>
     <string name="dictionary_remember">จำ “%1$s”</string>
 
+    <string name="transcribe">แปลงเสียงเป็นข้อความ</string>
+    <string name="transcribe_summary">ไฟล์เสียงและวิดีโอ พร้อมคำบรรยาย</string>
+    <string name="transcribe_body">เลือกไฟล์หรือแชร์มาที่นี่จากแอปอื่น ทุกอย่างอยู่ในอุปกรณ์ของคุณ</string>
+    <string name="transcribe_audio">ไฟล์เสียง</string>
+    <string name="transcribe_video">วิดีโอ</string>
+    <string name="transcribe_working">กำลังแปลงเป็นข้อความ… %1$d%%</string>
+    <string name="transcribe_no_audio">ไฟล์นี้ไม่มีเสียงที่อ่านได้</string>
+    <string name="transcribe_no_speech">ไม่พบเสียงพูด</string>
+    <string name="subtitles_save">บันทึกคำบรรยาย (SRT)</string>
+    <string name="share_text">แชร์ข้อความ</string>
+    <string name="play">เล่น</string>
+    <string name="pause">หยุดชั่วคราว</string>
+
     <string name="onb_step">ขั้นตอนที่ %1$d จาก %2$d</string>
     <string name="onb_mic_title">อนุญาตไมโครโฟน</string>
     <string name="onb_mic_body">Volla Speech จะฟังเฉพาะขณะที่คุณป้อนตามคำบอก ทุกอย่างอยู่ในอุปกรณ์ของคุณ</string>

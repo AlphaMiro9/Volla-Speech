@@ -69,6 +69,19 @@
     <string name="dictionary_add">এটা শব্দ যোগ কৰক</string>
     <string name="dictionary_remember">“%1$s” মনত ৰাখক</string>
 
+    <string name="transcribe">ৰেকৰ্ডিঙৰ পৰা পাঠ</string>
+    <string name="transcribe_summary">অডিঅ’ আৰু ভিডিঅ’ ফাইল, ছাবটাইটেলৰ সৈতে</string>
+    <string name="transcribe_body">এটা ফাইল বাছনি কৰক বা আন এপৰ পৰা ইয়ালৈ শ্বেয়াৰ কৰক। সকলো আপোনাৰ ডিভাইচতে থাকে।</string>
+    <string name="transcribe_audio">অডিঅ’ ফাইল</string>
+    <string name="transcribe_video">ভিডিঅ’</string>
+    <string name="transcribe_working">পাঠলৈ ৰূপান্তৰ কৰি থকা হৈছে… %1$d%%</string>
+    <string name="transcribe_no_audio">এই ফাইলত পঢ়িব পৰা কোনো শব্দ নাই।</string>
+    <string name="transcribe_no_speech">কোনো কথা পোৱা নগ’ল।</string>
+    <string name="subtitles_save">ছাবটাইটেল ছেভ কৰক (SRT)</string>
+    <string name="share_text">পাঠ শ্বেয়াৰ কৰক</string>
+    <string name="play">প্লে’ কৰক</string>
+    <string name="pause">পজ কৰক</string>
+
     <string name="onb_step">পদক্ষেপ %1$d / %2$d</string>
     <string name="onb_mic_title">মাইক্ৰ’ফ’নৰ অনুমতি দিয়ক</string>
     <string name="onb_mic_body">আপুনি কৈ লিখাৰ সময়তহে Volla Speech-এ শুনে। সকলো আপোনাৰ ডিভাইচতে থাকে।</string>

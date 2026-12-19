@@ -15,9 +15,16 @@ pub struct Guess {
 pub struct Lid(Model);
 
 impl Lid {
-    /// Reads the weights (uncompressed `tinylid.bin`).
-    pub fn load(model: &[u8]) -> Result<Lid, String> {
-        Model::from_bytes(model).map(Lid).map_err(|e| format!("tinylid: {e}"))
+    /// Reads the weights (uncompressed `tinylid.bin`) and the VAD's, for [`speech`](Lid::speech).
+    pub fn load(model: &[u8], vad: &[u8]) -> Result<Lid, String> {
+        let mut m = Model::from_bytes(model).map_err(|e| format!("tinylid: {e}"))?;
+        m.set_vad(vad).map_err(|e| format!("vad: {e}"))?;
+        Ok(Lid(m))
+    }
+
+    /// Only the speech in a 16 kHz clip: without music and noise, which a recording may start with.
+    pub fn speech(&self, x: &[f32]) -> Vec<f32> {
+        self.0.speech(x).unwrap_or_default()
     }
 
     /// Probabilities of every language for a 16 kHz clip.
@@ -37,6 +44,6 @@ mod tests {
 
     #[test]
     fn other_files_are_refused() {
-        assert!(Lid::load(b"not a model").is_err());
+        assert!(Lid::load(b"not a model", b"").is_err());
     }
 }

@@ -69,6 +69,19 @@
     <string name="dictionary_add">Woord toevoegen</string>
     <string name="dictionary_remember">‘%1$s’ onthouden</string>
 
+    <string name="transcribe">Opname naar tekst</string>
+    <string name="transcribe_summary">Audio- en videobestanden, met ondertiteling</string>
+    <string name="transcribe_body">Kies een bestand of deel het hierheen vanuit een andere app. Alles blijft op je apparaat.</string>
+    <string name="transcribe_audio">Audiobestand</string>
+    <string name="transcribe_video">Video</string>
+    <string name="transcribe_working">Wordt omgezet in tekst… %1$d%%</string>
+    <string name="transcribe_no_audio">Dit bestand bevat geen leesbaar geluid.</string>
+    <string name="transcribe_no_speech">Geen spraak gevonden.</string>
+    <string name="subtitles_save">Ondertiteling opslaan (SRT)</string>
+    <string name="share_text">Tekst delen</string>
+    <string name="play">Afspelen</string>
+    <string name="pause">Pauzeren</string>
+
     <string name="onb_step">Stap %1$d van %2$d</string>
     <string name="onb_mic_title">Microfoon toestaan</string>
     <string name="onb_mic_body">Volla Speech luistert alleen terwijl je dicteert. Alles blijft op je apparaat.</string>

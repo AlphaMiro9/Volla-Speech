@@ -69,6 +69,19 @@
     <string name="dictionary_add">Adaugă un cuvânt</string>
     <string name="dictionary_remember">Reține „%1$s”</string>
 
+    <string name="transcribe">Înregistrare în text</string>
+    <string name="transcribe_summary">Fișiere audio și video, cu subtitrări</string>
+    <string name="transcribe_body">Alege un fișier sau distribuie-l aici din altă aplicație. Totul rămâne pe dispozitivul tău.</string>
+    <string name="transcribe_audio">Fișier audio</string>
+    <string name="transcribe_video">Video</string>
+    <string name="transcribe_working">Se convertește în text… %1$d%%</string>
+    <string name="transcribe_no_audio">Acest fișier nu are sunet care poate fi citit.</string>
+    <string name="transcribe_no_speech">Nu s-a găsit vorbire.</string>
+    <string name="subtitles_save">Salvează subtitrările (SRT)</string>
+    <string name="share_text">Distribuie textul</string>
+    <string name="play">Redă</string>
+    <string name="pause">Pauză</string>
+
     <string name="onb_step">Pasul %1$d din %2$d</string>
     <string name="onb_mic_title">Permite microfonul</string>
     <string name="onb_mic_body">Volla Speech ascultă doar cât timp dictezi. Totul rămâne pe dispozitivul tău.</string>

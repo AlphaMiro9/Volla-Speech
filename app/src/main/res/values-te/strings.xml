@@ -69,6 +69,19 @@
     <string name="dictionary_add">పదాన్ని జోడించండి</string>
     <string name="dictionary_remember">“%1$s” గుర్తుంచుకోండి</string>
 
+    <string name="transcribe">రికార్డింగ్ నుండి టెక్స్ట్</string>
+    <string name="transcribe_summary">ఆడియో, వీడియో ఫైల్‌లు, సబ్‌టైటిల్స్‌తో</string>
+    <string name="transcribe_body">ఒక ఫైల్‌ను ఎంచుకోండి లేదా వేరే యాప్ నుండి ఇక్కడికి షేర్ చేయండి. అంతా మీ పరికరంలోనే ఉంటుంది.</string>
+    <string name="transcribe_audio">ఆడియో ఫైల్</string>
+    <string name="transcribe_video">వీడియో</string>
+    <string name="transcribe_working">టెక్స్ట్‌గా మారుస్తోంది… %1$d%%</string>
+    <string name="transcribe_no_audio">ఈ ఫైల్‌లో చదవగల శబ్దం లేదు.</string>
+    <string name="transcribe_no_speech">మాటలు ఏవీ కనుగొనబడలేదు.</string>
+    <string name="subtitles_save">సబ్‌టైటిల్స్ సేవ్ చేయండి (SRT)</string>
+    <string name="share_text">టెక్స్ట్ షేర్ చేయండి</string>
+    <string name="play">ప్లే చేయండి</string>
+    <string name="pause">పాజ్ చేయండి</string>
+
     <string name="onb_step">దశ %1$d / %2$d</string>
     <string name="onb_mic_title">మైక్రోఫోన్‌ను అనుమతించండి</string>
     <string name="onb_mic_body">మీరు డిక్టేట్ చేస్తున్నప్పుడు మాత్రమే Volla Speech వింటుంది. అంతా మీ పరికరంలోనే ఉంటుంది.</string>

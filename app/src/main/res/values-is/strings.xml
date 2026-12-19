@@ -69,6 +69,19 @@
     <string name="dictionary_add">Bæta við orði</string>
     <string name="dictionary_remember">Muna „%1$s“</string>
 
+    <string name="transcribe">Upptaka í texta</string>
+    <string name="transcribe_summary">Hljóð- og myndskrár, með skjátextum</string>
+    <string name="transcribe_body">Veldu skrá eða deildu henni hingað úr öðru forriti. Allt er áfram í tækinu þínu.</string>
+    <string name="transcribe_audio">Hljóðskrá</string>
+    <string name="transcribe_video">Myndskeið</string>
+    <string name="transcribe_working">Breytir í texta… %1$d%%</string>
+    <string name="transcribe_no_audio">Ekkert læsilegt hljóð er í þessari skrá.</string>
+    <string name="transcribe_no_speech">Ekkert tal fannst.</string>
+    <string name="subtitles_save">Vista skjátexta (SRT)</string>
+    <string name="share_text">Deila texta</string>
+    <string name="play">Spila</string>
+    <string name="pause">Gera hlé</string>
+
     <string name="onb_step">Skref %1$d af %2$d</string>
     <string name="onb_mic_title">Leyfðu hljóðnemann</string>
     <string name="onb_mic_body">Volla Speech hlustar aðeins á meðan þú lest inn. Allt er áfram í tækinu þínu.</string>

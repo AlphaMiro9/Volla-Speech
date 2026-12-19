@@ -69,6 +69,19 @@
     <string name="dictionary_add">Lägg till ett ord</string>
     <string name="dictionary_remember">Kom ihåg ”%1$s”</string>
 
+    <string name="transcribe">Inspelning till text</string>
+    <string name="transcribe_summary">Ljud- och videofiler, med undertexter</string>
+    <string name="transcribe_body">Välj en fil eller dela den hit från en annan app. Allt stannar på din enhet.</string>
+    <string name="transcribe_audio">Ljudfil</string>
+    <string name="transcribe_video">Video</string>
+    <string name="transcribe_working">Omvandlar till text… %1$d %%</string>
+    <string name="transcribe_no_audio">Den här filen har inget ljud som går att läsa.</string>
+    <string name="transcribe_no_speech">Inget tal hittades.</string>
+    <string name="subtitles_save">Spara undertexter (SRT)</string>
+    <string name="share_text">Dela text</string>
+    <string name="play">Spela upp</string>
+    <string name="pause">Pausa</string>
+
     <string name="onb_step">Steg %1$d av %2$d</string>
     <string name="onb_mic_title">Tillåt mikrofonen</string>
     <string name="onb_mic_body">Volla Speech lyssnar bara medan du dikterar. Allt stannar på din enhet.</string>

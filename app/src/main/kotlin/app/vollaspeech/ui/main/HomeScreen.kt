@@ -58,6 +58,7 @@ fun HomeScreen(
     vm: MainViewModel,
     onOpenLanguages: () -> Unit,
     onOpenDictionary: () -> Unit,
+    onOpenTranscribe: () -> Unit,
     onOpenKeyboardSettings: () -> Unit,
     onOpenVoiceSettings: () -> Unit,
     onAddTile: (() -> Unit)?,
@@ -164,6 +165,16 @@ fun HomeScreen(
                     item(key = "languages") { LanguagesEntry(state, onOpenLanguages) }
                 }
                 item(key = "dictionary") { DictionaryEntry(state.settings.words, onOpenDictionary) }
+                item(key = "transcribe") {
+                    Entry(
+                        icon = R.drawable.ic_captions,
+                        title = stringResource(R.string.transcribe),
+                        summary = stringResource(R.string.transcribe_summary),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        onClick = onOpenTranscribe,
+                    )
+                }
                 // optional extras: only what is still open
                 item(key = "extras") {
                     ExtrasCard(

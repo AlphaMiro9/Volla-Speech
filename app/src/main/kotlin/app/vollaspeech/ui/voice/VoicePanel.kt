@@ -105,7 +105,9 @@ fun VoicePanel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (languageChoice != null) {
-                LanguagePicker(state, phase, languageChoice)
+                // automatic: name what is being heard right now
+                val heard = state.transcript.lang.takeIf { phase == OrbPhase.Listening || phase == OrbPhase.Done }.orEmpty()
+                LanguagePicker(heard, languageChoice)
             } else {
                 LanguageChip(state.transcript.lang, visible = phase == OrbPhase.Listening || phase == OrbPhase.Done)
             }
@@ -164,7 +166,7 @@ private fun errorText(state: Recognizer.State): String? = when {
 
 /** Copies what was said; shows a check for a moment after. Hidden while there is nothing to copy. */
 @Composable
-private fun CopyButton(text: String) {
+internal fun CopyButton(text: String) {
     val context = LocalContext.current
     val clipLabel = stringResource(R.string.app_name)
     var copied by remember { mutableStateOf(false) }
@@ -206,13 +208,14 @@ private fun CopyButton(text: String) {
     }
 }
 
-/** Language chip that opens a menu: "Detect automatically" plus every downloaded language. */
+/**
+ * Language chip that opens a menu: "Detect automatically" plus every downloaded language. With automatic detection it
+ * names the language [heard], if any.
+ */
 @Composable
-private fun LanguagePicker(state: Recognizer.State, phase: OrbPhase, choice: LanguageChoice) {
+internal fun LanguagePicker(heard: String, choice: LanguageChoice) {
     val locale = LocalContext.current.uiLocale()
     var open by remember { mutableStateOf(false) }
-    // automatic: name what is being heard right now
-    val heard = state.transcript.lang.takeIf { phase == OrbPhase.Listening || phase == OrbPhase.Done }.orEmpty()
     val label = when {
         choice.selected != null -> languageName(choice.selected, locale)
         heard.isNotEmpty() -> languageName(heard, locale)

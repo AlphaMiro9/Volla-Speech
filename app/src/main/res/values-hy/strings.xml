@@ -69,6 +69,19 @@
     <string name="dictionary_add">Ավելացնել բառ</string>
     <string name="dictionary_remember">Հիշել «%1$s»</string>
 
+    <string name="transcribe">Ձայնագրությունը՝ տեքստ</string>
+    <string name="transcribe_summary">Աուդիո և վիդեո ֆայլեր՝ ենթագրերով</string>
+    <string name="transcribe_body">Ընտրեք ֆայլ կամ կիսվեք դրանով այստեղ այլ հավելվածից։ Ամեն ինչ մնում է ձեր սարքում։</string>
+    <string name="transcribe_audio">Աուդիո ֆայլ</string>
+    <string name="transcribe_video">Վիդեո</string>
+    <string name="transcribe_working">Փոխարկվում է տեքստի… %1$d%%</string>
+    <string name="transcribe_no_audio">Այս ֆայլում ընթեռնելի ձայն չկա։</string>
+    <string name="transcribe_no_speech">Խոսք չի գտնվել։</string>
+    <string name="subtitles_save">Պահել ենթագրերը (SRT)</string>
+    <string name="share_text">Կիսվել տեքստով</string>
+    <string name="play">Նվագարկել</string>
+    <string name="pause">Դադար</string>
+
     <string name="onb_step">Քայլ %1$d՝ %2$d-ից</string>
     <string name="onb_mic_title">Թույլատրեք խոսափողը</string>
     <string name="onb_mic_body">Volla Speech-ը լսում է միայն թելադրելու ընթացքում։ Ամեն ինչ մնում է ձեր սարքում։</string>

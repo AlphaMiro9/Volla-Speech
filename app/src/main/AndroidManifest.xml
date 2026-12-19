@@ -49,6 +49,20 @@
             </intent-filter>
         </activity>
 
+        <!-- Recordings and videos to text: shared from another app, or chosen here. -->
+        <activity
+            android:name=".transcribe.TranscribeActivity"
+            android:exported="true"
+            android:label="@string/transcribe">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="application/ogg" />
+            </intent-filter>
+        </activity>
+
         <!-- Speech-to-text for apps that ask for it (RecognizerIntent.ACTION_RECOGNIZE_SPEECH). -->
         <activity
             android:name=".recognizer.RecognizeActivity"

@@ -182,10 +182,10 @@ fn lid_slot() -> &'static Mutex<Option<Arc<Lid>>> {
 }
 
 /// tinylid, loaded once and kept until [`trim`].
-fn language_id(model: &str) -> Result<Arc<Lid>, String> {
+pub(crate) fn language_id(model: &str, vad: &str) -> Result<Arc<Lid>, String> {
     load_once(lid_slot(), || {
         let t = Instant::now();
-        let l = Lid::load(&read(model)?)?;
+        let l = Lid::load(&read(model)?, &read(vad)?)?;
         log::info!("tinylid ready in {:?}", t.elapsed());
         Ok(l)
     })
@@ -198,7 +198,7 @@ pub fn preload(cfg: &Config) -> Result<(), String> {
     let pack = plan.pack_of(&lang).ok_or("no pack")?;
     models(&cfg.packs[pack].path, &cfg.vad, cfg.para.as_deref(), cfg.threads)?;
     if let (Some(model), true) = (&cfg.lid, plan.auto) {
-        language_id(model)?;
+        language_id(model, &cfg.vad)?;
     }
     Ok(())
 }
@@ -207,15 +207,15 @@ pub fn preload(cfg: &Config) -> Result<(), String> {
 // Language plan
 
 /// Which pack recognizes which candidate language.
-struct Plan {
+pub(crate) struct Plan {
     /// (candidate code, pack index)
     langs: Vec<(String, usize)>,
     /// More than one base language: identify it automatically.
-    auto: bool,
+    pub auto: bool,
 }
 
 impl Plan {
-    fn new(cfg: &Config) -> Result<Plan, String> {
+    pub fn new(cfg: &Config) -> Result<Plan, String> {
         let mut langs = Vec::new();
         for c in &cfg.candidates {
             if let Some(p) = cfg.packs.iter().position(|p| p.langs.iter().any(|l| l.eq_ignore_ascii_case(c))) {
@@ -237,7 +237,7 @@ impl Plan {
         Ok(Plan { langs, auto: bases.len() > 1 })
     }
 
-    fn start_lang(&self, cfg: &Config) -> String {
+    pub fn start_lang(&self, cfg: &Config) -> String {
         self.langs
             .iter()
             .find(|(l, _)| l.eq_ignore_ascii_case(&cfg.start_lang))
@@ -247,7 +247,7 @@ impl Plan {
             .clone()
     }
 
-    fn pack_of(&self, lang: &str) -> Option<usize> {
+    pub fn pack_of(&self, lang: &str) -> Option<usize> {
         self.langs.iter().find(|(l, _)| l == lang).map(|&(_, p)| p)
     }
 
@@ -276,7 +276,7 @@ impl Plan {
     }
 
     /// The candidate tinylid's guesses favour, with its probability among the candidates.
-    fn best_guess(&self, guesses: &[lid::Guess], current: &str) -> Option<(String, f32)> {
+    pub fn best_guess(&self, guesses: &[lid::Guess], current: &str) -> Option<(String, f32)> {
         let mut sums: Vec<(&str, f32)> = Vec::new();
         for g in guesses {
             let Some(c) = self.candidate_for(&g.lang, current) else { continue };
@@ -525,7 +525,7 @@ impl Worker<'_> {
     fn run(cfg: Config, rx: Receiver<Input>, shared: &Mutex<Shared>) -> Result<(), String> {
         let plan = Plan::new(&cfg)?;
         let lid = match (&cfg.lid, plan.auto) {
-            (Some(model), true) => Some(LidThread::spawn(model.clone())),
+            (Some(model), true) => Some(LidThread::spawn(model.clone(), cfg.vad.clone())),
             _ => None,
         };
         let mut lang = plan.start_lang(&cfg);
@@ -695,11 +695,11 @@ struct LidThread {
 }
 
 impl LidThread {
-    fn spawn(model: String) -> LidThread {
+    fn spawn(model: String, vad: String) -> LidThread {
         let (tx, req) = mpsc::channel::<Vec<f32>>();
         let (res, rx) = mpsc::channel();
         let _ = thread::Builder::new().name("volla-lid".into()).spawn(move || {
-            let lid = match language_id(&model) {
+            let lid = match language_id(&model, &vad) {
                 Ok(l) => l,
                 Err(e) => {
                     log::warn!("language ID unavailable: {e}");

@@ -69,6 +69,19 @@
     <string name="dictionary_add">加入詞語</string>
     <string name="dictionary_remember">記住「%1$s」</string>
 
+    <string name="transcribe">錄音轉文字</string>
+    <string name="transcribe_summary">音訊同影片檔案，連字幕</string>
+    <string name="transcribe_body">揀個檔案，或者由其他應用程式分享嚟呢度。所有嘢都會留喺你部裝置。</string>
+    <string name="transcribe_audio">音訊檔案</string>
+    <string name="transcribe_video">影片</string>
+    <string name="transcribe_working">轉緊做文字… %1$d%%</string>
+    <string name="transcribe_no_audio">呢個檔案冇讀到嘅聲音。</string>
+    <string name="transcribe_no_speech">搵唔到說話。</string>
+    <string name="subtitles_save">儲存字幕 (SRT)</string>
+    <string name="share_text">分享文字</string>
+    <string name="play">播放</string>
+    <string name="pause">暫停</string>
+
     <string name="onb_step">第 %1$d 步，共 %2$d 步</string>
     <string name="onb_mic_title">允許使用咪高峰</string>
     <string name="onb_mic_body">Volla Speech 只會喺你口述嗰陣聆聽。所有內容都留喺你部機入面。</string>

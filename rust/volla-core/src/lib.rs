@@ -2,6 +2,7 @@
 //!
 //! - [`engine`]: live recognition sessions on a worker thread (tinyasr streaming + full-context re-decodes), a warm
 //!   model cache so a session starts recording before its model is even loaded, and automatic language switching.
+//! - [`file`]: finished recordings, with [`resample`] for their audio and [`subtitles`] from their words.
 //! - [`lid`]: spoken language identification (tinylid).
 //! - [`install`]: integrity check (git blob SHA-1, pinned to a tinyasr commit) and decompression of downloaded models.
 //! - [`settle`]: which of the words recognized so far are sure enough to be shown.
@@ -10,9 +11,12 @@
 
 pub mod audio;
 pub mod engine;
+pub mod file;
 pub mod install;
 pub mod lid;
+pub mod resample;
 pub mod settle;
+pub mod subtitles;
 pub mod text;
 
 mod jni_api;

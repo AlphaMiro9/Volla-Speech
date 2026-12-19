@@ -69,6 +69,19 @@
     <string name="dictionary_add">単語を追加</string>
     <string name="dictionary_remember">「%1$s」を覚える</string>
 
+    <string name="transcribe">録音を文字に</string>
+    <string name="transcribe_summary">音声・動画ファイル（字幕付き）</string>
+    <string name="transcribe_body">ファイルを選ぶか、他のアプリからここに共有してください。すべて端末内に残ります。</string>
+    <string name="transcribe_audio">音声ファイル</string>
+    <string name="transcribe_video">動画</string>
+    <string name="transcribe_working">文字に変換中… %1$d%%</string>
+    <string name="transcribe_no_audio">このファイルには読み取れる音声がありません。</string>
+    <string name="transcribe_no_speech">発話が見つかりませんでした。</string>
+    <string name="subtitles_save">字幕を保存 (SRT)</string>
+    <string name="share_text">テキストを共有</string>
+    <string name="play">再生</string>
+    <string name="pause">一時停止</string>
+
     <string name="onb_step">ステップ %1$d/%2$d</string>
     <string name="onb_mic_title">マイクを許可</string>
     <string name="onb_mic_body">Volla Speech が聞き取るのは音声入力中だけです。データはすべて端末内に残ります。</string>

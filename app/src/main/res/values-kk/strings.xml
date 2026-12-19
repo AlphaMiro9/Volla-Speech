@@ -69,6 +69,19 @@
     <string name="dictionary_add">Сөз қосу</string>
     <string name="dictionary_remember">«%1$s» сөзін есте сақтау</string>
 
+    <string name="transcribe">Жазбаны мәтінге</string>
+    <string name="transcribe_summary">Аудио және видео файлдар, субтитрлерімен</string>
+    <string name="transcribe_body">Файлды таңдаңыз немесе басқа қолданбадан осында бөлісіңіз. Барлығы құрылғыңызда қалады.</string>
+    <string name="transcribe_audio">Аудио файл</string>
+    <string name="transcribe_video">Видео</string>
+    <string name="transcribe_working">Мәтінге айналдырылуда… %1$d%%</string>
+    <string name="transcribe_no_audio">Бұл файлда оқылатын дыбыс жоқ.</string>
+    <string name="transcribe_no_speech">Сөйлеу табылмады.</string>
+    <string name="subtitles_save">Субтитрлерді сақтау (SRT)</string>
+    <string name="share_text">Мәтінді бөлісу</string>
+    <string name="play">Ойнату</string>
+    <string name="pause">Кідірту</string>
+
     <string name="onb_step">%1$d-қадам, барлығы %2$d</string>
     <string name="onb_mic_title">Микрофонға рұқсат беріңіз</string>
     <string name="onb_mic_body">Volla Speech тек айтып жазған кезде ғана тыңдайды. Бәрі құрылғыңызда қалады.</string>

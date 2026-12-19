@@ -1,7 +1,7 @@
 //! JNI surface for `app.vollaspeech.engine.NativeEngine` (a Kotlin `object` with `@JvmStatic external` functions).
 //!
 //! Data crosses as JSON strings (configs in, snapshots out) and `short[]` PCM; sessions are opaque `long` handles
-//! that the Kotlin side owns and releases exactly once (`nativeFinish` or `nativeCancel`).
+//! that the Kotlin side owns and releases exactly once (`nativeFinish` or `nativeCancel`, `nativeFileRelease`).
 
 use jni::EnvUnowned;
 use jni::errors::ThrowRuntimeExAndDefault;
@@ -9,6 +9,7 @@ use jni::objects::{JClass, JShortArray, JString};
 use jni::sys::{jfloat, jint, jlong};
 
 use crate::engine::{self, Config, LiveSession};
+use crate::file::FileSession;
 use crate::{audio, install};
 
 #[derive(Debug)]
@@ -198,6 +199,96 @@ pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativeCancel<'l>
     env.with_env(|_| -> Result<(), Error> {
         // SAFETY: the handle is live and released here, once.
         unsafe { Box::from_raw(handle as *mut LiveSession) }.cancel();
+        Ok(())
+    })
+    .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+/// # Safety
+/// `handle` came from `nativeFileStart` and was not released yet; one thread uses it.
+unsafe fn file<'a>(handle: jlong) -> &'a mut FileSession {
+    unsafe { &mut *(handle as *mut FileSession) }
+}
+
+/// Starts recognizing a recording; returns its handle.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativeFileStart<'l>(
+    mut env: EnvUnowned<'l>,
+    _c: JClass<'l>,
+    cfg: JString<'l>,
+) -> jlong {
+    env.with_env(|env| -> Result<jlong, Error> {
+        let cfg = config(env, &cfg)?;
+        Ok(Box::into_raw(Box::new(FileSession::start(cfg))) as jlong)
+    })
+    .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+/// Queues `len` interleaved samples. Blocks while the recognizer is far behind.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativeFilePush<'l>(
+    mut env: EnvUnowned<'l>,
+    _c: JClass<'l>,
+    handle: jlong,
+    pcm: JShortArray<'l>,
+    len: jint,
+    rate: jint,
+    channels: jint,
+) {
+    env.with_env(|env| -> Result<(), Error> {
+        let n = (len.max(0) as usize).min(pcm.len(env)?);
+        let mut buf = vec![0i16; n];
+        pcm.get_region(env, 0, &mut buf)?;
+        // SAFETY: the Kotlin owner only passes live handles, from one thread at a time.
+        unsafe { file(handle) }.push(&buf, rate.max(1) as usize, channels.max(1) as usize);
+        Ok(())
+    })
+    .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+/// No more audio follows.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativeFileEnd<'l>(
+    mut env: EnvUnowned<'l>,
+    _c: JClass<'l>,
+    handle: jlong,
+) {
+    env.with_env(|_| -> Result<(), Error> {
+        // SAFETY: as above.
+        unsafe { file(handle) }.end();
+        Ok(())
+    })
+    .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+/// The next piece of text as JSON, or "" if none is ready within `wait_ms`.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativeFileNext<'l>(
+    mut env: EnvUnowned<'l>,
+    _c: JClass<'l>,
+    handle: jlong,
+    wait_ms: jint,
+) -> JString<'l> {
+    env.with_env(|env| -> Result<JString<'l>, Error> {
+        let wait = std::time::Duration::from_millis(wait_ms.max(0) as u64);
+        // SAFETY: as above.
+        let p = unsafe { file(handle) }.next(wait);
+        let json = p.map(|p| serde_json::to_string(&p).unwrap_or_default()).unwrap_or_default();
+        Ok(JString::from_str(env, json)?)
+    })
+    .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+/// Stops and releases the session without waiting.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_app_vollaspeech_engine_NativeEngine_nativeFileRelease<'l>(
+    mut env: EnvUnowned<'l>,
+    _c: JClass<'l>,
+    handle: jlong,
+) {
+    env.with_env(|_| -> Result<(), Error> {
+        // SAFETY: the handle is live and released here, once.
+        drop(unsafe { Box::from_raw(handle as *mut FileSession) });
         Ok(())
     })
     .resolve::<ThrowRuntimeExAndDefault>()

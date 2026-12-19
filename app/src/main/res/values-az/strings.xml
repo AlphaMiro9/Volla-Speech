@@ -62,6 +62,19 @@
     <string name="dictionary_add">Söz əlavə edin</string>
     <string name="dictionary_remember">“%1$s” sözünü yadda saxla</string>
 
+    <string name="transcribe">Yazını mətnə çevir</string>
+    <string name="transcribe_summary">Audio və video fayllar, altyazılarla</string>
+    <string name="transcribe_body">Fayl seçin və ya başqa tətbiqdən bura paylaşın. Hər şey cihazınızda qalır.</string>
+    <string name="transcribe_audio">Audio fayl</string>
+    <string name="transcribe_video">Video</string>
+    <string name="transcribe_working">Mətnə çevrilir… %1$d%%</string>
+    <string name="transcribe_no_audio">Bu faylda oxuna bilən səs yoxdur.</string>
+    <string name="transcribe_no_speech">Nitq tapılmadı.</string>
+    <string name="subtitles_save">Altyazıları saxla (SRT)</string>
+    <string name="share_text">Mətni paylaş</string>
+    <string name="play">Oxut</string>
+    <string name="pause">Fasilə</string>
+
     <string name="onb_step">Addım %1$d / %2$d</string>
     <string name="onb_mic_title">Mikrofona icazə verin</string>
     <string name="onb_mic_body">Volla Speech yalnız siz diktə edərkən dinləyir. Hər şey cihazınızda qalır.</string>

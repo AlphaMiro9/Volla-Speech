@@ -62,6 +62,19 @@
     <string name="dictionary_add">Aggiungi una parola</string>
     <string name="dictionary_remember">Ricorda “%1$s”</string>
 
+    <string name="transcribe">Registrazione in testo</string>
+    <string name="transcribe_summary">File audio e video, con sottotitoli</string>
+    <string name="transcribe_body">Scegli un file o condividilo qui da un’altra app. Tutto resta sul tuo dispositivo.</string>
+    <string name="transcribe_audio">File audio</string>
+    <string name="transcribe_video">Video</string>
+    <string name="transcribe_working">Conversione in testo… %1$d%%</string>
+    <string name="transcribe_no_audio">Questo file non contiene audio leggibile.</string>
+    <string name="transcribe_no_speech">Nessun parlato trovato.</string>
+    <string name="subtitles_save">Salva sottotitoli (SRT)</string>
+    <string name="share_text">Condividi testo</string>
+    <string name="play">Riproduci</string>
+    <string name="pause">Pausa</string>
+
     <string name="onb_step">Passo %1$d di %2$d</string>
     <string name="onb_mic_title">Consenti il microfono</string>
     <string name="onb_mic_body">Volla Speech ascolta solo mentre detti. Tutto resta sul tuo dispositivo.</string>

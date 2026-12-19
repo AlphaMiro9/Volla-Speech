@@ -69,6 +69,19 @@
     <string name="dictionary_add">Lisa sõna</string>
     <string name="dictionary_remember">Jäta meelde „%1$s“</string>
 
+    <string name="transcribe">Salvestis tekstiks</string>
+    <string name="transcribe_summary">Heli- ja videofailid, subtiitritega</string>
+    <string name="transcribe_body">Vali fail või jaga see siia mõnest teisest rakendusest. Kõik jääb sinu seadmesse.</string>
+    <string name="transcribe_audio">Helifail</string>
+    <string name="transcribe_video">Video</string>
+    <string name="transcribe_working">Tekstiks teisendamine… %1$d%%</string>
+    <string name="transcribe_no_audio">Selles failis pole loetavat heli.</string>
+    <string name="transcribe_no_speech">Kõnet ei leitud.</string>
+    <string name="subtitles_save">Salvesta subtiitrid (SRT)</string>
+    <string name="share_text">Jaga teksti</string>
+    <string name="play">Esita</string>
+    <string name="pause">Peata</string>
+
     <string name="onb_step">%1$d. samm %2$d-st</string>
     <string name="onb_mic_title">Luba mikrofon</string>
     <string name="onb_mic_body">Volla Speech kuulab ainult dikteerimise ajal. Kõik jääb sinu seadmesse.</string>

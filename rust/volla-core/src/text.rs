@@ -17,6 +17,25 @@ pub fn append_words(out: &mut String, words: &[Word]) {
     }
 }
 
+/// Like [`append_words`] for a piece of a longer text: keeps tinypar's line and paragraph breaks, and starts with a space
+/// or a break unless the text is still empty (`first`).
+pub fn append_with_breaks(out: &mut String, words: &[Word], first: bool) {
+    for w in words {
+        let start = first && out.is_empty();
+        let text = w.text.trim();
+        if text.is_empty() {
+            if !start && w.text.contains('\n') {
+                out.push_str(&w.text);
+            }
+            continue;
+        }
+        if !start && !w.join && !out.ends_with(char::is_whitespace) {
+            out.push(' ');
+        }
+        out.push_str(text);
+    }
+}
+
 pub fn join_words(words: &[Word]) -> String {
     let mut s = String::new();
     append_words(&mut s, words);
@@ -55,7 +74,7 @@ pub fn same_word(a: &str, b: &str) -> bool {
 }
 
 /// Scripts without spaces between words: Thai, Lao, Burmese, Khmer, Japanese, Chinese.
-fn unspaced(c: char) -> bool {
+pub fn unspaced(c: char) -> bool {
     matches!(c, '\u{0E00}'..='\u{0EFF}' | '\u{1000}'..='\u{109F}' | '\u{1780}'..='\u{17FF}')
         || matches!(c, '\u{3040}'..='\u{30FF}' | '\u{3400}'..='\u{9FFF}' | '\u{20000}'..='\u{3FFFF}')
 }

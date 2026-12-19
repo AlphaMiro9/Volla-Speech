@@ -38,4 +38,19 @@ internal object NativeEngine {
 
     /** Releases the session without waiting for it. */
     @JvmStatic external fun nativeCancel(handle: Long)
+
+    /** Starts recognizing a recording; returns its handle, for one thread only and released by [nativeFileRelease]. */
+    @JvmStatic external fun nativeFileStart(config: String): Long
+
+    /** Queues [len] interleaved samples of any format. Blocks while the recognizer is far behind. */
+    @JvmStatic external fun nativeFilePush(handle: Long, pcm: ShortArray, len: Int, rate: Int, channels: Int)
+
+    /** No more audio follows. */
+    @JvmStatic external fun nativeFileEnd(handle: Long)
+
+    /** The next piece of text as JSON, or "" if none is ready within [waitMs]. */
+    @JvmStatic external fun nativeFileNext(handle: Long, waitMs: Int): String
+
+    /** Stops and releases the recording's session without waiting. */
+    @JvmStatic external fun nativeFileRelease(handle: Long)
 }

@@ -69,6 +69,19 @@
     <string name="dictionary_add">Προσθήκη λέξης</string>
     <string name="dictionary_remember">Απομνημόνευση «%1$s»</string>
 
+    <string name="transcribe">Ηχογράφηση σε κείμενο</string>
+    <string name="transcribe_summary">Αρχεία ήχου και βίντεο, με υπότιτλους</string>
+    <string name="transcribe_body">Επιλέξτε ένα αρχείο ή κοινοποιήστε το εδώ από άλλη εφαρμογή. Όλα μένουν στη συσκευή σας.</string>
+    <string name="transcribe_audio">Αρχείο ήχου</string>
+    <string name="transcribe_video">Βίντεο</string>
+    <string name="transcribe_working">Μετατροπή σε κείμενο… %1$d%%</string>
+    <string name="transcribe_no_audio">Αυτό το αρχείο δεν έχει ήχο που μπορεί να διαβαστεί.</string>
+    <string name="transcribe_no_speech">Δεν βρέθηκε ομιλία.</string>
+    <string name="subtitles_save">Αποθήκευση υποτίτλων (SRT)</string>
+    <string name="share_text">Κοινοποίηση κειμένου</string>
+    <string name="play">Αναπαραγωγή</string>
+    <string name="pause">Παύση</string>
+
     <string name="onb_step">Βήμα %1$d από %2$d</string>
     <string name="onb_mic_title">Επίτρεψε το μικρόφωνο</string>
     <string name="onb_mic_body">Το Volla Speech ακούει μόνο όσο υπαγορεύεις. Όλα μένουν στη συσκευή σου.</string>

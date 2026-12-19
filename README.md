@@ -19,6 +19,8 @@ Erkennung kein Netz mehr.
   „Automatisch erkennen“ unter allen heruntergeladenen Sprachen. Mit Suche.
 - **Wörterbuch:** eigene Wörter (Namen, Fachwörter), die die Erkennung bevorzugt, wenn etwas ähnlich klingt. Wer ein Wort
   mit der normalen Tastatur verbessert, kann es danach in der Sprach-Tastatur direkt übernehmen.
+- **Aufnahme in Text:** Sprachnachrichten, Aufnahmen und Videos teilen oder auswählen und lesen; Videos spielen mit
+  Untertiteln, die sich als SRT-Datei speichern lassen.
 - **Updates:** Die Sprachpakete werden automatisch aktuell gehalten (Standard: monatlich, nur im WLAN; einstellbar).
   Jedes neue Modell wird geprüft und nur übernommen, wenn die App es laden kann.
 - **App-Updates** kommen aus der Quelle der Installation: F-Droid und Zapstore öffnen sich mit der App-Seite. Von GitHub

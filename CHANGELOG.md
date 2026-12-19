@@ -10,6 +10,10 @@ automatisch zu den Release-Notes auf GitHub.
   bevorzugt sie, wenn etwas ähnlich klingt. Sie bleiben auf dem Gerät.
 - **Verbessertes Wort merken:** Wer ein falsch verstandenes Wort mit der normalen Tastatur verbessert und zurückkommt,
   kann es in der Sprach-Tastatur mit einem Tippen ins Wörterbuch übernehmen.
+- **Aufnahme in Text:** Sprachnachrichten, andere Aufnahmen und Videos lassen sich in Text umwandeln: aus einer anderen
+  App heraus teilen oder auf der Startseite auswählen. Alles bleibt auf dem Gerät.
+- **Videos mit Untertiteln:** Ein Video spielt gleich mit seinen Untertiteln ab; ein Tippen auf einen Satz springt an
+  die Stelle. Die Untertitel lassen sich als SRT-Datei speichern.
 - **Schneller und sparsamer:** Die automatische Spracherkennung entscheidet rund dreimal so schnell, welche Sprache
   gesprochen wird, und das Laden eines Sprachmodells braucht gut ein Drittel weniger Arbeitsspeicher.
 

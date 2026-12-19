@@ -69,6 +69,19 @@
     <string name="dictionary_add">શબ્દ ઉમેરો</string>
     <string name="dictionary_remember">“%1$s” યાદ રાખો</string>
 
+    <string name="transcribe">રેકોર્ડિંગમાંથી લખાણ</string>
+    <string name="transcribe_summary">ઑડિયો અને વીડિયો ફાઇલો, સબટાઇટલ સાથે</string>
+    <string name="transcribe_body">ફાઇલ પસંદ કરો અથવા બીજી ઍપમાંથી અહીં શેર કરો. બધું તમારા ડિવાઇસ પર જ રહે છે.</string>
+    <string name="transcribe_audio">ઑડિયો ફાઇલ</string>
+    <string name="transcribe_video">વીડિયો</string>
+    <string name="transcribe_working">લખાણમાં ફેરવાઈ રહ્યું છે… %1$d%%</string>
+    <string name="transcribe_no_audio">આ ફાઇલમાં વાંચી શકાય એવો અવાજ નથી.</string>
+    <string name="transcribe_no_speech">કોઈ વાણી મળી નથી.</string>
+    <string name="subtitles_save">સબટાઇટલ સાચવો (SRT)</string>
+    <string name="share_text">લખાણ શેર કરો</string>
+    <string name="play">ચલાવો</string>
+    <string name="pause">થોભાવો</string>
+
     <string name="onb_step">પગલું %1$d / %2$d</string>
     <string name="onb_mic_title">માઇક્રોફોનની મંજૂરી આપો</string>
     <string name="onb_mic_body">Volla Speech ફક્ત તમે બોલીને લખો ત્યારે જ સાંભળે છે. બધું તમારા ડિવાઇસ પર જ રહે છે.</string>

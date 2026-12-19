@@ -62,6 +62,19 @@
     <string name="dictionary_add">Додај збор</string>
     <string name="dictionary_remember">Запомни „%1$s“</string>
 
+    <string name="transcribe">Снимка во текст</string>
+    <string name="transcribe_summary">Аудио и видео датотеки, со титлови</string>
+    <string name="transcribe_body">Изберете датотека или споделете ја тука од друга апликација. Сѐ останува на вашиот уред.</string>
+    <string name="transcribe_audio">Аудио датотека</string>
+    <string name="transcribe_video">Видео</string>
+    <string name="transcribe_working">Се претвора во текст… %1$d%%</string>
+    <string name="transcribe_no_audio">Оваа датотека нема звук што може да се прочита.</string>
+    <string name="transcribe_no_speech">Не е пронајден говор.</string>
+    <string name="subtitles_save">Зачувај титлови (SRT)</string>
+    <string name="share_text">Сподели текст</string>
+    <string name="play">Пушти</string>
+    <string name="pause">Пауза</string>
+
     <string name="onb_step">Чекор %1$d од %2$d</string>
     <string name="onb_mic_title">Дозволете микрофон</string>
     <string name="onb_mic_body">Volla Speech слуша само додека диктирате. Сè останува на вашиот уред.</string>

@@ -69,6 +69,19 @@
     <string name="dictionary_add">சொல்லைச் சேர்</string>
     <string name="dictionary_remember">“%1$s” நினைவில் கொள்</string>
 
+    <string name="transcribe">பதிவை உரையாக்கு</string>
+    <string name="transcribe_summary">ஆடியோ மற்றும் வீடியோ கோப்புகள், வசனங்களுடன்</string>
+    <string name="transcribe_body">ஒரு கோப்பைத் தேர்ந்தெடுக்கவும் அல்லது வேறு ஆப்ஸிலிருந்து இங்கே பகிரவும். அனைத்தும் உங்கள் சாதனத்திலேயே இருக்கும்.</string>
+    <string name="transcribe_audio">ஆடியோ கோப்பு</string>
+    <string name="transcribe_video">வீடியோ</string>
+    <string name="transcribe_working">உரையாக மாற்றுகிறது… %1$d%%</string>
+    <string name="transcribe_no_audio">இந்தக் கோப்பில் படிக்கக்கூடிய ஒலி இல்லை.</string>
+    <string name="transcribe_no_speech">பேச்சு எதுவும் இல்லை.</string>
+    <string name="subtitles_save">வசனங்களைச் சேமி (SRT)</string>
+    <string name="share_text">உரையைப் பகிர்</string>
+    <string name="play">இயக்கு</string>
+    <string name="pause">இடைநிறுத்து</string>
+
     <string name="onb_step">படி %1$d / %2$d</string>
     <string name="onb_mic_title">மைக்ரோஃபோனை அனுமதிக்கவும்</string>
     <string name="onb_mic_body">நீங்கள் சொல்லி எழுதும்போது மட்டுமே Volla Speech கேட்கும். அனைத்தும் உங்கள் சாதனத்திலேயே இருக்கும்.</string>

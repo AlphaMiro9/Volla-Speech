@@ -69,6 +69,19 @@
     <string name="dictionary_add">Pievienot vārdu</string>
     <string name="dictionary_remember">Atcerēties “%1$s”</string>
 
+    <string name="transcribe">Ieraksts tekstā</string>
+    <string name="transcribe_summary">Audio un video faili ar subtitriem</string>
+    <string name="transcribe_body">Izvēlieties failu vai kopīgojiet to šeit no citas lietotnes. Viss paliek jūsu ierīcē.</string>
+    <string name="transcribe_audio">Audio fails</string>
+    <string name="transcribe_video">Video</string>
+    <string name="transcribe_working">Pārvērš tekstā… %1$d%%</string>
+    <string name="transcribe_no_audio">Šajā failā nav nolasāmas skaņas.</string>
+    <string name="transcribe_no_speech">Runa netika atrasta.</string>
+    <string name="subtitles_save">Saglabāt subtitrus (SRT)</string>
+    <string name="share_text">Kopīgot tekstu</string>
+    <string name="play">Atskaņot</string>
+    <string name="pause">Pauzēt</string>
+
     <string name="onb_step">%1$d. darbība no %2$d</string>
     <string name="onb_mic_title">Atļaujiet mikrofonu</string>
     <string name="onb_mic_body">Volla Speech klausās tikai diktēšanas laikā. Viss paliek jūsu ierīcē.</string>

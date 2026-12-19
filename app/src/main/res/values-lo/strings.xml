@@ -69,6 +69,19 @@
     <string name="dictionary_add">ເພີ່ມຄຳ</string>
     <string name="dictionary_remember">ຈື່ “%1$s”</string>
 
+    <string name="transcribe">ບັນທຶກສຽງເປັນຂໍ້ຄວາມ</string>
+    <string name="transcribe_summary">ໄຟລ໌ສຽງ ແລະ ວິດີໂອ, ພ້ອມຄຳບັນຍາຍ</string>
+    <string name="transcribe_body">ເລືອກໄຟລ໌ ຫຼື ແບ່ງປັນມາທີ່ນີ້ຈາກແອັບອື່ນ. ທຸກຢ່າງຢູ່ໃນອຸປະກອນຂອງທ່ານ.</string>
+    <string name="transcribe_audio">ໄຟລ໌ສຽງ</string>
+    <string name="transcribe_video">ວິດີໂອ</string>
+    <string name="transcribe_working">ກຳລັງແປງເປັນຂໍ້ຄວາມ… %1$d%%</string>
+    <string name="transcribe_no_audio">ໄຟລ໌ນີ້ບໍ່ມີສຽງທີ່ອ່ານໄດ້.</string>
+    <string name="transcribe_no_speech">ບໍ່ພົບສຽງເວົ້າ.</string>
+    <string name="subtitles_save">ບັນທຶກຄຳບັນຍາຍ (SRT)</string>
+    <string name="share_text">ແບ່ງປັນຂໍ້ຄວາມ</string>
+    <string name="play">ຫຼິ້ນ</string>
+    <string name="pause">ຢຸດຊົ່ວຄາວ</string>
+
     <string name="onb_step">ຂັ້ນຕອນ %1$d ຈາກ %2$d</string>
     <string name="onb_mic_title">ອະນຸຍາດໄມໂຄຣໂຟນ</string>
     <string name="onb_mic_body">Volla Speech ຟັງສະເພາະຕອນທີ່ທ່ານບອກໃຫ້ພິມ. ທຸກຢ່າງຢູ່ໃນອຸປະກອນຂອງທ່ານ.</string>

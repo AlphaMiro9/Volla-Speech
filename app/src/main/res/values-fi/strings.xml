@@ -69,6 +69,19 @@
     <string name="dictionary_add">Lisää sana</string>
     <string name="dictionary_remember">Muista ”%1$s”</string>
 
+    <string name="transcribe">Tallenne tekstiksi</string>
+    <string name="transcribe_summary">Ääni- ja videotiedostot, tekstityksineen</string>
+    <string name="transcribe_body">Valitse tiedosto tai jaa se tänne toisesta sovelluksesta. Kaikki pysyy laitteellasi.</string>
+    <string name="transcribe_audio">Äänitiedosto</string>
+    <string name="transcribe_video">Video</string>
+    <string name="transcribe_working">Muunnetaan tekstiksi… %1$d %%</string>
+    <string name="transcribe_no_audio">Tässä tiedostossa ei ole luettavaa ääntä.</string>
+    <string name="transcribe_no_speech">Puhetta ei löytynyt.</string>
+    <string name="subtitles_save">Tallenna tekstitys (SRT)</string>
+    <string name="share_text">Jaa teksti</string>
+    <string name="play">Toista</string>
+    <string name="pause">Keskeytä</string>
+
     <string name="onb_step">Vaihe %1$d/%2$d</string>
     <string name="onb_mic_title">Salli mikrofoni</string>
     <string name="onb_mic_body">Volla Speech kuuntelee vain sanelun aikana. Kaikki pysyy laitteellasi.</string>

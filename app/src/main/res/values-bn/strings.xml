@@ -69,6 +69,19 @@
     <string name="dictionary_add">একটি শব্দ যোগ করুন</string>
     <string name="dictionary_remember">“%1$s” মনে রাখুন</string>
 
+    <string name="transcribe">রেকর্ডিং থেকে লেখা</string>
+    <string name="transcribe_summary">অডিও ও ভিডিও ফাইল, সাবটাইটেলসহ</string>
+    <string name="transcribe_body">একটি ফাইল বেছে নিন বা অন্য অ্যাপ থেকে এখানে শেয়ার করুন। সবকিছু আপনার ডিভাইসেই থাকে।</string>
+    <string name="transcribe_audio">অডিও ফাইল</string>
+    <string name="transcribe_video">ভিডিও</string>
+    <string name="transcribe_working">লেখায় রূপান্তর করা হচ্ছে… %1$d%%</string>
+    <string name="transcribe_no_audio">এই ফাইলে পড়ার মতো কোনো শব্দ নেই।</string>
+    <string name="transcribe_no_speech">কোনো কথা পাওয়া যায়নি।</string>
+    <string name="subtitles_save">সাবটাইটেল সংরক্ষণ করুন (SRT)</string>
+    <string name="share_text">লেখা শেয়ার করুন</string>
+    <string name="play">চালান</string>
+    <string name="pause">বিরতি দিন</string>
+
     <string name="onb_step">ধাপ %1$d / %2$d</string>
     <string name="onb_mic_title">মাইক্রোফোনের অনুমতি দিন</string>
     <string name="onb_mic_body">আপনি বলে লেখার সময়েই শুধু Volla Speech শোনে। সবকিছু আপনার ডিভাইসেই থাকে।</string>

@@ -69,6 +69,19 @@
     <string name="dictionary_add">වචනයක් එක් කරන්න</string>
     <string name="dictionary_remember">“%1$s” මතක තබා ගන්න</string>
 
+    <string name="transcribe">පටිගත කිරීම පෙළට</string>
+    <string name="transcribe_summary">ශ්‍රව්‍ය සහ වීඩියෝ ගොනු, උපසිරැසි සමඟ</string>
+    <string name="transcribe_body">ගොනුවක් තෝරන්න හෝ වෙනත් යෙදුමකින් මෙතැනට බෙදා ගන්න. සියල්ල ඔබේ උපාංගයේ පවතී.</string>
+    <string name="transcribe_audio">ශ්‍රව්‍ය ගොනුව</string>
+    <string name="transcribe_video">වීඩියෝව</string>
+    <string name="transcribe_working">පෙළට හරවමින්… %1$d%%</string>
+    <string name="transcribe_no_audio">මෙම ගොනුවේ කියවිය හැකි ශබ්දයක් නැත.</string>
+    <string name="transcribe_no_speech">කථනයක් හමු නොවීය.</string>
+    <string name="subtitles_save">උපසිරැසි සුරකින්න (SRT)</string>
+    <string name="share_text">පෙළ බෙදා ගන්න</string>
+    <string name="play">වාදනය කරන්න</string>
+    <string name="pause">විරාම කරන්න</string>
+
     <string name="onb_step">පියවර %1$d / %2$d</string>
     <string name="onb_mic_title">මයික්‍රෆෝනයට අවසර දෙන්න</string>
     <string name="onb_mic_body">Volla Speech සවන් දෙන්නේ ඔබ කියා ලියන විට පමණි. සියල්ල ඔබේ උපාංගයේම පවතී.</string>

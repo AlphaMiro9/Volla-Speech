@@ -69,6 +69,19 @@
     <string name="dictionary_add">Pridėti žodį</string>
     <string name="dictionary_remember">Įsiminti „%1$s“</string>
 
+    <string name="transcribe">Įrašas į tekstą</string>
+    <string name="transcribe_summary">Garso ir vaizdo failai, su subtitrais</string>
+    <string name="transcribe_body">Pasirinkite failą arba bendrinkite jį čia iš kitos programėlės. Viskas lieka jūsų įrenginyje.</string>
+    <string name="transcribe_audio">Garso failas</string>
+    <string name="transcribe_video">Vaizdo įrašas</string>
+    <string name="transcribe_working">Verčiama į tekstą… %1$d %%</string>
+    <string name="transcribe_no_audio">Šiame faile nėra nuskaitomo garso.</string>
+    <string name="transcribe_no_speech">Kalbos nerasta.</string>
+    <string name="subtitles_save">Išsaugoti subtitrus (SRT)</string>
+    <string name="share_text">Bendrinti tekstą</string>
+    <string name="play">Leisti</string>
+    <string name="pause">Pristabdyti</string>
+
     <string name="onb_step">%1$d veiksmas iš %2$d</string>
     <string name="onb_mic_title">Leiskite mikrofoną</string>
     <string name="onb_mic_body">„Volla Speech“ klausosi tik jums diktuojant. Viskas lieka jūsų įrenginyje.</string>

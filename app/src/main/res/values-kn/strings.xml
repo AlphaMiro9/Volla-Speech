@@ -69,6 +69,19 @@
     <string name="dictionary_add">ಪದ ಸೇರಿಸಿ</string>
     <string name="dictionary_remember">“%1$s” ನೆನಪಿಡಿ</string>
 
+    <string name="transcribe">ರೆಕಾರ್ಡಿಂಗ್‌ನಿಂದ ಪಠ್ಯ</string>
+    <string name="transcribe_summary">ಆಡಿಯೊ ಮತ್ತು ವೀಡಿಯೊ ಫೈಲ್‌ಗಳು, ಉಪಶೀರ್ಷಿಕೆಗಳೊಂದಿಗೆ</string>
+    <string name="transcribe_body">ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಬೇರೆ ಆ್ಯಪ್‌ನಿಂದ ಇಲ್ಲಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="transcribe_audio">ಆಡಿಯೊ ಫೈಲ್</string>
+    <string name="transcribe_video">ವೀಡಿಯೊ</string>
+    <string name="transcribe_working">ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತಿಸಲಾಗುತ್ತಿದೆ… %1$d%%</string>
+    <string name="transcribe_no_audio">ಈ ಫೈಲ್‌ನಲ್ಲಿ ಓದಬಹುದಾದ ಧ್ವನಿ ಇಲ್ಲ.</string>
+    <string name="transcribe_no_speech">ಯಾವುದೇ ಮಾತು ಕಂಡುಬಂದಿಲ್ಲ.</string>
+    <string name="subtitles_save">ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಉಳಿಸಿ (SRT)</string>
+    <string name="share_text">ಪಠ್ಯ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="play">ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="pause">ವಿರಾಮಗೊಳಿಸಿ</string>
+
     <string name="onb_step">ಹಂತ %1$d / %2$d</string>
     <string name="onb_mic_title">ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ</string>
     <string name="onb_mic_body">ನೀವು ಡಿಕ್ಟೇಟ್ ಮಾಡುವಾಗ ಮಾತ್ರ Volla Speech ಆಲಿಸುತ್ತದೆ. ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.</string>
