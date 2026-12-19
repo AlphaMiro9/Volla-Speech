@@ -15,7 +15,7 @@ automatisch zu den Release-Notes auf GitHub.
 - **Videos mit Untertiteln:** Ein Video spielt gleich mit seinen Untertiteln ab; ein Tippen auf einen Satz springt an
   die Stelle. Nach oben wischen zeigt es im Vollbild, nach unten wischen schließt es. Die Untertitel lassen sich als
   SRT-Datei speichern.
-- **Live-Untertitel:** Eine neue Schnelleinstellungs-Kachel zeigt in einem kleinen, verschiebbaren Fenster mit, was in
+- **Live-Untertitel:** Eine neue Schnelleinstellungs-Kachel oder der Schalter unter „Aufnahme in Text“ zeigt in einem kleinen, verschiebbaren Fenster mit, was in
   Videos und anderen Apps gesprochen wird. Android fragt bei jedem Einschalten nach; verwendet wird nur der Ton, und er
   bleibt auf dem Gerät. Apps, die das Mitschneiden verbieten, bleiben ohne Untertitel.
 - **Schneller und sparsamer:** Die automatische Spracherkennung entscheidet rund dreimal so schnell, welche Sprache
