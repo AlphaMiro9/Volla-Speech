@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s بکەرەوە</string>
+    <string name="app_update_install">نوێکردنەوە</string>
+    <string name="app_update_permission">بۆ ئەوەی خۆی نوێ بکاتەوە، Volla Speech پێویستی بە مۆڵەتی دامەزراندنی بەرنامە هەیە.</string>
+</resources>

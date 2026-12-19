@@ -123,7 +123,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         setup,
         Catalog.all,
     ) { settings, states, installed, setup, packs ->
-        val suggested = Catalog.suggestedFor(deviceLanguage) ?: packs.first()
+        val suggested = Catalog.firstOffer(deviceLanguage)
         val installedBases = installed.flatMap { it.languages }.map { it.substringBefore('-').substringBefore('_') }.toSet()
         val fixed = settings.fixedLanguage.takeIf { !settings.autoDetect && it in installedBases }
         val rows = packs.flatMap { p -> p.languages.map { it to p } }

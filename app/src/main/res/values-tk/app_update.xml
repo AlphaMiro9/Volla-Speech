@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s aç</string>
+    <string name="app_update_install">Täzele</string>
+    <string name="app_update_permission">Özüni täzelemek üçin Volla Speech-e programma gurnamaga rugsat gerek.</string>
+</resources>

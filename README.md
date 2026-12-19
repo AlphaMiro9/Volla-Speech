@@ -30,7 +30,7 @@ Erkennung kein Netz mehr.
 - Fordert eine App eine Sprache an, die nicht heruntergeladen ist, erscheint ein Hinweis mit Download statt
   eines stillen Wechsels zu einer anderen Sprache.
 - Neue Sprachpakete von tinyasr erscheinen nach der nächsten Update-Suche von selbst in der Sprachenliste.
-- Oberfläche in allen 65 Sprachen der Modelle.
+- Oberfläche in allen 73 Sprachen der Modelle (Kurdisch als Kurmandschi und Sorani).
 
 ## Architektur
 

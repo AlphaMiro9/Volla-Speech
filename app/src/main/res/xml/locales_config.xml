@@ -65,4 +65,13 @@
     <locale android:name="te" />
     <locale android:name="th" />
     <locale android:name="yue" />
+    <locale android:name="am" />
+    <locale android:name="ba" />
+    <locale android:name="be" />
+    <locale android:name="ckb" />
+    <locale android:name="ku" />
+    <locale android:name="mn" />
+    <locale android:name="tg" />
+    <locale android:name="tk" />
+    <locale android:name="tt" />
 </locale-config>

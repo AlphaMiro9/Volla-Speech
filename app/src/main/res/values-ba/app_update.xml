@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s асырға</string>
+    <string name="app_update_install">Яңыртырға</string>
+    <string name="app_update_permission">Үҙен яңыртыу өсөн Volla Speech-ҡа ҡушымталар урынлаштырыу рөхсәте кәрәк.</string>
+</resources>

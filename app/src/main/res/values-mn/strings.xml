@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech дуу хоолойн оруулга</string>
+    <string name="ime_subtype">Дуу хоолой</string>
+    <string name="tagline">Интернэтгүйгээр яриаг текст болгоно. Шууд. Нууцлалтай.</string>
+
+    <string name="speak_now">Одоо ярина уу…</string>
+    <string name="try_it">Туршаад үзээрэй: дүрс дээр дараад ярина уу.</string>
+    <string name="start_listening">Сонсож эхлэх</string>
+    <string name="stop_listening">Сонсохоо зогсоох</string>
+    <string name="status_no_permission">Микрофон зөвшөөрөгдөөгүй</string>
+    <string name="status_error">Алдаа гарлаа</string>
+
+    <string name="switch_keyboard">Гар руу буцах</string>
+    <string name="back_to_keyboard">Гар руу буцах</string>
+    <string name="backspace">Устгах</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Хуулах</string>
+    <string name="copied">Хуулсан</string>
+    <string name="done">Болсон</string>
+    <string name="ime_setup_needed">Volla Speech-ийн тохиргоог дуусгана уу: микрофоныг зөвшөөрч, хэл татаж аваарай.</string>
+    <string name="open_app">Volla Speech нээх</string>
+
+    <string name="setup_keyboard">Дуут гар</string>
+    <string name="setup_keyboard_body">Volla Speech-ийг гараараа ашиглаж, ямар ч текстийн талбарт хэлж бичүүлээрэй.</string>
+    <string name="setup_recognizer">Системийн дуут оруулга</string>
+    <string name="setup_recognizer_body">Volla Speech-ийг туслах аппаар сонгоно уу: дараа нь туслахын зангаа хэлж бичүүлэхийг эхлүүлнэ.</string>
+    <string name="setup_tile">Шуурхай тохиргооны хавтан</string>
+    <string name="setup_tile_body">Хаанаас ч хэлж бичүүлээрэй, текст түр санах ойд хадгалагдана.</string>
+    <string name="tile_label">Хэлж бичүүлэх</string>
+    <string name="allow">Зөвшөөрөх</string>
+    <string name="choose">Сонгох</string>
+    <string name="add">Нэмэх</string>
+    <string name="set_up">Тохируулах</string>
+
+    <string name="auto_detect">Автоматаар таних</string>
+    <string name="auto_short">Автомат</string>
+    <string name="auto_detect_all_body">Татаж авсан хэлнүүдээс</string>
+
+    <string name="downloading">Татаж байна… %1$d%%</string>
+    <string name="installing">Шалгаж, суулгаж байна…</string>
+    <string name="failed">Амжилтгүй: %1$s</string>
+    <string name="download">Татах</string>
+    <string name="download_size">%1$s татах (%2$s МБ)</string>
+    <string name="cancel">Цуцлах</string>
+    <string name="delete">Устгах</string>
+    <string name="retry">Дахин оролдох</string>
+    <string name="later">Дараа</string>
+    <string name="back">Буцах</string>
+    <string name="clear">Арилгах</string>
+
+    <string name="languages">Хэл</string>
+    <string name="search_languages">Хэл хайх</string>
+    <string name="downloaded">Татсан</string>
+    <string name="size_mb_decimal">%1$s МБ</string>
+    <string name="with_others">%1$s · %2$s-ийн хамт</string>
+    <string name="languages_summary_auto">Автомат · %1$s</string>
+    <string name="languages_none">Хэл татаагүй байна</string>
+    <string name="long_press_hint">Татсан хэлийг устгахын тулд удаан дарна уу.</string>
+    <string name="delete_language_title">%1$s-г устгах уу?</string>
+    <string name="delete_language_body">%1$s бүхий хэлний багцыг устгана (%2$s МБ). Та хүссэн үедээ дахин татаж болно.</string>
+    <string name="lang_missing_title">%1$s татагдаагүй байна</string>
+    <string name="lang_missing_body">Апп %1$s хүссэн. Энэ хэлээр бичүүлэхийн тулд хэлний багцыг татах эсвэл өөр хэл сонгоно уу.</string>
+    <string name="lang_unsupported_body">Апп %1$s хүссэн боловч Volla Speech үүнийг одоогоор таних боломжгүй. Өөр хэл сонгоно уу.</string>
+
+    <string name="dictionary">Толь</string>
+    <string name="dictionary_empty">Нэр, мэргэжлийн үг нэмэх</string>
+    <string name="dictionary_body">Төстэй зүйл сонсогдоход давуу сонгох нэр, мэргэжлийн үгс. Тэдгээр таны төхөөрөмж дээр үлдэнэ.</string>
+    <string name="dictionary_add">Үг нэмэх</string>
+    <string name="dictionary_remember">«%1$s»-г санах</string>
+
+    <string name="transcribe">Бичлэгийг текст болгох</string>
+    <string name="transcribe_summary">Аудио, видео файл, хадмалтай</string>
+    <string name="transcribe_body">Файл сонгох эсвэл өөр аппаас энд хуваалцана уу. Бүх зүйл таны төхөөрөмж дээр үлдэнэ.</string>
+    <string name="transcribe_audio">Аудио файл</string>
+    <string name="transcribe_video">Видео</string>
+    <string name="transcribe_working">Текст болгож байна… %1$d%%</string>
+    <string name="transcribe_no_audio">Энэ файлд унших боломжтой дуу алга.</string>
+    <string name="transcribe_no_speech">Яриа олдсонгүй.</string>
+    <string name="subtitles_save">Хадмал хадгалах (SRT)</string>
+    <string name="share_text">Текст хуваалцах</string>
+    <string name="play">Тоглуулах</string>
+    <string name="pause">Түр зогсоох</string>
+    <string name="fullscreen">Бүтэн дэлгэц</string>
+
+    <string name="captions">Шууд хадмал</string>
+    <string name="captions_body">Видео болон бусад аппад юу ярьж байгааг жижиг цонхонд харуулна.</string>
+    <string name="captions_waiting">Яриа хүлээж байна…</string>
+
+    <string name="onb_step">Алхам %1$d/%2$d</string>
+    <string name="onb_mic_title">Микрофоныг зөвшөөрнө үү</string>
+    <string name="onb_mic_body">Volla Speech зөвхөн таныг хэлж бичүүлэх үед сонсоно. Бүх зүйл таны төхөөрөмж дээр үлдэнэ.</string>
+    <string name="onb_mic_settings">Тохиргоонд зөвшөөрөх</string>
+    <string name="onb_lang_title">Хэл татаж авна уу</string>
+    <string name="onb_lang_body">Нэг удаа, %1$s МБ. Үүний дараа бүх зүйл интернэтгүй ажиллана.</string>
+    <string name="onb_lang_with">Мөн багтсан: %1$s</string>
+    <string name="onb_lang_button">%1$s татах</string>
+    <string name="onb_lang_other">Өөр хэл</string>
+    <string name="onb_kb_title">Volla Speech-ийг өөрийн гар болгоорой</string>
+    <string name="onb_kb_body">Эхлээд жагсаалтаас «Volla Speech дуу хоолойн оруулга»-ыг асаагаад буцаж ирнэ үү.</string>
+    <string name="onb_kb_enable">Гарыг асаах</string>
+    <string name="onb_kb_choose_body">Одоо «Volla Speech дуу хоолойн оруулга»-ыг гараараа сонгоно уу.</string>
+    <string name="onb_kb_choose">Гар сонгох</string>
+    <string name="more_title">Volla Speech-ийн бусад боломж</string>
+    <string name="dismiss">Нуух</string>
+
+    <string name="settings">Тохиргоо</string>
+    <string name="settings_setup">Бэлтгэх</string>
+    <string name="settings_tiles">Шуурхай тохиргооны хавтангууд</string>
+    <string name="settings_keyboard">Гар</string>
+    <string name="emoji_key">Эможи товч</string>
+    <string name="emoji_key_body">Ердийн үед Enter-ийг удаан дарахад эможи сонгогч нээгдэнэ. Үүнийг асаавал гарны товчны дээр нэмэлт товч гарна.</string>
+    <string name="settings_updates">Шинэчлэлт</string>
+    <string name="update_models">Хэлний багцуудыг шинэчлэх</string>
+    <string name="update_auto">Шинэчлэлтийг автоматаар шалгах</string>
+    <string name="update_off">Унтраалттай</string>
+    <string name="update_daily">Өдөр бүр</string>
+    <string name="update_weekly">Долоо хоног бүр</string>
+    <string name="update_biweekly">Хоёр долоо хоног тутам</string>
+    <string name="update_monthly">Сар бүр</string>
+    <string name="update_mobile">Мобайл датагаар татах</string>
+    <string name="update_mobile_body">Үгүй бол автомат шинэчлэлт Wi-Fi хүлээнэ.</string>
+    <string name="update_now">Одоо шалгах</string>
+    <string name="update_checking">Шинэчлэлт шалгаж байна…</string>
+    <string name="update_running">Хэлний багц шинэчилж байна: %1$d/%2$d…</string>
+    <string name="update_none">Бүх зүйл шинэ байна.</string>
+    <string name="update_done">Шинэчилсэн хэлний багц: %1$d</string>
+    <string name="update_waiting">Шинэчлэлт олдлоо (%1$d), Wi-Fi хүлээж байна.</string>
+    <string name="update_failed">Шалгаж чадсангүй: %1$s</string>
+    <string name="server_busy">Шинэчлэлтийн сервер одоо завгүй байна. Дараа дахин оролдоно уу.</string>
+    <string name="update_never">Шалгаагүй байна</string>
+    <string name="update_last">Сүүлд шалгасан: %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s гарсан байна</string>
+
+    <string name="emoji">Эможи</string>
+    <string name="emoji_recent">Саяхан хэрэглэсэн</string>
+    <string name="emoji_smileys">Инээмсэглэл</string>
+    <string name="emoji_people">Хүмүүс</string>
+    <string name="emoji_nature">Амьтан, байгаль</string>
+    <string name="emoji_food">Хоол, ундаа</string>
+    <string name="emoji_activities">Үйл ажиллагаа</string>
+    <string name="emoji_travel">Аялал, газрууд</string>
+    <string name="emoji_objects">Эд зүйлс</string>
+    <string name="emoji_symbols">Тэмдэгтүүд</string>
+    <string name="emoji_flags">Тугнууд</string>
+
+    <string name="about">Бүрэн интернэтгүй · Нээлттэй эх (GPL-3.0) · Загварууд: tinyasr</string>
+</resources>

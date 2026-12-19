@@ -6,7 +6,7 @@
 
 - [ ] CI grün (`rust`, `android`)
 - [ ] Am Gerät getestet: <!-- Gerät + Android-Version, was ausprobiert wurde; oder „nicht am Gerät getestet“ -->
-- [ ] Neue UI-Texte in allen 31 Sprachen (`values/` + `values-*/strings.xml`)
+- [ ] Neue UI-Texte in allen Sprachen (`values/` + `values-*/strings.xml`)
 - [ ] `CHANGELOG.md` unter „Unreleased“ ergänzt (bei sichtbaren Änderungen)
 
 ## Screenshots

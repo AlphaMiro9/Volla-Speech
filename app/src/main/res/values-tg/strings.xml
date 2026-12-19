@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Вуруди овозии Volla Speech</string>
+    <string name="ime_subtype">Овоз</string>
+    <string name="tagline">Нутқ ба матн бе интернет. Фавран. Махфӣ.</string>
+
+    <string name="speak_now">Ҳозир гап занед…</string>
+    <string name="try_it">Санҷед: шаклро пахш кунед ва гап занед.</string>
+    <string name="start_listening">Оғози гӯш кардан</string>
+    <string name="stop_listening">Қатъи гӯш кардан</string>
+    <string name="status_no_permission">Микрофон иҷозат дода нашудааст</string>
+    <string name="status_error">Хатое рух дод</string>
+
+    <string name="switch_keyboard">Бозгашт ба клавиатура</string>
+    <string name="back_to_keyboard">Бозгашт ба клавиатура</string>
+    <string name="backspace">Нест кардан</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Нусха бардоштан</string>
+    <string name="copied">Нусха бардошта шуд</string>
+    <string name="done">Тайёр</string>
+    <string name="ime_setup_needed">Танзими Volla Speech-ро ба охир расонед: ба микрофон иҷозат диҳед ва забонеро боргирӣ кунед.</string>
+    <string name="open_app">Кушодани Volla Speech</string>
+
+    <string name="setup_keyboard">Клавиатураи овозӣ</string>
+    <string name="setup_keyboard_body">Volla Speech-ро ҳамчун клавиатура истифода баред ва дар ҳар майдони матн бо овоз нависед.</string>
+    <string name="setup_recognizer">Вуруди овозии система</string>
+    <string name="setup_recognizer_body">Volla Speech-ро барномаи ёрдамчӣ интихоб кунед: он гоҳ ишораи ёрдамчӣ навиштан бо овозро оғоз мекунад.</string>
+    <string name="setup_tile">Сафолаки танзимоти зуд</string>
+    <string name="setup_tile_body">Аз ҳар ҷо бо овоз нависед, матн ба ҳофизаи мубодила меравад.</string>
+    <string name="tile_label">Навиштан бо овоз</string>
+    <string name="allow">Иҷозат додан</string>
+    <string name="choose">Интихоб кардан</string>
+    <string name="add">Илова кардан</string>
+    <string name="set_up">Танзим кардан</string>
+
+    <string name="auto_detect">Худкор муайян кардан</string>
+    <string name="auto_short">Худкор</string>
+    <string name="auto_detect_all_body">Аз байни забонҳои боргиришуда</string>
+
+    <string name="downloading">Боргирӣ… %1$d%%</string>
+    <string name="installing">Санҷиш ва насб…</string>
+    <string name="failed">Нашуд: %1$s</string>
+    <string name="download">Боргирӣ</string>
+    <string name="download_size">Боргирии %1$s (%2$s МБ)</string>
+    <string name="cancel">Бекор кардан</string>
+    <string name="delete">Нест кардан</string>
+    <string name="retry">Аз нав кӯшиш кардан</string>
+    <string name="later">Баъдтар</string>
+    <string name="back">Бозгашт</string>
+    <string name="clear">Тоза кардан</string>
+
+    <string name="languages">Забонҳо</string>
+    <string name="search_languages">Ҷустуҷӯи забонҳо</string>
+    <string name="downloaded">Боргиришуда</string>
+    <string name="size_mb_decimal">%1$s МБ</string>
+    <string name="with_others">%1$s · якҷоя бо %2$s</string>
+    <string name="languages_summary_auto">Худкор · %1$s</string>
+    <string name="languages_none">Ҳанӯз забоне боргирӣ нашудааст</string>
+    <string name="long_press_hint">Барои нест кардани забони боргиришуда онро пахш карда, нигоҳ доред.</string>
+    <string name="delete_language_title">%1$s нест карда шавад?</string>
+    <string name="delete_language_body">Бастаи забонро бо %1$s нест мекунад (%2$s МБ). Шумо метавонед онро ҳар вақт аз нав боргирӣ кунед.</string>
+    <string name="lang_missing_title">%1$s боргирӣ нашудааст</string>
+    <string name="lang_missing_body">Барнома %1$s-ро дархост кард. Барои навиштан бо ин забон бастаи забонро боргирӣ кунед ё забони дигарро интихоб кунед.</string>
+    <string name="lang_unsupported_body">Барнома %1$s-ро дархост кард, ки Volla Speech ҳанӯз онро шинохта наметавонад. Забони дигарро интихоб кунед.</string>
+
+    <string name="dictionary">Луғат</string>
+    <string name="dictionary_empty">Номҳо ва истилоҳотро илова кунед</string>
+    <string name="dictionary_body">Номҳо ва истилоҳоте, ки ҳангоми шунидани чизи монанд бартарӣ дода мешаванд. Онҳо дар дастгоҳи шумо мемонанд.</string>
+    <string name="dictionary_add">Илова кардани калима</string>
+    <string name="dictionary_remember">«%1$s»-ро дар хотир доштан</string>
+
+    <string name="transcribe">Сабт ба матн</string>
+    <string name="transcribe_summary">Файлҳои аудио ва видео, бо зернавис</string>
+    <string name="transcribe_body">Файлеро интихоб кунед ё аз барномаи дигар ба ин ҷо фиристед. Ҳама чиз дар дастгоҳи шумо мемонад.</string>
+    <string name="transcribe_audio">Файли аудио</string>
+    <string name="transcribe_video">Видео</string>
+    <string name="transcribe_working">Табдил ба матн… %1$d%%</string>
+    <string name="transcribe_no_audio">Дар ин файл овозе нест, ки хондан мумкин бошад.</string>
+    <string name="transcribe_no_speech">Нутқ ёфт нашуд.</string>
+    <string name="subtitles_save">Нигоҳ доштани зернавис (SRT)</string>
+    <string name="share_text">Мубодилаи матн</string>
+    <string name="play">Пахш кардан</string>
+    <string name="pause">Таваққуф</string>
+    <string name="fullscreen">Экрани пурра</string>
+
+    <string name="captions">Зернависи зинда</string>
+    <string name="captions_body">Дар равзанаи хурд нишон медиҳад, ки дар видеоҳо ва барномаҳои дигар чӣ мегӯянд.</string>
+    <string name="captions_waiting">Дар интизори нутқ…</string>
+
+    <string name="onb_step">Қадами %1$d аз %2$d</string>
+    <string name="onb_mic_title">Ба микрофон иҷозат диҳед</string>
+    <string name="onb_mic_body">Volla Speech танҳо ҳангоми навиштан бо овоз гӯш мекунад. Ҳама чиз дар дастгоҳи шумо мемонад.</string>
+    <string name="onb_mic_settings">Иҷозат додан дар танзимот</string>
+    <string name="onb_lang_title">Забонеро боргирӣ кунед</string>
+    <string name="onb_lang_body">Як бор, %1$s МБ. Пас аз он ҳама чиз бе интернет кор мекунад.</string>
+    <string name="onb_lang_with">Инчунин дар бар мегирад: %1$s</string>
+    <string name="onb_lang_button">Боргирии %1$s</string>
+    <string name="onb_lang_other">Забони дигар</string>
+    <string name="onb_kb_title">Volla Speech-ро клавиатураи худ кунед</string>
+    <string name="onb_kb_body">Аввал дар рӯйхат «Вуруди овозии Volla Speech»-ро фаъол кунед, баъд баргардед.</string>
+    <string name="onb_kb_enable">Фаъол кардани клавиатура</string>
+    <string name="onb_kb_choose_body">Акнун «Вуруди овозии Volla Speech»-ро ҳамчун клавиатура интихоб кунед.</string>
+    <string name="onb_kb_choose">Интихоби клавиатура</string>
+    <string name="more_title">Имкониятҳои бештари Volla Speech</string>
+    <string name="dismiss">Пинҳон кардан</string>
+
+    <string name="settings">Танзимот</string>
+    <string name="settings_setup">Омодасозӣ</string>
+    <string name="settings_tiles">Сафолакҳои танзимоти зуд</string>
+    <string name="settings_keyboard">Клавиатура</string>
+    <string name="emoji_key">Тугмаи эмодзӣ</string>
+    <string name="emoji_key_body">Одатан пахши дарози Enter интихобгари эмодзиро мекушояд. Инро фаъол кунед, то тугмаи иловагӣ болои тугмаи клавиатура низ намоён шавад.</string>
+    <string name="settings_updates">Навсозиҳо</string>
+    <string name="update_models">Навсозии бастаҳои забон</string>
+    <string name="update_auto">Санҷиши худкори навсозиҳо</string>
+    <string name="update_off">Хомӯш</string>
+    <string name="update_daily">Ҳар рӯз</string>
+    <string name="update_weekly">Ҳар ҳафта</string>
+    <string name="update_biweekly">Ҳар ду ҳафта</string>
+    <string name="update_monthly">Ҳар моҳ</string>
+    <string name="update_mobile">Боргирӣ тавассути интернети мобилӣ</string>
+    <string name="update_mobile_body">Вагарна навсозиҳои худкор Wi-Fi-ро интизор мешаванд.</string>
+    <string name="update_now">Ҳозир санҷидан</string>
+    <string name="update_checking">Санҷиши навсозиҳо…</string>
+    <string name="update_running">Навсозии бастаи забон %1$d аз %2$d…</string>
+    <string name="update_none">Ҳама чиз нав аст.</string>
+    <string name="update_done">Бастаҳои забони навшуда: %1$d</string>
+    <string name="update_waiting">Навсозиҳо ёфт шуданд (%1$d), дар интизори Wi-Fi.</string>
+    <string name="update_failed">Санҷиш нашуд: %1$s</string>
+    <string name="server_busy">Сервери навсозӣ ҳоло банд аст. Лутфан баъдтар аз нав кӯшиш кунед.</string>
+    <string name="update_never">Ҳанӯз санҷида нашудааст</string>
+    <string name="update_last">Санҷиши охирин: %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s дастрас аст</string>
+
+    <string name="emoji">Эмодзӣ</string>
+    <string name="emoji_recent">Охирон истифодашуда</string>
+    <string name="emoji_smileys">Табассумҳо</string>
+    <string name="emoji_people">Одамон</string>
+    <string name="emoji_nature">Ҳайвонот ва табиат</string>
+    <string name="emoji_food">Хӯрок ва нӯшокӣ</string>
+    <string name="emoji_activities">Фаъолиятҳо</string>
+    <string name="emoji_travel">Сафар ва ҷойҳо</string>
+    <string name="emoji_objects">Ашё</string>
+    <string name="emoji_symbols">Рамзҳо</string>
+    <string name="emoji_flags">Парчамҳо</string>
+
+    <string name="about">Комилан бе интернет · Манбаи кушода (GPL-3.0) · Моделҳо: tinyasr</string>
+</resources>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">የVolla Speech የድምፅ ግቤት</string>
+    <string name="ime_subtype">ድምፅ</string>
+    <string name="tagline">ያለ በይነመረብ ንግግርን ወደ ጽሑፍ። ፈጣን። የግል።</string>
+
+    <string name="speak_now">አሁን ይናገሩ…</string>
+    <string name="try_it">ይሞክሩት፦ ቅርጹን ነክተው ይናገሩ።</string>
+    <string name="start_listening">ማዳመጥ ጀምር</string>
+    <string name="stop_listening">ማዳመጥ አቁም</string>
+    <string name="status_no_permission">ማይክሮፎን አልተፈቀደም</string>
+    <string name="status_error">የሆነ ችግር ተፈጥሯል</string>
+
+    <string name="switch_keyboard">ወደ ቁልፍ ሰሌዳ ተመለስ</string>
+    <string name="back_to_keyboard">ወደ ቁልፍ ሰሌዳ ተመለስ</string>
+    <string name="backspace">ሰርዝ</string>
+    <string name="enter">አስገባ</string>
+    <string name="copy">ቅዳ</string>
+    <string name="copied">ተቀድቷል</string>
+    <string name="done">ተጠናቋል</string>
+    <string name="ime_setup_needed">የVolla Speech ማዋቀርን ይጨርሱ፦ ማይክሮፎኑን ይፍቀዱ እና ቋንቋ ያውርዱ።</string>
+    <string name="open_app">Volla Speech ክፈት</string>
+
+    <string name="setup_keyboard">የድምፅ ቁልፍ ሰሌዳ</string>
+    <string name="setup_keyboard_body">Volla Speechን እንደ ቁልፍ ሰሌዳ ይጠቀሙ እና በማንኛውም የጽሑፍ መስክ ውስጥ በቃል ያስጽፉ።</string>
+    <string name="setup_recognizer">የስርዓት የድምፅ ግቤት</string>
+    <string name="setup_recognizer_body">Volla Speechን እንደ ረዳት መተግበሪያ ይምረጡ፦ ከዚያ የረዳት ምልክቱ በቃል ማስጻፍን ይጀምራል።</string>
+    <string name="setup_tile">የፈጣን ቅንብሮች ሰድር</string>
+    <string name="setup_tile_body">ከየትኛውም ቦታ በቃል ያስጽፉ፣ ጽሑፉ ወደ ቅንጥብ ሰሌዳ ይሄዳል።</string>
+    <string name="tile_label">በቃል አስጽፍ</string>
+    <string name="allow">ፍቀድ</string>
+    <string name="choose">ምረጥ</string>
+    <string name="add">አክል</string>
+    <string name="set_up">አዋቅር</string>
+
+    <string name="auto_detect">በራስ-ሰር ለይ</string>
+    <string name="auto_short">በራስ-ሰር</string>
+    <string name="auto_detect_all_body">ካወረዷቸው ቋንቋዎች መካከል</string>
+
+    <string name="downloading">በማውረድ ላይ… %1$d%%</string>
+    <string name="installing">በማረጋገጥ እና በመጫን ላይ…</string>
+    <string name="failed">አልተሳካም፦ %1$s</string>
+    <string name="download">አውርድ</string>
+    <string name="download_size">%1$s አውርድ (%2$s ሜባ)</string>
+    <string name="cancel">ይቅር</string>
+    <string name="delete">ሰርዝ</string>
+    <string name="retry">እንደገና ሞክር</string>
+    <string name="later">በኋላ</string>
+    <string name="back">ተመለስ</string>
+    <string name="clear">አጽዳ</string>
+
+    <string name="languages">ቋንቋዎች</string>
+    <string name="search_languages">ቋንቋዎችን ፈልግ</string>
+    <string name="downloaded">የወረዱ</string>
+    <string name="size_mb_decimal">%1$s ሜባ</string>
+    <string name="with_others">%1$s · ከ%2$s ጋር</string>
+    <string name="languages_summary_auto">በራስ-ሰር · %1$s</string>
+    <string name="languages_none">እስካሁን ምንም ቋንቋ አልወረደም</string>
+    <string name="long_press_hint">የወረደን ቋንቋ ለመሰረዝ ተጭነው ይያዙት።</string>
+    <string name="delete_language_title">%1$s ይሰረዝ?</string>
+    <string name="delete_language_body">%1$s የያዘውን የቋንቋ ጥቅል ያስወግዳል (%2$s ሜባ)። በማንኛውም ጊዜ እንደገና ማውረድ ይችላሉ።</string>
+    <string name="lang_missing_title">%1$s አልወረደም</string>
+    <string name="lang_missing_body">መተግበሪያው %1$s ጠይቋል። በእሱ ለማስጻፍ የቋንቋ ጥቅሉን ያውርዱ ወይም ሌላ ቋንቋ ይምረጡ።</string>
+    <string name="lang_unsupported_body">መተግበሪያው %1$s ጠይቋል፣ Volla Speech ገና ሊለየው አይችልም። ሌላ ቋንቋ ይምረጡ።</string>
+
+    <string name="dictionary">መዝገበ ቃላት</string>
+    <string name="dictionary_empty">ስሞችን እና ሙያዊ ቃላትን ያክሉ</string>
+    <string name="dictionary_body">ተመሳሳይ ነገር ሲሰማ ማስጻፉ የሚመርጣቸው ስሞች እና ሙያዊ ቃላት። በመሣሪያዎ ላይ ይቆያሉ።</string>
+    <string name="dictionary_add">ቃል አክል</string>
+    <string name="dictionary_remember">«%1$s» አስታውስ</string>
+
+    <string name="transcribe">ቅጂን ወደ ጽሑፍ</string>
+    <string name="transcribe_summary">የድምፅ እና የቪዲዮ ፋይሎች፣ ከግርጌ ጽሑፍ ጋር</string>
+    <string name="transcribe_body">ፋይል ይምረጡ ወይም ከሌላ መተግበሪያ ወደዚህ ያጋሩ። ሁሉም ነገር በመሣሪያዎ ላይ ይቆያል።</string>
+    <string name="transcribe_audio">የድምፅ ፋይል</string>
+    <string name="transcribe_video">ቪዲዮ</string>
+    <string name="transcribe_working">ወደ ጽሑፍ በመቀየር ላይ… %1$d%%</string>
+    <string name="transcribe_no_audio">ይህ ፋይል ሊነበብ የሚችል ድምፅ የለውም።</string>
+    <string name="transcribe_no_speech">ምንም ንግግር አልተገኘም።</string>
+    <string name="subtitles_save">የግርጌ ጽሑፎችን አስቀምጥ (SRT)</string>
+    <string name="share_text">ጽሑፍ አጋራ</string>
+    <string name="play">አጫውት</string>
+    <string name="pause">ለአፍታ አቁም</string>
+    <string name="fullscreen">ሙሉ ማያ ገጽ</string>
+
+    <string name="captions">የቀጥታ የግርጌ ጽሑፍ</string>
+    <string name="captions_body">በቪዲዮዎች እና በሌሎች መተግበሪያዎች የሚነገረውን በትንሽ መስኮት ያሳያል።</string>
+    <string name="captions_waiting">ንግግር በመጠበቅ ላይ…</string>
+
+    <string name="onb_step">ደረጃ %1$d ከ%2$d</string>
+    <string name="onb_mic_title">ማይክሮፎኑን ይፍቀዱ</string>
+    <string name="onb_mic_body">Volla Speech የሚያዳምጠው በቃል ሲያስጽፉ ብቻ ነው። ሁሉም ነገር በመሣሪያዎ ላይ ይቆያል።</string>
+    <string name="onb_mic_settings">በቅንብሮች ውስጥ ፍቀድ</string>
+    <string name="onb_lang_title">ቋንቋ ያውርዱ</string>
+    <string name="onb_lang_body">አንድ ጊዜ፣ %1$s ሜባ። ከዚያ በኋላ ሁሉም ነገር ያለ በይነመረብ ይሰራል።</string>
+    <string name="onb_lang_with">በተጨማሪም ያካትታል፦ %1$s</string>
+    <string name="onb_lang_button">%1$s አውርድ</string>
+    <string name="onb_lang_other">ሌላ ቋንቋ</string>
+    <string name="onb_kb_title">Volla Speechን ቁልፍ ሰሌዳዎ ያድርጉት</string>
+    <string name="onb_kb_body">መጀመሪያ በዝርዝሩ ውስጥ «የVolla Speech የድምፅ ግቤት» ያብሩ፣ ከዚያ ይመለሱ።</string>
+    <string name="onb_kb_enable">ቁልፍ ሰሌዳን አብራ</string>
+    <string name="onb_kb_choose_body">አሁን «የVolla Speech የድምፅ ግቤት» እንደ ቁልፍ ሰሌዳ ይምረጡ።</string>
+    <string name="onb_kb_choose">ቁልፍ ሰሌዳ ምረጥ</string>
+    <string name="more_title">ከVolla Speech የበለጠ ይጠቀሙ</string>
+    <string name="dismiss">ደብቅ</string>
+
+    <string name="settings">ቅንብሮች</string>
+    <string name="settings_setup">ማዋቀር</string>
+    <string name="settings_tiles">የፈጣን ቅንብሮች ሰድሮች</string>
+    <string name="settings_keyboard">ቁልፍ ሰሌዳ</string>
+    <string name="emoji_key">የስሜት ገላጭ ምስል ቁልፍ</string>
+    <string name="emoji_key_body">በነባሪ «አስገባ»ን ተጭኖ መያዝ የስሜት ገላጭ ምስል መምረጫውን ይከፍታል። ከቁልፍ ሰሌዳው ቁልፍ በላይ ተጨማሪ ቁልፍ ለማሳየት ይህን ያብሩ።</string>
+    <string name="settings_updates">ዝማኔዎች</string>
+    <string name="update_models">የቋንቋ ጥቅሎችን አዘምን</string>
+    <string name="update_auto">ዝማኔዎችን በራስ-ሰር ፈልግ</string>
+    <string name="update_off">ጠፍቷል</string>
+    <string name="update_daily">በየቀኑ</string>
+    <string name="update_weekly">በየሳምንቱ</string>
+    <string name="update_biweekly">በየሁለት ሳምንቱ</string>
+    <string name="update_monthly">በየወሩ</string>
+    <string name="update_mobile">በሞባይል ውሂብ አውርድ</string>
+    <string name="update_mobile_body">አለበለዚያ ራስ-ሰር ዝማኔዎች Wi-Fi ይጠብቃሉ።</string>
+    <string name="update_now">አሁን ፈትሽ</string>
+    <string name="update_checking">ዝማኔዎችን በመፈለግ ላይ…</string>
+    <string name="update_running">የቋንቋ ጥቅል %1$d ከ%2$d በማዘመን ላይ…</string>
+    <string name="update_none">ሁሉም ነገር የተዘመነ ነው።</string>
+    <string name="update_done">የተዘመኑ የቋንቋ ጥቅሎች፦ %1$d</string>
+    <string name="update_waiting">ዝማኔዎች ተገኝተዋል (%1$d)፣ Wi-Fi በመጠበቅ ላይ።</string>
+    <string name="update_failed">ፍተሻ አልተሳካም፦ %1$s</string>
+    <string name="server_busy">የዝማኔ አገልጋዩ አሁን ሥራ በዝቶበታል። እባክዎ ቆየት ብለው እንደገና ይሞክሩ።</string>
+    <string name="update_never">እስካሁን አልተፈተሸም</string>
+    <string name="update_last">ለመጨረሻ ጊዜ የተፈተሸው፦ %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s ይገኛል</string>
+
+    <string name="emoji">ስሜት ገላጭ ምስል</string>
+    <string name="emoji_recent">በቅርብ ጊዜ ያገለገሉ</string>
+    <string name="emoji_smileys">ፈገግታዎች</string>
+    <string name="emoji_people">ሰዎች</string>
+    <string name="emoji_nature">እንስሳት እና ተፈጥሮ</string>
+    <string name="emoji_food">ምግብ እና መጠጥ</string>
+    <string name="emoji_activities">እንቅስቃሴዎች</string>
+    <string name="emoji_travel">ጉዞ እና ቦታዎች</string>
+    <string name="emoji_objects">ዕቃዎች</string>
+    <string name="emoji_symbols">ምልክቶች</string>
+    <string name="emoji_flags">ባንዲራዎች</string>
+
+    <string name="about">ሙሉ በሙሉ ያለ በይነመረብ · ክፍት ምንጭ (GPL-3.0) · ሞዴሎች፦ tinyasr</string>
+</resources>

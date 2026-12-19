@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">تێکردنی دەنگیی Volla Speech</string>
+    <string name="ime_subtype">دەنگ</string>
+    <string name="tagline">قسە بۆ دەق بەبێ ئینتەرنێت. دەستبەجێ. تایبەت.</string>
+
+    <string name="speak_now">ئێستا قسە بکە…</string>
+    <string name="try_it">تاقی بکەرەوە: دەست لە شێوەکە بدە و قسە بکە.</string>
+    <string name="start_listening">دەست بە گوێگرتن بکە</string>
+    <string name="stop_listening">گوێگرتن بوەستێنە</string>
+    <string name="status_no_permission">ڕێگە بە مایکرۆفۆن نەدراوە</string>
+    <string name="status_error">هەڵەیەک ڕوویدا</string>
+
+    <string name="switch_keyboard">گەڕانەوە بۆ تەختەکلیل</string>
+    <string name="back_to_keyboard">گەڕانەوە بۆ تەختەکلیل</string>
+    <string name="backspace">سڕینەوە</string>
+    <string name="enter">ئینتەر</string>
+    <string name="copy">لەبەرگرتنەوە</string>
+    <string name="copied">لەبەرگیرایەوە</string>
+    <string name="done">تەواو</string>
+    <string name="ime_setup_needed">دامەزراندنی Volla Speech تەواو بکە: ڕێگە بە مایکرۆفۆن بدە و زمانێک دابەزێنە.</string>
+    <string name="open_app">Volla Speech بکەرەوە</string>
+
+    <string name="setup_keyboard">تەختەکلیلی دەنگی</string>
+    <string name="setup_keyboard_body">Volla Speech وەک تەختەکلیل بەکاربهێنە و لە هەر خانەیەکی دەقدا بە دەنگ بنووسە.</string>
+    <string name="setup_recognizer">تێکردنی دەنگیی سیستەم</string>
+    <string name="setup_recognizer_body">Volla Speech وەک بەرنامەی یاریدەدەر هەڵبژێرە: ئەوسا جووڵەی یاریدەدەر نووسین بە دەنگ دەست پێ دەکات.</string>
+    <string name="setup_tile">خشتی ڕێکخستنە خێراکان</string>
+    <string name="setup_tile_body">لە هەر شوێنێکەوە بە دەنگ بنووسە، دەقەکە دەچێتە کلیپبۆرد.</string>
+    <string name="tile_label">نووسین بە دەنگ</string>
+    <string name="allow">ڕێگەدان</string>
+    <string name="choose">هەڵبژاردن</string>
+    <string name="add">زیادکردن</string>
+    <string name="set_up">دامەزراندن</string>
+
+    <string name="auto_detect">خۆکارانە بیناسەوە</string>
+    <string name="auto_short">خۆکار</string>
+    <string name="auto_detect_all_body">لەنێو زمانە دابەزێنراوەکانتدا</string>
+
+    <string name="downloading">دادەبەزێت… %1$d%%</string>
+    <string name="installing">پشکنین و دامەزراندن…</string>
+    <string name="failed">سەرکەوتوو نەبوو: %1$s</string>
+    <string name="download">دابەزاندن</string>
+    <string name="download_size">دابەزاندنی %1$s (%2$s مێگابایت)</string>
+    <string name="cancel">هەڵوەشاندنەوە</string>
+    <string name="delete">سڕینەوە</string>
+    <string name="retry">دووبارە هەوڵ بدەوە</string>
+    <string name="later">دواتر</string>
+    <string name="back">گەڕانەوە</string>
+    <string name="clear">پاککردنەوە</string>
+
+    <string name="languages">زمانەکان</string>
+    <string name="search_languages">گەڕان لە زمانەکان</string>
+    <string name="downloaded">دابەزێنراو</string>
+    <string name="size_mb_decimal">%1$s مێگابایت</string>
+    <string name="with_others">%1$s · لەگەڵ %2$s</string>
+    <string name="languages_summary_auto">خۆکار · %1$s</string>
+    <string name="languages_none">هێشتا هیچ زمانێک دانەبەزێنراوە</string>
+    <string name="long_press_hint">بۆ سڕینەوەی زمانێکی دابەزێنراو، پەنجەی لەسەر ڕابگرە.</string>
+    <string name="delete_language_title">%1$s بسڕدرێتەوە؟</string>
+    <string name="delete_language_body">پاکێجی زمانی %1$s لادەبات (%2$s مێگابایت). هەر کاتێک بتەوێت دەتوانیت دووبارە دایبەزێنیتەوە.</string>
+    <string name="lang_missing_title">%1$s دانەبەزێنراوە</string>
+    <string name="lang_missing_body">بەرنامەکە داوای %1$s کرد. پاکێجی زمانەکە دابەزێنە بۆ ئەوەی پێی بنووسیت، یان زمانێکی تر هەڵبژێرە.</string>
+    <string name="lang_unsupported_body">بەرنامەکە داوای %1$s کرد، کە Volla Speech هێشتا ناتوانێت بیناسێتەوە. زمانێکی تر هەڵبژێرە.</string>
+
+    <string name="dictionary">فەرهەنگ</string>
+    <string name="dictionary_empty">ناو و زاراوەی پیشەیی زیاد بکە</string>
+    <string name="dictionary_body">ئەو ناو و زاراوانەی کە نووسین بە دەنگ بە باشتریان دەزانێت کاتێک شتێکی هاوشێوە دەبیستێت. لەسەر ئامێرەکەت دەمێننەوە.</string>
+    <string name="dictionary_add">وشەیەک زیاد بکە</string>
+    <string name="dictionary_remember">«%1$s» لەبیر بێت</string>
+
+    <string name="transcribe">تۆمار بۆ دەق</string>
+    <string name="transcribe_summary">فایلی دەنگ و ڤیدیۆ، لەگەڵ ژێرنووس</string>
+    <string name="transcribe_body">فایلێک هەڵبژێرە یان لە بەرنامەیەکی ترەوە بۆ ئێرە هاوبەشی پێ بکە. هەموو شتێک لەسەر ئامێرەکەت دەمێنێتەوە.</string>
+    <string name="transcribe_audio">فایلی دەنگی</string>
+    <string name="transcribe_video">ڤیدیۆ</string>
+    <string name="transcribe_working">دەگۆڕدرێت بۆ دەق… %1$d%%</string>
+    <string name="transcribe_no_audio">ئەم فایلە دەنگێکی تێدا نییە کە بخوێندرێتەوە.</string>
+    <string name="transcribe_no_speech">هیچ قسەیەک نەدۆزرایەوە.</string>
+    <string name="subtitles_save">ژێرنووسەکان پاشەکەوت بکە (SRT)</string>
+    <string name="share_text">دەقەکە هاوبەش بکە</string>
+    <string name="play">لێدان</string>
+    <string name="pause">ڕاگرتن</string>
+    <string name="fullscreen">پڕ بە شاشە</string>
+
+    <string name="captions">ژێرنووسی ڕاستەوخۆ</string>
+    <string name="captions_body">لە پەنجەرەیەکی بچووکدا نیشانی دەدات لە ڤیدیۆ و بەرنامەکانی تردا چی دەگوترێت.</string>
+    <string name="captions_waiting">چاوەڕوانی قسەیە…</string>
+
+    <string name="onb_step">هەنگاوی %1$d لە %2$d</string>
+    <string name="onb_mic_title">ڕێگە بە مایکرۆفۆن بدە</string>
+    <string name="onb_mic_body">Volla Speech تەنها کاتێک گوێ دەگرێت کە بە دەنگ دەنووسیت. هەموو شتێک لەسەر ئامێرەکەت دەمێنێتەوە.</string>
+    <string name="onb_mic_settings">لە ڕێکخستنەکاندا ڕێگە بدە</string>
+    <string name="onb_lang_title">زمانێک دابەزێنە</string>
+    <string name="onb_lang_body">یەک جار، %1$s مێگابایت. دوای ئەوە هەموو شتێک بەبێ ئینتەرنێت کار دەکات.</string>
+    <string name="onb_lang_with">هەروەها تێیدایە: %1$s</string>
+    <string name="onb_lang_button">دابەزاندنی %1$s</string>
+    <string name="onb_lang_other">زمانێکی تر</string>
+    <string name="onb_kb_title">Volla Speech بکە بە تەختەکلیلی خۆت</string>
+    <string name="onb_kb_body">سەرەتا «تێکردنی دەنگیی Volla Speech» لە لیستەکەدا هەڵبکە، پاشان بگەڕێرەوە.</string>
+    <string name="onb_kb_enable">تەختەکلیل چالاک بکە</string>
+    <string name="onb_kb_choose_body">ئێستا «تێکردنی دەنگیی Volla Speech» وەک تەختەکلیل هەڵبژێرە.</string>
+    <string name="onb_kb_choose">تەختەکلیل هەڵبژێرە</string>
+    <string name="more_title">سوودی زیاتر لە Volla Speech</string>
+    <string name="dismiss">شاردنەوە</string>
+
+    <string name="settings">ڕێکخستنەکان</string>
+    <string name="settings_setup">دامەزراندن</string>
+    <string name="settings_tiles">خشتەکانی ڕێکخستنە خێراکان</string>
+    <string name="settings_keyboard">تەختەکلیل</string>
+    <string name="emoji_key">کلیلی ئیمۆجی</string>
+    <string name="emoji_key_body">بە شێوەی ئاسایی، ڕاگرتنی ئینتەر هەڵبژێری ئیمۆجی دەکاتەوە. ئەمە هەڵبکە بۆ ئەوەی کلیلێکی زیادەش لەسەر کلیلی تەختەکلیلەوە نیشان بدرێت.</string>
+    <string name="settings_updates">نوێکردنەوەکان</string>
+    <string name="update_models">نوێکردنەوەی پاکێجی زمانەکان</string>
+    <string name="update_auto">خۆکارانە بۆ نوێکردنەوە بگەڕێ</string>
+    <string name="update_off">کوژاوە</string>
+    <string name="update_daily">هەموو ڕۆژێک</string>
+    <string name="update_weekly">هەموو هەفتەیەک</string>
+    <string name="update_biweekly">هەموو دوو هەفتەیەک</string>
+    <string name="update_monthly">هەموو مانگێک</string>
+    <string name="update_mobile">دابەزاندن بە داتای مۆبایل</string>
+    <string name="update_mobile_body">ئەگەرنا نوێکردنەوە خۆکارەکان چاوەڕوانی Wi-Fi دەکەن.</string>
+    <string name="update_now">ئێستا بپشکنە</string>
+    <string name="update_checking">دەگەڕێت بۆ نوێکردنەوە…</string>
+    <string name="update_running">پاکێجی زمانی %1$d لە %2$d نوێ دەکرێتەوە…</string>
+    <string name="update_none">هەموو شتێک نوێیە.</string>
+    <string name="update_done">پاکێجی زمانی نوێکراوە: %1$d</string>
+    <string name="update_waiting">نوێکردنەوە دۆزرایەوە (%1$d)، چاوەڕوانی Wi-Fi.</string>
+    <string name="update_failed">پشکنین سەرکەوتوو نەبوو: %1$s</string>
+    <string name="server_busy">ڕاژەکاری نوێکردنەوە ئێستا سەرقاڵە. تکایە دواتر هەوڵ بدەوە.</string>
+    <string name="update_never">هێشتا نەپشکنراوە</string>
+    <string name="update_last">دوایین پشکنین: %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s بەردەستە</string>
+
+    <string name="emoji">ئیمۆجی</string>
+    <string name="emoji_recent">دوایین بەکارهێنراوەکان</string>
+    <string name="emoji_smileys">ڕووخسارەکان</string>
+    <string name="emoji_people">خەڵک</string>
+    <string name="emoji_nature">ئاژەڵ و سروشت</string>
+    <string name="emoji_food">خواردن و خواردنەوە</string>
+    <string name="emoji_activities">چالاکییەکان</string>
+    <string name="emoji_travel">گەشت و شوێنەکان</string>
+    <string name="emoji_objects">شتەکان</string>
+    <string name="emoji_symbols">هێماکان</string>
+    <string name="emoji_flags">ئاڵاکان</string>
+
+    <string name="about">بە تەواوی بەبێ ئینتەرنێت · سەرچاوەکراوە (GPL-3.0) · مۆدێلەکان: tinyasr</string>
+</resources>

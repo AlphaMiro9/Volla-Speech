@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech тауыш менән индереү</string>
+    <string name="ime_subtype">Тауыш</string>
+    <string name="tagline">Интернетһыҙ һөйләште текстҡа әйләндереү. Шунда уҡ. Шәхси.</string>
+
+    <string name="speak_now">Хәҙер һөйләгеҙ…</string>
+    <string name="try_it">Һынап ҡарағыҙ: фигураға баҫып һөйләгеҙ.</string>
+    <string name="start_listening">Тыңлай башларға</string>
+    <string name="stop_listening">Тыңлауҙы туҡтатырға</string>
+    <string name="status_no_permission">Микрофонға рөхсәт бирелмәгән</string>
+    <string name="status_error">Нимәлер килеп сыҡманы</string>
+
+    <string name="switch_keyboard">Клавиатураға ҡайтырға</string>
+    <string name="back_to_keyboard">Клавиатураға ҡайтырға</string>
+    <string name="backspace">Юйырға</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Күсереп алырға</string>
+    <string name="copied">Күсерелде</string>
+    <string name="done">Әҙер</string>
+    <string name="ime_setup_needed">Volla Speech көйләүҙе тамамлағыҙ: микрофонға рөхсәт бирегеҙ һәм тел йөкләп алығыҙ.</string>
+    <string name="open_app">Volla Speech асырға</string>
+
+    <string name="setup_keyboard">Тауышлы клавиатура</string>
+    <string name="setup_keyboard_body">Volla Speech-ты клавиатура итеп ҡулланығыҙ һәм теләһә ҡайһы текст урынына әйтеп яҙҙырығыҙ.</string>
+    <string name="setup_recognizer">Системаның тауыш менән индереүе</string>
+    <string name="setup_recognizer_body">Volla Speech-ты ярҙамсы ҡушымта итеп һайлағыҙ: шунда ярҙамсы ишараһы әйтеп яҙҙырыуҙы башлай.</string>
+    <string name="setup_tile">Тиҙ көйләүҙәр плиткаһы</string>
+    <string name="setup_tile_body">Теләһә ҡайҙан әйтеп яҙҙырығыҙ, текст алмашыу буферына эләгә.</string>
+    <string name="tile_label">Әйтеп яҙҙырырға</string>
+    <string name="allow">Рөхсәт итергә</string>
+    <string name="choose">Һайларға</string>
+    <string name="add">Өҫтәргә</string>
+    <string name="set_up">Көйләргә</string>
+
+    <string name="auto_detect">Автоматик билдәләргә</string>
+    <string name="auto_short">Автоматик</string>
+    <string name="auto_detect_all_body">Йөкләнгән телдәрегеҙ араһынан</string>
+
+    <string name="downloading">Йөкләнә… %1$d%%</string>
+    <string name="installing">Тикшерелә һәм урынлаштырыла…</string>
+    <string name="failed">Булманы: %1$s</string>
+    <string name="download">Йөкләргә</string>
+    <string name="download_size">%1$s йөкләргә (%2$s МБ)</string>
+    <string name="cancel">Баш тартырға</string>
+    <string name="delete">Юйырға</string>
+    <string name="retry">Ҡабат тырышып ҡарарға</string>
+    <string name="later">Һуңыраҡ</string>
+    <string name="back">Артҡа</string>
+    <string name="clear">Таҙартырға</string>
+
+    <string name="languages">Телдәр</string>
+    <string name="search_languages">Телдәрҙе эҙләү</string>
+    <string name="downloaded">Йөкләнгән</string>
+    <string name="size_mb_decimal">%1$s МБ</string>
+    <string name="with_others">%1$s · %2$s менән бергә</string>
+    <string name="languages_summary_auto">Автоматик · %1$s</string>
+    <string name="languages_none">Әле бер тел дә йөкләнмәгән</string>
+    <string name="long_press_hint">Йөкләнгән телде юйыу өсөн уға оҙаҡ баҫып тороғоҙ.</string>
+    <string name="delete_language_title">%1$s юйылһынмы?</string>
+    <string name="delete_language_body">%1$s булған тел пакетын юя (%2$s МБ). Уны теләһә ҡасан ҡабат йөкләп була.</string>
+    <string name="lang_missing_title">%1$s йөкләнмәгән</string>
+    <string name="lang_missing_body">Ҡушымта %1$s телен һораны. Шул телдә яҙҙырыу өсөн тел пакетын йөкләгеҙ йәки башҡа тел һайлағыҙ.</string>
+    <string name="lang_unsupported_body">Ҡушымта %1$s телен һораны, ләкин Volla Speech уны әлегә танымай. Башҡа тел һайлағыҙ.</string>
+
+    <string name="dictionary">Һүҙлек</string>
+    <string name="dictionary_empty">Исемдәр һәм терминдар өҫтәгеҙ</string>
+    <string name="dictionary_body">Оҡшаш нәмә ишетелгәндә өҫтөн күрелә торған исемдәр һәм терминдар. Улар ҡоролмағыҙҙа ҡала.</string>
+    <string name="dictionary_add">Һүҙ өҫтәргә</string>
+    <string name="dictionary_remember">«%1$s» һүҙен иҫтә ҡалдырырға</string>
+
+    <string name="transcribe">Яҙманан текст</string>
+    <string name="transcribe_summary">Аудио һәм видео файлдар, субтитрҙар менән</string>
+    <string name="transcribe_body">Файл һайлағыҙ йәки башҡа ҡушымтанан бында ебәрегеҙ. Барыһы ла ҡоролмағыҙҙа ҡала.</string>
+    <string name="transcribe_audio">Аудиофайл</string>
+    <string name="transcribe_video">Видео</string>
+    <string name="transcribe_working">Текстҡа әйләндерелә… %1$d%%</string>
+    <string name="transcribe_no_audio">Был файлда уҡып була торған тауыш юҡ.</string>
+    <string name="transcribe_no_speech">Һөйләш табылманы.</string>
+    <string name="subtitles_save">Субтитрҙарҙы һаҡларға (SRT)</string>
+    <string name="share_text">Текст менән уртаҡлашырға</string>
+    <string name="play">Уйнатырға</string>
+    <string name="pause">Пауза</string>
+    <string name="fullscreen">Тулы экран</string>
+
+    <string name="captions">Йәнле субтитрҙар</string>
+    <string name="captions_body">Видеоларҙа һәм башҡа ҡушымталарҙа нимә һөйләнгәнен бәләкәй тәҙрәлә күрһәтә.</string>
+    <string name="captions_waiting">Һөйләш көтөлә…</string>
+
+    <string name="onb_step">Аҙым %1$d / %2$d</string>
+    <string name="onb_mic_title">Микрофонға рөхсәт бирегеҙ</string>
+    <string name="onb_mic_body">Volla Speech һеҙ әйтеп яҙҙырғанда ғына тыңлай. Барыһы ла ҡоролмағыҙҙа ҡала.</string>
+    <string name="onb_mic_settings">Көйләүҙәрҙә рөхсәт итергә</string>
+    <string name="onb_lang_title">Тел йөкләп алығыҙ</string>
+    <string name="onb_lang_body">Бер тапҡыр, %1$s МБ. Унан һуң барыһы ла интернетһыҙ эшләй.</string>
+    <string name="onb_lang_with">Шулай уҡ инә: %1$s</string>
+    <string name="onb_lang_button">%1$s йөкләргә</string>
+    <string name="onb_lang_other">Башҡа тел</string>
+    <string name="onb_kb_title">Volla Speech-ты клавиатурағыҙ итегеҙ</string>
+    <string name="onb_kb_body">Башта исемлектә «Volla Speech тауыш менән индереү» ҡабыҙығыҙ, унан кире ҡайтығыҙ.</string>
+    <string name="onb_kb_enable">Клавиатураны ҡабыҙырға</string>
+    <string name="onb_kb_choose_body">Хәҙер клавиатура итеп «Volla Speech тауыш менән индереү» һайлағыҙ.</string>
+    <string name="onb_kb_choose">Клавиатура һайларға</string>
+    <string name="more_title">Volla Speech-тың башҡа мөмкинлектәре</string>
+    <string name="dismiss">Йәшерергә</string>
+
+    <string name="settings">Көйләүҙәр</string>
+    <string name="settings_setup">Урынлаштырыу</string>
+    <string name="settings_tiles">Тиҙ көйләүҙәр плиткалары</string>
+    <string name="settings_keyboard">Клавиатура</string>
+    <string name="emoji_key">Эмодзи төймәһе</string>
+    <string name="emoji_key_body">Ғәҙәттә Enter төймәһенә оҙаҡ баҫыу эмодзи һайлауҙы аса. Клавиатура төймәһе өҫтөндә өҫтәмә төймә лә күрһәтеү өсөн быны ҡабыҙығыҙ.</string>
+    <string name="settings_updates">Яңыртыуҙар</string>
+    <string name="update_models">Тел пакеттарын яңыртырға</string>
+    <string name="update_auto">Яңыртыуҙарҙы автоматик тикшерергә</string>
+    <string name="update_off">Һүндерелгән</string>
+    <string name="update_daily">Көн һайын</string>
+    <string name="update_weekly">Аҙна һайын</string>
+    <string name="update_biweekly">Ике аҙнаға бер</string>
+    <string name="update_monthly">Ай һайын</string>
+    <string name="update_mobile">Мобиль интернет аша йөкләргә</string>
+    <string name="update_mobile_body">Юғиһә автоматик яңыртыуҙар Wi-Fi көтә.</string>
+    <string name="update_now">Хәҙер тикшерергә</string>
+    <string name="update_checking">Яңыртыуҙар тикшерелә…</string>
+    <string name="update_running">Тел пакеты яңыртыла: %1$d / %2$d…</string>
+    <string name="update_none">Барыһы ла яңыртылған.</string>
+    <string name="update_done">Яңыртылған тел пакеттары: %1$d</string>
+    <string name="update_waiting">Яңыртыуҙар табылды (%1$d), Wi-Fi көтөлә.</string>
+    <string name="update_failed">Тикшереп булманы: %1$s</string>
+    <string name="server_busy">Яңыртыу серверы хәҙер мәшғүл. Һуңыраҡ ҡабат ҡарағыҙ.</string>
+    <string name="update_never">Әле тикшерелмәгән</string>
+    <string name="update_last">Һуңғы тикшереү: %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s сыҡты</string>
+
+    <string name="emoji">Эмодзи</string>
+    <string name="emoji_recent">Күптән түгел ҡулланылған</string>
+    <string name="emoji_smileys">Йылмайыуҙар</string>
+    <string name="emoji_people">Кешеләр</string>
+    <string name="emoji_nature">Хайуандар һәм тәбиғәт</string>
+    <string name="emoji_food">Аҙыҡ һәм эсемлектәр</string>
+    <string name="emoji_activities">Шөғөлдәр</string>
+    <string name="emoji_travel">Сәйәхәт һәм урындар</string>
+    <string name="emoji_objects">Әйберҙәр</string>
+    <string name="emoji_symbols">Символдар</string>
+    <string name="emoji_flags">Байраҡтар</string>
+
+    <string name="about">Тулыһынса интернетһыҙ · Асыҡ код (GPL-3.0) · Моделдәр: tinyasr</string>
+</resources>

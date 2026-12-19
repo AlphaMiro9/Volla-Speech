@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s veke</string>
+    <string name="app_update_install">Rojane bike</string>
+    <string name="app_update_permission">Ji bo ku xwe rojane bike, destûra sazkirina sepanan ji Volla Speech re lazim e.</string>
+</resources>

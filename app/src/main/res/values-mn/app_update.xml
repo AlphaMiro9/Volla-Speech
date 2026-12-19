@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s нээх</string>
+    <string name="app_update_install">Шинэчлэх</string>
+    <string name="app_update_permission">Өөрийгөө шинэчлэхийн тулд Volla Speech-д апп суулгах зөвшөөрөл хэрэгтэй.</string>
+</resources>

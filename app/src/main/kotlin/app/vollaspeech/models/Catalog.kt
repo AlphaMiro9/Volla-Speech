@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * `"blob <size>\0" + bytes`), so a download is accepted only if it is byte-for-byte the file in that commit.
  */
 object Catalog {
-    const val COMMIT = "70ba462fabf7683f1da0252f8223a94396aca4f6"
+    const val COMMIT = "27a9038d667b49350b529dfcadb45c210f98be75"
     const val REPO = "dkaraush/tinyasr"
 
     data class RemoteFile(
@@ -36,7 +36,7 @@ object Catalog {
     /** Shared by all packs: voice activity detection, paragraph formatting and language identification. */
     val vad = RemoteFile("models/silero_vad.onnx.gz", 1_936_861, "a7c248644718ed29544de783889463a292995045", "silero_vad.onnx")
     val para = RemoteFile("models/tinypar.tpar.gz", 714_848, "32979b5bb15f2d83da7d5de3a78cd2c402d41011", "tinypar.tpar")
-    val lidModel = RemoteFile("models/tinylid.bin.gz", 3_873_157, "bd9fb15e1a00b41bc23e5e8994e2f63b3ab2c83a", "tinylid.bin")
+    val lidModel = RemoteFile("models/tinylid.bin.gz", 3_878_012, "80dfd7679551ab9c2e8e4319e77810aeadea3dd8", "tinylid.bin")
 
     val core: List<RemoteFile> = listOf(vad, para, lidModel)
 
@@ -51,6 +51,8 @@ object Catalog {
         model("bg-sr-hr-bs-sl-mk", 36_792_926, "b9ac452fb4267758da0232cb4420d6fa2fa7e804", "bg", "sr", "hr", "bs", "sl", "mk"),
         model("tr-az", 31_313_514, "1aaa2c366bd33dc6d269f126d5704a2b4aecc2c7", "tr", "az"),
         model("ar", 31_288_207, "e5b5af55e1ffcb6a8810ac80c3f84070c519e02d", "ar"),
+        // a language of its own pack comes before the shared one: it is newer, and the one to suggest
+        model("fa", 35_815_700, "548616f1c77cf1bc24e23b851b1d4f83310f2871", "fa"),
         model("en-fa", 30_111_631, "7e05ada18689b74815f301c02157c898bbd855a5", "en", "fa"),
         model("hi-mr-ur", 31_845_599, "27176a4e7ca0cb5f1b4fe709a5c60c257c372aeb", "hi", "mr", "ur"),
         model("id-ms", 31_307_751, "e62b09365ba24bfeb475a8704dd6c37104669bf6", "id", "ms"),
@@ -66,13 +68,21 @@ object Catalog {
         model("lt-lv", 36_807_639, "86b59bf69fd4cba0d93dbf651f8c6f20320f57d8", "lt", "lv"),
         model("he", 37_799_563, "31950e1a4d12af7f8964f91aefaf7d0b8449eb45", "he"),
         model("ka-hy", 36_813_389, "912d07579523bce90740b97f6c34507873ecd3dd", "ka", "hy"),
-        model("kk-ky", 37_758_501, "1bcc6bbefe2debc11a58a68a6f63859787155c51", "kk", "ky"),
+        model("kk-ky", 37_766_871, "2c7ee4f5d434a94861f4b47bc2fa406a59605ee1", "kk", "ky"),
         model("ja", 38_764_152, "72c82e4d2acc91d8a00adabec8f50d2e7c1266e4", "ja"),
         model("yue", 39_728_127, "072482a3ba57013df0d1028769ff7af8dfa1e42d", "yue"),
         model("th-lo", 36_804_890, "63c26a1290c918b402e7cb198f3a9e934bc73ff5", "th", "lo"),
         model("my", 35_838_550, "43675ed1906ef782fd3e6638925d9512b7a50d9a", "my"),
         model("ta-te-kn-ml", 38_749_394, "023013fca051f4992c716fc187a42eb3ffd15deb", "ta", "te", "kn", "ml"),
+        model("bn", 35_834_382, "ee34ebaeaf5d2688142e9a1fb9daab21744f19a0", "bn"),
         model("gu-bn-pa-si-or-as", 38_290_793, "55dd275c1bdfaf5ed1d01f5681bac8d145a0c1f2", "gu", "bn", "pa", "si", "or", "as"),
+        model("am", 36_730_123, "16a7dd25be899759c681947841406842d7687f32", "am"),
+        model("be", 36_771_925, "4511fad2161cfce94c09f848f9a7ce9930f0c2af", "be"),
+        model("ku", 36_787_172, "de6b8d4792a4e1aaaba0ccf8cc228ff0fa72f65a", "ku"),
+        model("mn", 36_715_471, "a41a44c3da359041fa0ba9e0a9220cd4bd11a799", "mn"),
+        model("tg", 36_742_404, "4890e8659d226ac50c34392eb592f522c1387aa7", "tg"),
+        model("tk", 36_778_359, "4747052681da3087fc354083ac8924fad98e2e24", "tk"),
+        model("tt-ba", 37_754_690, "a1416247f9cfb009222f5ae4fe6ee2463b132fdb", "tt", "ba"),
     )
 
     val builtInFiles: List<RemoteFile> = builtIn.map { it.file } + core
@@ -105,7 +115,7 @@ object Catalog {
     }
 
     /** Other codes phones use for the same language. */
-    private val ALIASES = mapOf("iw" to "he", "in" to "id", "nb" to "no", "nn" to "no", "cmn" to "zh")
+    private val ALIASES = mapOf("iw" to "he", "in" to "id", "nb" to "no", "nn" to "no", "cmn" to "zh", "ckb" to "ku", "kmr" to "ku")
 
     fun pack(id: String): Pack? = packs.firstOrNull { it.id == id }
 
@@ -114,4 +124,7 @@ object Catalog {
 
     /** The pack to suggest first for a device language (base code). */
     fun suggestedFor(lang: String): Pack? = baseLanguage(lang).let { l -> packs.firstOrNull { l in it.languages } }
+
+    /** What a new phone in [lang] is offered: its own language, or English where there is no model for it. */
+    fun firstOffer(lang: String): Pack = suggestedFor(lang) ?: checkNotNull(suggestedFor("en"))
 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_update_open_store">%1$s ክፈት</string>
+    <string name="app_update_install">አዘምን</string>
+    <string name="app_update_permission">Volla Speech ራሱን ለማዘመን መተግበሪያዎችን የመጫን ፈቃድ ያስፈልገዋል።</string>
+</resources>

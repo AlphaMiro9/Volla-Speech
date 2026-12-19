@@ -54,6 +54,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.vollaspeech.R
+import app.vollaspeech.models.Catalog
 import app.vollaspeech.models.PackState
 import app.vollaspeech.ui.failureText
 import app.vollaspeech.ui.voice.languageName
@@ -148,8 +149,10 @@ private fun StepBar(number: Int, total: Int) {
 private fun LanguageStep(state: HomeState, actions: SetupActions) {
     val locale = LocalLocale.current.platformLocale
     val pack = state.suggested
-    val main = languageName(pack.languages.first(), locale)
-    val others = pack.languages.drop(1).joinToString(", ") { languageName(it, locale) }
+    // the phone's own language by name, whatever else the pack brings
+    val own = Catalog.baseLanguage(locale.language).takeIf { it in pack.languages } ?: pack.languages.first()
+    val main = languageName(own, locale)
+    val others = (pack.languages - own).joinToString(", ") { languageName(it, locale) }
     val download = state.suggestedState
     val busy = download is PackState.Downloading || download == PackState.Installing
     StepContent(

@@ -6,6 +6,12 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Acht weitere Sprachen von Anfang an:** Amharisch, Baschkirisch, Belarussisch, Kurdisch, Mongolisch, Tadschikisch,
+  Tatarisch und Turkmenisch stehen gleich nach der Installation bereit, ohne vorherige Update-Suche. Auch die App
+  selbst gibt es jetzt in diesen Sprachen. Persisch und Bengalisch bekommen ihre neueren, eigenen Pakete.
+- **Das richtige Paket beim ersten Start:** Der Knopf nennt jetzt die Sprache des Telefons, auch wenn ein Paket mehrere
+  enthält. Gibt es für sie kein Modell, wird Englisch angeboten.
+
 ## [0.9.3] – 2026-12-19
 
 - **Wörterbuch:** Auf der Startseite lassen sich eigene Wörter eintragen, etwa Namen und Fachwörter. Die Erkennung

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Галасавы ўвод Volla Speech</string>
+    <string name="ime_subtype">Голас</string>
+    <string name="tagline">Маўленне ў тэкст без інтэрнэту. Імгненна. Прыватна.</string>
+
+    <string name="speak_now">Гаварыце…</string>
+    <string name="try_it">Паспрабуйце: націсніце на фігуру і гаварыце.</string>
+    <string name="start_listening">Пачаць слухаць</string>
+    <string name="stop_listening">Спыніць слуханне</string>
+    <string name="status_no_permission">Мікрафон не дазволены</string>
+    <string name="status_error">Нешта пайшло не так</string>
+
+    <string name="switch_keyboard">Назад да клавіятуры</string>
+    <string name="back_to_keyboard">Назад да клавіятуры</string>
+    <string name="backspace">Выдаліць</string>
+    <string name="enter">Увод</string>
+    <string name="copy">Капіяваць</string>
+    <string name="copied">Скапіявана</string>
+    <string name="done">Гатова</string>
+    <string name="ime_setup_needed">Завяршыце наладку Volla Speech: дазвольце мікрафон і спампуйце мову.</string>
+    <string name="open_app">Адкрыць Volla Speech</string>
+
+    <string name="setup_keyboard">Галасавая клавіятура</string>
+    <string name="setup_keyboard_body">Выкарыстоўвайце Volla Speech як клавіятуру і дыктуйце ў любое тэкставае поле.</string>
+    <string name="setup_recognizer">Сістэмны галасавы ўвод</string>
+    <string name="setup_recognizer_body">Выберыце Volla Speech праграмай-памочнікам: тады жэст памочніка пачынае дыктоўку.</string>
+    <string name="setup_tile">Плітка хуткіх налад</string>
+    <string name="setup_tile_body">Дыктуйце адкуль заўгодна, тэкст трапляе ў буфер абмену.</string>
+    <string name="tile_label">Дыктаваць</string>
+    <string name="allow">Дазволіць</string>
+    <string name="choose">Выбраць</string>
+    <string name="add">Дадаць</string>
+    <string name="set_up">Наладзіць</string>
+
+    <string name="auto_detect">Вызначаць аўтаматычна</string>
+    <string name="auto_short">Аўтаматычна</string>
+    <string name="auto_detect_all_body">Сярод спампаваных моў</string>
+
+    <string name="downloading">Спампоўванне… %1$d %%</string>
+    <string name="installing">Праверка і ўсталяванне…</string>
+    <string name="failed">Не ўдалося: %1$s</string>
+    <string name="download">Спампаваць</string>
+    <string name="download_size">Спампаваць: %1$s (%2$s МБ)</string>
+    <string name="cancel">Скасаваць</string>
+    <string name="delete">Выдаліць</string>
+    <string name="retry">Паспрабаваць яшчэ раз</string>
+    <string name="later">Пазней</string>
+    <string name="back">Назад</string>
+    <string name="clear">Ачысціць</string>
+
+    <string name="languages">Мовы</string>
+    <string name="search_languages">Пошук моў</string>
+    <string name="downloaded">Спампавана</string>
+    <string name="size_mb_decimal">%1$s МБ</string>
+    <string name="with_others">%1$s · разам з: %2$s</string>
+    <string name="languages_summary_auto">Аўтаматычна · %1$s</string>
+    <string name="languages_none">Яшчэ няма спампаваных моў</string>
+    <string name="long_press_hint">Каб выдаліць спампаваную мову, націсніце на яе і ўтрымлівайце.</string>
+    <string name="delete_language_title">Выдаліць: %1$s?</string>
+    <string name="delete_language_body">Выдаляе моўны пакет: %1$s (%2$s МБ). Яго можна спампаваць зноў у любы час.</string>
+    <string name="lang_missing_title">Мова не спампавана: %1$s</string>
+    <string name="lang_missing_body">Праграма запытала мову: %1$s. Спампуйце моўны пакет, каб дыктаваць на ёй, або выберыце іншую мову.</string>
+    <string name="lang_unsupported_body">Праграма запытала мову: %1$s. Volla Speech пакуль не можа яе распазнаваць. Выберыце іншую мову.</string>
+
+    <string name="dictionary">Слоўнік</string>
+    <string name="dictionary_empty">Дадайце імёны і тэрміны</string>
+    <string name="dictionary_body">Імёны і тэрміны, якім дыктоўка аддае перавагу, калі чуе нешта падобнае. Яны застаюцца на вашай прыладзе.</string>
+    <string name="dictionary_add">Дадаць слова</string>
+    <string name="dictionary_remember">Запомніць «%1$s»</string>
+
+    <string name="transcribe">Запіс у тэкст</string>
+    <string name="transcribe_summary">Аўдыя- і відэафайлы, з субцітрамі</string>
+    <string name="transcribe_body">Выберыце файл або падзяліцеся ім сюды з іншай праграмы. Усё застаецца на вашай прыладзе.</string>
+    <string name="transcribe_audio">Аўдыяфайл</string>
+    <string name="transcribe_video">Відэа</string>
+    <string name="transcribe_working">Пераўтварэнне ў тэкст… %1$d %%</string>
+    <string name="transcribe_no_audio">У гэтым файле няма гуку, які можна прачытаць.</string>
+    <string name="transcribe_no_speech">Маўленне не знойдзена.</string>
+    <string name="subtitles_save">Захаваць субцітры (SRT)</string>
+    <string name="share_text">Абагуліць тэкст</string>
+    <string name="play">Прайграць</string>
+    <string name="pause">Паўза</string>
+    <string name="fullscreen">На ўвесь экран</string>
+
+    <string name="captions">Жывыя субцітры</string>
+    <string name="captions_body">Паказвае ў маленькім акне, што гавораць у відэа і іншых праграмах.</string>
+    <string name="captions_waiting">Чаканне маўлення…</string>
+
+    <string name="onb_step">Крок %1$d з %2$d</string>
+    <string name="onb_mic_title">Дазвольце мікрафон</string>
+    <string name="onb_mic_body">Volla Speech слухае толькі падчас дыктоўкі. Усё застаецца на вашай прыладзе.</string>
+    <string name="onb_mic_settings">Дазволіць у наладах</string>
+    <string name="onb_lang_title">Спампуйце мову</string>
+    <string name="onb_lang_body">Адзін раз, %1$s МБ. Пасля гэтага ўсё працуе без інтэрнэту.</string>
+    <string name="onb_lang_with">Таксама ўключае: %1$s</string>
+    <string name="onb_lang_button">Спампаваць: %1$s</string>
+    <string name="onb_lang_other">Іншая мова</string>
+    <string name="onb_kb_title">Зрабіце Volla Speech сваёй клавіятурай</string>
+    <string name="onb_kb_body">Спачатку ўключыце «Галасавы ўвод Volla Speech» у спісе, потым вярніцеся.</string>
+    <string name="onb_kb_enable">Уключыць клавіятуру</string>
+    <string name="onb_kb_choose_body">Цяпер выберыце «Галасавы ўвод Volla Speech» як клавіятуру.</string>
+    <string name="onb_kb_choose">Выбраць клавіятуру</string>
+    <string name="more_title">Больш магчымасцей Volla Speech</string>
+    <string name="dismiss">Схаваць</string>
+
+    <string name="settings">Налады</string>
+    <string name="settings_setup">Наладка</string>
+    <string name="settings_tiles">Пліткі хуткіх налад</string>
+    <string name="settings_keyboard">Клавіятура</string>
+    <string name="emoji_key">Клавіша эмодзі</string>
+    <string name="emoji_key_body">Звычайна доўгі націск на «Увод» адкрывае выбар эмодзі. Уключыце, каб таксама паказваць асобную клавішу над клавішай клавіятуры.</string>
+    <string name="settings_updates">Абнаўленні</string>
+    <string name="update_models">Абнаўляць моўныя пакеты</string>
+    <string name="update_auto">Правяраць абнаўленні аўтаматычна</string>
+    <string name="update_off">Выключана</string>
+    <string name="update_daily">Кожны дзень</string>
+    <string name="update_weekly">Кожны тыдзень</string>
+    <string name="update_biweekly">Кожныя два тыдні</string>
+    <string name="update_monthly">Кожны месяц</string>
+    <string name="update_mobile">Спампоўваць праз мабільную сетку</string>
+    <string name="update_mobile_body">Інакш аўтаматычныя абнаўленні чакаюць Wi-Fi.</string>
+    <string name="update_now">Праверыць зараз</string>
+    <string name="update_checking">Праверка абнаўленняў…</string>
+    <string name="update_running">Абнаўленне моўнага пакета %1$d з %2$d…</string>
+    <string name="update_none">Усё абноўлена.</string>
+    <string name="update_done">Абноўлена моўных пакетаў: %1$d</string>
+    <string name="update_waiting">Знойдзены абнаўленні (%1$d), чаканне Wi-Fi.</string>
+    <string name="update_failed">Праверка не ўдалася: %1$s</string>
+    <string name="server_busy">Сервер абнаўленняў зараз заняты. Паспрабуйце пазней.</string>
+    <string name="update_never">Яшчэ не правяралася</string>
+    <string name="update_last">Апошняя праверка: %1$s</string>
+    <string name="app_update_available">Даступная версія Volla Speech %1$s</string>
+
+    <string name="emoji">Эмодзі</string>
+    <string name="emoji_recent">Нядаўнія</string>
+    <string name="emoji_smileys">Смайлікі</string>
+    <string name="emoji_people">Людзі</string>
+    <string name="emoji_nature">Жывёлы і прырода</string>
+    <string name="emoji_food">Ежа і напоі</string>
+    <string name="emoji_activities">Заняткі</string>
+    <string name="emoji_travel">Падарожжы і месцы</string>
+    <string name="emoji_objects">Прадметы</string>
+    <string name="emoji_symbols">Сімвалы</string>
+    <string name="emoji_flags">Сцягі</string>
+
+    <string name="about">Цалкам без інтэрнэту · Адкрыты код (GPL-3.0) · Мадэлі: tinyasr</string>
+</resources>

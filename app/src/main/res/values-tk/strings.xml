@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Volla Speech ses girişi</string>
+    <string name="ime_subtype">Ses</string>
+    <string name="tagline">Internetsiz sesi tekste öwürmek. Dessine. Gizlin.</string>
+
+    <string name="speak_now">Indi gürläň…</string>
+    <string name="try_it">Synap görüň: şekile basyň we gürläň.</string>
+    <string name="start_listening">Diňläp başla</string>
+    <string name="stop_listening">Diňlemegi bes et</string>
+    <string name="status_no_permission">Mikrofona rugsat berilmedi</string>
+    <string name="status_error">Bir ýalňyşlyk boldy</string>
+
+    <string name="switch_keyboard">Klawiatura dolan</string>
+    <string name="back_to_keyboard">Klawiatura dolan</string>
+    <string name="backspace">Poz</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Göçür</string>
+    <string name="copied">Göçürildi</string>
+    <string name="done">Taýýar</string>
+    <string name="ime_setup_needed">Volla Speech sazlamasyny tamamlaň: mikrofona rugsat beriň we bir dil ýükläň.</string>
+    <string name="open_app">Volla Speech-i aç</string>
+
+    <string name="setup_keyboard">Ses klawiaturasy</string>
+    <string name="setup_keyboard_body">Volla Speech-i klawiatura hökmünde ulanyň we islendik tekst meýdanyna sesiňiz bilen ýazyň.</string>
+    <string name="setup_recognizer">Ulgamyň ses girişi</string>
+    <string name="setup_recognizer_body">Volla Speech-i kömekçi programma hökmünde saýlaň: şonda kömekçi hereketi ses bilen ýazmagy başladýar.</string>
+    <string name="setup_tile">Çalt sazlamalar plitkasy</string>
+    <string name="setup_tile_body">Islendik ýerden ses bilen ýazyň, tekst alyş-çalyş buferine düşýär.</string>
+    <string name="tile_label">Ses bilen ýaz</string>
+    <string name="allow">Rugsat ber</string>
+    <string name="choose">Saýla</string>
+    <string name="add">Goş</string>
+    <string name="set_up">Sazla</string>
+
+    <string name="auto_detect">Awtomatik kesgitle</string>
+    <string name="auto_short">Awtomatik</string>
+    <string name="auto_detect_all_body">Ýüklän dilleriňiziň arasynda</string>
+
+    <string name="downloading">Ýüklenýär… %1$d%%</string>
+    <string name="installing">Barlanýar we gurnalýar…</string>
+    <string name="failed">Başartmady: %1$s</string>
+    <string name="download">Ýükle</string>
+    <string name="download_size">%1$s ýükle (%2$s MB)</string>
+    <string name="cancel">Ýatyr</string>
+    <string name="delete">Poz</string>
+    <string name="retry">Gaýtadan synanyş</string>
+    <string name="later">Soňra</string>
+    <string name="back">Yza</string>
+    <string name="clear">Arassala</string>
+
+    <string name="languages">Diller</string>
+    <string name="search_languages">Dil gözle</string>
+    <string name="downloaded">Ýüklenen</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · %2$s bilen bile</string>
+    <string name="languages_summary_auto">Awtomatik · %1$s</string>
+    <string name="languages_none">Heniz dil ýüklenmedi</string>
+    <string name="long_press_hint">Ýüklenen dili pozmak üçin üstüne basyp saklaň.</string>
+    <string name="delete_language_title">%1$s pozulsynmy?</string>
+    <string name="delete_language_body">%1$s bolan dil bukjasyny aýyrýar (%2$s MB). Ony islän wagtyňyz gaýtadan ýükläp bilersiňiz.</string>
+    <string name="lang_missing_title">%1$s ýüklenmedi</string>
+    <string name="lang_missing_body">Programma %1$s dilini sorady. Şol dilde ýazmak üçin dil bukjasyny ýükläň ýa-da başga dil saýlaň.</string>
+    <string name="lang_unsupported_body">Programma %1$s dilini sorady, ýöne Volla Speech ony heniz tanap bilmeýär. Başga dil saýlaň.</string>
+
+    <string name="dictionary">Sözlük</string>
+    <string name="dictionary_empty">Atlary we adalgalary goşuň</string>
+    <string name="dictionary_body">Meňzeş bir zat eşidilende ileri tutulýan atlar we adalgalar. Olar enjamyňyzda galýar.</string>
+    <string name="dictionary_add">Söz goş</string>
+    <string name="dictionary_remember">«%1$s» ýatda sakla</string>
+
+    <string name="transcribe">Ýazgydan tekst</string>
+    <string name="transcribe_summary">Ses we wideo faýllary, subtitrli</string>
+    <string name="transcribe_body">Faýl saýlaň ýa-da başga programmadan şu ýere paýlaşyň. Hemme zat enjamyňyzda galýar.</string>
+    <string name="transcribe_audio">Ses faýly</string>
+    <string name="transcribe_video">Wideo</string>
+    <string name="transcribe_working">Tekste öwrülýär… %1$d%%</string>
+    <string name="transcribe_no_audio">Bu faýlda okap bolýan ses ýok.</string>
+    <string name="transcribe_no_speech">Gürrüň tapylmady.</string>
+    <string name="subtitles_save">Subtitrleri ýatda sakla (SRT)</string>
+    <string name="share_text">Teksti paýlaş</string>
+    <string name="play">Oýnat</string>
+    <string name="pause">Arakesme</string>
+    <string name="fullscreen">Doly ekran</string>
+
+    <string name="captions">Janly subtitrler</string>
+    <string name="captions_body">Wideolarda we beýleki programmalarda aýdylýan sözleri kiçi penjirede görkezýär.</string>
+    <string name="captions_waiting">Gürrüňe garaşylýar…</string>
+
+    <string name="onb_step">Ädim %1$d / %2$d</string>
+    <string name="onb_mic_title">Mikrofona rugsat beriň</string>
+    <string name="onb_mic_body">Volla Speech diňe ses bilen ýazanyňyzda diňleýär. Hemme zat enjamyňyzda galýar.</string>
+    <string name="onb_mic_settings">Sazlamalarda rugsat ber</string>
+    <string name="onb_lang_title">Dil ýükläň</string>
+    <string name="onb_lang_body">Bir gezek, %1$s MB. Şondan soň hemme zat internetsiz işleýär.</string>
+    <string name="onb_lang_with">Şeýle hem: %1$s</string>
+    <string name="onb_lang_button">%1$s ýükle</string>
+    <string name="onb_lang_other">Başga dil</string>
+    <string name="onb_kb_title">Volla Speech-i klawiaturaňyz ediň</string>
+    <string name="onb_kb_body">Ilki sanawda «Volla Speech ses girişi» açyň, soň yza dolanyň.</string>
+    <string name="onb_kb_enable">Klawiaturany aç</string>
+    <string name="onb_kb_choose_body">Indi klawiatura hökmünde «Volla Speech ses girişi» saýlaň.</string>
+    <string name="onb_kb_choose">Klawiatura saýla</string>
+    <string name="more_title">Volla Speech-iň başga mümkinçilikleri</string>
+    <string name="dismiss">Gizle</string>
+
+    <string name="settings">Sazlamalar</string>
+    <string name="settings_setup">Gurnama</string>
+    <string name="settings_tiles">Çalt sazlamalar plitkalary</string>
+    <string name="settings_keyboard">Klawiatura</string>
+    <string name="emoji_key">Emoji düwmesi</string>
+    <string name="emoji_key_body">Adatça Enter düwmesini basyp saklamak emoji saýlawyny açýar. Klawiatura düwmesiniň üstünde goşmaça düwme hem görkezmek üçin muny açyň.</string>
+    <string name="settings_updates">Täzelenmeler</string>
+    <string name="update_models">Dil bukjalaryny täzele</string>
+    <string name="update_auto">Täzelenmeleri awtomatik barla</string>
+    <string name="update_off">Öçük</string>
+    <string name="update_daily">Her gün</string>
+    <string name="update_weekly">Her hepde</string>
+    <string name="update_biweekly">Iki hepdeden bir</string>
+    <string name="update_monthly">Her aý</string>
+    <string name="update_mobile">Mobil internet bilen ýükle</string>
+    <string name="update_mobile_body">Ýogsa awtomatik täzelenmeler Wi-Fi-a garaşýar.</string>
+    <string name="update_now">Häzir barla</string>
+    <string name="update_checking">Täzelenmeler barlanýar…</string>
+    <string name="update_running">Dil bukjasy täzelenýär: %1$d / %2$d…</string>
+    <string name="update_none">Hemme zat täze.</string>
+    <string name="update_done">Täzelenen dil bukjalary: %1$d</string>
+    <string name="update_waiting">Täzelenmeler tapyldy (%1$d), Wi-Fi-a garaşylýar.</string>
+    <string name="update_failed">Barlag başartmady: %1$s</string>
+    <string name="server_busy">Täzeleniş serweri häzir işli. Soňrak gaýtadan synanyşyň.</string>
+    <string name="update_never">Heniz barlanmady</string>
+    <string name="update_last">Soňky barlag: %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s elýeterli</string>
+
+    <string name="emoji">Emoji</string>
+    <string name="emoji_recent">Ýakynda ulanylan</string>
+    <string name="emoji_smileys">Ýylgyryşlar</string>
+    <string name="emoji_people">Adamlar</string>
+    <string name="emoji_nature">Haýwanlar we tebigat</string>
+    <string name="emoji_food">Iýmit we içgi</string>
+    <string name="emoji_activities">Işjeňlik</string>
+    <string name="emoji_travel">Syýahat we ýerler</string>
+    <string name="emoji_objects">Zatlar</string>
+    <string name="emoji_symbols">Nyşanlar</string>
+    <string name="emoji_flags">Baýdaklar</string>
+
+    <string name="about">Doly internetsiz · Açyk çeşme (GPL-3.0) · Modeller: tinyasr</string>
+</resources>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Têketina dengî ya Volla Speech</string>
+    <string name="ime_subtype">Deng</string>
+    <string name="tagline">Axaftin bo nivîsê bê înternet. Yekser. Taybet.</string>
+
+    <string name="speak_now">Niha biaxive…</string>
+    <string name="try_it">Biceribîne: li şiklê bixe û biaxive.</string>
+    <string name="start_listening">Dest bi guhdarîkirinê bike</string>
+    <string name="stop_listening">Guhdarîkirinê rawestîne</string>
+    <string name="status_no_permission">Destûra mîkrofonê tune</string>
+    <string name="status_error">Tiştek xelet çû</string>
+
+    <string name="switch_keyboard">Vegere klavyeyê</string>
+    <string name="back_to_keyboard">Vegere klavyeyê</string>
+    <string name="backspace">Jê bibe</string>
+    <string name="enter">Enter</string>
+    <string name="copy">Kopî bike</string>
+    <string name="copied">Hat kopîkirin</string>
+    <string name="done">Qediya</string>
+    <string name="ime_setup_needed">Sazkirina Volla Speech biqedîne: destûrê bide mîkrofonê û zimanekî daxe.</string>
+    <string name="open_app">Volla Speech veke</string>
+
+    <string name="setup_keyboard">Klavyeya dengî</string>
+    <string name="setup_keyboard_body">Volla Speech wek klavyeya xwe bi kar bîne û di her qada nivîsê de bi deng binivîse.</string>
+    <string name="setup_recognizer">Têketina dengî ya pergalê</string>
+    <string name="setup_recognizer_body">Volla Speech wek sepana alîkar hilbijêre: hingê tevgera alîkar nivîsandina bi deng dide destpêkirin.</string>
+    <string name="setup_tile">Kaşiya sazkariyên bilez</string>
+    <string name="setup_tile_body">Ji her derê bi deng binivîse, nivîs diçe panoyê.</string>
+    <string name="tile_label">Bi deng binivîse</string>
+    <string name="allow">Destûr bide</string>
+    <string name="choose">Hilbijêre</string>
+    <string name="add">Lê zêde bike</string>
+    <string name="set_up">Saz bike</string>
+
+    <string name="auto_detect">Bixweber nas bike</string>
+    <string name="auto_short">Bixweber</string>
+    <string name="auto_detect_all_body">Di nav zimanên te yên daxistî de</string>
+
+    <string name="downloading">Tê daxistin… %1$d%%</string>
+    <string name="installing">Tê kontrolkirin û sazkirin…</string>
+    <string name="failed">Bi ser neket: %1$s</string>
+    <string name="download">Daxe</string>
+    <string name="download_size">%1$s daxe (%2$s MB)</string>
+    <string name="cancel">Betal bike</string>
+    <string name="delete">Jê bibe</string>
+    <string name="retry">Dîsa biceribîne</string>
+    <string name="later">Paşê</string>
+    <string name="back">Vegere</string>
+    <string name="clear">Paqij bike</string>
+
+    <string name="languages">Ziman</string>
+    <string name="search_languages">Li zimanan bigere</string>
+    <string name="downloaded">Daxistî</string>
+    <string name="size_mb_decimal">%1$s MB</string>
+    <string name="with_others">%1$s · tevî %2$s</string>
+    <string name="languages_summary_auto">Bixweber · %1$s</string>
+    <string name="languages_none">Hêj tu ziman nehatiye daxistin</string>
+    <string name="long_press_hint">Ji bo jêbirina zimanekî daxistî, dirêj li ser bitepîne.</string>
+    <string name="delete_language_title">%1$s were jêbirin?</string>
+    <string name="delete_language_body">Pakêta zimên a bi %1$s radike (%2$s MB). Tu dikarî her gav dîsa daxî.</string>
+    <string name="lang_missing_title">%1$s nehatiye daxistin</string>
+    <string name="lang_missing_body">Sepanê %1$s xwest. Pakêta zimên daxe da ku pê binivîsî, an zimanekî din hilbijêre.</string>
+    <string name="lang_unsupported_body">Sepanê %1$s xwest, lê Volla Speech hêj nikare wî nas bike. Zimanekî din hilbijêre.</string>
+
+    <string name="dictionary">Ferheng</string>
+    <string name="dictionary_empty">Nav û termên teknîkî lê zêde bike</string>
+    <string name="dictionary_body">Nav û termên teknîkî yên ku nivîsandina bi deng tercîh dike dema tiştekî wek wan dibihîze. Ew li ser cîhaza te dimînin.</string>
+    <string name="dictionary_add">Peyvekê lê zêde bike</string>
+    <string name="dictionary_remember">«%1$s» bi bîr bîne</string>
+
+    <string name="transcribe">Tomar bo nivîsê</string>
+    <string name="transcribe_summary">Pelên deng û vîdyoyê, bi binnivîsan</string>
+    <string name="transcribe_body">Pelekî hilbijêre an ji sepaneke din li vir parve bike. Her tişt li ser cîhaza te dimîne.</string>
+    <string name="transcribe_audio">Pelê dengî</string>
+    <string name="transcribe_video">Vîdyo</string>
+    <string name="transcribe_working">Dibe nivîs… %1$d%%</string>
+    <string name="transcribe_no_audio">Di vî pelî de dengekî ku were xwendin tune.</string>
+    <string name="transcribe_no_speech">Axaftin nehat dîtin.</string>
+    <string name="subtitles_save">Binnivîsan tomar bike (SRT)</string>
+    <string name="share_text">Nivîsê parve bike</string>
+    <string name="play">Lê bide</string>
+    <string name="pause">Rawestîne</string>
+    <string name="fullscreen">Ekrana tije</string>
+
+    <string name="captions">Binnivîsên zindî</string>
+    <string name="captions_body">Di paceyeke biçûk de nîşan dide ka di vîdyo û sepanên din de çi tê gotin.</string>
+    <string name="captions_waiting">Li benda axaftinê ye…</string>
+
+    <string name="onb_step">Gav %1$d ji %2$d</string>
+    <string name="onb_mic_title">Destûrê bide mîkrofonê</string>
+    <string name="onb_mic_body">Volla Speech tenê dema tu bi deng dinivîsî guhdarî dike. Her tişt li ser cîhaza te dimîne.</string>
+    <string name="onb_mic_settings">Di sazkariyan de destûr bide</string>
+    <string name="onb_lang_title">Zimanekî daxe</string>
+    <string name="onb_lang_body">Carekê, %1$s MB. Piştî wê her tişt bê înternet dixebite.</string>
+    <string name="onb_lang_with">Her wiha tê de: %1$s</string>
+    <string name="onb_lang_button">%1$s daxe</string>
+    <string name="onb_lang_other">Zimanekî din</string>
+    <string name="onb_kb_title">Volla Speech bike klavyeya xwe</string>
+    <string name="onb_kb_body">Pêşî di lîsteyê de «Têketina dengî ya Volla Speech» veke, paşê vegere.</string>
+    <string name="onb_kb_enable">Klavyeyê çalak bike</string>
+    <string name="onb_kb_choose_body">Niha «Têketina dengî ya Volla Speech» wek klavye hilbijêre.</string>
+    <string name="onb_kb_choose">Klavyeyê hilbijêre</string>
+    <string name="more_title">Zêdetir ji Volla Speech</string>
+    <string name="dismiss">Veşêre</string>
+
+    <string name="settings">Sazkarî</string>
+    <string name="settings_setup">Sazkirin</string>
+    <string name="settings_tiles">Kaşiyên sazkariyên bilez</string>
+    <string name="settings_keyboard">Klavye</string>
+    <string name="emoji_key">Bişkoka emojiyan</string>
+    <string name="emoji_key_body">Bi awayê asayî, dirêj pêlkirina Enter hilbijêra emojiyan vedike. Vê veke da ku bişkokeke zêde li jor bişkoka klavyeyê jî xuya bibe.</string>
+    <string name="settings_updates">Rojanekirin</string>
+    <string name="update_models">Pakêtên zimanan rojane bike</string>
+    <string name="update_auto">Bixweber li rojanekirinan bigere</string>
+    <string name="update_off">Girtî</string>
+    <string name="update_daily">Her roj</string>
+    <string name="update_weekly">Her hefte</string>
+    <string name="update_biweekly">Her du hefte</string>
+    <string name="update_monthly">Her meh</string>
+    <string name="update_mobile">Bi daneya mobîl daxe</string>
+    <string name="update_mobile_body">Wekî din rojanekirinên bixweber li benda Wi-Fi dimînin.</string>
+    <string name="update_now">Niha kontrol bike</string>
+    <string name="update_checking">Li rojanekirinan tê gerîn…</string>
+    <string name="update_running">Pakêta zimên %1$d ji %2$d tê rojanekirin…</string>
+    <string name="update_none">Her tişt rojane ye.</string>
+    <string name="update_done">Pakêtên zimanan ên rojanekirî: %1$d</string>
+    <string name="update_waiting">Rojanekirin hatin dîtin (%1$d), li benda Wi-Fi ye.</string>
+    <string name="update_failed">Kontrol bi ser neket: %1$s</string>
+    <string name="server_busy">Pêşkêşkera rojanekirinê niha mijûl e. Ji kerema xwe paşê dîsa biceribîne.</string>
+    <string name="update_never">Hêj nehatiye kontrolkirin</string>
+    <string name="update_last">Kontrola dawî: %1$s</string>
+    <string name="app_update_available">Volla Speech %1$s amade ye</string>
+
+    <string name="emoji">Emojî</string>
+    <string name="emoji_recent">Yên dawî bikaranîn</string>
+    <string name="emoji_smileys">Rûken</string>
+    <string name="emoji_people">Mirov</string>
+    <string name="emoji_nature">Ajal û xweza</string>
+    <string name="emoji_food">Xwarin û vexwarin</string>
+    <string name="emoji_activities">Çalakî</string>
+    <string name="emoji_travel">Ger û cih</string>
+    <string name="emoji_objects">Tişt</string>
+    <string name="emoji_symbols">Sembol</string>
+    <string name="emoji_flags">Al</string>
+
+    <string name="about">Bi tevahî bê înternet · Çavkaniya vekirî (GPL-3.0) · Model: tinyasr</string>
+</resources>
