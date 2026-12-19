@@ -106,6 +106,7 @@
 
     <string name="settings">Жөндөөлөр</string>
     <string name="settings_setup">Тууралоо</string>
+    <string name="settings_tiles">Ыкчам жөндөөлөр плиткалары</string>
     <string name="settings_keyboard">Баскычтоп</string>
     <string name="emoji_key">Эмодзи баскычы</string>
     <string name="emoji_key_body">Демейде Enter баскычын басып турганда эмодзи тандагыч ачылат. Баскычтоп баскычынын үстүндө өзүнчө баскыч да көрсөтүү үчүн муну күйгүзүңүз.</string>

@@ -106,6 +106,7 @@
 
     <string name="settings">Seaded</string>
     <string name="settings_setup">Seadistus</string>
+    <string name="settings_tiles">Kiirseadete paanid</string>
     <string name="settings_keyboard">Klaviatuur</string>
     <string name="emoji_key">Emoji-klahv</string>
     <string name="emoji_key_body">Vaikimisi avab emoji-valija Enteri all hoidmine. Lülita see sisse, et kuvada klaviatuuriklahvi kohal ka eraldi klahv.</string>

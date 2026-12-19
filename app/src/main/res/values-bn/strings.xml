@@ -106,6 +106,7 @@
 
     <string name="settings">সেটিংস</string>
     <string name="settings_setup">সেট আপ</string>
+    <string name="settings_tiles">দ্রুত সেটিংস টাইলগুলি</string>
     <string name="settings_keyboard">কীবোর্ড</string>
     <string name="emoji_key">ইমোজি কী</string>
     <string name="emoji_key_body">ডিফল্টভাবে, Enter চেপে ধরে রাখলে ইমোজি পিকার খোলে। কীবোর্ড কী-এর উপরে আলাদা একটি কী-ও দেখাতে এটি চালু করুন।</string>

@@ -106,6 +106,7 @@
 
     <string name="settings">Կարգավորումներ</string>
     <string name="settings_setup">Նախնական կարգավորում</string>
+    <string name="settings_tiles">Արագ կարգավորումների սալիկներ</string>
     <string name="settings_keyboard">Ստեղնաշար</string>
     <string name="emoji_key">Էմոջիների ստեղն</string>
     <string name="emoji_key_body">Լռելյայն Enter-ը երկար սեղմելիս բացվում է էմոջիների ընտրությունը։ Միացրեք, որպեսզի ստեղնաշարի կոճակի վերևում ցուցադրվի նաև առանձին ստեղն։</string>

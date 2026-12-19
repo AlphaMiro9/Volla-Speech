@@ -98,6 +98,7 @@
     <string name="dismiss">Sakrij</string>
     <string name="settings">Postavke</string>
     <string name="settings_setup">Postavljanje</string>
+    <string name="settings_tiles">Pločice brzih postavki</string>
     <string name="settings_keyboard">Tipkovnica</string>
     <string name="emoji_key">Tipka za emoji</string>
     <string name="emoji_key_body">Prema zadanim postavkama izbor emojija otvara se dugim pritiskom na Enter. Uključite ovo da se iznad tipke za tipkovnicu prikaže i dodatna tipka.</string>

@@ -98,6 +98,7 @@
     <string name="dismiss">लपवा</string>
     <string name="settings">सेटिंग्ज</string>
     <string name="settings_setup">सेटअप</string>
+    <string name="settings_tiles">क्विक सेटिंग्ज टाइल</string>
     <string name="settings_keyboard">कीबोर्ड</string>
     <string name="emoji_key">इमोजी बटण</string>
     <string name="emoji_key_body">डीफॉल्टनुसार Enter दाबून ठेवल्यावर इमोजी निवड उघडते. कीबोर्ड बटणाच्या वर वेगळे बटणही दाखवण्यासाठी हे सुरू करा.</string>

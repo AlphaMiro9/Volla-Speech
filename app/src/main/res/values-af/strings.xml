@@ -106,6 +106,7 @@
 
     <string name="settings">Instellings</string>
     <string name="settings_setup">Opstelling</string>
+    <string name="settings_tiles">Kitsinstellings-teëls</string>
     <string name="settings_keyboard">Sleutelbord</string>
     <string name="emoji_key">Emoji-sleutel</string>
     <string name="emoji_key_body">By verstek maak die emoji-kieser oop wanneer jy Enter inhou. Skakel dit aan om ook ’n ekstra sleutel bo die sleutelbordsleutel te wys.</string>

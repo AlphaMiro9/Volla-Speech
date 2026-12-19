@@ -98,6 +98,7 @@
     <string name="dismiss">छिपाएँ</string>
     <string name="settings">सेटिंग्स</string>
     <string name="settings_setup">सेटअप</string>
+    <string name="settings_tiles">क्विक सेटिंग्स टाइलें</string>
     <string name="settings_keyboard">कीबोर्ड</string>
     <string name="emoji_key">इमोजी बटन</string>
     <string name="emoji_key_body">डिफ़ॉल्ट रूप से Enter को दबाकर रखने पर इमोजी पिकर खुलता है। कीबोर्ड बटन के ऊपर एक अलग बटन भी दिखाने के लिए इसे चालू करें।</string>

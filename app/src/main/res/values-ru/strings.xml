@@ -98,6 +98,7 @@
     <string name="dismiss">Скрыть</string>
     <string name="settings">Настройки</string>
     <string name="settings_setup">Настройка</string>
+    <string name="settings_tiles">Плитки быстрых настроек</string>
     <string name="settings_keyboard">Клавиатура</string>
     <string name="emoji_key">Клавиша эмодзи</string>
     <string name="emoji_key_body">По умолчанию выбор эмодзи открывается долгим нажатием на Enter. Включите, чтобы также показывать отдельную клавишу над клавишей клавиатуры.</string>

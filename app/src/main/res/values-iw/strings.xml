@@ -106,6 +106,7 @@
 
     <string name="settings">הגדרות</string>
     <string name="settings_setup">הגדרה ראשונית</string>
+    <string name="settings_tiles">לחצנים בהגדרות המהירות</string>
     <string name="settings_keyboard">מקלדת</string>
     <string name="emoji_key">מקש אמוג׳י</string>
     <string name="emoji_key_body">כברירת מחדל, לחיצה ארוכה על Enter פותחת את בורר האמוג׳י. הפעלת האפשרות תציג גם מקש נפרד מעל מקש המקלדת.</string>

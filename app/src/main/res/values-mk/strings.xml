@@ -98,6 +98,7 @@
     <string name="dismiss">Скриј</string>
     <string name="settings">Поставки</string>
     <string name="settings_setup">Поставување</string>
+    <string name="settings_tiles">Плочки за брзи поставки</string>
     <string name="settings_keyboard">Тастатура</string>
     <string name="emoji_key">Копче за емоџи</string>
     <string name="emoji_key_body">Стандардно, со задржување на Enter се отвора изборот на емоџи. Вклучете го ова за да се прикаже и дополнително копче над копчето за тастатура.</string>

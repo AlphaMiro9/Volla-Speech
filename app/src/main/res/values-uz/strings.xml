@@ -98,6 +98,7 @@
     <string name="dismiss">Yashirish</string>
     <string name="settings">Sozlamalar</string>
     <string name="settings_setup">Sozlash</string>
+    <string name="settings_tiles">Tezkor sozlamalar tugmalari</string>
     <string name="settings_keyboard">Klaviatura</string>
     <string name="emoji_key">Emoji tugmasi</string>
     <string name="emoji_key_body">Odatda Enter tugmasini bosib turish emoji tanlash oynasini ochadi. Klaviatura tugmasi ustida alohida tugmani ham ko‘rsatish uchun buni yoqing.</string>

@@ -98,6 +98,7 @@
     <string name="dismiss">Skrij</string>
     <string name="settings">Nastavitve</string>
     <string name="settings_setup">Nastavitev</string>
+    <string name="settings_tiles">Ploščice hitrih nastavitev</string>
     <string name="settings_keyboard">Tipkovnica</string>
     <string name="emoji_key">Tipka za emodžije</string>
     <string name="emoji_key_body">Privzeto se izbirnik emodžijev odpre z dolgim pritiskom na Enter. Vklopite to, če želite nad tipko za tipkovnico prikazati še dodatno tipko.</string>

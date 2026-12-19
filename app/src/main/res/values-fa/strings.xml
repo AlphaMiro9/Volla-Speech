@@ -98,6 +98,7 @@
     <string name="dismiss">پنهان کردن</string>
     <string name="settings">تنظیمات</string>
     <string name="settings_setup">راه‌اندازی</string>
+    <string name="settings_tiles">کاشی‌های تنظیمات سریع</string>
     <string name="settings_keyboard">صفحه‌کلید</string>
     <string name="emoji_key">کلید ایموجی</string>
     <string name="emoji_key_body">به‌طور پیش‌فرض، نگه‌داشتن Enter انتخابگر ایموجی را باز می‌کند. این گزینه را روشن کنید تا کلید جداگانه‌ای هم بالای کلید صفحه‌کلید نمایش داده شود.</string>

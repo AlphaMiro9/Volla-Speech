@@ -106,6 +106,7 @@
 
     <string name="settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
     <string name="settings_setup">ಸೆಟಪ್</string>
+    <string name="settings_tiles">ತ್ವರಿತ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಟೈಲ್‌ಗಳು</string>
     <string name="settings_keyboard">ಕೀಬೋರ್ಡ್</string>
     <string name="emoji_key">ಎಮೋಜಿ ಕೀ</string>
     <string name="emoji_key_body">ಡೀಫಾಲ್ಟ್ ಆಗಿ, Enter ಒತ್ತಿ ಹಿಡಿದರೆ ಎಮೋಜಿ ಪಿಕರ್ ತೆರೆಯುತ್ತದೆ. ಕೀಬೋರ್ಡ್ ಕೀಯ ಮೇಲೆ ಪ್ರತ್ಯೇಕ ಕೀಯನ್ನೂ ತೋರಿಸಲು ಇದನ್ನು ಆನ್ ಮಾಡಿ.</string>

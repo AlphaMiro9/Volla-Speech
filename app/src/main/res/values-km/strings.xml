@@ -98,6 +98,7 @@
     <string name="dismiss">លាក់</string>
     <string name="settings">ការកំណត់</string>
     <string name="settings_setup">ការរៀបចំ</string>
+    <string name="settings_tiles">ប្រអប់ការកំណត់រហ័ស</string>
     <string name="settings_keyboard">ក្ដារចុច</string>
     <string name="emoji_key">គ្រាប់ចុចអ៊ីម៉ូជី</string>
     <string name="emoji_key_body">តាមលំនាំដើម ការចុច Enter ឱ្យជាប់នឹងបើកកម្មវិធីជ្រើសរើសអ៊ីម៉ូជី។ បើកមុខងារនេះ ដើម្បីបង្ហាញគ្រាប់ចុចបន្ថែមនៅខាងលើគ្រាប់ចុចក្ដារចុច។</string>

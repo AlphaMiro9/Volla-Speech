@@ -98,6 +98,7 @@
     <string name="dismiss">Skryť</string>
     <string name="settings">Nastavenia</string>
     <string name="settings_setup">Nastavenie</string>
+    <string name="settings_tiles">Dlaždice rýchlych nastavení</string>
     <string name="settings_keyboard">Klávesnica</string>
     <string name="emoji_key">Kláves emoji</string>
     <string name="emoji_key_body">Predvolene sa výber emoji otvorí podržaním klávesu Enter. Zapnutím zobrazíte aj samostatný kláves nad klávesom klávesnice.</string>

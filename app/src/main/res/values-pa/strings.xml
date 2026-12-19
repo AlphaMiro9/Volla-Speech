@@ -106,6 +106,7 @@
 
     <string name="settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="settings_setup">ਸੈੱਟਅੱਪ</string>
+    <string name="settings_tiles">ਤਤਕਾਲ ਸੈਟਿੰਗਾਂ ਦੀਆਂ ਟਾਇਲਾਂ</string>
     <string name="settings_keyboard">ਕੀ-ਬੋਰਡ</string>
     <string name="emoji_key">ਇਮੋਜੀ ਕੁੰਜੀ</string>
     <string name="emoji_key_body">ਪੂਰਵ-ਨਿਰਧਾਰਤ ਤੌਰ \'ਤੇ, Enter ਦਬਾਈ ਰੱਖਣ ਨਾਲ ਇਮੋਜੀ ਚੋਣਕਾਰ ਖੁੱਲ੍ਹਦਾ ਹੈ। ਕੀ-ਬੋਰਡ ਕੁੰਜੀ ਦੇ ਉੱਪਰ ਵੱਖਰੀ ਕੁੰਜੀ ਵੀ ਦਿਖਾਉਣ ਲਈ ਇਸਨੂੰ ਚਾਲੂ ਕਰੋ।</string>

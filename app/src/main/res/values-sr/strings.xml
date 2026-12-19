@@ -98,6 +98,7 @@
     <string name="dismiss">Сакриј</string>
     <string name="settings">Подешавања</string>
     <string name="settings_setup">Подешавање</string>
+    <string name="settings_tiles">Плочице брзих подешавања</string>
     <string name="settings_keyboard">Тастатура</string>
     <string name="emoji_key">Тастер за емоџије</string>
     <string name="emoji_key_body">Подразумевано се избор емоџија отвара дугим притиском на Enter. Укључите ово да се изнад тастера за тастатуру прикаже и додатни тастер.</string>

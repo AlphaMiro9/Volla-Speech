@@ -106,6 +106,7 @@
 
     <string name="settings">Innstillinger</string>
     <string name="settings_setup">Oppsett</string>
+    <string name="settings_tiles">Ruter i hurtiginnstillingene</string>
     <string name="settings_keyboard">Tastatur</string>
     <string name="emoji_key">Emoji-tast</string>
     <string name="emoji_key_body">Som standard åpnes emojivelgeren når du holder inne Enter. Slå på dette for også å vise en egen tast over tastaturtasten.</string>

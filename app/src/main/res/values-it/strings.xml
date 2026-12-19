@@ -98,6 +98,7 @@
     <string name="dismiss">Nascondi</string>
     <string name="settings">Impostazioni</string>
     <string name="settings_setup">Configurazione</string>
+    <string name="settings_tiles">Riquadri Impostazioni rapide</string>
     <string name="settings_keyboard">Tastiera</string>
     <string name="emoji_key">Tasto emoji</string>
     <string name="emoji_key_body">Per impostazione predefinita, tenendo premuto Invio si apre il selettore di emoji. Attiva questa opzione per mostrare anche un tasto dedicato sopra il tasto della tastiera.</string>

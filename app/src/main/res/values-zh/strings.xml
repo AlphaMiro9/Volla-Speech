@@ -98,6 +98,7 @@
     <string name="dismiss">隐藏</string>
     <string name="settings">设置</string>
     <string name="settings_setup">设置向导</string>
+    <string name="settings_tiles">快捷设置图块</string>
     <string name="settings_keyboard">键盘</string>
     <string name="emoji_key">表情符号键</string>
     <string name="emoji_key_body">默认情况下，长按回车键会打开表情符号选择器。开启后，还会在键盘键上方显示一个单独的按键。</string>

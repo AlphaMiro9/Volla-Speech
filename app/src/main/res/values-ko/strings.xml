@@ -98,6 +98,7 @@
     <string name="dismiss">숨기기</string>
     <string name="settings">설정</string>
     <string name="settings_setup">설정하기</string>
+    <string name="settings_tiles">빠른 설정 타일</string>
     <string name="settings_keyboard">키보드</string>
     <string name="emoji_key">이모티콘 키</string>
     <string name="emoji_key_body">기본적으로 Enter를 길게 누르면 이모티콘 선택 창이 열립니다. 켜면 키보드 키 위에 별도의 키도 표시됩니다.</string>

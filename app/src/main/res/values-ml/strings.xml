@@ -106,6 +106,7 @@
 
     <string name="settings">ക്രമീകരണം</string>
     <string name="settings_setup">സജ്ജീകരണം</string>
+    <string name="settings_tiles">ദ്രുത ക്രമീകരണ ടൈലുകൾ</string>
     <string name="settings_keyboard">കീബോർഡ്</string>
     <string name="emoji_key">ഇമോജി കീ</string>
     <string name="emoji_key_body">സ്ഥിരമായി, Enter അമർത്തിപ്പിടിച്ചാൽ ഇമോജി പിക്കർ തുറക്കും. കീബോർഡ് കീയുടെ മുകളിൽ പ്രത്യേക കീ കൂടി കാണിക്കാൻ ഇത് ഓണാക്കുക.</string>

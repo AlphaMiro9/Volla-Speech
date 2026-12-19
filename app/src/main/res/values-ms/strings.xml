@@ -98,6 +98,7 @@
     <string name="dismiss">Sembunyikan</string>
     <string name="settings">Tetapan</string>
     <string name="settings_setup">Persediaan</string>
+    <string name="settings_tiles">Jubin Tetapan Pantas</string>
     <string name="settings_keyboard">Papan kekunci</string>
     <string name="emoji_key">Kekunci emoji</string>
     <string name="emoji_key_body">Secara lalai, menahan Enter membuka pemilih emoji. Hidupkan ini untuk turut memaparkan kekunci tambahan di atas kekunci papan kekunci.</string>

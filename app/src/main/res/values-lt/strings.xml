@@ -106,6 +106,7 @@
 
     <string name="settings">Nustatymai</string>
     <string name="settings_setup">Sąranka</string>
+    <string name="settings_tiles">Sparčiųjų nustatymų išklotinės</string>
     <string name="settings_keyboard">Klaviatūra</string>
     <string name="emoji_key">Jaustukų klavišas</string>
     <string name="emoji_key_body">Pagal numatytuosius nustatymus jaustukų parinkiklis atidaromas palaikius Enter. Įjunkite, kad virš klaviatūros mygtuko būtų rodomas ir atskiras klavišas.</string>

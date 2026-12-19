@@ -106,6 +106,7 @@
 
     <string name="settings">การตั้งค่า</string>
     <string name="settings_setup">การตั้งค่าเริ่มต้น</string>
+    <string name="settings_tiles">การ์ดการตั้งค่าด่วน</string>
     <string name="settings_keyboard">แป้นพิมพ์</string>
     <string name="emoji_key">ปุ่มอีโมจิ</string>
     <string name="emoji_key_body">โดยค่าเริ่มต้น การกด Enter ค้างไว้จะเปิดตัวเลือกอีโมจิ เปิดตัวเลือกนี้เพื่อแสดงปุ่มแยกเหนือปุ่มแป้นพิมพ์ด้วย</string>

@@ -98,6 +98,7 @@
     <string name="dismiss">Сховати</string>
     <string name="settings">Налаштування</string>
     <string name="settings_setup">Налаштування</string>
+    <string name="settings_tiles">Плитки швидких налаштувань</string>
     <string name="settings_keyboard">Клавіатура</string>
     <string name="emoji_key">Клавіша емодзі</string>
     <string name="emoji_key_body">За замовчуванням вибір емодзі відкривається довгим натисканням на Enter. Увімкніть, щоб також показувати окрему клавішу над клавішею клавіатури.</string>

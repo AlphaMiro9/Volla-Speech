@@ -106,6 +106,7 @@
 
     <string name="settings">அமைப்புகள்</string>
     <string name="settings_setup">அமைவு</string>
+    <string name="settings_tiles">விரைவு அமைப்புகள் கட்டங்கள்</string>
     <string name="settings_keyboard">கீபோர்டு</string>
     <string name="emoji_key">ஈமோஜி விசை</string>
     <string name="emoji_key_body">இயல்பாக, Enter ஐ அழுத்திப் பிடித்தால் ஈமோஜி தேர்வி திறக்கும். கீபோர்டு விசைக்கு மேலே தனி விசையையும் காட்ட இதை இயக்கவும்.</string>

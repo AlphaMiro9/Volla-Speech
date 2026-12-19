@@ -98,6 +98,7 @@
     <string name="dismiss">Скриване</string>
     <string name="settings">Настройки</string>
     <string name="settings_setup">Настройване</string>
+    <string name="settings_tiles">Плочки за бързи настройки</string>
     <string name="settings_keyboard">Клавиатура</string>
     <string name="emoji_key">Клавиш за емоджи</string>
     <string name="emoji_key_body">По подразбиране задържането на Enter отваря избора на емоджи. Включете това, за да се показва и допълнителен клавиш над клавиша за клавиатурата.</string>

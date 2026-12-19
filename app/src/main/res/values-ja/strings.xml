@@ -106,6 +106,7 @@
 
     <string name="settings">設定</string>
     <string name="settings_setup">セットアップ</string>
+    <string name="settings_tiles">クイック設定タイル</string>
     <string name="settings_keyboard">キーボード</string>
     <string name="emoji_key">絵文字キー</string>
     <string name="emoji_key_body">初期設定では、Enter を長押しすると絵文字の選択画面が開きます。オンにすると、キーボードキーの上に専用キーも表示されます。</string>

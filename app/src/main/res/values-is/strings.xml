@@ -106,6 +106,7 @@
 
     <string name="settings">Stillingar</string>
     <string name="settings_setup">Uppsetning</string>
+    <string name="settings_tiles">Flýtistillingareitir</string>
     <string name="settings_keyboard">Lyklaborð</string>
     <string name="emoji_key">Emoji-lykill</string>
     <string name="emoji_key_body">Sjálfgefið opnast emoji-valið þegar Enter er haldið inni. Kveiktu á þessu til að sýna einnig sérstakan lykil fyrir ofan lyklaborðslykilinn.</string>

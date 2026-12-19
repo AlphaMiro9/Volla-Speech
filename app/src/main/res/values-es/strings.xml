@@ -98,6 +98,7 @@
     <string name="dismiss">Ocultar</string>
     <string name="settings">Ajustes</string>
     <string name="settings_setup">Configuración</string>
+    <string name="settings_tiles">Iconos de ajustes rápidos</string>
     <string name="settings_keyboard">Teclado</string>
     <string name="emoji_key">Tecla de emojis</string>
     <string name="emoji_key_body">De forma predeterminada, al mantener pulsado Intro se abre el selector de emojis. Actívalo para mostrar también una tecla adicional encima de la tecla del teclado.</string>

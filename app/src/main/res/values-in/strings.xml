@@ -98,6 +98,7 @@
     <string name="dismiss">Sembunyikan</string>
     <string name="settings">Setelan</string>
     <string name="settings_setup">Penyiapan</string>
+    <string name="settings_tiles">Kartu Setelan Cepat</string>
     <string name="settings_keyboard">Keyboard</string>
     <string name="emoji_key">Tombol emoji</string>
     <string name="emoji_key_body">Secara default, menahan Enter membuka pemilih emoji. Aktifkan ini untuk menampilkan juga tombol tambahan di atas tombol keyboard.</string>

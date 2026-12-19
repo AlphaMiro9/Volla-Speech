@@ -106,6 +106,7 @@
 
     <string name="settings">პარამეტრები</string>
     <string name="settings_setup">დაყენება</string>
+    <string name="settings_tiles">სწრაფი პარამეტრების ღილაკები</string>
     <string name="settings_keyboard">კლავიატურა</string>
     <string name="emoji_key">ემოჯის ღილაკი</string>
     <string name="emoji_key_body">ნაგულისხმევად Enter-ზე ხანგრძლივი დაჭერა ხსნის ემოჯის არჩევანს. ჩართეთ, რომ კლავიატურის ღილაკის ზემოთ ცალკე ღილაკიც გამოჩნდეს.</string>

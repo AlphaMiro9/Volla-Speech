@@ -98,6 +98,7 @@
     <string name="dismiss">Masquer</string>
     <string name="settings">Paramètres</string>
     <string name="settings_setup">Configuration</string>
+    <string name="settings_tiles">Vignettes des réglages rapides</string>
     <string name="settings_keyboard">Clavier</string>
     <string name="emoji_key">Touche emoji</string>
     <string name="emoji_key_body">Par défaut, un appui prolongé sur Entrée ouvre le sélecteur d’emojis. Activez cette option pour afficher aussi une touche dédiée au-dessus de la touche clavier.</string>

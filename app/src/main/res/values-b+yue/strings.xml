@@ -106,6 +106,7 @@
 
     <string name="settings">設定</string>
     <string name="settings_setup">初始設定</string>
+    <string name="settings_tiles">快速設定圖塊</string>
     <string name="settings_keyboard">鍵盤</string>
     <string name="emoji_key">表情符號鍵</string>
     <string name="emoji_key_body">預設長撳 Enter 會開啟表情符號選擇器。開啟呢個選項，就會喺鍵盤鍵上面多顯示一個專用鍵。</string>

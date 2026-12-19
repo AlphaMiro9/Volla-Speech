@@ -98,6 +98,7 @@
     <string name="dismiss">Gizlət</string>
     <string name="settings">Ayarlar</string>
     <string name="settings_setup">Quraşdırma</string>
+    <string name="settings_tiles">Sürətli ayarlar panelləri</string>
     <string name="settings_keyboard">Klaviatura</string>
     <string name="emoji_key">Emoji düyməsi</string>
     <string name="emoji_key_body">Standart olaraq Enter düyməsini basıb saxlamaq emoji seçimini açır. Klaviatura düyməsinin üstündə əlavə düymə də göstərmək üçün bunu yandırın.</string>

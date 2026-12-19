@@ -106,6 +106,7 @@
 
     <string name="settings">Cilësimet</string>
     <string name="settings_setup">Konfigurimi</string>
+    <string name="settings_tiles">Pllakëzat e cilësimeve të shpejta</string>
     <string name="settings_keyboard">Tastiera</string>
     <string name="emoji_key">Tasti i emoji-ve</string>
     <string name="emoji_key_body">Si parazgjedhje, mbajtja shtypur e Enter hap zgjedhësin e emoji-ve. Aktivizoje këtë për të shfaqur edhe një tast të veçantë mbi tastin e tastierës.</string>

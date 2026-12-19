@@ -106,6 +106,7 @@
 
     <string name="settings">ဆက်တင်များ</string>
     <string name="settings_setup">စနစ်ထည့်သွင်းမှု</string>
+    <string name="settings_tiles">အမြန်ဆက်တင် အကွက်များ</string>
     <string name="settings_keyboard">ကီးဘုတ်</string>
     <string name="emoji_key">အီမိုဂျီ ခလုတ်</string>
     <string name="emoji_key_body">မူလအတိုင်းဆိုလျှင် Enter ကို ဖိထားပါက အီမိုဂျီ ရွေးရန် ပွင့်လာပါသည်။ ကီးဘုတ်ခလုတ်အပေါ်တွင် သီးသန့်ခလုတ်ပါ ပြရန် ဤအရာကို ဖွင့်ပါ။</string>

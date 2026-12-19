@@ -85,8 +85,17 @@ fun SettingsScreen(
         ) {
             item(key = "setup") {
                 Group(stringResource(R.string.settings_setup)) {
-                    Extra.entries.filter { state.tileSupported || it != Extra.Tile && it != Extra.Captions }.forEach { extra ->
+                    listOf(Extra.Keyboard, Extra.Recognizer).forEach { extra ->
                         ExtraRow(extra, done = state.isDone(extra), onAction = { onAction(extra) }, onDismiss = null)
+                    }
+                }
+            }
+            if (state.tileSupported) {
+                item(key = "tiles") {
+                    Group(stringResource(R.string.settings_tiles)) {
+                        listOf(Extra.Tile, Extra.Captions).forEach { extra ->
+                            ExtraRow(extra, done = state.isDone(extra), onAction = { onAction(extra) }, onDismiss = null, amongTiles = true)
+                        }
                     }
                 }
             }

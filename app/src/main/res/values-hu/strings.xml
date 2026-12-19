@@ -106,6 +106,7 @@
 
     <string name="settings">Beállítások</string>
     <string name="settings_setup">Beállítás</string>
+    <string name="settings_tiles">Gyorsbeállítási csempék</string>
     <string name="settings_keyboard">Billentyűzet</string>
     <string name="emoji_key">Emoji billentyű</string>
     <string name="emoji_key_body">Alapesetben az Enter nyomva tartása nyitja meg az emojiválasztót. Kapcsold be, ha külön billentyűt is szeretnél a billentyűzetgomb fölött.</string>

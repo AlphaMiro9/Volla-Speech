@@ -106,6 +106,7 @@
 
     <string name="settings">ການຕັ້ງຄ່າ</string>
     <string name="settings_setup">ການຕັ້ງຄ່າເບື້ອງຕົ້ນ</string>
+    <string name="settings_tiles">ແຜ່ນການຕັ້ງຄ່າດ່ວນ</string>
     <string name="settings_keyboard">ແປ້ນພິມ</string>
     <string name="emoji_key">ປຸ່ມອີໂມຈິ</string>
     <string name="emoji_key_body">ຕາມຄ່າເລີ່ມຕົ້ນ, ການກົດ Enter ຄ້າງໄວ້ຈະເປີດຕົວເລືອກອີໂມຈິ. ເປີດໃຊ້ອັນນີ້ເພື່ອສະແດງປຸ່ມແຍກຢູ່ເໜືອປຸ່ມແປ້ນພິມນຳ.</string>

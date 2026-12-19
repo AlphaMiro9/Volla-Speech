@@ -106,6 +106,7 @@
 
     <string name="settings">සැකසීම්</string>
     <string name="settings_setup">පිහිටුවීම</string>
+    <string name="settings_tiles">ඉක්මන් සැකසීම් ටයිල</string>
     <string name="settings_keyboard">යතුරුපුවරුව</string>
     <string name="emoji_key">ඉමෝජි යතුර</string>
     <string name="emoji_key_body">පෙරනිමියෙන්, Enter ඔබාගෙන සිටීමෙන් ඉමෝජි තේරීම විවෘත වේ. යතුරුපුවරු යතුරට ඉහළින් වෙනම යතුරක්ද පෙන්වීමට මෙය සක්‍රිය කරන්න.</string>

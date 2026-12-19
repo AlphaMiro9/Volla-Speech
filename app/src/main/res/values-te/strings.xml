@@ -106,6 +106,7 @@
 
     <string name="settings">సెట్టింగ్‌లు</string>
     <string name="settings_setup">సెటప్</string>
+    <string name="settings_tiles">క్విక్ సెట్టింగ్‌ల టైల్స్</string>
     <string name="settings_keyboard">కీబోర్డ్</string>
     <string name="emoji_key">ఎమోజి కీ</string>
     <string name="emoji_key_body">డిఫాల్ట్‌గా, Enter నొక్కి పట్టుకుంటే ఎమోజి పికర్ తెరుచుకుంటుంది. కీబోర్డ్ కీ పైన ప్రత్యేక కీని కూడా చూపడానికి దీన్ని ఆన్ చేయండి.</string>

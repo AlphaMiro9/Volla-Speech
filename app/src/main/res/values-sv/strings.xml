@@ -106,6 +106,7 @@
 
     <string name="settings">Inställningar</string>
     <string name="settings_setup">Konfiguration</string>
+    <string name="settings_tiles">Rutor i snabbinställningarna</string>
     <string name="settings_keyboard">Tangentbord</string>
     <string name="emoji_key">Emojitangent</string>
     <string name="emoji_key_body">Som standard öppnas emojiväljaren när du håller ner Retur. Slå på detta för att även visa en extra tangent ovanför tangentbordstangenten.</string>

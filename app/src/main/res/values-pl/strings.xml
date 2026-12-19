@@ -98,6 +98,7 @@
     <string name="dismiss">Ukryj</string>
     <string name="settings">Ustawienia</string>
     <string name="settings_setup">Konfiguracja</string>
+    <string name="settings_tiles">Kafelki szybkich ustawień</string>
     <string name="settings_keyboard">Klawiatura</string>
     <string name="emoji_key">Klawisz emoji</string>
     <string name="emoji_key_body">Domyślnie przytrzymanie klawisza Enter otwiera wybór emoji. Włącz, aby pokazać też osobny klawisz nad klawiszem klawiatury.</string>

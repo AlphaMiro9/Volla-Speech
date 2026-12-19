@@ -98,6 +98,7 @@
     <string name="dismiss">Gizle</string>
     <string name="settings">Ayarlar</string>
     <string name="settings_setup">Kurulum</string>
+    <string name="settings_tiles">Hızlı Ayarlar kutucukları</string>
     <string name="settings_keyboard">Klavye</string>
     <string name="emoji_key">Emoji tuşu</string>
     <string name="emoji_key_body">Varsayılan olarak Enter tuşunu basılı tutmak emoji seçiciyi açar. Klavye tuşunun üzerinde ek bir tuş da göstermek için bunu açın.</string>

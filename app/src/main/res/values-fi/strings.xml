@@ -106,6 +106,7 @@
 
     <string name="settings">Asetukset</string>
     <string name="settings_setup">Käyttöönotto</string>
+    <string name="settings_tiles">Pika-asetusten ruudut</string>
     <string name="settings_keyboard">Näppäimistö</string>
     <string name="emoji_key">Emojinäppäin</string>
     <string name="emoji_key_body">Oletuksena emojivalitsin avautuu, kun painat Enteriä pitkään. Ota tämä käyttöön, jos haluat lisäksi oman näppäimen näppäimistöpainikkeen yläpuolelle.</string>

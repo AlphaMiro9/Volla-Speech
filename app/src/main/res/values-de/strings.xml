@@ -106,6 +106,7 @@
 
     <string name="settings">Einstellungen</string>
     <string name="settings_setup">Einrichtung</string>
+    <string name="settings_tiles">Schnelleinstellungen-Kacheln</string>
     <string name="settings_keyboard">Tastatur</string>
     <string name="emoji_key">Emoji-Taste</string>
     <string name="emoji_key_body">Standardmäßig öffnet langes Drücken auf Enter die Emoji-Auswahl. Schalte dies ein, um zusätzlich eine eigene Taste über der Tastatur-Taste zu zeigen.</string>

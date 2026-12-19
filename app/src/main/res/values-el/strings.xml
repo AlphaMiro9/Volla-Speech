@@ -106,6 +106,7 @@
 
     <string name="settings">Ρυθμίσεις</string>
     <string name="settings_setup">Αρχική ρύθμιση</string>
+    <string name="settings_tiles">Πλακίδια γρήγορων ρυθμίσεων</string>
     <string name="settings_keyboard">Πληκτρολόγιο</string>
     <string name="emoji_key">Πλήκτρο emoji</string>
     <string name="emoji_key_body">Από προεπιλογή, το παρατεταμένο πάτημα του Enter ανοίγει την επιλογή emoji. Ενεργοποίησέ το για να εμφανίζεται και ξεχωριστό πλήκτρο πάνω από το πλήκτρο πληκτρολογίου.</string>

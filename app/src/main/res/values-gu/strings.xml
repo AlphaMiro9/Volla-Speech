@@ -106,6 +106,7 @@
 
     <string name="settings">સેટિંગ</string>
     <string name="settings_setup">સેટઅપ</string>
+    <string name="settings_tiles">ઝડપી સેટિંગની ટાઇલો</string>
     <string name="settings_keyboard">કીબોર્ડ</string>
     <string name="emoji_key">ઇમોજી કી</string>
     <string name="emoji_key_body">ડિફૉલ્ટ રીતે, Enter દબાવી રાખવાથી ઇમોજી પિકર ખૂલે છે. કીબોર્ડ કીની ઉપર અલગ કી પણ બતાવવા માટે આ ચાલુ કરો.</string>

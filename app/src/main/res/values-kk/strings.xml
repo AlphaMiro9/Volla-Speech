@@ -106,6 +106,7 @@
 
     <string name="settings">Параметрлер</string>
     <string name="settings_setup">Баптау</string>
+    <string name="settings_tiles">Жылдам параметрлер тақтайшалары</string>
     <string name="settings_keyboard">Пернетақта</string>
     <string name="emoji_key">Эмодзи пернесі</string>
     <string name="emoji_key_body">Әдепкіде Enter пернесін басып тұрғанда эмодзи таңдағышы ашылады. Пернетақта пернесінің үстінде бөлек перне де көрсету үшін осыны қосыңыз.</string>

@@ -98,6 +98,7 @@
     <string name="dismiss">إخفاء</string>
     <string name="settings">الإعدادات</string>
     <string name="settings_setup">الإعداد</string>
+    <string name="settings_tiles">مربعات الإعدادات السريعة</string>
     <string name="settings_keyboard">لوحة المفاتيح</string>
     <string name="emoji_key">مفتاح الرموز التعبيرية</string>
     <string name="emoji_key_body">افتراضيًا، يؤدي الضغط المطوّل على Enter إلى فتح قائمة الرموز التعبيرية. فعّل هذا الخيار لإظهار مفتاح إضافي فوق مفتاح لوحة المفاتيح.</string>

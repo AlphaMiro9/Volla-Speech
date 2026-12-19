@@ -98,6 +98,7 @@
     <string name="dismiss">Ocultar</string>
     <string name="settings">Configurações</string>
     <string name="settings_setup">Configuração</string>
+    <string name="settings_tiles">Blocos de configurações rápidas</string>
     <string name="settings_keyboard">Teclado</string>
     <string name="emoji_key">Tecla de emojis</string>
     <string name="emoji_key_body">Por padrão, manter Enter pressionado abre o seletor de emojis. Ative esta opção para mostrar também uma tecla extra acima da tecla do teclado.</string>

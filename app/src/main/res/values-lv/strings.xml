@@ -106,6 +106,7 @@
 
     <string name="settings">Iestatījumi</string>
     <string name="settings_setup">Iestatīšana</string>
+    <string name="settings_tiles">Ātro iestatījumu elementi</string>
     <string name="settings_keyboard">Tastatūra</string>
     <string name="emoji_key">Emocijzīmju taustiņš</string>
     <string name="emoji_key_body">Pēc noklusējuma emocijzīmju atlasītāju atver, turot nospiestu Enter. Ieslēdziet, lai virs tastatūras taustiņa rādītu arī atsevišķu taustiņu.</string>
