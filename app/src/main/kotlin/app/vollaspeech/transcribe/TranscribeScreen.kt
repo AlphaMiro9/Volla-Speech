@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -25,6 +24,8 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -52,7 +53,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
 import app.vollaspeech.captions.CaptionsService
@@ -204,25 +204,23 @@ private fun CaptionsSwitch(on: Boolean, onChange: (Boolean) -> Unit) {
     }
 }
 
-/** One line only: the switch above says what it is about. */
+/** Looks like the hints on the home page, without their explanation: the switch above says what it is about. */
 @Composable
 private fun TileHint(onAdd: () -> Unit, onDismiss: () -> Unit) {
-    Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+    val color = MaterialTheme.colorScheme.surfaceContainerLow
+    Surface(shape = MaterialTheme.shapes.extraLarge, color = color, modifier = Modifier.fillMaxWidth()) {
+        ListItem(
+            colors = ListItemDefaults.colors(containerColor = color),
+            leadingContent = { Icon(painterResource(R.drawable.ic_captions), null) },
+            trailingContent = {
+                IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dismiss)) }
+            },
+            supportingContent = {
+                FilledTonalButton(onClick = onAdd, modifier = Modifier.padding(top = 8.dp)) { Text(stringResource(R.string.add)) }
+            },
+            modifier = Modifier.padding(vertical = 8.dp),
         ) {
-            Text(
-                stringResource(R.string.setup_tile),
-                style = MaterialTheme.typography.bodyMedium,
-                maxLines = 1,
-                // a single long word in some languages
-                autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
-                modifier = Modifier.weight(1f),
-            )
-            FilledTonalButton(onClick = onAdd) { Text(stringResource(R.string.add)) }
-            IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dismiss)) }
+            Text(stringResource(R.string.setup_tile))
         }
     }
 }
