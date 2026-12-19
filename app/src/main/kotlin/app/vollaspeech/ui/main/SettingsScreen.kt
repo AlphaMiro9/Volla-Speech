@@ -85,7 +85,7 @@ fun SettingsScreen(
         ) {
             item(key = "setup") {
                 Group(stringResource(R.string.settings_setup)) {
-                    Extra.entries.filter { it != Extra.Tile || state.tileSupported }.forEach { extra ->
+                    Extra.entries.filter { state.tileSupported || it != Extra.Tile && it != Extra.Captions }.forEach { extra ->
                         ExtraRow(extra, done = state.isDone(extra), onAction = { onAction(extra) }, onDismiss = null)
                     }
                 }

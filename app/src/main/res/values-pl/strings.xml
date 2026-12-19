@@ -75,6 +75,10 @@
     <string name="play">Odtwórz</string>
     <string name="pause">Wstrzymaj</string>
 
+    <string name="captions">Napisy na żywo</string>
+    <string name="captions_body">Pokazuje w małym oknie, co mówi się w filmach i innych aplikacjach.</string>
+    <string name="captions_waiting">Oczekiwanie na mowę…</string>
+
     <string name="onb_step">Krok %1$d z %2$d</string>
     <string name="onb_mic_title">Zezwól na mikrofon</string>
     <string name="onb_mic_body">Volla Speech słucha tylko podczas dyktowania. Wszystko zostaje na Twoim urządzeniu.</string>

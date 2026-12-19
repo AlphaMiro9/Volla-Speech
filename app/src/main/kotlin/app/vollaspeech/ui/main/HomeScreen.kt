@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.vollaspeech.R
+import app.vollaspeech.tile.QuickTile
 import app.vollaspeech.ui.voice.VoicePanel
 import app.vollaspeech.ui.voice.languageName
 import app.vollaspeech.ui.voice.rememberLanguageChoice
@@ -61,7 +62,7 @@ fun HomeScreen(
     onOpenTranscribe: () -> Unit,
     onOpenKeyboardSettings: () -> Unit,
     onOpenVoiceSettings: () -> Unit,
-    onAddTile: (() -> Unit)?,
+    onAddTile: ((QuickTile) -> Unit)?,
     onOpenAppSettings: () -> Unit,
     onChooseKeyboard: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -183,7 +184,8 @@ fun HomeScreen(
                             when (extra) {
                                 Extra.Keyboard -> if (state.setup.keyboardEnabled) onChooseKeyboard() else onOpenKeyboardSettings()
                                 Extra.Recognizer -> onOpenVoiceSettings()
-                                Extra.Tile -> onAddTile?.invoke()
+                                Extra.Tile -> onAddTile?.invoke(QuickTile.Dictation)
+                                Extra.Captions -> onAddTile?.invoke(QuickTile.Captions)
                             }
                         },
                         onDismiss = { vm.dismiss(it.name) },

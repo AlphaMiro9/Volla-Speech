@@ -82,6 +82,10 @@
     <string name="play">Redă</string>
     <string name="pause">Pauză</string>
 
+    <string name="captions">Subtitrări live</string>
+    <string name="captions_body">Arată într-o fereastră mică ce se spune în videoclipuri și în alte aplicații.</string>
+    <string name="captions_waiting">Se așteaptă vorbirea…</string>
+
     <string name="onb_step">Pasul %1$d din %2$d</string>
     <string name="onb_mic_title">Permite microfonul</string>
     <string name="onb_mic_body">Volla Speech ascultă doar cât timp dictezi. Totul rămâne pe dispozitivul tău.</string>

@@ -82,6 +82,10 @@
     <string name="play">Esita</string>
     <string name="pause">Peata</string>
 
+    <string name="captions">Reaalajas subtiitrid</string>
+    <string name="captions_body">Näitab väikeses aknas, mida videotes ja teistes rakendustes räägitakse.</string>
+    <string name="captions_waiting">Kõne ootel…</string>
+
     <string name="onb_step">%1$d. samm %2$d-st</string>
     <string name="onb_mic_title">Luba mikrofon</string>
     <string name="onb_mic_body">Volla Speech kuulab ainult dikteerimise ajal. Kõik jääb sinu seadmesse.</string>

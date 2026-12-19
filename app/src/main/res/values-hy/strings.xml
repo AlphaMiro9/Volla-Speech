@@ -82,6 +82,10 @@
     <string name="play">Նվագարկել</string>
     <string name="pause">Դադար</string>
 
+    <string name="captions">Կենդանի ենթագրեր</string>
+    <string name="captions_body">Փոքր պատուհանում ցույց է տալիս, թե ինչ է ասվում տեսանյութերում և այլ հավելվածներում։</string>
+    <string name="captions_waiting">Սպասում է խոսքի…</string>
+
     <string name="onb_step">Քայլ %1$d՝ %2$d-ից</string>
     <string name="onb_mic_title">Թույլատրեք խոսափողը</string>
     <string name="onb_mic_body">Volla Speech-ը լսում է միայն թելադրելու ընթացքում։ Ամեն ինչ մնում է ձեր սարքում։</string>

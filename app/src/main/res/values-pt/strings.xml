@@ -75,6 +75,10 @@
     <string name="play">Reproduzir</string>
     <string name="pause">Pausar</string>
 
+    <string name="captions">Legendas ao vivo</string>
+    <string name="captions_body">Mostra em uma janela pequena o que é dito em vídeos e outros apps.</string>
+    <string name="captions_waiting">Aguardando fala…</string>
+
     <string name="onb_step">Passo %1$d de %2$d</string>
     <string name="onb_mic_title">Permitir o microfone</string>
     <string name="onb_mic_body">O Volla Speech só ouve enquanto você dita. Tudo fica no seu dispositivo.</string>

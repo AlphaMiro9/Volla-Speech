@@ -75,6 +75,10 @@
     <string name="play">播放</string>
     <string name="pause">暂停</string>
 
+    <string name="captions">实时字幕</string>
+    <string name="captions_body">在小窗口中显示视频和其他应用里说的话。</string>
+    <string name="captions_waiting">正在等待语音…</string>
+
     <string name="onb_step">第 %1$d 步，共 %2$d 步</string>
     <string name="onb_mic_title">允许使用麦克风</string>
     <string name="onb_mic_body">Volla Speech 只在你听写时聆听。所有内容都保留在你的设备上。</string>

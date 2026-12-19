@@ -21,6 +21,8 @@ Erkennung kein Netz mehr.
   mit der normalen Tastatur verbessert, kann es danach in der Sprach-Tastatur direkt übernehmen.
 - **Aufnahme in Text:** Sprachnachrichten, Aufnahmen und Videos teilen oder auswählen und lesen; Videos spielen mit
   Untertiteln, die sich als SRT-Datei speichern lassen.
+- **Live-Untertitel:** Schnelleinstellungen-Kachel, die in einem kleinen Fenster mitschreibt, was andere Apps abspielen
+  (nur Apps, die das Mitschneiden erlauben).
 - **Updates:** Die Sprachpakete werden automatisch aktuell gehalten (Standard: monatlich, nur im WLAN; einstellbar).
   Jedes neue Modell wird geprüft und nur übernommen, wenn die App es laden kann.
 - **App-Updates** kommen aus der Quelle der Installation: F-Droid und Zapstore öffnen sich mit der App-Seite. Von GitHub

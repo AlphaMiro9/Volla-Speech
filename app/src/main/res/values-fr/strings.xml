@@ -75,6 +75,10 @@
     <string name="play">Lire</string>
     <string name="pause">Pause</string>
 
+    <string name="captions">Sous-titres en direct</string>
+    <string name="captions_body">Affiche dans une petite fenêtre ce qui est dit dans les vidéos et les autres applis.</string>
+    <string name="captions_waiting">En attente de paroles…</string>
+
     <string name="onb_step">Étape %1$d sur %2$d</string>
     <string name="onb_mic_title">Autoriser le micro</string>
     <string name="onb_mic_body">Volla Speech n\'écoute que pendant la dictée. Tout reste sur votre appareil.</string>

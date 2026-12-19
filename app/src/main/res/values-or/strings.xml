@@ -82,6 +82,10 @@
     <string name="play">ଚଲାନ୍ତୁ</string>
     <string name="pause">ବିରତି</string>
 
+    <string name="captions">ଲାଇଭ ସବଟାଇଟଲ</string>
+    <string name="captions_body">ଭିଡିଓ ଓ ଅନ୍ୟ ଆପରେ ଯାହା କୁହାଯାଏ ତାହା ଏକ ଛୋଟ ୱିଣ୍ଡୋରେ ଦେଖାଏ।</string>
+    <string name="captions_waiting">କଥା ପାଇଁ ଅପେକ୍ଷା କରାଯାଉଛି…</string>
+
     <string name="onb_step">ପଦକ୍ଷେପ %1$d / %2$d</string>
     <string name="onb_mic_title">ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦିଅନ୍ତୁ</string>
     <string name="onb_mic_body">ଆପଣ କହି ଲେଖୁଥିବା ବେଳେ ହିଁ Volla Speech ଶୁଣେ। ସବୁକିଛି ଆପଣଙ୍କ ଡିଭାଇସରେ ରହେ।</string>

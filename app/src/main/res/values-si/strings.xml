@@ -82,6 +82,10 @@
     <string name="play">වාදනය කරන්න</string>
     <string name="pause">විරාම කරන්න</string>
 
+    <string name="captions">සජීවී උපසිරැසි</string>
+    <string name="captions_body">වීඩියෝවල සහ වෙනත් යෙදුම්වල කියන දේ කුඩා කවුළුවක පෙන්වයි.</string>
+    <string name="captions_waiting">කථනය තෙක් රැඳී සිටී…</string>
+
     <string name="onb_step">පියවර %1$d / %2$d</string>
     <string name="onb_mic_title">මයික්‍රෆෝනයට අවසර දෙන්න</string>
     <string name="onb_mic_body">Volla Speech සවන් දෙන්නේ ඔබ කියා ලියන විට පමණි. සියල්ල ඔබේ උපාංගයේම පවතී.</string>

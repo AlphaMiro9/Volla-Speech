@@ -82,6 +82,10 @@
     <string name="play">প্লে’ কৰক</string>
     <string name="pause">পজ কৰক</string>
 
+    <string name="captions">লাইভ ছাবটাইটেল</string>
+    <string name="captions_body">ভিডিঅ’ আৰু আন এপত কোৱা কথা এখন সৰু উইণ্ড’ত দেখুৱায়।</string>
+    <string name="captions_waiting">কথাৰ বাবে অপেক্ষা কৰি থকা হৈছে…</string>
+
     <string name="onb_step">পদক্ষেপ %1$d / %2$d</string>
     <string name="onb_mic_title">মাইক্ৰ’ফ’নৰ অনুমতি দিয়ক</string>
     <string name="onb_mic_body">আপুনি কৈ লিখাৰ সময়তহে Volla Speech-এ শুনে। সকলো আপোনাৰ ডিভাইচতে থাকে।</string>

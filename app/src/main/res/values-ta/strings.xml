@@ -82,6 +82,10 @@
     <string name="play">இயக்கு</string>
     <string name="pause">இடைநிறுத்து</string>
 
+    <string name="captions">நேரடி வசனங்கள்</string>
+    <string name="captions_body">வீடியோக்களிலும் பிற ஆப்ஸிலும் பேசப்படுவதைச் சிறிய சாளரத்தில் காட்டும்.</string>
+    <string name="captions_waiting">பேச்சுக்காகக் காத்திருக்கிறது…</string>
+
     <string name="onb_step">படி %1$d / %2$d</string>
     <string name="onb_mic_title">மைக்ரோஃபோனை அனுமதிக்கவும்</string>
     <string name="onb_mic_body">நீங்கள் சொல்லி எழுதும்போது மட்டுமே Volla Speech கேட்கும். அனைத்தும் உங்கள் சாதனத்திலேயே இருக்கும்.</string>

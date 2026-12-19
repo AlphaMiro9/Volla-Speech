@@ -75,6 +75,10 @@
     <string name="play">تشغيل</string>
     <string name="pause">إيقاف مؤقت</string>
 
+    <string name="captions">ترجمة مكتوبة مباشرة</string>
+    <string name="captions_body">تعرض ما يقال في الفيديوهات والتطبيقات الأخرى في نافذة صغيرة.</string>
+    <string name="captions_waiting">في انتظار الكلام…</string>
+
     <string name="onb_step">الخطوة %1$d من %2$d</string>
     <string name="onb_mic_title">اسمح بالميكروفون</string>
     <string name="onb_mic_body">لا يستمع Volla Speech إلا أثناء الإملاء. كل شيء يبقى على جهازك.</string>

@@ -82,6 +82,10 @@
     <string name="play">Spela upp</string>
     <string name="pause">Pausa</string>
 
+    <string name="captions">Undertexter i realtid</string>
+    <string name="captions_body">Visar i ett litet fönster vad som sägs i videor och andra appar.</string>
+    <string name="captions_waiting">Väntar på tal…</string>
+
     <string name="onb_step">Steg %1$d av %2$d</string>
     <string name="onb_mic_title">Tillåt mikrofonen</string>
     <string name="onb_mic_body">Volla Speech lyssnar bara medan du dikterar. Allt stannar på din enhet.</string>

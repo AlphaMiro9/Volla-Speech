@@ -16,4 +16,11 @@
         <item name="android:backgroundDimAmount">0.32</item>
         <item name="android:windowAnimationStyle">@null</item>
     </style>
+
+    <!-- Live subtitles: nothing to see until they run, so the video behind the system's question stays in view. -->
+    <style name="Theme.VollaSpeech.Captions" parent="Theme.VollaSpeech">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>

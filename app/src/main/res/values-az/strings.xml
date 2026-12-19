@@ -75,6 +75,10 @@
     <string name="play">Oxut</string>
     <string name="pause">Fasilə</string>
 
+    <string name="captions">Canlı altyazılar</string>
+    <string name="captions_body">Videolarda və digər tətbiqlərdə deyilənləri kiçik pəncərədə göstərir.</string>
+    <string name="captions_waiting">Nitq gözlənilir…</string>
+
     <string name="onb_step">Addım %1$d / %2$d</string>
     <string name="onb_mic_title">Mikrofona icazə verin</string>
     <string name="onb_mic_body">Volla Speech yalnız siz diktə edərkən dinləyir. Hər şey cihazınızda qalır.</string>

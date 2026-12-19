@@ -75,6 +75,10 @@
     <string name="play">Пушти</string>
     <string name="pause">Пауза</string>
 
+    <string name="captions">Титлови во живо</string>
+    <string name="captions_body">Во мал прозорец покажува што се зборува во видеа и други апликации.</string>
+    <string name="captions_waiting">Се чека говор…</string>
+
     <string name="onb_step">Чекор %1$d од %2$d</string>
     <string name="onb_mic_title">Дозволете микрофон</string>
     <string name="onb_mic_body">Volla Speech слуша само додека диктирате. Сè останува на вашиот уред.</string>

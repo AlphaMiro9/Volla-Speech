@@ -82,6 +82,10 @@
     <string name="play">চালান</string>
     <string name="pause">বিরতি দিন</string>
 
+    <string name="captions">লাইভ সাবটাইটেল</string>
+    <string name="captions_body">ভিডিও ও অন্য অ্যাপে যা বলা হয় তা একটি ছোট উইন্ডোতে দেখায়।</string>
+    <string name="captions_waiting">কথার জন্য অপেক্ষা করা হচ্ছে…</string>
+
     <string name="onb_step">ধাপ %1$d / %2$d</string>
     <string name="onb_mic_title">মাইক্রোফোনের অনুমতি দিন</string>
     <string name="onb_mic_body">আপনি বলে লেখার সময়েই শুধু Volla Speech শোনে। সবকিছু আপনার ডিভাইসেই থাকে।</string>

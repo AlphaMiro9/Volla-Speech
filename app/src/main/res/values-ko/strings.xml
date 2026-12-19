@@ -75,6 +75,10 @@
     <string name="play">재생</string>
     <string name="pause">일시중지</string>
 
+    <string name="captions">실시간 자막</string>
+    <string name="captions_body">동영상과 다른 앱에서 나오는 말을 작은 창에 표시합니다.</string>
+    <string name="captions_waiting">음성을 기다리는 중…</string>
+
     <string name="onb_step">%2$d단계 중 %1$d단계</string>
     <string name="onb_mic_title">마이크 허용</string>
     <string name="onb_mic_body">Volla Speech는 받아쓰는 동안에만 듣습니다. 모든 데이터는 기기에 남습니다.</string>

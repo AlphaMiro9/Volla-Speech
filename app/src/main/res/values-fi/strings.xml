@@ -82,6 +82,10 @@
     <string name="play">Toista</string>
     <string name="pause">Keskeytä</string>
 
+    <string name="captions">Live-tekstitys</string>
+    <string name="captions_body">Näyttää pienessä ikkunassa, mitä videoissa ja muissa sovelluksissa puhutaan.</string>
+    <string name="captions_waiting">Odotetaan puhetta…</string>
+
     <string name="onb_step">Vaihe %1$d/%2$d</string>
     <string name="onb_mic_title">Salli mikrofoni</string>
     <string name="onb_mic_body">Volla Speech kuuntelee vain sanelun aikana. Kaikki pysyy laitteellasi.</string>

@@ -75,6 +75,10 @@
     <string name="play">Reproduciraj</string>
     <string name="pause">Pauza</string>
 
+    <string name="captions">Titlovi uživo</string>
+    <string name="captions_body">U malom prozoru prikazuje šta se govori u videima i drugim aplikacijama.</string>
+    <string name="captions_waiting">Čekanje na govor…</string>
+
     <string name="onb_step">Korak %1$d od %2$d</string>
     <string name="onb_mic_title">Dozvolite mikrofon</string>
     <string name="onb_mic_body">Volla Speech sluša samo dok diktirate. Sve ostaje na vašem uređaju.</string>

@@ -75,6 +75,10 @@
     <string name="play">Riproduci</string>
     <string name="pause">Pausa</string>
 
+    <string name="captions">Sottotitoli in tempo reale</string>
+    <string name="captions_body">Mostra in una piccola finestra ciò che viene detto nei video e nelle altre app.</string>
+    <string name="captions_waiting">In attesa del parlato…</string>
+
     <string name="onb_step">Passo %1$d di %2$d</string>
     <string name="onb_mic_title">Consenti il microfono</string>
     <string name="onb_mic_body">Volla Speech ascolta solo mentre detti. Tutto resta sul tuo dispositivo.</string>

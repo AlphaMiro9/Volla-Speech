@@ -82,6 +82,10 @@
     <string name="play">Afspelen</string>
     <string name="pause">Pauzeren</string>
 
+    <string name="captions">Live ondertiteling</string>
+    <string name="captions_body">Toont in een klein venster wat er in video’s en andere apps wordt gezegd.</string>
+    <string name="captions_waiting">Wachten op spraak…</string>
+
     <string name="onb_step">Stap %1$d van %2$d</string>
     <string name="onb_mic_title">Microfoon toestaan</string>
     <string name="onb_mic_body">Volla Speech luistert alleen terwijl je dicteert. Alles blijft op je apparaat.</string>

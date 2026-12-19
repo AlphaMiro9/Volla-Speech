@@ -82,6 +82,10 @@
     <string name="play">Spila</string>
     <string name="pause">Gera hlé</string>
 
+    <string name="captions">Skjátextar í beinni</string>
+    <string name="captions_body">Sýnir í litlum glugga það sem sagt er í myndskeiðum og öðrum forritum.</string>
+    <string name="captions_waiting">Beðið eftir tali…</string>
+
     <string name="onb_step">Skref %1$d af %2$d</string>
     <string name="onb_mic_title">Leyfðu hljóðnemann</string>
     <string name="onb_mic_body">Volla Speech hlustar aðeins á meðan þú lest inn. Allt er áfram í tækinu þínu.</string>

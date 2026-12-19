@@ -82,6 +82,10 @@
     <string name="play">Speel</string>
     <string name="pause">Onderbreek</string>
 
+    <string name="captions">Regstreekse onderskrifte</string>
+    <string name="captions_body">Wys in ’n klein venster wat in video’s en ander apps gesê word.</string>
+    <string name="captions_waiting">Wag vir spraak…</string>
+
     <string name="onb_step">Stap %1$d van %2$d</string>
     <string name="onb_mic_title">Laat die mikrofoon toe</string>
     <string name="onb_mic_body">Volla Speech luister net terwyl jy dikteer. Alles bly op jou toestel.</string>

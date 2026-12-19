@@ -75,6 +75,10 @@
     <string name="play">Ijro etish</string>
     <string name="pause">Pauza</string>
 
+    <string name="captions">Jonli subtitrlar</string>
+    <string name="captions_body">Videolar va boshqa ilovalarda aytilganlarni kichik oynada koʻrsatadi.</string>
+    <string name="captions_waiting">Nutq kutilmoqda…</string>
+
     <string name="onb_step">%1$d-qadam, jami %2$d</string>
     <string name="onb_mic_title">Mikrofonga ruxsat bering</string>
     <string name="onb_mic_body">Volla Speech faqat siz aytib yozayotganda tinglaydi. Hammasi qurilmangizda qoladi.</string>

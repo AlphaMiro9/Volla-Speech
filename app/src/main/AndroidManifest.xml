@@ -9,6 +9,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Updates itself from its GitHub release, on the user's tap and only if no app store installed it. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Live subtitles record what other apps play, after the system has asked the user. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
 
     <uses-feature android:name="android.hardware.microphone" android:required="true" />
 
@@ -113,6 +116,35 @@
             <meta-data
                 android:name="android.service.quicksettings.TOGGLEABLE_TILE"
                 android:value="false" />
+        </service>
+
+        <!-- Live subtitles for what other apps play: a small window, the tile that switches it, and the recording. -->
+        <activity
+            android:name=".captions.CaptionsActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/captions"
+            android:launchMode="singleTask"
+            android:supportsPictureInPicture="true"
+            android:taskAffinity=".captions"
+            android:theme="@style/Theme.VollaSpeech.Captions" />
+        <service
+            android:name=".captions.CaptionsService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+        <service
+            android:name=".tile.CaptionsTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_captions"
+            android:label="@string/captions"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
         </service>
 
         <!-- The system speech recognizer (SpeechRecognizer API); selectable under "Default voice input". -->

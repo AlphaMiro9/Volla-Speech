@@ -278,6 +278,7 @@ fun ExtraRow(extra: Extra, done: Boolean, onAction: () -> Unit, onDismiss: (() -
         Extra.Keyboard -> listOf(R.drawable.ic_keyboard, R.string.setup_keyboard, R.string.setup_keyboard_body, R.string.set_up)
         Extra.Recognizer -> listOf(R.drawable.ic_auto, R.string.setup_recognizer, R.string.setup_recognizer_body, R.string.choose)
         Extra.Tile -> listOf(R.drawable.ic_mic, R.string.setup_tile, R.string.setup_tile_body, R.string.add)
+        Extra.Captions -> listOf(R.drawable.ic_captions, R.string.captions, R.string.captions_body, R.string.add)
     }
     ListItem(
         colors = ListItemDefaults.colors(containerColor = container),

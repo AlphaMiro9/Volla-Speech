@@ -75,6 +75,10 @@
     <string name="play">Phát</string>
     <string name="pause">Tạm dừng</string>
 
+    <string name="captions">Phụ đề trực tiếp</string>
+    <string name="captions_body">Hiển thị lời nói trong video và ứng dụng khác trong một cửa sổ nhỏ.</string>
+    <string name="captions_waiting">Đang chờ lời nói…</string>
+
     <string name="onb_step">Bước %1$d / %2$d</string>
     <string name="onb_mic_title">Cho phép micrô</string>
     <string name="onb_mic_body">Volla Speech chỉ nghe khi bạn đọc chính tả. Mọi thứ đều ở trên thiết bị của bạn.</string>

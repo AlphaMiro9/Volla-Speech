@@ -75,6 +75,10 @@
     <string name="play">Відтворити</string>
     <string name="pause">Пауза</string>
 
+    <string name="captions">Живі субтитри</string>
+    <string name="captions_body">Показує в маленькому вікні, що говорять у відео та інших застосунках.</string>
+    <string name="captions_waiting">Очікування мовлення…</string>
+
     <string name="onb_step">Крок %1$d з %2$d</string>
     <string name="onb_mic_title">Дозвольте мікрофон</string>
     <string name="onb_mic_body">Volla Speech слухає лише під час диктування. Усе залишається на вашому пристрої.</string>

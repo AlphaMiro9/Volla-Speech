@@ -75,6 +75,10 @@
     <string name="play">चलाएँ</string>
     <string name="pause">रोकें</string>
 
+    <string name="captions">लाइव सबटाइटल</string>
+    <string name="captions_body">वीडियो और दूसरे ऐप में जो बोला जाता है, उसे छोटी विंडो में दिखाता है।</string>
+    <string name="captions_waiting">बोली का इंतज़ार…</string>
+
     <string name="onb_step">चरण %1$d / %2$d</string>
     <string name="onb_mic_title">माइक्रोफ़ोन की अनुमति दें</string>
     <string name="onb_mic_body">Volla Speech सिर्फ़ तब सुनता है जब आप बोलकर लिखते हैं। सब कुछ आपके डिवाइस पर ही रहता है।</string>

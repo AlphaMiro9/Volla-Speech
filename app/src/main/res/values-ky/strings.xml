@@ -82,6 +82,10 @@
     <string name="play">Ойнотуу</string>
     <string name="pause">Тындыруу</string>
 
+    <string name="captions">Түз субтитрлер</string>
+    <string name="captions_body">Видеолордо жана башка колдонмолордо айтылганды кичинекей терезеде көрсөтөт.</string>
+    <string name="captions_waiting">Сүйлөө күтүлүүдө…</string>
+
     <string name="onb_step">%1$d-кадам, баары %2$d</string>
     <string name="onb_mic_title">Микрофонго уруксат бериңиз</string>
     <string name="onb_mic_body">Volla Speech сиз айтып жаздырып жатканда гана угат. Баары түзмөгүңүздө калат.</string>

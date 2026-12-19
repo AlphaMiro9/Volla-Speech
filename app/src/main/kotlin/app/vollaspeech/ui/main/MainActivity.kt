@@ -31,7 +31,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.IntOffset
-import app.vollaspeech.tile.DictationTileService
+import app.vollaspeech.tile.QuickTile
 import app.vollaspeech.transcribe.TranscribeActivity
 import app.vollaspeech.ui.theme.VollaTheme
 import kotlinx.coroutines.CancellationException
@@ -108,7 +108,7 @@ class MainActivity : ComponentActivity() {
                             onOpenKeyboardSettings = { open(Settings.ACTION_INPUT_METHOD_SETTINGS) },
                             onOpenVoiceSettings = ::openVoiceSettings,
                             onAddTile = if (Build.VERSION.SDK_INT >= 33) {
-                                { addTile() }
+                                { addTile(it) }
                             } else {
                                 null
                             },
@@ -143,7 +143,8 @@ class MainActivity : ComponentActivity() {
         when (extra) {
             Extra.Keyboard -> if (vm.state.value.setup.keyboardEnabled) chooseKeyboard() else open(Settings.ACTION_INPUT_METHOD_SETTINGS)
             Extra.Recognizer -> openVoiceSettings()
-            Extra.Tile -> if (Build.VERSION.SDK_INT >= 33) addTile()
+            Extra.Tile -> if (Build.VERSION.SDK_INT >= 33) addTile(QuickTile.Dictation)
+            Extra.Captions -> if (Build.VERSION.SDK_INT >= 33) addTile(QuickTile.Captions)
         }
     }
 
@@ -156,8 +157,8 @@ class MainActivity : ComponentActivity() {
     }
 
     @androidx.annotation.RequiresApi(33)
-    private fun addTile() {
-        DictationTileService.requestAdd(this) { vm.refreshSetup() }
+    private fun addTile(tile: QuickTile) {
+        tile.requestAdd(this) { vm.refreshSetup() }
     }
 
     private fun open(action: String): Boolean = try {
