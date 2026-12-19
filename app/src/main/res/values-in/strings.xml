@@ -75,13 +75,10 @@
     <string name="play">Putar</string>
     <string name="pause">Jeda</string>
     <string name="fullscreen">Layar penuh</string>
-<<<<<<< HEAD
 
     <string name="captions">Subtitel langsung</string>
     <string name="captions_body">Menampilkan ucapan di video dan aplikasi lain dalam jendela kecil.</string>
     <string name="captions_waiting">Menunggu ucapan…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">Langkah %1$d dari %2$d</string>
     <string name="onb_mic_title">Izinkan mikrofon</string>

@@ -82,13 +82,10 @@
     <string name="play">ਚਲਾਓ</string>
     <string name="pause">ਰੋਕੋ</string>
     <string name="fullscreen">ਪੂਰੀ ਸਕ੍ਰੀਨ</string>
-<<<<<<< HEAD
 
     <string name="captions">ਲਾਈਵ ਉਪਸਿਰਲੇਖ</string>
     <string name="captions_body">ਵੀਡੀਓ ਅਤੇ ਹੋਰ ਐਪਾਂ ਵਿੱਚ ਜੋ ਬੋਲਿਆ ਜਾਂਦਾ ਹੈ, ਉਹ ਛੋਟੀ ਵਿੰਡੋ ਵਿੱਚ ਦਿਖਾਉਂਦਾ ਹੈ।</string>
     <string name="captions_waiting">ਬੋਲੀ ਦੀ ਉਡੀਕ…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">ਪੜਾਅ %1$d / %2$d</string>
     <string name="onb_mic_title">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>

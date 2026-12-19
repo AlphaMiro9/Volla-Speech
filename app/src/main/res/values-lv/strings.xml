@@ -82,13 +82,10 @@
     <string name="play">Atskaņot</string>
     <string name="pause">Pauzēt</string>
     <string name="fullscreen">Pilnekrāns</string>
-<<<<<<< HEAD
 
     <string name="captions">Tiešraides subtitri</string>
     <string name="captions_body">Mazā logā rāda, kas tiek teikts video un citās lietotnēs.</string>
     <string name="captions_waiting">Gaida runu…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">%1$d. darbība no %2$d</string>
     <string name="onb_mic_title">Atļaujiet mikrofonu</string>

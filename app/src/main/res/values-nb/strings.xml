@@ -82,13 +82,10 @@
     <string name="play">Spill av</string>
     <string name="pause">Pause</string>
     <string name="fullscreen">Fullskjerm</string>
-<<<<<<< HEAD
 
     <string name="captions">Direkte undertekster</string>
     <string name="captions_body">Viser i et lite vindu hva som sies i videoer og andre apper.</string>
     <string name="captions_waiting">Venter på tale…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">Trinn %1$d av %2$d</string>
     <string name="onb_mic_title">Tillat mikrofonen</string>

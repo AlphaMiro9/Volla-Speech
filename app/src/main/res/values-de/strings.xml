@@ -82,13 +82,10 @@
     <string name="play">Abspielen</string>
     <string name="pause">Pause</string>
     <string name="fullscreen">Vollbild</string>
-<<<<<<< HEAD
 
     <string name="captions">Live-Untertitel</string>
     <string name="captions_body">Zeigt in einem kleinen Fenster, was in Videos und anderen Apps gesprochen wird.</string>
     <string name="captions_waiting">Warte auf Sprache…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">Schritt %1$d von %2$d</string>
     <string name="onb_mic_title">Mikrofon erlauben</string>

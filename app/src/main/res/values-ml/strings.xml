@@ -82,13 +82,10 @@
     <string name="play">പ്ലേ ചെയ്യുക</string>
     <string name="pause">താൽക്കാലികമായി നിർത്തുക</string>
     <string name="fullscreen">പൂർണ്ണ സ്ക്രീൻ</string>
-<<<<<<< HEAD
 
     <string name="captions">തത്സമയ സബ്ടൈറ്റിലുകൾ</string>
     <string name="captions_body">വീഡിയോകളിലും മറ്റ് ആപ്പുകളിലും പറയുന്നത് ഒരു ചെറിയ വിൻഡോയിൽ കാണിക്കുന്നു.</string>
     <string name="captions_waiting">സംസാരത്തിനായി കാത്തിരിക്കുന്നു…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">ഘട്ടം %1$d / %2$d</string>
     <string name="onb_mic_title">മൈക്രോഫോൺ അനുവദിക്കുക</string>

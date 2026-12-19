@@ -82,13 +82,10 @@
     <string name="play">Esita</string>
     <string name="pause">Peata</string>
     <string name="fullscreen">Täisekraan</string>
-<<<<<<< HEAD
 
     <string name="captions">Reaalajas subtiitrid</string>
     <string name="captions_body">Näitab väikeses aknas, mida videotes ja teistes rakendustes räägitakse.</string>
     <string name="captions_waiting">Kõne ootel…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">%1$d. samm %2$d-st</string>
     <string name="onb_mic_title">Luba mikrofon</string>

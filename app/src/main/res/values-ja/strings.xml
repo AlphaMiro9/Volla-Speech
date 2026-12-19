@@ -82,13 +82,10 @@
     <string name="play">再生</string>
     <string name="pause">一時停止</string>
     <string name="fullscreen">全画面</string>
-<<<<<<< HEAD
 
     <string name="captions">リアルタイム字幕</string>
     <string name="captions_body">動画や他のアプリの発話を小さなウィンドウに表示します。</string>
     <string name="captions_waiting">発話を待っています…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">ステップ %1$d/%2$d</string>
     <string name="onb_mic_title">マイクを許可</string>

@@ -75,13 +75,10 @@
     <string name="play">چلائیں</string>
     <string name="pause">روکیں</string>
     <string name="fullscreen">پوری اسکرین</string>
-<<<<<<< HEAD
 
     <string name="captions">لائیو سب ٹائٹلز</string>
     <string name="captions_body">ویڈیوز اور دیگر ایپس میں کہی گئی بات چھوٹی ونڈو میں دکھاتا ہے۔</string>
     <string name="captions_waiting">گفتگو کا انتظار ہے…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">مرحلہ %1$d از %2$d</string>
     <string name="onb_mic_title">مائیکروفون کی اجازت دیں</string>

@@ -75,13 +75,10 @@
     <string name="play">Пусти</string>
     <string name="pause">Паузирај</string>
     <string name="fullscreen">Цео екран</string>
-<<<<<<< HEAD
 
     <string name="captions">Титлови уживо</string>
     <string name="captions_body">У малом прозору приказује шта се говори у видео снимцима и другим апликацијама.</string>
     <string name="captions_waiting">Чека се говор…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">Корак %1$d од %2$d</string>
     <string name="onb_mic_title">Дозволите микрофон</string>

@@ -82,13 +82,10 @@
     <string name="play">ಪ್ಲೇ ಮಾಡಿ</string>
     <string name="pause">ವಿರಾಮಗೊಳಿಸಿ</string>
     <string name="fullscreen">ಪೂರ್ಣ ಪರದೆ</string>
-<<<<<<< HEAD
 
     <string name="captions">ಲೈವ್ ಉಪಶೀರ್ಷಿಕೆಗಳು</string>
     <string name="captions_body">ವೀಡಿಯೊಗಳು ಮತ್ತು ಇತರ ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಹೇಳುವುದನ್ನು ಚಿಕ್ಕ ವಿಂಡೋದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ.</string>
     <string name="captions_waiting">ಮಾತಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">ಹಂತ %1$d / %2$d</string>
     <string name="onb_mic_title">ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ</string>

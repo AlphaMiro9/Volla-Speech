@@ -75,13 +75,10 @@
     <string name="play">پخش</string>
     <string name="pause">مکث</string>
     <string name="fullscreen">تمام‌صفحه</string>
-<<<<<<< HEAD
 
     <string name="captions">زیرنویس زنده</string>
     <string name="captions_body">آنچه را در ویدیوها و برنامه‌های دیگر گفته می‌شود در پنجره‌ای کوچک نشان می‌دهد.</string>
     <string name="captions_waiting">در انتظار گفتار…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">مرحلهٔ %1$d از %2$d</string>
     <string name="onb_mic_title">اجازهٔ میکروفون بدهید</string>

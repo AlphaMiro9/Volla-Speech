@@ -82,13 +82,10 @@
     <string name="play">Spila</string>
     <string name="pause">Gera hlé</string>
     <string name="fullscreen">Allur skjárinn</string>
-<<<<<<< HEAD
 
     <string name="captions">Skjátextar í beinni</string>
     <string name="captions_body">Sýnir í litlum glugga það sem sagt er í myndskeiðum og öðrum forritum.</string>
     <string name="captions_waiting">Beðið eftir tali…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">Skref %1$d af %2$d</string>
     <string name="onb_mic_title">Leyfðu hljóðnemann</string>

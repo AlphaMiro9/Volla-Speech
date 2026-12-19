@@ -75,13 +75,10 @@
     <string name="play">Reproduzir</string>
     <string name="pause">Pausar</string>
     <string name="fullscreen">Tela cheia</string>
-<<<<<<< HEAD
 
     <string name="captions">Legendas ao vivo</string>
     <string name="captions_body">Mostra em uma janela pequena o que é dito em vídeos e outros apps.</string>
     <string name="captions_waiting">Aguardando fala…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">Passo %1$d de %2$d</string>
     <string name="onb_mic_title">Permitir o microfone</string>

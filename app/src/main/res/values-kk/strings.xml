@@ -82,13 +82,10 @@
     <string name="play">Ойнату</string>
     <string name="pause">Кідірту</string>
     <string name="fullscreen">Толық экран</string>
-<<<<<<< HEAD
 
     <string name="captions">Тікелей субтитрлер</string>
     <string name="captions_body">Видеолар мен басқа қолданбаларда айтылғанды шағын терезеде көрсетеді.</string>
     <string name="captions_waiting">Сөйлеу күтілуде…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">%1$d-қадам, барлығы %2$d</string>
     <string name="onb_mic_title">Микрофонға рұқсат беріңіз</string>

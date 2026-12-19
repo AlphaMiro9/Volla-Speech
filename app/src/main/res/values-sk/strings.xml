@@ -75,13 +75,10 @@
     <string name="play">Prehrať</string>
     <string name="pause">Pozastaviť</string>
     <string name="fullscreen">Celá obrazovka</string>
-<<<<<<< HEAD
 
     <string name="captions">Živé titulky</string>
     <string name="captions_body">V malom okne ukazuje, čo sa hovorí vo videách a iných aplikáciách.</string>
     <string name="captions_waiting">Čaká sa na reč…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">Krok %1$d z %2$d</string>
     <string name="onb_mic_title">Povoľte mikrofón</string>

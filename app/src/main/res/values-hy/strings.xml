@@ -82,13 +82,10 @@
     <string name="play">Նվագարկել</string>
     <string name="pause">Դադար</string>
     <string name="fullscreen">Լիաէկրան</string>
-<<<<<<< HEAD
 
     <string name="captions">Կենդանի ենթագրեր</string>
     <string name="captions_body">Փոքր պատուհանում ցույց է տալիս, թե ինչ է ասվում տեսանյութերում և այլ հավելվածներում։</string>
     <string name="captions_waiting">Սպասում է խոսքի…</string>
-=======
->>>>>>> claude/file-to-text
 
     <string name="onb_step">Քայլ %1$d՝ %2$d-ից</string>
     <string name="onb_mic_title">Թույլատրեք խոսափողը</string>
