@@ -6,6 +6,11 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+## [0.9.6] – 2026-12-20
+
+- Für dich ändert sich nichts. Die App lässt sich jetzt von anderen exakt nachbauen. So kann jeder prüfen, dass die
+  fertige Datei wirklich aus dem offenen Quellcode stammt.
+
 ## [0.9.5] – 2026-12-20
 
 - **Mikrofon wird immer freigegeben:** Liefert das Mikrofon des Telefons keinen Ton, blieb die Aufnahme bisher hängen,
@@ -189,7 +194,8 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
 - Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
 
-[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.9.5...HEAD
+[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.9.6...HEAD
+[0.9.6]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.6
 [0.9.5]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.5
 [0.9.4]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.4
 [0.9.3]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.3
