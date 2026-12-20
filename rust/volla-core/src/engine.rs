@@ -84,6 +84,8 @@ pub struct Snapshot {
     pub pending: String,
     /// Language currently recognized (pack code).
     pub lang: String,
+    /// `lang` is certain: the only one there is, or confirmed by tinylid. Only then is it worth remembering.
+    pub sure: bool,
     /// The model is loaded and audio is being decoded.
     pub ready: bool,
     /// The session ended; `committed` is the result.
@@ -531,6 +533,7 @@ impl Transcript {
             pending: if pending == open { String::new() } else { pending },
             open,
             lang: self.lang.clone(),
+            sure: false, // the worker knows
             ready,
             done,
             error: None,
@@ -585,6 +588,7 @@ impl Worker<'_> {
                     log::info!("checked at the end: {lang} -> {}", langs.join(", "));
                     // another language that makes nothing of it was not the right one either
                     if !w.decode_all(&langs)? {
+                        w.confirmations = 0;
                         w.decode_all(&w.plan.session_langs(&lang))?;
                     }
                     return Ok(());
@@ -596,7 +600,7 @@ impl Worker<'_> {
 
     fn publish(&self, t: &Transcript, ready: bool, done: bool) {
         let mut sh = self.shared.lock().unwrap();
-        let snap = t.snapshot(ready, done);
+        let snap = Snapshot { sure: !self.plan.auto || self.confirmations > 0, ..t.snapshot(ready, done) };
         if sh.snapshot != snap {
             sh.snapshot = snap;
             sh.version += 1;
@@ -735,7 +739,11 @@ impl Worker<'_> {
             lid.wait()?; // about less of the speech
         }
         lid.request(speech);
-        self.plan.final_langs(&lid.wait()?, current)
+        let guesses = lid.wait()?;
+        if self.plan.best_guess(&guesses, current).is_some_and(|(_, p)| p >= lid::FINAL.1) {
+            self.confirmations = 1;
+        }
+        self.plan.final_langs(&guesses, current)
     }
 
     /// Feeds tinylid at its checkpoints; a language to switch to when it is sure of another candidate.
@@ -810,7 +818,7 @@ impl LidThread {
             for x in req {
                 let t = Instant::now();
                 let g = lid.predict(&x);
-                log::info!("tinylid on {:.1} s in {:?}", x.len() as f32 / 16000.0, t.elapsed());
+                log::info!("tinylid on {:.1} s in {:?}: {}", x.len() as f32 / 16000.0, t.elapsed(), lid::top(&g));
                 if res.send(g).is_err() {
                     return;
                 }
@@ -1057,12 +1065,14 @@ mod tests {
         with_worker(1, |w, requests, answers| {
             answers.send(vec![guess("fr", 0.7), guess("de", 0.3)]).unwrap();
             assert_eq!(w.final_check("de"), Some(vec!["fr".to_owned()]));
+            assert_eq!(std::mem::take(&mut w.confirmations), 1); // sure now; asked again only here
             assert_eq!(requests.try_iter().count(), 1);
             // an answer still on its way is about less of the speech: the one after it counts
             w.lid.as_ref().unwrap().busy.set(true);
             answers.send(vec![guess("fr", 0.9)]).unwrap();
             answers.send(vec![guess("de", 0.9)]).unwrap();
             assert_eq!(w.final_check("de"), Some(vec!["de".to_owned()]));
+            w.confirmations = 0;
             drop((requests, answers));
             assert_eq!(w.final_check("de"), None);
         });

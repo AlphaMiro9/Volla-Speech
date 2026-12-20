@@ -55,6 +55,13 @@ class TranscribeViewModel(application: Application) : AndroidViewModel(applicati
         restart { _state.value = TranscribeState(uri, name = nameOf(uri)) }
     }
 
+    /** Back to choosing a file. */
+    fun close() {
+        job?.cancel()
+        job = null
+        _state.value = null
+    }
+
     /** Once more from the start, in another language; null detects it. */
     fun setLanguage(code: String?) = restart {
         _state.update { it?.copy(result = RecordingText(), progress = null, phase = TranscribeState.Phase.Working, language = code) }

@@ -239,7 +239,7 @@ class RecognizeActivity : ComponentActivity() {
         starting?.cancel()
         ending = lifecycleScope.launch {
             val t = recognizer.stop()
-            vollaApp.settings.rememberLanguage(t.lang)
+            vollaApp.settings.rememberLanguage(t)
             delay(260) // let the check mark land
             finishWith(t.text.trim().ifEmpty { null })
         }

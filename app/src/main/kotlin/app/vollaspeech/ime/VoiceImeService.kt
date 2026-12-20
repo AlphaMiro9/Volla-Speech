@@ -465,9 +465,9 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
     private fun startOver() = edit {
         if (!recognizer.isActive || !takenAway()) return@edit // already done, or finished meanwhile
         session?.cancel()
-        val lang = recognizer.state.value.transcript.lang
+        val heard = recognizer.state.value.transcript
         recognizer.cancel()
-        vollaApp.settings.rememberLanguage(lang)
+        vollaApp.settings.rememberLanguage(heard)
         startListening()
     }
 
@@ -483,7 +483,7 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
             dictatedHere = true
             ic.commitText(prefix + t.text + separatorAfterCursor(), 1)
             noteLeftOff()
-            vollaApp.settings.rememberLanguage(t.lang)
+            vollaApp.settings.rememberLanguage(t)
         } else {
             ic.finishComposingText()
         }
@@ -498,11 +498,11 @@ class VoiceImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwne
         edit {
             if (!recognizer.isActive) return@edit
             session?.cancel()
-            val lang = recognizer.state.value.transcript.lang
+            val heard = recognizer.state.value.transcript
             recognizer.cancel()
             inField = false
             currentInputConnection?.finishComposingText()
-            vollaApp.settings.rememberLanguage(lang)
+            vollaApp.settings.rememberLanguage(heard)
         }
     }
 

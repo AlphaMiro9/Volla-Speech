@@ -15,6 +15,8 @@ data class Transcript(
     val open: String = "",
     val pending: String = "",
     val lang: String = "",
+    /** [lang] is certain, not just where the session started. */
+    val sure: Boolean = false,
     val ready: Boolean = false,
     val done: Boolean = false,
     val error: String? = null,
@@ -36,6 +38,7 @@ data class Transcript(
                 open = o.optString("open"),
                 pending = o.optString("pending"),
                 lang = o.optString("lang"),
+                sure = o.optBoolean("sure"),
                 ready = o.optBoolean("ready"),
                 done = o.optBoolean("done"),
                 error = if (o.isNull("error")) null else o.optString("error"),

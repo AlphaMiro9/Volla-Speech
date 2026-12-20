@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import app.vollaspeech.engine.Transcript
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -42,7 +43,7 @@ class SettingsRepository(context: Context) {
         val autoDetect = booleanPreferencesKey("auto_detect")
         val autoLanguages = stringSetPreferencesKey("auto_languages")
         val fixedLanguage = stringPreferencesKey("fixed_language")
-        val lastLanguage = stringPreferencesKey("last_language")
+        val lastLanguage = stringPreferencesKey("heard_language") // not "last_language": that one also held wrong guesses
         val updateIntervalDays = intPreferencesKey("update_interval_days")
         val updateOnMobile = booleanPreferencesKey("update_on_mobile")
         val haptics = booleanPreferencesKey("haptics")
@@ -116,8 +117,10 @@ class SettingsRepository(context: Context) {
 
     private fun String?.toEmojiList(): List<String> = orEmpty().split(' ').filter(String::isNotEmpty)
 
-    suspend fun rememberLanguage(code: String) {
-        if (code.isNotEmpty()) store.edit { if (it[Keys.lastLanguage] != code) it[Keys.lastLanguage] = code }
+    /** Where the next dictation starts. Only a certain language counts: a wrong guess would be the start of the next one. */
+    suspend fun rememberLanguage(t: Transcript) {
+        val code = t.lang
+        if (t.sure && code.isNotEmpty()) store.edit { if (it[Keys.lastLanguage] != code) it[Keys.lastLanguage] = code }
     }
 
     private companion object {

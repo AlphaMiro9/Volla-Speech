@@ -114,7 +114,7 @@ class VollaRecognitionService : RecognitionService() {
         if (text.isEmpty()) {
             cb.error(SpeechRecognizer.ERROR_NO_MATCH)
         } else {
-            vollaApp.settings.rememberLanguage(t.lang)
+            vollaApp.settings.rememberLanguage(t)
             cb.results(results(text))
         }
     }

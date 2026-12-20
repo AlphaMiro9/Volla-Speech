@@ -9,6 +9,7 @@ captures/
 .cxx/
 
 # Rust
+target/
 rust/target/
 rust/volla-core/target/
 

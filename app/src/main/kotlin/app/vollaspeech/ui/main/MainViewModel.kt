@@ -229,7 +229,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleTest() = viewModelScope.launch {
         if (recognizer.isActive) {
             val t = recognizer.stop()
-            app.settings.rememberLanguage(t.lang)
+            app.settings.rememberLanguage(t)
         } else {
             val cfg = app.models.engineConfig(app.settings.current()) ?: return@launch
             recognizer.start(cfg, Recognizer.Endpointing.Dictation) { viewModelScope.launch { recognizer.stop() } }
