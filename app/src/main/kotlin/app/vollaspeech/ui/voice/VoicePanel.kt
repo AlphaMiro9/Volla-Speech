@@ -212,7 +212,7 @@ internal fun CopyButton(text: String) {
 
 /**
  * Language chip that opens a menu: "Detect automatically" plus every downloaded language. With automatic detection it
- * names the language [heard], if any, and is with a ring around it; the ring runs around it while [listening].
+ * names the language [heard], if any, with a ring that runs around it while [listening].
  */
 @Composable
 internal fun LanguagePicker(heard: String, choice: LanguageChoice, listening: Boolean = false) {
