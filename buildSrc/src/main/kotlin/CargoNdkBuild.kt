@@ -21,6 +21,7 @@ import javax.inject.Inject
  *
  * No cargo-ndk needed: the NDK's clang is called directly with `--target=<triple><minSdk>`.
  * Libraries are linked with 16 KB page alignment (required on Android 15+ devices with 16 KB pages).
+ * Folders of the building computer stay out of the library, so that the same source gives the same file everywhere.
  */
 @CacheableTask
 abstract class CargoNdkBuild : DefaultTask() {
@@ -80,6 +81,7 @@ abstract class CargoNdkBuild : DefaultTask() {
         if (!clang.exists()) throw GradleException("NDK clang not found at $clang (ndkVersion ${ndkVersion.get()})")
         val manifest = crateDir.file("Cargo.toml").get().asFile
         val profile = if (release.get()) "release" else "debug"
+        val cargoHome = System.getenv("CARGO_HOME") ?: File(System.getProperty("user.home"), ".cargo").absolutePath
         val out = outputDir.get().asFile.apply { deleteRecursively(); mkdirs() }
 
         for (abi in abis.get()) {
@@ -88,6 +90,8 @@ abstract class CargoNdkBuild : DefaultTask() {
             val rustflags = listOf(
                 "-C", "link-arg=--target=${clangTarget(abi)}${minSdk.get()}",
                 "-C", "link-arg=-Wl,-z,max-page-size=16384",
+                "--remap-path-prefix=$cargoHome=/cargo",
+                "--remap-path-prefix=${manifest.parentFile.absolutePath}=/core",
             ).joinToString("\u001f")
             val args = buildList {
                 addAll(listOf("cargo", "build", "--lib", "--locked", "--manifest-path", manifest.absolutePath, "--target", triple))

@@ -58,8 +58,7 @@ Erkennung in Rust (`rust/volla-core`, baut auf [tinyasr](https://github.com/dkar
 # Rust-Kern (schnell, braucht kein Android SDK) – genau das prüft auch die CI
 cd rust/volla-core && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked --lib
 
-# App (braucht JDK 21, Android SDK Platform 37.2, NDK 30.0.16248370, Rust-Targets)
-rustup target add aarch64-linux-android x86_64-linux-android
+# App (braucht JDK 21, Android SDK Platform 37.2, NDK 30.0.16248370)
 ./gradlew :app:assembleDebug :app:lintDebug :app:testDebugUnitTest
 ./gradlew :app:installDebug          # auf angeschlossenes Gerät (adb)
 ```
@@ -72,6 +71,9 @@ rustup target add aarch64-linux-android x86_64-linux-android
   (kein cargo-ndk), immer optimiert, mit 16-KB-Seitenausrichtung. Funktioniert auf Linux, macOS und Windows.
 - GitHub Actions: `gradle/actions` bleibt auf v5. Ab v6 ist der Cache proprietär und verlangt die Zustimmung zu
   Gradles Nutzungsbedingungen; nur mit Freigabe des Nutzers anheben.
+- **Nachbaubar:** Gleicher Quellcode ergibt überall dieselbe APK, F-Droid prüft das für Voilà Speech. Darum steht die
+  Rust-Version fest in `rust-toolchain.toml` (bewusst anheben), und `CargoNdkBuild.kt` hält Ordnernamen des Rechners
+  aus der Bibliothek.
 - `rustfmt.toml` setzt 120 Zeichen Breite (wie der Kotlin-Code, siehe `.editorconfig`).
 - **Claude-Cloud:** Die Umgebung `volla-speech` erlaubt `dl.google.com`; ihr Setup-Skript installiert SDK/NDK nach
   `/opt/android-sdk` und schreibt `local.properties`. Der Proxy antwortet bei vielen parallelen Maven-Downloads
@@ -99,7 +101,8 @@ rustup target add aarch64-linux-android x86_64-linux-android
    `git clone https://github.com/AlphaMiro9/volla-speech`. Beim ersten Push meldet sich der Browser bei GitHub an.
 2. Android Studio installieren; im SDK Manager „Android SDK Platform 37.2“ und „NDK (Side by side) 30.0.16248370“.
    Android Studio legt `local.properties` mit `sdk.dir` an (nicht committen).
-3. JDK 21 (das von Android Studio reicht) und Rust über https://rustup.rs, dann die beiden `rustup target add` von oben.
+3. JDK 21 (das von Android Studio reicht) und Rust über https://rustup.rs, Version und Targets kommen aus
+   `rust-toolchain.toml`.
 4. `./gradlew :app:assembleDebug` (Windows: `gradlew.bat`). Zeilenenden regelt `.gitattributes`.
 5. Nur einmalig: War die App noch mit dem alten, rechnereigenen Debug-Schlüssel installiert, einmal deinstallieren
    und neu installieren. Danach passen alle Builds zusammen.

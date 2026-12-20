@@ -63,10 +63,10 @@ Einziger Hintergrundjob ist die Update-Prüfung, abschaltbar in den Einstellunge
 
 ## Bauen
 
-Voraussetzungen: JDK 21, Android SDK (Platform 37.2), NDK `30.0.16248370`, Rust (stable) mit den Targets:
+Voraussetzungen: JDK 21, Android SDK (Platform 37.2), NDK `30.0.16248370`, Rust über https://rustup.rs. Version und Targets stehen in
+`rust-toolchain.toml` und installieren sich beim ersten Build selbst.
 
 ```
-rustup target add aarch64-linux-android x86_64-linux-android
 ./gradlew :app:assembleDebug
 ```
 

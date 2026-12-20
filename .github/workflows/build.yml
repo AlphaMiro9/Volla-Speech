@@ -27,9 +27,8 @@ jobs:
         run: scripts/voila/rename.sh
       - name: Find the Rust core # its folder is named after the app
         run: echo "CORE=$(echo rust/*-core)" >> "$GITHUB_ENV"
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
+      - name: Install Rust # the version and targets in rust-toolchain.toml
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: ${{ env.CORE }} -> target
@@ -57,9 +56,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android,x86_64-linux-android
+      - name: Install Rust # the version and targets in rust-toolchain.toml
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: ${{ env.CORE }} -> ../target
