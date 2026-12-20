@@ -9,6 +9,7 @@
     <string name="start_listening">Оғози гӯш кардан</string>
     <string name="stop_listening">Қатъи гӯш кардан</string>
     <string name="status_no_permission">Микрофон иҷозат дода нашудааст</string>
+    <string name="status_no_sound">Аз микрофон садо намеояд</string>
     <string name="status_error">Хатое рух дод</string>
 
     <string name="switch_keyboard">Бозгашт ба клавиатура</string>

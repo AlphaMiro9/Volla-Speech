@@ -83,7 +83,7 @@ class Recognizer(private val context: Context) {
         speechSeen = false
         endpointFired = false
         _state.value = State(phase = Phase.Listening)
-        val m = MicRecorder(::onAudio) { e -> fail(e.message ?: "microphone error") }
+        val m = MicRecorder(::onAudio) { e -> fail(if (e is NoSoundException) NO_SOUND else e.message ?: "microphone error") }
         mic = m
         if (!m.start(context)) {
             mic = null
@@ -177,6 +177,8 @@ class Recognizer(private val context: Context) {
 
     companion object {
         const val PERMISSION = "permission"
+        /** The microphone is open but delivers nothing. */
+        const val NO_SOUND = "no sound"
         private const val VOICE_LEVEL = 0.32f
     }
 }

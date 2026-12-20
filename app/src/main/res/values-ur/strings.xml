@@ -8,6 +8,7 @@
     <string name="start_listening">سننا شروع کریں</string>
     <string name="stop_listening">سننا بند کریں</string>
     <string name="status_no_permission">مائیکروفون کی اجازت نہیں</string>
+    <string name="status_no_sound">مائیکروفون سے کوئی آواز نہیں آ رہی</string>
     <string name="status_error">کچھ غلط ہو گیا</string>
     <string name="switch_keyboard">کی بورڈ پر واپس جائیں</string>
     <string name="back_to_keyboard">کی بورڈ پر واپس جائیں</string>

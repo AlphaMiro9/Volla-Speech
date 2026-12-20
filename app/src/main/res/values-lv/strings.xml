@@ -9,6 +9,7 @@
     <string name="start_listening">Sākt klausīties</string>
     <string name="stop_listening">Beigt klausīties</string>
     <string name="status_no_permission">Mikrofons nav atļauts</string>
+    <string name="status_no_sound">No mikrofona nav skaņas</string>
     <string name="status_error">Radās kļūda</string>
 
     <string name="switch_keyboard">Atpakaļ uz tastatūru</string>

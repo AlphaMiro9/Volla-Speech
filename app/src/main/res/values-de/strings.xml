@@ -9,6 +9,7 @@
     <string name="start_listening">Zuhören starten</string>
     <string name="stop_listening">Zuhören beenden</string>
     <string name="status_no_permission">Mikrofon nicht erlaubt</string>
+    <string name="status_no_sound">Das Mikrofon liefert keinen Ton</string>
     <string name="status_error">Etwas ist schiefgelaufen</string>
 
     <string name="switch_keyboard">Zurück zur Tastatur</string>

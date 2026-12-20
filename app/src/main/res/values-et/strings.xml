@@ -9,6 +9,7 @@
     <string name="start_listening">Alusta kuulamist</string>
     <string name="stop_listening">Lõpeta kuulamine</string>
     <string name="status_no_permission">Mikrofon pole lubatud</string>
+    <string name="status_no_sound">Mikrofonist ei tule heli</string>
     <string name="status_error">Midagi läks valesti</string>
 
     <string name="switch_keyboard">Tagasi klaviatuurile</string>

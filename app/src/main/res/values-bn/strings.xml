@@ -9,6 +9,7 @@
     <string name="start_listening">শোনা শুরু করুন</string>
     <string name="stop_listening">শোনা বন্ধ করুন</string>
     <string name="status_no_permission">মাইক্রোফোনের অনুমতি নেই</string>
+    <string name="status_no_sound">মাইক্রোফোন থেকে কোনো শব্দ আসছে না</string>
     <string name="status_error">কিছু একটা সমস্যা হয়েছে</string>
 
     <string name="switch_keyboard">কীবোর্ডে ফিরে যান</string>

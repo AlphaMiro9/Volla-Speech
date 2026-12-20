@@ -9,6 +9,7 @@
     <string name="start_listening">Figyelés indítása</string>
     <string name="stop_listening">Figyelés leállítása</string>
     <string name="status_no_permission">A mikrofon nincs engedélyezve</string>
+    <string name="status_no_sound">Nem jön hang a mikrofonból</string>
     <string name="status_error">Hiba történt</string>
 
     <string name="switch_keyboard">Vissza a billentyűzethez</string>

@@ -9,6 +9,7 @@
     <string name="start_listening">கேட்கத் தொடங்கு</string>
     <string name="stop_listening">கேட்பதை நிறுத்து</string>
     <string name="status_no_permission">மைக்ரோஃபோனுக்கு அனுமதி இல்லை</string>
+    <string name="status_no_sound">மைக்ரோஃபோனிலிருந்து ஒலி வரவில்லை</string>
     <string name="status_error">ஏதோ தவறாகிவிட்டது</string>
 
     <string name="switch_keyboard">கீபோர்டுக்குத் திரும்பு</string>

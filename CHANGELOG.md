@@ -6,6 +6,10 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Mikrofon wird immer freigegeben:** Liefert das Mikrofon des Telefons keinen Ton, blieb die Aufnahme bisher hängen,
+  und jeder neue Versuch öffnete eine weitere. Jetzt versucht die App es auf einem zweiten Weg und sagt sonst klar, dass
+  kein Ton ankommt.
+
 ## [0.9.4] – 2026-12-19
 
 - **Acht weitere Sprachen von Anfang an:** Amharisch, Baschkirisch, Belarussisch, Kurdisch, Mongolisch, Tadschikisch,

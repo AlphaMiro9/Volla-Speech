@@ -8,6 +8,7 @@
     <string name="start_listening">Dinləməyə başla</string>
     <string name="stop_listening">Dinləməni dayandır</string>
     <string name="status_no_permission">Mikrofona icazə verilməyib</string>
+    <string name="status_no_sound">Mikrofondan səs gəlmir</string>
     <string name="status_error">Nəsə səhv getdi</string>
     <string name="switch_keyboard">Klaviaturaya qayıt</string>
     <string name="back_to_keyboard">Klaviaturaya qayıt</string>

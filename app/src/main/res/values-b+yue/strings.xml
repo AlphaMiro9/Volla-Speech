@@ -9,6 +9,7 @@
     <string name="start_listening">開始聆聽</string>
     <string name="stop_listening">停止聆聽</string>
     <string name="status_no_permission">未允許使用咪高峰</string>
+    <string name="status_no_sound">咪高峰收唔到聲</string>
     <string name="status_error">出咗啲問題</string>
 
     <string name="switch_keyboard">返去鍵盤</string>

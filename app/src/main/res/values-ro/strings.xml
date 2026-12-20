@@ -9,6 +9,7 @@
     <string name="start_listening">Începe ascultarea</string>
     <string name="stop_listening">Oprește ascultarea</string>
     <string name="status_no_permission">Microfonul nu este permis</string>
+    <string name="status_no_sound">Niciun sunet de la microfon</string>
     <string name="status_error">Ceva nu a mers bine</string>
 
     <string name="switch_keyboard">Înapoi la tastatură</string>

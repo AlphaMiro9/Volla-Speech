@@ -8,6 +8,7 @@
     <string name="start_listening">Tinglashni boshlash</string>
     <string name="stop_listening">Tinglashni to‘xtatish</string>
     <string name="status_no_permission">Mikrofonga ruxsat berilmagan</string>
+    <string name="status_no_sound">Mikrofondan ovoz kelmayapti</string>
     <string name="status_error">Nimadir xato ketdi</string>
     <string name="switch_keyboard">Klaviaturaga qaytish</string>
     <string name="back_to_keyboard">Klaviaturaga qaytish</string>

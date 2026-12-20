@@ -9,6 +9,7 @@
     <string name="start_listening">Begynd at lytte</string>
     <string name="stop_listening">Stop med at lytte</string>
     <string name="status_no_permission">Mikrofonen er ikke tilladt</string>
+    <string name="status_no_sound">Ingen lyd fra mikrofonen</string>
     <string name="status_error">Noget gik galt</string>
 
     <string name="switch_keyboard">Tilbage til tastaturet</string>

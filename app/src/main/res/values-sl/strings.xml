@@ -8,6 +8,7 @@
     <string name="start_listening">Začni poslušati</string>
     <string name="stop_listening">Nehaj poslušati</string>
     <string name="status_no_permission">Mikrofon ni dovoljen</string>
+    <string name="status_no_sound">Iz mikrofona ni zvoka</string>
     <string name="status_error">Nekaj je šlo narobe</string>
     <string name="switch_keyboard">Nazaj na tipkovnico</string>
     <string name="back_to_keyboard">Nazaj na tipkovnico</string>

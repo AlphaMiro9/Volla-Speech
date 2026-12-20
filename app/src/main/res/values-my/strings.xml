@@ -9,6 +9,7 @@
     <string name="start_listening">နားထောင်ခြင်း စတင်ရန်</string>
     <string name="stop_listening">နားထောင်ခြင်း ရပ်ရန်</string>
     <string name="status_no_permission">မိုက်ခရိုဖုန်းကို ခွင့်မပြုထားပါ</string>
+    <string name="status_no_sound">မိုက်ခရိုဖုန်းမှ အသံမလာပါ</string>
     <string name="status_error">တစ်ခုခု မှားယွင်းသွားသည်</string>
 
     <string name="switch_keyboard">ကီးဘုတ်သို့ ပြန်သွားရန်</string>

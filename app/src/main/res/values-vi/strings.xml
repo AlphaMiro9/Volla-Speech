@@ -8,6 +8,7 @@
     <string name="start_listening">Bắt đầu nghe</string>
     <string name="stop_listening">Dừng nghe</string>
     <string name="status_no_permission">Chưa cho phép micrô</string>
+    <string name="status_no_sound">Không có âm thanh từ micrô</string>
     <string name="status_error">Đã xảy ra lỗi</string>
     <string name="switch_keyboard">Quay lại bàn phím</string>
     <string name="back_to_keyboard">Quay lại bàn phím</string>

@@ -9,6 +9,7 @@
     <string name="start_listening">ማዳመጥ ጀምር</string>
     <string name="stop_listening">ማዳመጥ አቁም</string>
     <string name="status_no_permission">ማይክሮፎን አልተፈቀደም</string>
+    <string name="status_no_sound">ከማይክሮፎኑ ድምፅ የለም</string>
     <string name="status_error">የሆነ ችግር ተፈጥሯል</string>
 
     <string name="switch_keyboard">ወደ ቁልፍ ሰሌዳ ተመለስ</string>

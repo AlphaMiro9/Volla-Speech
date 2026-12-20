@@ -9,6 +9,7 @@
     <string name="start_listening">শুনা আৰম্ভ কৰক</string>
     <string name="stop_listening">শুনা বন্ধ কৰক</string>
     <string name="status_no_permission">মাইক্ৰ’ফ’নৰ অনুমতি নাই</string>
+    <string name="status_no_sound">মাইক্ৰ’ফ’নৰ পৰা কোনো শব্দ নাই</string>
     <string name="status_error">কিবা এটা ভুল হ’ল</string>
 
     <string name="switch_keyboard">কীব’ৰ্ডলৈ উভতি যাওক</string>

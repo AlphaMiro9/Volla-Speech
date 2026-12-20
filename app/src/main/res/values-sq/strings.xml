@@ -9,6 +9,7 @@
     <string name="start_listening">Fillo dëgjimin</string>
     <string name="stop_listening">Ndalo dëgjimin</string>
     <string name="status_no_permission">Mikrofoni nuk lejohet</string>
+    <string name="status_no_sound">Asnjë zë nga mikrofoni</string>
     <string name="status_error">Diçka shkoi keq</string>
 
     <string name="switch_keyboard">Kthehu te tastiera</string>

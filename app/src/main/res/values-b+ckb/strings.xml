@@ -9,6 +9,7 @@
     <string name="start_listening">دەست بە گوێگرتن بکە</string>
     <string name="stop_listening">گوێگرتن بوەستێنە</string>
     <string name="status_no_permission">ڕێگە بە مایکرۆفۆن نەدراوە</string>
+    <string name="status_no_sound">هیچ دەنگێک لە مایکرۆفۆنەوە نایەت</string>
     <string name="status_error">هەڵەیەک ڕوویدا</string>
 
     <string name="switch_keyboard">گەڕانەوە بۆ تەختەکلیل</string>

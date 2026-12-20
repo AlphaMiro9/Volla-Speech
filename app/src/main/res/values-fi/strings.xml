@@ -9,6 +9,7 @@
     <string name="start_listening">Aloita kuuntelu</string>
     <string name="stop_listening">Lopeta kuuntelu</string>
     <string name="status_no_permission">Mikrofonia ei ole sallittu</string>
+    <string name="status_no_sound">Mikrofonista ei tule ääntä</string>
     <string name="status_error">Jokin meni vikaan</string>
 
     <string name="switch_keyboard">Takaisin näppäimistöön</string>

@@ -8,6 +8,7 @@
     <string name="start_listening">بدء الاستماع</string>
     <string name="stop_listening">إيقاف الاستماع</string>
     <string name="status_no_permission">الميكروفون غير مسموح به</string>
+    <string name="status_no_sound">لا يوجد صوت من الميكروفون</string>
     <string name="status_error">حدث خطأ ما</string>
     <string name="switch_keyboard">العودة إلى لوحة المفاتيح</string>
     <string name="back_to_keyboard">العودة إلى لوحة المفاتيح</string>

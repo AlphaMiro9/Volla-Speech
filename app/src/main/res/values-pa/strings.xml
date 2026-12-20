@@ -9,6 +9,7 @@
     <string name="start_listening">ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ</string>
     <string name="stop_listening">ਸੁਣਨਾ ਬੰਦ ਕਰੋ</string>
     <string name="status_no_permission">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ</string>
+    <string name="status_no_sound">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਤੋਂ ਕੋਈ ਆਵਾਜ਼ ਨਹੀਂ ਆ ਰਹੀ</string>
     <string name="status_error">ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ</string>
 
     <string name="switch_keyboard">ਕੀ-ਬੋਰਡ \'ਤੇ ਵਾਪਸ ਜਾਓ</string>

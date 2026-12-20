@@ -9,6 +9,7 @@
     <string name="start_listening">వినడం ప్రారంభించు</string>
     <string name="stop_listening">వినడం ఆపు</string>
     <string name="status_no_permission">మైక్రోఫోన్‌కు అనుమతి లేదు</string>
+    <string name="status_no_sound">మైక్రోఫోన్ నుండి శబ్దం రావడం లేదు</string>
     <string name="status_error">ఏదో తప్పు జరిగింది</string>
 
     <string name="switch_keyboard">కీబోర్డ్‌కు తిరిగి వెళ్లు</string>

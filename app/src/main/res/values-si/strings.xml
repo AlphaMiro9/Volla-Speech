@@ -9,6 +9,7 @@
     <string name="start_listening">සවන් දීම අරඹන්න</string>
     <string name="stop_listening">සවන් දීම නවත්වන්න</string>
     <string name="status_no_permission">මයික්‍රෆෝනයට අවසර නැත</string>
+    <string name="status_no_sound">මයික්‍රෆෝනයෙන් ශබ්දයක් නොලැබේ</string>
     <string name="status_error">යමක් වැරදී ඇත</string>
 
     <string name="switch_keyboard">යතුරුපුවරුවට ආපසු</string>

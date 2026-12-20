@@ -9,6 +9,7 @@
     <string name="start_listening">Dest bi guhdarîkirinê bike</string>
     <string name="stop_listening">Guhdarîkirinê rawestîne</string>
     <string name="status_no_permission">Destûra mîkrofonê tune</string>
+    <string name="status_no_sound">Ji mîkrofonê deng nayê</string>
     <string name="status_error">Tiştek xelet çû</string>
 
     <string name="switch_keyboard">Vegere klavyeyê</string>

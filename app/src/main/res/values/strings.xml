@@ -10,6 +10,7 @@
     <string name="start_listening">Start listening</string>
     <string name="stop_listening">Stop listening</string>
     <string name="status_no_permission">Microphone not allowed</string>
+    <string name="status_no_sound">No sound from the microphone</string>
     <string name="status_error">Something went wrong</string>
 
     <string name="switch_keyboard">Back to keyboard</string>

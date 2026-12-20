@@ -8,6 +8,7 @@
     <string name="start_listening">Začít poslouchat</string>
     <string name="stop_listening">Přestat poslouchat</string>
     <string name="status_no_permission">Mikrofon není povolen</string>
+    <string name="status_no_sound">Z mikrofonu nepřichází žádný zvuk</string>
     <string name="status_error">Něco se pokazilo</string>
     <string name="switch_keyboard">Zpět na klávesnici</string>
     <string name="back_to_keyboard">Zpět na klávesnici</string>

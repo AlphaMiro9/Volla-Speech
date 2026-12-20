@@ -9,6 +9,7 @@
     <string name="start_listening">მოსმენის დაწყება</string>
     <string name="stop_listening">მოსმენის შეწყვეტა</string>
     <string name="status_no_permission">მიკროფონი არ არის დაშვებული</string>
+    <string name="status_no_sound">მიკროფონიდან ხმა არ მოდის</string>
     <string name="status_error">რაღაც შეფერხდა</string>
 
     <string name="switch_keyboard">კლავიატურაზე დაბრუნება</string>

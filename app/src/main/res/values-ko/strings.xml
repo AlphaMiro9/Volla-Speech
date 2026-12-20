@@ -8,6 +8,7 @@
     <string name="start_listening">듣기 시작</string>
     <string name="stop_listening">듣기 중지</string>
     <string name="status_no_permission">마이크가 허용되지 않음</string>
+    <string name="status_no_sound">마이크에서 소리가 들어오지 않음</string>
     <string name="status_error">문제가 발생했습니다</string>
     <string name="switch_keyboard">키보드로 돌아가기</string>
     <string name="back_to_keyboard">키보드로 돌아가기</string>

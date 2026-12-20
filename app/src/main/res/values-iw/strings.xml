@@ -9,6 +9,7 @@
     <string name="start_listening">התחלת האזנה</string>
     <string name="stop_listening">הפסקת האזנה</string>
     <string name="status_no_permission">אין הרשאה למיקרופון</string>
+    <string name="status_no_sound">לא מגיע קול מהמיקרופון</string>
     <string name="status_error">משהו השתבש</string>
 
     <string name="switch_keyboard">חזרה למקלדת</string>

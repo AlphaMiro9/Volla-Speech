@@ -8,6 +8,7 @@
     <string name="start_listening">Почати слухати</string>
     <string name="stop_listening">Припинити слухати</string>
     <string name="status_no_permission">Мікрофон не дозволено</string>
+    <string name="status_no_sound">Немає звуку з мікрофона</string>
     <string name="status_error">Щось пішло не так</string>
     <string name="switch_keyboard">Назад до клавіатури</string>
     <string name="back_to_keyboard">Назад до клавіатури</string>

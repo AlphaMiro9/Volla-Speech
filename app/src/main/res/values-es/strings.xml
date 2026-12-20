@@ -8,6 +8,7 @@
     <string name="start_listening">Empezar a escuchar</string>
     <string name="stop_listening">Dejar de escuchar</string>
     <string name="status_no_permission">Micrófono no permitido</string>
+    <string name="status_no_sound">El micrófono no da sonido</string>
     <string name="status_error">Algo salió mal</string>
     <string name="switch_keyboard">Volver al teclado</string>
     <string name="back_to_keyboard">Volver al teclado</string>

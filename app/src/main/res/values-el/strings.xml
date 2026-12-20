@@ -9,6 +9,7 @@
     <string name="start_listening">Έναρξη ακρόασης</string>
     <string name="stop_listening">Διακοπή ακρόασης</string>
     <string name="status_no_permission">Δεν επιτρέπεται το μικρόφωνο</string>
+    <string name="status_no_sound">Δεν έρχεται ήχος από το μικρόφωνο</string>
     <string name="status_error">Κάτι πήγε στραβά</string>
 
     <string name="switch_keyboard">Πίσω στο πληκτρολόγιο</string>

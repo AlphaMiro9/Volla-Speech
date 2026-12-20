@@ -9,6 +9,7 @@
     <string name="start_listening">ເລີ່ມຟັງ</string>
     <string name="stop_listening">ຢຸດຟັງ</string>
     <string name="status_no_permission">ບໍ່ໄດ້ອະນຸຍາດໄມໂຄຣໂຟນ</string>
+    <string name="status_no_sound">ບໍ່ມີສຽງຈາກໄມໂຄຣໂຟນ</string>
     <string name="status_error">ມີບາງຢ່າງຜິດພາດ</string>
 
     <string name="switch_keyboard">ກັບໄປແປ້ນພິມ</string>

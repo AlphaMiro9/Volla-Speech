@@ -161,6 +161,7 @@ private fun errorText(state: Recognizer.State): String? = when {
     state.orbPhase() != OrbPhase.Idle -> null
     state.error == null -> null
     state.error == Recognizer.PERMISSION -> stringResource(R.string.status_no_permission)
+    state.error == Recognizer.NO_SOUND -> stringResource(R.string.status_no_sound)
     else -> stringResource(R.string.status_error)
 }
 

@@ -8,6 +8,7 @@
     <string name="start_listening">开始聆听</string>
     <string name="stop_listening">停止聆听</string>
     <string name="status_no_permission">未授予麦克风权限</string>
+    <string name="status_no_sound">麦克风没有声音</string>
     <string name="status_error">出了点问题</string>
     <string name="switch_keyboard">返回键盘</string>
     <string name="back_to_keyboard">返回键盘</string>

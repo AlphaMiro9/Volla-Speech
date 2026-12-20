@@ -9,6 +9,7 @@
     <string name="start_listening">聞き取りを開始</string>
     <string name="stop_listening">聞き取りを停止</string>
     <string name="status_no_permission">マイクが許可されていません</string>
+    <string name="status_no_sound">マイクから音声が届きません</string>
     <string name="status_error">問題が発生しました</string>
 
     <string name="switch_keyboard">キーボードに戻る</string>

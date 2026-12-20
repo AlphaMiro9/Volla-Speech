@@ -8,6 +8,7 @@
     <string name="start_listening">Mula mendengar</string>
     <string name="stop_listening">Berhenti mendengar</string>
     <string name="status_no_permission">Mikrofon tidak dibenarkan</string>
+    <string name="status_no_sound">Tiada bunyi daripada mikrofon</string>
     <string name="status_error">Ada masalah berlaku</string>
     <string name="switch_keyboard">Kembali ke papan kekunci</string>
     <string name="back_to_keyboard">Kembali ke papan kekunci</string>

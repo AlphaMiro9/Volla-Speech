@@ -9,6 +9,7 @@
     <string name="start_listening">ଶୁଣିବା ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="stop_listening">ଶୁଣିବା ବନ୍ଦ କରନ୍ତୁ</string>
     <string name="status_no_permission">ମାଇକ୍ରୋଫୋନର ଅନୁମତି ନାହିଁ</string>
+    <string name="status_no_sound">ମାଇକ୍ରୋଫୋନରୁ କୌଣସି ଶବ୍ଦ ଆସୁନାହିଁ</string>
     <string name="status_error">କିଛି ଭୁଲ୍ ହୋଇଗଲା</string>
 
     <string name="switch_keyboard">କୀବୋର୍ଡକୁ ଫେରନ୍ତୁ</string>

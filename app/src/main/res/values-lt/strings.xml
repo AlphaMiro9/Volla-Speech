@@ -9,6 +9,7 @@
     <string name="start_listening">Pradėti klausytis</string>
     <string name="stop_listening">Baigti klausytis</string>
     <string name="status_no_permission">Mikrofonas neleidžiamas</string>
+    <string name="status_no_sound">Iš mikrofono negaunama garso</string>
     <string name="status_error">Kažkas nepavyko</string>
 
     <string name="switch_keyboard">Atgal į klaviatūrą</string>

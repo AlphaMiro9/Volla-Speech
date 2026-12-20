@@ -9,6 +9,7 @@
     <string name="start_listening">Diňläp başla</string>
     <string name="stop_listening">Diňlemegi bes et</string>
     <string name="status_no_permission">Mikrofona rugsat berilmedi</string>
+    <string name="status_no_sound">Mikrofondan ses gelenok</string>
     <string name="status_error">Bir ýalňyşlyk boldy</string>
 
     <string name="switch_keyboard">Klawiatura dolan</string>

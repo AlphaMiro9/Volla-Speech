@@ -9,6 +9,7 @@
     <string name="start_listening">Byrja að hlusta</string>
     <string name="stop_listening">Hætta að hlusta</string>
     <string name="status_no_permission">Hljóðnemi ekki leyfður</string>
+    <string name="status_no_sound">Ekkert hljóð kemur frá hljóðnemanum</string>
     <string name="status_error">Eitthvað fór úrskeiðis</string>
 
     <string name="switch_keyboard">Aftur á lyklaborð</string>

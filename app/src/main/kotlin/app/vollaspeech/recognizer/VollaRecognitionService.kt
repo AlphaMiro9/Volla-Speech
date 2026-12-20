@@ -61,9 +61,10 @@ class VollaRecognitionService : RecognitionService() {
             }
             listener.readyForSpeech(Bundle())
             launch {
-                recognizer.state.first { it.phase == Recognizer.Phase.Error }
+                val failed = recognizer.state.first { it.phase == Recognizer.Phase.Error }
                 callback = null
-                listener.error(SpeechRecognizer.ERROR_CLIENT)
+                val noSound = failed.error == Recognizer.NO_SOUND
+                listener.error(if (noSound) SpeechRecognizer.ERROR_AUDIO else SpeechRecognizer.ERROR_CLIENT)
                 this@session.cancel()
             }
             var began = false

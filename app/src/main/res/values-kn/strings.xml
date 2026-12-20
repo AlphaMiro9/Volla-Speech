@@ -9,6 +9,7 @@
     <string name="start_listening">ಆಲಿಸಲು ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="stop_listening">ಆಲಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ</string>
     <string name="status_no_permission">ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ಇಲ್ಲ</string>
+    <string name="status_no_sound">ಮೈಕ್ರೊಫೋನ್‌ನಿಂದ ಯಾವುದೇ ಧ್ವನಿ ಬರುತ್ತಿಲ್ಲ</string>
     <string name="status_error">ಏನೋ ತಪ್ಪಾಗಿದೆ</string>
 
     <string name="switch_keyboard">ಕೀಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ</string>

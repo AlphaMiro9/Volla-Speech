@@ -8,6 +8,7 @@
     <string name="start_listening">شروع گوش دادن</string>
     <string name="stop_listening">توقف گوش دادن</string>
     <string name="status_no_permission">میکروفون مجاز نیست</string>
+    <string name="status_no_sound">صدایی از میکروفون نمی‌آید</string>
     <string name="status_error">مشکلی پیش آمد</string>
     <string name="switch_keyboard">بازگشت به صفحه‌کلید</string>
     <string name="back_to_keyboard">بازگشت به صفحه‌کلید</string>

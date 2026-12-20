@@ -9,6 +9,7 @@
     <string name="start_listening">Сонсож эхлэх</string>
     <string name="stop_listening">Сонсохоо зогсоох</string>
     <string name="status_no_permission">Микрофон зөвшөөрөгдөөгүй</string>
+    <string name="status_no_sound">Микрофоноос дуу ирэхгүй байна</string>
     <string name="status_error">Алдаа гарлаа</string>
 
     <string name="switch_keyboard">Гар руу буцах</string>

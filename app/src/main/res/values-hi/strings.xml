@@ -8,6 +8,7 @@
     <string name="start_listening">सुनना शुरू करें</string>
     <string name="stop_listening">सुनना बंद करें</string>
     <string name="status_no_permission">माइक्रोफ़ोन की अनुमति नहीं है</string>
+    <string name="status_no_sound">माइक्रोफ़ोन से कोई आवाज़ नहीं आ रही</string>
     <string name="status_error">कुछ गड़बड़ हो गई</string>
     <string name="switch_keyboard">कीबोर्ड पर वापस जाएँ</string>
     <string name="back_to_keyboard">कीबोर्ड पर वापस जाएँ</string>

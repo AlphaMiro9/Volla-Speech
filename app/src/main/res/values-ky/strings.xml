@@ -9,6 +9,7 @@
     <string name="start_listening">Угууну баштоо</string>
     <string name="stop_listening">Угууну токтотуу</string>
     <string name="status_no_permission">Микрофонго уруксат жок</string>
+    <string name="status_no_sound">Микрофондон үн келбей жатат</string>
     <string name="status_error">Бир жерден ката кетти</string>
 
     <string name="switch_keyboard">Баскычтопко кайтуу</string>

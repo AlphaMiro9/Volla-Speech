@@ -9,6 +9,7 @@
     <string name="start_listening">Begin luister</string>
     <string name="stop_listening">Hou op luister</string>
     <string name="status_no_permission">Mikrofoon nie toegelaat nie</string>
+    <string name="status_no_sound">Geen klank van die mikrofoon nie</string>
     <string name="status_error">Iets het verkeerd geloop</string>
 
     <string name="switch_keyboard">Terug na sleutelbord</string>

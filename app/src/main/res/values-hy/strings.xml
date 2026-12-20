@@ -9,6 +9,7 @@
     <string name="start_listening">Սկսել լսել</string>
     <string name="stop_listening">Դադարեցնել լսելը</string>
     <string name="status_no_permission">Խոսափողը թույլատրված չէ</string>
+    <string name="status_no_sound">Խոսափողից ձայն չի գալիս</string>
     <string name="status_error">Ինչ-որ բան սխալ գնաց</string>
 
     <string name="switch_keyboard">Վերադառնալ ստեղնաշարին</string>

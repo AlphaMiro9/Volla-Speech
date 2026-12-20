@@ -9,6 +9,7 @@
     <string name="start_listening">เริ่มฟัง</string>
     <string name="stop_listening">หยุดฟัง</string>
     <string name="status_no_permission">ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน</string>
+    <string name="status_no_sound">ไม่มีเสียงจากไมโครโฟน</string>
     <string name="status_error">เกิดข้อผิดพลาด</string>
 
     <string name="switch_keyboard">กลับไปที่แป้นพิมพ์</string>

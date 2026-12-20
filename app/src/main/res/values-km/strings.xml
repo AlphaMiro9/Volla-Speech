@@ -8,6 +8,7 @@
     <string name="start_listening">ចាប់ផ្ដើមស្ដាប់</string>
     <string name="stop_listening">ឈប់ស្ដាប់</string>
     <string name="status_no_permission">មិនបានអនុញ្ញាតមីក្រូហ្វូន</string>
+    <string name="status_no_sound">គ្មានសំឡេងពីមីក្រូហ្វូនទេ</string>
     <string name="status_error">មានបញ្ហាអ្វីមួយ</string>
     <string name="switch_keyboard">ត្រឡប់ទៅក្ដារចុចវិញ</string>
     <string name="back_to_keyboard">ត្រឡប់ទៅក្ដារចុចវិញ</string>

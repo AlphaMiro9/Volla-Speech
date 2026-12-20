@@ -9,6 +9,7 @@
     <string name="start_listening">Тыңлый башлау</string>
     <string name="stop_listening">Тыңлауны туктату</string>
     <string name="status_no_permission">Микрофонга рөхсәт бирелмәгән</string>
+    <string name="status_no_sound">Микрофоннан тавыш килми</string>
     <string name="status_error">Нидер килеп чыкмады</string>
 
     <string name="switch_keyboard">Клавиатурага кайту</string>
