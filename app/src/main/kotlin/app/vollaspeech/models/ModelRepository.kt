@@ -362,8 +362,10 @@ class ModelRepository(context: Context, private val scope: CoroutineScope) {
             put("candidates", JSONArray(candidates))
             put("start_lang", requested ?: startLanguage(settings, candidates.ifEmpty { installedLangs }))
             put("threads", Runtime.getRuntime().availableProcessors().coerceIn(1, 4))
-            // always the best result: full beam search, no shortcuts
-            put("beam", 4)
+            // The simple search, as in tinyasr's own demo: on unclear speech the wide one leaves out whole phrases
+            // (38 instead of 46 % wrong words, measured with synthetic voices). But only the wide one heeds the
+            // user's own words.
+            put("beam", if (settings.words.isEmpty()) 1 else 4)
             put("low_cpu", false)
             put("words", JSONArray(settings.words))
         }.toString()

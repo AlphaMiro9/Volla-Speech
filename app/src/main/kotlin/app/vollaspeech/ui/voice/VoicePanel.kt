@@ -212,14 +212,14 @@ internal fun CopyButton(text: String) {
 
 /**
  * Language chip that opens a menu: "Detect automatically" plus every downloaded language. With automatic detection it
- * names the language [heard], if any, and is ringed in the orb's colours, which run while [listening].
+ * names the language [heard], if any, and is ringed in the orb's colours; the ring runs around it while [listening].
  */
 @Composable
 internal fun LanguagePicker(heard: String, choice: LanguageChoice, listening: Boolean = false) {
     val locale = LocalContext.current.uiLocale()
     var open by remember { mutableStateOf(false) }
     val auto = choice.selected == null
-    val turns = rememberAutoTurns(auto, listening)
+    val motion = rememberAutoMotion(auto, listening)
     val label = when {
         choice.selected != null -> languageName(choice.selected, locale)
         heard.isNotEmpty() -> languageName(heard, locale)
@@ -234,14 +234,14 @@ internal fun LanguagePicker(heard: String, choice: LanguageChoice, listening: Bo
         ) {
             Row(
                 // inside the surface: around it is room for the finger, which is no part of the button
-                (if (auto) Modifier.autoRing(turns) else Modifier).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                (if (auto) Modifier.autoRing(motion) else Modifier).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    painterResource(if (auto) R.drawable.ic_auto else R.drawable.ic_translate),
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp).then(if (auto) Modifier.twinkle(turns) else Modifier),
-                )
+                if (auto) {
+                    AutoStars(motion, Modifier.size(16.dp))
+                } else {
+                    Icon(painterResource(R.drawable.ic_translate), null, Modifier.size(16.dp))
+                }
                 AnimatedContent(
                     targetState = label,
                     transitionSpec = {

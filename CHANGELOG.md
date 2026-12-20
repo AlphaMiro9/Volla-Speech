@@ -11,8 +11,10 @@ automatisch zu den Release-Notes auf GitHub.
   kein Ton ankommt.
 - **Kurze Sätze in der richtigen Sprache:** Bei automatischer Sprache prüft die App am Ende noch einmal, was gesprochen
   wurde. Bisher konnte ein kurzer Satz in der falschen Sprache stehen oder ganz fehlen.
-- **Automatik auf einen Blick:** Findet die App die Sprache selbst, trägt der Sprachknopf einen farbigen Ring, der beim
-  Zuhören in Bewegung ist.
+- **Weniger ausgelassene Wörter:** Bei undeutlicher Sprache fehlten öfter ganze Satzteile. Die Suche arbeitet jetzt wie
+  in der Demo von tinyasr. Wer eigene Wörter im Wörterbuch hat, behält die bisherige, nur sie beachtet das Wörterbuch.
+- **Automatik auf einen Blick:** Findet die App die Sprache selbst, zieht sich beim Zuhören langsam eine Linie um den
+  Sprachknopf, und die Sterne funkeln. Danach bleibt ein stiller Ring.
 - **Live-Untertitel beginnen schneller:** Die Erkennung lädt schon beim Einschalten, nicht erst beim ersten Wort.
 
 ## [0.9.4] – 2026-12-19
