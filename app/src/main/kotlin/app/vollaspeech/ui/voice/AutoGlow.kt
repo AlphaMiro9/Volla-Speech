@@ -17,7 +17,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -85,25 +84,25 @@ internal fun rememberAutoMotion(auto: Boolean, listening: Boolean): AutoMotion {
     return motion
 }
 
-/** The line around the button, in the orb's colours, over a faint ring that is always there. */
+/** The line around the button, over a faint ring that is always there. */
 @Composable
 internal fun Modifier.autoRing(motion: AutoMotion): Modifier {
     val scheme = MaterialTheme.colorScheme
     return drawWithCache {
-        val width = 2.dp.toPx()
+        val width = 1.5.dp.toPx()
         val round = CornerRadius((size.height - width) / 2)
         val way = Path().apply {
             addRoundRect(RoundRect(Rect(Offset.Zero, size).deflate(width / 2), round))
         }
         val measure = PathMeasure().apply { setPath(way, forceClosed = true) }
-        val brush = Brush.linearGradient(listOf(scheme.primary, scheme.tertiary), Offset.Zero, Offset(size.width, 0f))
+        val color = scheme.primary
         val stroke = Stroke(width)
         val piece = Path()
         onDrawWithContent {
             drawContent()
-            drawPath(way, brush, alpha = 0.25f, style = stroke)
+            drawPath(way, color, alpha = FAINT, style = stroke)
             val length = motion.length.value
-            if (length >= 1f) return@onDrawWithContent drawPath(way, brush, style = stroke)
+            if (length >= 1f) return@onDrawWithContent drawPath(way, color, alpha = BRIGHT, style = stroke)
             // from the tail, which fades out, to the head
             for (i in 0 until PIECES) {
                 val from = (motion.head.value - length + length * i / PIECES).mod(1f) * measure.length
@@ -112,7 +111,7 @@ internal fun Modifier.autoRing(motion: AutoMotion): Modifier {
                 measure.getSegment(from, minOf(to, measure.length), piece)
                 if (to > measure.length) measure.getSegment(0f, to - measure.length, piece)
                 val fade = (i + 1f) / PIECES
-                drawPath(piece, brush, alpha = fade + (1f - fade) * length.pow(8), style = stroke)
+                drawPath(piece, color, alpha = BRIGHT * (fade + (1f - fade) * length.pow(8)), style = stroke)
             }
         }
     }
@@ -136,6 +135,10 @@ internal fun AutoStars(motion: AutoMotion, modifier: Modifier = Modifier) {
 
 private const val PIECES = 28
 private const val SEAM = 0.7f
+
+/** A hint, not a light: the text on the button stays what one sees first. */
+private const val BRIGHT = 0.5f
+private const val FAINT = 0.15f
 
 private class Star(outline: String, val center: Offset) {
     val path = PathParser().parsePathString(outline).toPath()
