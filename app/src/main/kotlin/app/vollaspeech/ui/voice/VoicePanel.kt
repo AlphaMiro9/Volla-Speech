@@ -107,7 +107,7 @@ fun VoicePanel(
             if (languageChoice != null) {
                 // automatic: name what is being heard right now
                 val heard = state.transcript.lang.takeIf { phase == OrbPhase.Listening || phase == OrbPhase.Done }.orEmpty()
-                LanguagePicker(heard, languageChoice)
+                LanguagePicker(heard, languageChoice, listening = phase == OrbPhase.Listening || phase == OrbPhase.Loading)
             } else {
                 LanguageChip(state.transcript.lang, visible = phase == OrbPhase.Listening || phase == OrbPhase.Done)
             }
@@ -211,12 +211,14 @@ internal fun CopyButton(text: String) {
 
 /**
  * Language chip that opens a menu: "Detect automatically" plus every downloaded language. With automatic detection it
- * names the language [heard], if any.
+ * names the language [heard], if any, and is ringed in the orb's colours, which run while [listening].
  */
 @Composable
-internal fun LanguagePicker(heard: String, choice: LanguageChoice) {
+internal fun LanguagePicker(heard: String, choice: LanguageChoice, listening: Boolean = false) {
     val locale = LocalContext.current.uiLocale()
     var open by remember { mutableStateOf(false) }
+    val auto = choice.selected == null
+    val turns = rememberAutoTurns(auto, listening)
     val label = when {
         choice.selected != null -> languageName(choice.selected, locale)
         heard.isNotEmpty() -> languageName(heard, locale)
@@ -225,6 +227,7 @@ internal fun LanguagePicker(heard: String, choice: LanguageChoice) {
     Box {
         Surface(
             onClick = { open = true },
+            modifier = if (auto) Modifier.autoRing(turns) else Modifier,
             shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -233,7 +236,11 @@ internal fun LanguagePicker(heard: String, choice: LanguageChoice) {
                 Modifier.padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(painterResource(if (choice.selected == null) R.drawable.ic_auto else R.drawable.ic_translate), null, Modifier.size(16.dp))
+                Icon(
+                    painterResource(if (auto) R.drawable.ic_auto else R.drawable.ic_translate),
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp).then(if (auto) Modifier.twinkle(turns) else Modifier),
+                )
                 AnimatedContent(
                     targetState = label,
                     transitionSpec = {
@@ -252,7 +259,7 @@ internal fun LanguagePicker(heard: String, choice: LanguageChoice) {
             onDismissRequest = { open = false },
             shape = MaterialTheme.shapes.large,
         ) {
-            LanguageItem(stringResource(R.string.auto_detect), choice.selected == null) {
+            LanguageItem(stringResource(R.string.auto_detect), auto) {
                 open = false
                 choice.onSelect(null)
             }

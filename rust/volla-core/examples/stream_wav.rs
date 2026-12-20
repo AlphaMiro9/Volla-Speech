@@ -2,7 +2,7 @@
 //! transcript evolves, with timings. Used to check the engine and its language switching on a desktop.
 //!
 //! ```text
-//! cargo run --release --example stream_wav -- <config.json> <audio.wav> [--realtime]
+//! cargo run --release --example stream_wav -- <config.json> <audio.wav> [--realtime] [--stop]
 //! ```
 
 use std::time::{Duration, Instant};
@@ -33,7 +33,9 @@ fn main() {
     let cfg: Config = serde_json::from_str(&std::fs::read_to_string(&args[1]).unwrap()).unwrap();
     let realtime = args.iter().any(|a| a == "--realtime");
     let mut x = read_wav(&args[2]);
-    x.extend(std::iter::repeat_n(0.0, 16_000)); // a second of silence: the speaker has finished
+    if !args.iter().any(|a| a == "--stop") {
+        x.extend(std::iter::repeat_n(0.0, 16_000)); // a second of silence: the speaker has finished
+    }
 
     let t = Instant::now();
     let mut s = LiveSession::start(cfg);

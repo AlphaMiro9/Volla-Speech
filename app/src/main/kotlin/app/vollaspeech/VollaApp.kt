@@ -30,9 +30,9 @@ class VollaApp : Application() {
      * Loads the model the next session will start with, off the main thread, so pressing the microphone is instant.
      * Called when the app, the voice keyboard or the recognizer comes up.
      */
-    fun prewarm() {
+    fun prewarm(config: String? = null) {
         appScope.launch(Dispatchers.IO) {
-            val cfg = models.engineConfig(settings.current()) ?: return@launch
+            val cfg = config ?: models.engineConfig(settings.current()) ?: return@launch
             try {
                 NativeEngine.nativePreload(cfg)
             } catch (e: RuntimeException) {

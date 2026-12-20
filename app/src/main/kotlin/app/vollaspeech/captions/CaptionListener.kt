@@ -1,5 +1,6 @@
 package app.vollaspeech.captions
 
+import app.vollaspeech.engine.MicRecorder
 import app.vollaspeech.engine.NativeEngine
 import app.vollaspeech.engine.Transcript
 import org.json.JSONObject
@@ -80,8 +81,8 @@ internal class CaptionListener(
         const val RATE = 16_000
         /** About -50 dBFS: quieter than any speech one can follow, louder than silence. */
         const val SOUND = 100.0
-        /** Chunks of 40 ms kept from before the sound. */
-        const val PRE_ROLL = 12
+        /** Chunks kept from before the sound: half a second. */
+        const val PRE_ROLL = RATE / 2 / MicRecorder.CHUNK
         const val END_AFTER = 5 * RATE
         const val LONG = 1_500
 

@@ -9,8 +9,9 @@
 //!   gains focus, before the user even taps the microphone.
 //! - tinyasr's streaming pass gives text while speaking; the open sentence is re-decoded with full context at pauses.
 //!
-//! Automatic language: tinylid listens on its own thread after 1, 2 and 4 s of speech; when it is sure of another
-//! installed language the session restarts in it and re-decodes everything heard so far (a fraction of real time).
+//! Automatic language: tinylid listens on its own thread after 1, 2, 5, 10 and 20 s of speech; when it is sure of
+//! another installed language the session restarts in it and re-decodes everything heard so far (a fraction of real
+//! time). A session that ends before the language was confirmed, like any short sentence, is checked once more.
 
 use std::path::Path;
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender, TryRecvError};
@@ -275,8 +276,8 @@ impl Plan {
             .or_else(|| candidates().find(|l| base_lang(l) == base))
     }
 
-    /// The candidate tinylid's guesses favour, with its probability among the candidates.
-    pub fn best_guess(&self, guesses: &[lid::Guess], current: &str) -> Option<(String, f32)> {
+    /// The candidates tinylid's guesses name, each with its probability among the candidates.
+    fn weigh<'a>(&'a self, guesses: &[lid::Guess], current: &'a str) -> Vec<(&'a str, f32)> {
         let mut sums: Vec<(&str, f32)> = Vec::new();
         for g in guesses {
             let Some(c) = self.candidate_for(&g.lang, current) else { continue };
@@ -286,8 +287,38 @@ impl Plan {
             }
         }
         let total: f32 = sums.iter().map(|(_, p)| p).sum();
-        let &(lang, p) = sums.iter().max_by(|a, b| a.1.total_cmp(&b.1))?;
-        (total > 0.0).then(|| (lang.to_owned(), p / total))
+        if total <= 0.0 {
+            return Vec::new();
+        }
+        sums.iter().map(|&(l, p)| (l, p / total)).collect()
+    }
+
+    /// The candidate tinylid's guesses favour, with its probability among the candidates.
+    pub fn best_guess(&self, guesses: &[lid::Guess], current: &str) -> Option<(String, f32)> {
+        let weights = self.weigh(guesses, current);
+        weights.iter().max_by(|a, b| a.1.total_cmp(&b.1)).map(|&(l, p)| (l.to_owned(), p))
+    }
+
+    /// What a finished session should have been recognized in: the language tinylid is sure of, else the ones it finds
+    /// possible, for the recognizer to choose from. Those have to share a pack: the one they are likeliest in.
+    fn final_langs(&self, guesses: &[lid::Guess], current: &str) -> Option<Vec<String>> {
+        let (best, p) = self.best_guess(guesses, current)?;
+        if p >= lid::FINAL.1 {
+            return Some(self.session_langs(&best));
+        }
+        let mut likely: Vec<(&str, f32)> =
+            self.weigh(guesses, current).into_iter().filter(|w| w.1 >= lid::POSSIBLE).collect();
+        likely.sort_by(|a, b| b.1.total_cmp(&a.1));
+        let share = |pack| likely.iter().filter(|w| self.pack_of(w.0) == pack).map(|w| w.1).sum::<f32>();
+        let pack = likely.iter().map(|w| self.pack_of(w.0)).max_by(|&a, &b| share(a).total_cmp(&share(b)))?;
+        let mut langs: Vec<String> =
+            likely.iter().filter(|w| self.pack_of(w.0) == pack).map(|w| w.0.to_owned()).collect();
+        for l in self.session_langs(current).into_iter().filter(|l| self.pack_of(l) == pack) {
+            if !langs.contains(&l) {
+                langs.push(l);
+            }
+        }
+        Some(langs)
     }
 }
 
@@ -501,6 +532,8 @@ impl Transcript {
 }
 
 enum Step {
+    /// All was said, but in other languages than the session's: decode it once more in these.
+    Recheck(Vec<String>),
     /// Restart in another language (re-decoding all audio).
     Switch(String),
     Finished,
@@ -541,6 +574,14 @@ impl Worker<'_> {
                 Step::Switch(_) => {
                     w.lid = None;
                 }
+                Step::Recheck(langs) => {
+                    log::info!("checked at the end: {lang} -> {}", langs.join(", "));
+                    // another language that makes nothing of it was not the right one either
+                    if !w.decode_all(&langs)? {
+                        w.decode_all(&w.plan.session_langs(&lang))?;
+                    }
+                    return Ok(());
+                }
                 Step::Finished | Step::Cancelled => return Ok(()),
             }
         }
@@ -555,27 +596,54 @@ impl Worker<'_> {
         }
     }
 
-    /// One tinyasr session in `lang`, fed everything heard so far, then live audio until it ends or switches.
-    fn session(&mut self, lang: &str) -> Result<Step, String> {
+    /// The models that recognize `lang`.
+    fn models(&self, lang: &str) -> Result<Arc<Models>, String> {
         let pack = self.plan.pack_of(lang).ok_or("language without pack")?;
-        let mut t = Transcript { lang: lang.to_owned(), ..Default::default() };
-        self.publish(&t, false, false);
-        let models = models(&self.cfg.packs[pack].path, &self.cfg.vad, self.cfg.para.as_deref(), self.cfg.threads)?;
-        let langs = self.plan.session_langs(lang);
+        models(&self.cfg.packs[pack].path, &self.cfg.vad, self.cfg.para.as_deref(), self.cfg.threads)
+    }
+
+    /// A tinyasr session in `langs`, starting in the first.
+    fn open<'m>(&self, models: &'m Models, langs: &[String]) -> Session<'m> {
         let lang_refs: Vec<&str> = langs.iter().map(String::as_str).collect();
         let t0 = Instant::now();
         let opts = Options {
-            start_lang: lang.to_owned(),
+            start_lang: langs[0].clone(),
             clock: Some(Box::new(move || t0.elapsed().as_secs_f64())),
             beam: self.cfg.beam.max(1),
             low_cpu: self.cfg.low_cpu,
             ..Default::default()
         };
-        let mut s = Session::new(&models, &lang_refs, opts);
+        let mut s = Session::new(models, &lang_refs, opts);
         if !self.cfg.words.is_empty() {
             let words: Vec<&str> = self.cfg.words.iter().map(String::as_str).collect();
             s.set_context_phrases(&words, WORD_SCORE);
         }
+        s
+    }
+
+    /// Decodes everything heard in `langs` and publishes it as the result; false, and nothing, if there is no text.
+    fn decode_all(&self, langs: &[String]) -> Result<bool, String> {
+        let models = self.models(&langs[0])?;
+        let mut s = self.open(&models, langs);
+        let mut t = Transcript::default();
+        t.apply(s.push(&self.audio));
+        t.apply(s.finish());
+        t.close();
+        t.lang = s.lang().to_owned();
+        if t.committed.is_empty() {
+            return Ok(false);
+        }
+        self.publish(&t, true, true);
+        Ok(true)
+    }
+
+    /// One tinyasr session in `lang`, fed everything heard so far, then live audio until it ends or switches.
+    fn session(&mut self, lang: &str) -> Result<Step, String> {
+        let mut t = Transcript { lang: lang.to_owned(), ..Default::default() };
+        self.publish(&t, false, false);
+        let models = self.models(lang)?;
+        let langs = self.plan.session_langs(lang);
+        let mut s = self.open(&models, &langs);
         if !self.audio.is_empty() {
             t.apply(s.push(&self.audio));
             t.settled.show_all(&t.open);
@@ -621,6 +689,9 @@ impl Worker<'_> {
             }
             if let Some(Step::Finished) = end {
                 t.stats.log();
+                if let Some(other) = self.final_check(lang).filter(|l| *l != langs) {
+                    return Ok(Step::Recheck(other));
+                }
                 t.apply(s.finish());
                 t.close();
                 if t.lang.is_empty() {
@@ -641,6 +712,25 @@ impl Worker<'_> {
         self.audio = Vec::new();
     }
 
+    /// The session ends and its language was never confirmed: asks tinylid about all of it, and waits for the answer.
+    /// The languages it should be in, if there is an answer.
+    fn final_check(&mut self, current: &str) -> Option<Vec<String>> {
+        if self.confirmations > 0 {
+            return None;
+        }
+        let lid = self.lid.as_ref()?;
+        let mut speech = audio::speech_only(&self.audio);
+        if speech.len() < (lid::FINAL.0 * 16_000.0) as usize {
+            return None;
+        }
+        speech.truncate(FINAL_MAX);
+        if lid.busy() {
+            lid.wait()?; // about less of the speech
+        }
+        lid.request(speech);
+        self.plan.final_langs(&lid.wait()?, current)
+    }
+
     /// Feeds tinylid at its checkpoints; a language to switch to when it is sure of another candidate.
     fn check_language(&mut self, current: &str) -> Option<String> {
         let result = self.lid.as_ref()?.result();
@@ -652,11 +742,12 @@ impl Worker<'_> {
             let (_, min_p) = lid::CHECKPOINTS[self.next_check.saturating_sub(1)];
             if let Some((l, p)) = self.plan.best_guess(&guesses, current) {
                 log::info!("tinylid: {l} p={p:.2}");
-                if p >= min_p {
-                    if l != current {
-                        self.confirmations = 0;
+                if l != current {
+                    if p >= if self.confirmations > 0 { lid::OVERRULE.max(min_p) } else { min_p } {
+                        self.confirmations = 1; // by this very answer
                         return Some(l);
                     }
+                } else if p >= min_p {
                     self.confirmations += 1;
                     if self.confirmations >= 2 {
                         self.settle();
@@ -686,6 +777,9 @@ impl Worker<'_> {
 
 /// Samples (20 s) kept while language ID waits for enough speech; beyond that the pauses are dropped.
 const LISTEN_MAX: usize = 20 * 16_000;
+
+/// The most speech (30 s) tinylid hears at the end.
+const FINAL_MAX: usize = 30 * 16_000;
 
 /// tinylid on its own thread: one request at a time.
 struct LidThread {
@@ -722,6 +816,12 @@ impl LidThread {
         if self.tx.send(x).is_ok() {
             self.busy.set(true);
         }
+    }
+
+    /// Waits for the answer to the last request; none if tinylid is not available.
+    fn wait(&self) -> Option<Vec<lid::Guess>> {
+        self.busy.set(false);
+        self.rx.recv().ok()
     }
 
     fn busy(&self) -> bool {
@@ -894,15 +994,23 @@ mod tests {
             assert_eq!(w.check_language("de"), None);
             assert!(w.lid.is_none() && w.audio.is_empty());
         });
-        // another language: the audio is kept for the restart
+        // another language: the audio is kept for the restart, and that answer confirms it
         with_worker(5, |w, _requests, answers| {
             w.check_language("de");
             answers.send(guess("fr")).unwrap();
             assert_eq!(w.check_language("de").as_deref(), Some("fr"));
             assert!(!w.audio.is_empty());
+            assert_eq!(w.final_check("fr"), None);
+            // back again only if it is clearly surer
+            let unsure = |p| vec![lid::Guess { lang: "de".into(), p }, lid::Guess { lang: "fr".into(), p: 1.0 - p }];
+            w.check_language("fr");
+            answers.send(unsure(0.78)).unwrap();
+            assert_eq!(w.check_language("fr"), None);
+            answers.send(unsure(0.9)).unwrap();
+            assert_eq!(w.check_language("fr").as_deref(), Some("de"));
         });
         // never sure
-        with_worker(5, |w, _requests, answers| {
+        with_worker(25, |w, _requests, answers| {
             for _ in lid::CHECKPOINTS {
                 w.check_language("de");
                 assert!(!w.audio.is_empty());
@@ -926,6 +1034,39 @@ mod tests {
             w.check_language("de");
             assert!(w.lid.is_none() && w.audio.is_empty());
         });
+    }
+
+    #[test]
+    fn a_short_sentence_is_checked_at_the_end() {
+        let guess = |l: &str, p: f32| lid::Guess { lang: l.into(), p };
+        with_worker(1, |w, requests, answers| {
+            answers.send(vec![guess("fr", 0.7), guess("de", 0.3)]).unwrap();
+            assert_eq!(w.final_check("de"), Some(vec!["fr".to_owned()]));
+            assert_eq!(requests.try_iter().count(), 1);
+            // an answer still on its way is about less of the speech: the one after it counts
+            w.lid.as_ref().unwrap().busy.set(true);
+            answers.send(vec![guess("fr", 0.9)]).unwrap();
+            answers.send(vec![guess("de", 0.9)]).unwrap();
+            assert_eq!(w.final_check("de"), Some(vec!["de".to_owned()]));
+            drop((requests, answers));
+            assert_eq!(w.final_check("de"), None);
+        });
+        // nothing was said
+        with_worker(0, |w, _requests, _answers| assert_eq!(w.final_check("de"), None));
+    }
+
+    #[test]
+    fn the_recognizer_chooses_when_tinylid_is_not_sure() {
+        let c = cfg(vec![("fr-de", vec!["fr", "de"]), ("en-es", vec!["en", "es", "it", "pt"])], vec![], "");
+        let p = Plan::new(&c).unwrap();
+        let g = |l: &str, p: f32| lid::Guess { lang: l.into(), p };
+        let langs = |v: &[&str]| Some(v.iter().map(|l| l.to_string()).collect::<Vec<_>>());
+        // the pack with the most of it, the current language kept in view
+        let unsure = [g("fr", 0.35), g("es", 0.3), g("pt", 0.28), g("it", 0.07)];
+        assert_eq!(p.final_langs(&unsure, "de"), langs(&["es", "pt"]));
+        assert_eq!(p.final_langs(&unsure, "it"), langs(&["es", "pt", "it", "en"]));
+        assert_eq!(p.final_langs(&[g("es", 0.9), g("de", 0.1)], "de"), langs(&["es", "en"]));
+        assert_eq!(p.final_langs(&[], "de"), None);
     }
 
     #[test]

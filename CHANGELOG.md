@@ -9,6 +9,11 @@ automatisch zu den Release-Notes auf GitHub.
 - **Mikrofon wird immer freigegeben:** Liefert das Mikrofon des Telefons keinen Ton, blieb die Aufnahme bisher hängen,
   und jeder neue Versuch öffnete eine weitere. Jetzt versucht die App es auf einem zweiten Weg und sagt sonst klar, dass
   kein Ton ankommt.
+- **Kurze Sätze in der richtigen Sprache:** Bei automatischer Sprache prüft die App am Ende noch einmal, was gesprochen
+  wurde. Bisher konnte ein kurzer Satz in der falschen Sprache stehen oder ganz fehlen.
+- **Automatik auf einen Blick:** Findet die App die Sprache selbst, trägt der Sprachknopf einen farbigen Ring, der beim
+  Zuhören in Bewegung ist.
+- **Live-Untertitel beginnen schneller:** Die Erkennung lädt schon beim Einschalten, nicht erst beim ersten Wort.
 
 ## [0.9.4] – 2026-12-19
 

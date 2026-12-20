@@ -48,7 +48,7 @@ class Recognizer(private val context: Context) {
 
     private val _level = MutableStateFlow(0f)
 
-    /** Input level 0..1, updated every 40 ms while listening: apart from [state], so only what shows it follows. */
+    /** Input level 0..1, updated every 20 ms while listening: apart from [state], so only what shows it follows. */
     val level: StateFlow<Float> = _level.asStateFlow()
 
     private val handle = AtomicLong(0)

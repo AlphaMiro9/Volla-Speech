@@ -16,7 +16,7 @@ import androidx.core.content.ContextCompat
  *
  * Uses the VOICE_RECOGNITION source: no automatic gain or noise suppression that would distort what the model hears.
  * Another [source] of the same format (what other apps play) takes its place for live subtitles.
- * Delivers 40 ms chunks: small enough for instant feedback, large enough to keep JNI overhead negligible.
+ * Delivers 20 ms chunks: new words are fetched with each, so they wait 10 ms on average once recognized.
  */
 internal class MicRecorder(
     private val onChunk: (ShortArray, Int) -> Unit,
@@ -108,7 +108,7 @@ internal class MicRecorder(
 
     companion object {
         const val SAMPLE_RATE = 16_000
-        const val CHUNK = 640 // 40 ms
+        const val CHUNK = 320 // 20 ms
         private const val TAG = "MicRecorder"
         private const val NO_SOUND_MS = 1_500L
 
