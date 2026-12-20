@@ -38,6 +38,10 @@ impl Lid {
 /// Later checks hear more and can still correct an earlier verdict.
 pub const CHECKPOINTS: [(f32, f32); 5] = [(1.0, 0.85), (2.0, 0.75), (5.0, 0.6), (10.0, 0.6), (20.0, 0.6)];
 
+/// What tinylid itself has to give a language, however the installed ones compare: with a language that is not installed
+/// the rest shares next to nothing, and the best of it would look sure.
+pub const HEARD: f32 = 0.25;
+
 /// A language that was confirmed once gives way only to a clearly surer answer.
 pub const OVERRULE: f32 = 0.8;
 

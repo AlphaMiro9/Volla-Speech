@@ -105,8 +105,9 @@ fun VoicePanel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (languageChoice != null) {
-                // automatic: name what is being heard right now
-                val heard = state.transcript.lang.takeIf { phase == OrbPhase.Listening || phase == OrbPhase.Done }.orEmpty()
+                // automatic: name what is being heard right now, once there are words of it
+                val words = (phase == OrbPhase.Listening || phase == OrbPhase.Done) && state.transcript.latest.isNotBlank()
+                val heard = if (words) state.transcript.lang else ""
                 LanguagePicker(heard, languageChoice, listening = phase == OrbPhase.Listening || phase == OrbPhase.Loading)
             } else {
                 LanguageChip(state.transcript.lang, visible = phase == OrbPhase.Listening || phase == OrbPhase.Done)
@@ -227,13 +228,13 @@ internal fun LanguagePicker(heard: String, choice: LanguageChoice, listening: Bo
     Box {
         Surface(
             onClick = { open = true },
-            modifier = if (auto) Modifier.autoRing(turns) else Modifier,
             shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         ) {
             Row(
-                Modifier.padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                // inside the surface: around it is room for the finger, which is no part of the button
+                (if (auto) Modifier.autoRing(turns) else Modifier).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(

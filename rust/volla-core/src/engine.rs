@@ -293,18 +293,25 @@ impl Plan {
         sums.iter().map(|&(l, p)| (l, p / total)).collect()
     }
 
-    /// The candidate tinylid's guesses favour, with its probability among the candidates.
+    /// The candidate tinylid's guesses favour, with its probability among the candidates; none if what is spoken is
+    /// probably none of them.
     pub fn best_guess(&self, guesses: &[lid::Guess], current: &str) -> Option<(String, f32)> {
         let weights = self.weigh(guesses, current);
-        weights.iter().max_by(|a, b| a.1.total_cmp(&b.1)).map(|&(l, p)| (l.to_owned(), p))
+        let &(lang, p) = weights.iter().max_by(|a, b| a.1.total_cmp(&b.1))?;
+        let heard: f32 =
+            guesses.iter().filter(|g| self.candidate_for(&g.lang, current) == Some(lang)).map(|g| g.p).sum();
+        (heard >= lid::HEARD).then(|| (lang.to_owned(), p))
     }
 
     /// What a finished session should have been recognized in: the language tinylid is sure of, else the ones it finds
     /// possible, for the recognizer to choose from. Those have to share a pack: the one they are likeliest in.
     fn final_langs(&self, guesses: &[lid::Guess], current: &str) -> Option<Vec<String>> {
-        let (best, p) = self.best_guess(guesses, current)?;
-        if p >= lid::FINAL.1 {
+        if let Some((best, _)) = self.best_guess(guesses, current).filter(|&(_, p)| p >= lid::FINAL.1) {
             return Some(self.session_langs(&best));
+        }
+        let known: f32 = guesses.iter().filter(|g| self.candidate_for(&g.lang, current).is_some()).map(|g| g.p).sum();
+        if known < lid::HEARD {
+            return None; // a language that is not installed
         }
         let mut likely: Vec<(&str, f32)> =
             self.weigh(guesses, current).into_iter().filter(|w| w.1 >= lid::POSSIBLE).collect();
@@ -907,6 +914,14 @@ mod tests {
     }
 
     #[test]
+    fn a_language_that_is_not_installed_makes_no_other_one_sure() {
+        let c = cfg(vec![("en-es", vec!["en", "es", "it", "pt"]), ("id-ms", vec!["id", "ms"])], vec![], "");
+        let p = Plan::new(&c).unwrap();
+        let g = |l: &str, p: f32| lid::Guess { lang: l.into(), p };
+        assert_eq!(p.best_guess(&[g("de", 0.93), g("id", 0.04), g("en", 0.02)], "en"), None);
+    }
+
+    #[test]
     fn guesses_find_the_variant() {
         let c = cfg(vec![("ku", vec!["ku-Sorani", "ku-Kurmanji"]), ("uz", vec!["uz", "uz-Cyrl"])], vec![], "");
         let p = Plan::new(&c).unwrap();
@@ -1067,6 +1082,8 @@ mod tests {
         assert_eq!(p.final_langs(&unsure, "it"), langs(&["es", "pt", "it", "en"]));
         assert_eq!(p.final_langs(&[g("es", 0.9), g("de", 0.1)], "de"), langs(&["es", "en"]));
         assert_eq!(p.final_langs(&[], "de"), None);
+        // Japanese is not installed
+        assert_eq!(p.final_langs(&[g("ja", 0.9), g("es", 0.04), g("pt", 0.04)], "de"), None);
     }
 
     #[test]
