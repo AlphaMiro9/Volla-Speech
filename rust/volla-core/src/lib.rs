@@ -18,6 +18,7 @@ pub mod install;
 pub mod lid;
 pub mod resample;
 pub mod settle;
+pub mod speech;
 pub mod subtitles;
 pub mod text;
 

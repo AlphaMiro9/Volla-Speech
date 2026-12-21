@@ -13,6 +13,7 @@
 //! another installed language the session restarts in it and re-decodes everything heard so far (a fraction of real
 //! time). A session that ends before the language was confirmed, like any short sentence, is checked once more.
 
+use std::collections::HashMap;
 use std::path::Path;
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender, TryRecvError};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
@@ -20,11 +21,12 @@ use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
-use tinyasr::{Event, Models, Options, Session, Word};
+use tinyasr::{Event, Models, Options, Session, Vad, Word};
 
 use crate::audio;
 use crate::lid::{self, Lid};
 use crate::settle::Settled;
+use crate::speech::Speech;
 use crate::text::{append_words, base_lang, join_words, without_lone_full_stop};
 
 /// One installed language pack (a `.tzf` recognizer) and the codes it recognizes.
@@ -166,6 +168,28 @@ fn load(asr: &str, vad: &str, para: Option<&str>, threads: usize) -> Result<Mode
     Ok(m)
 }
 
+/// What the model at `path` writes in `lang` when there is nothing to hear. Asked once.
+fn words_for_silence(m: &Models, path: &str, lang: &str) -> Vec<String> {
+    type Known = HashMap<(String, String), Vec<String>>;
+    static KNOWN: OnceLock<Mutex<Known>> = OnceLock::new();
+    let mut known = KNOWN.get_or_init(Mutex::default).lock().unwrap_or_else(PoisonError::into_inner);
+    let ask = || {
+        let t = Instant::now();
+        let mut s = Session::new(m, &[lang], Options { start_lang: lang.to_owned(), ..Default::default() });
+        s.push(&[0.0; 16_000]);
+        let words: Vec<String> = s
+            .finish()
+            .into_iter()
+            .filter_map(|e| if let Event::Commit(w) = e { Some(w) } else { None })
+            .flatten()
+            .map(|w| w.text)
+            .collect();
+        log::info!("silence in {lang}: {} words, in {:?}", words.len(), t.elapsed());
+        words
+    };
+    known.entry((path.to_owned(), lang.to_owned())).or_insert_with(ask).clone()
+}
+
 /// Frees every loaded model (system memory pressure).
 pub fn trim() {
     let mut c = cache().lock().unwrap();
@@ -199,7 +223,8 @@ pub fn preload(cfg: &Config) -> Result<(), String> {
     let plan = Plan::new(cfg)?;
     let lang = plan.start_lang(cfg);
     let pack = plan.pack_of(&lang).ok_or("no pack")?;
-    models(&cfg.packs[pack].path, &cfg.vad, cfg.para.as_deref(), cfg.threads)?;
+    let m = models(&cfg.packs[pack].path, &cfg.vad, cfg.para.as_deref(), cfg.threads)?;
+    words_for_silence(&m, &cfg.packs[pack].path, &lang);
     if let (Some(model), true) = (&cfg.lid, plan.auto) {
         language_id(model, &cfg.vad)?;
     }
@@ -421,6 +446,8 @@ struct Transcript {
     /// Everything after that, newest guesses included.
     open: Vec<Word>,
     settled: Settled,
+    /// None: every word counts.
+    speech: Option<Speech>,
     lang: String,
     /// The stream's words after the re-decoded ones in the last `Partial`.
     tail: usize,
@@ -495,7 +522,13 @@ impl Transcript {
                     self.open.clear();
                 }
                 Event::Replace(w) => self.committed = w,
-                Event::Partial { open, tail } => {
+                Event::Partial { mut open, mut tail } => {
+                    let end = self.sentence_end();
+                    let words = open.iter().chain(&tail).collect::<Vec<_>>();
+                    if self.speech.as_ref().is_some_and(|s| s.doubts(words.into_iter(), end)) {
+                        open.clear();
+                        tail.clear();
+                    }
                     self.stats.partial(&open, tail.len());
                     self.tail = tail.len();
                     self.open = open;
@@ -507,6 +540,27 @@ impl Transcript {
             }
         }
         changed | self.settled.update(&self.open)
+    }
+
+    fn hear(&mut self, x: &[f32]) {
+        self.settled.hear(x);
+        if let Some(s) = &mut self.speech {
+            s.hear(x);
+        }
+    }
+
+    /// Where the last finished sentence ended (s).
+    fn sentence_end(&self) -> Option<f32> {
+        self.committed.last().map(|w| w.end)
+    }
+
+    /// Ends the session. What it still finds after the last sentence counts only if somebody spoke there.
+    fn finish(&mut self, s: &mut Session) {
+        let mut events = s.finish();
+        if let Some(speech) = self.speech.as_ref().filter(|_| self.open.is_empty()) {
+            events = speech.checked(events, self.sentence_end());
+        }
+        self.apply(events);
     }
 
     /// The session ended: nothing is open any more.
@@ -613,6 +667,13 @@ impl Worker<'_> {
         models(&self.cfg.packs[pack].path, &self.cfg.vad, self.cfg.para.as_deref(), self.cfg.threads)
     }
 
+    fn speech(&self, lang: &str) -> Result<Speech, String> {
+        let vad = Vad::from_onnx(&read(&self.cfg.vad)?).map_err(|e| format!("vad: {e}"))?;
+        let pack = self.plan.pack_of(lang).ok_or("language without pack")?;
+        let models = self.models(lang)?;
+        Ok(Speech::new(vad, words_for_silence(&models, &self.cfg.packs[pack].path, lang)))
+    }
+
     /// A tinyasr session in `langs`, starting in the first.
     fn open<'m>(&self, models: &'m Models, langs: &[String]) -> Session<'m> {
         let lang_refs: Vec<&str> = langs.iter().map(String::as_str).collect();
@@ -636,9 +697,10 @@ impl Worker<'_> {
     fn decode_all(&self, langs: &[String]) -> Result<bool, String> {
         let models = self.models(&langs[0])?;
         let mut s = self.open(&models, langs);
-        let mut t = Transcript::default();
+        let mut t = Transcript { speech: Some(self.speech(&langs[0])?), ..Default::default() };
+        t.hear(&self.audio);
         t.apply(s.push(&self.audio));
-        t.apply(s.finish());
+        t.finish(&mut s);
         t.close();
         t.lang = s.lang().to_owned();
         if t.committed.is_empty() {
@@ -655,7 +717,9 @@ impl Worker<'_> {
         let models = self.models(lang)?;
         let langs = self.plan.session_langs(lang);
         let mut s = self.open(&models, &langs);
+        t.speech = Some(self.speech(lang)?);
         if !self.audio.is_empty() {
+            t.hear(&self.audio);
             t.apply(s.push(&self.audio));
             t.settled.show_all(&t.open);
         }
@@ -690,7 +754,7 @@ impl Worker<'_> {
                 if self.lid.is_some() {
                     self.audio.extend_from_slice(&chunk);
                 }
-                t.settled.hear(&chunk);
+                t.hear(&chunk);
                 let pushed = Instant::now();
                 let events = s.push(&chunk);
                 t.stats.pushed(chunk.len(), pushed.elapsed().as_secs_f64(), t.tail);
@@ -703,7 +767,7 @@ impl Worker<'_> {
                 if let Some(other) = self.final_check(lang).filter(|l| *l != langs) {
                     return Ok(Step::Recheck(other));
                 }
-                t.apply(s.finish());
+                t.finish(&mut s);
                 t.close();
                 if t.lang.is_empty() {
                     t.lang = s.lang().to_owned();

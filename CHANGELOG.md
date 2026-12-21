@@ -6,6 +6,10 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+- **Kein erfundenes „Danke“ mehr:** Auf Slowenisch, Kroatisch und Bosnisch stand nach dem Stoppen fast immer ein
+  „Hvala“ am Ende, manchmal auch blass am Anfang. Auf Indonesisch und Malaiisch war es „Terima kasih“. Die App prüft
+  jetzt, ob dort wirklich jemand gesprochen hat.
+
 ## [0.9.6] – 2026-12-20
 
 - Für dich ändert sich nichts. Die App lässt sich jetzt von anderen exakt nachbauen. So kann jeder prüfen, dass die
