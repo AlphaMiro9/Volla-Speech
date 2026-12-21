@@ -6,6 +6,8 @@ automatisch zu den Release-Notes auf GitHub.
 
 ## [Unreleased]
 
+## [0.9.7] – 2026-12-21
+
 - **Kein erfundenes „Danke“ mehr:** Auf Slowenisch, Kroatisch und Bosnisch stand nach dem Stoppen fast immer ein
   „Hvala“ am Ende, manchmal auch blass am Anfang. Auf Indonesisch und Malaiisch war es „Terima kasih“. Die App prüft
   jetzt, ob dort wirklich jemand gesprochen hat.
@@ -198,7 +200,8 @@ Erste Version: Offline-Spracherkennung für Android, Kotlin + Material 3 Express
 - Die APK ist mit einem Debug-Schlüssel signiert (noch kein eigener Release-Schlüssel). Spätere Versionen mit eigenem Schlüssel lassen sich nicht über diese hinweg installieren.
 - Übernimmt das System den Spracherkenner bei der Assistent-Wahl nicht: `adb shell settings put secure voice_recognition_service app.vollaspeech/.recognizer.VollaRecognitionService`
 
-[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.9.6...HEAD
+[Unreleased]: https://github.com/AlphaMiro9/volla-speech/compare/v0.9.7...HEAD
+[0.9.7]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.7
 [0.9.6]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.6
 [0.9.5]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.5
 [0.9.4]: https://github.com/AlphaMiro9/volla-speech/releases/tag/v0.9.4
